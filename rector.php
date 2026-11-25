@@ -43,7 +43,6 @@ return RectorConfig::configure()
         codingStyle: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
     )->withSets([
         PestSetList::CODING_STYLE,
     ])->withPhpSets();
