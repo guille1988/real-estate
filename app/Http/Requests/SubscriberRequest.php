@@ -14,7 +14,7 @@ final class SubscriberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'max:255'],
+            'email' => ['required', 'string', 'email', 'between:7,200'],
         ];
     }
 }

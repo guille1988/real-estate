@@ -441,3 +441,24 @@ it('answers a page of properties from the cache until it expires, four hours lat
     $this->get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 0));
 });
+
+it('rejects an inquiry whose email is longer than two hundred characters.', function (): void {
+    $property = Property::factory()
+        ->create();
+
+    $email = str('a')
+        ->repeat(189)
+        ->append('@example.com')
+        ->toString();
+
+    $this->post(route('properties.inquiries'), [
+        'property_uuid' => $property->uuid,
+        'first_name' => 'Ada',
+        'last_name' => 'Lovelace',
+        'email' => $email,
+        'phone' => '+1 555 0100',
+        'terms_agreed' => true,
+    ])->assertSessionHasErrors('email');
+
+    expect($property->inquiries()->count())->toBe(0);
+});

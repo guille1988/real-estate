@@ -28,3 +28,25 @@ it('submits property message form.', function (PropertyLocationEnum $location, P
     expect(PropertyMessage::count())
         ->toBe(1);
 })->with(PropertyLocationEnum::cases(), PropertyTypeEnum::cases(), PropertyMessageBudgetEnum::cases());
+
+it('rejects an email longer than two hundred characters.', function (): void {
+    $email = str('a')
+        ->repeat(189)
+        ->append('@example.com')
+        ->toString();
+
+    $this->post(route('properties.messages'), [
+        'first_name' => 'Ada',
+        'last_name' => 'Lovelace',
+        'email' => $email,
+        'phone' => '+1 555 0100',
+        'location' => PropertyLocationEnum::NewYork->toFrontend(),
+        'property_type' => PropertyTypeEnum::House->toFrontend(),
+        'budget' => PropertyMessageBudgetEnum::Under100000->value,
+        'bedrooms' => 2,
+        'bathrooms' => 1,
+        'terms_agreed' => true,
+    ])->assertSessionHasErrors('email');
+
+    expect(PropertyMessage::count())->toBe(0);
+});

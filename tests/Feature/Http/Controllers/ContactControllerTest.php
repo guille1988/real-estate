@@ -54,3 +54,22 @@ it('stores a contact message.', function (ContactMessageInquiryTypeEnum $inquiry
     expect(ContactMessage::count())
         ->toBe(1);
 })->with(ContactMessageInquiryTypeEnum::cases(), ContactMessageSourceEnum::cases());
+
+it('rejects an email longer than two hundred characters.', function (): void {
+    $email = str('a')
+        ->repeat(189)
+        ->append('@example.com')
+        ->toString();
+
+    $this->post(route('contact.store'), [
+        'first_name' => 'Ada',
+        'last_name' => 'Lovelace',
+        'email' => $email,
+        'phone' => '+1 555 0100',
+        'inquiry_type' => ContactMessageInquiryTypeEnum::Buy->toFrontend(),
+        'source' => ContactMessageSourceEnum::Search->toFrontend(),
+        'terms_agreed' => true,
+    ])->assertSessionHasErrors('email');
+
+    expect(ContactMessage::count())->toBe(0);
+});

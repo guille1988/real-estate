@@ -19,7 +19,7 @@ final class PropertyInquireRequest extends FormRequest
             'property_uuid' => ['required', 'string', Rule::exists(Property::class, 'uuid')],
             'first_name' => ['required', 'string', 'between:2,200'],
             'last_name' => ['required', 'string', 'between:2,200'],
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string', 'email', 'between:7,200'],
             'phone' => ['required', 'string', 'between:8,20'],
             'message' => ['nullable', 'string', 'between:2,2000'],
             'terms_agreed' => ['accepted'],

@@ -25,9 +25,9 @@ it('answers a second subscription of the same email as the first one, and keeps 
     expect(Subscriber::query()->where('email', 'ada@example.com')->count())->toBe(1);
 });
 
-it('rejects an email longer than the column that stores it.', function (): void {
+it('rejects an email longer than two hundred characters.', function (): void {
     $email = str('a')
-        ->repeat(250)
+        ->repeat(189)
         ->append('@example.com')
         ->toString();
 

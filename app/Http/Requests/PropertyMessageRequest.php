@@ -21,7 +21,7 @@ final class PropertyMessageRequest extends FormRequest
         return [
             'first_name' => ['required', 'string', 'between:2,200'],
             'last_name' => ['required', 'string', 'between:2,200'],
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string', 'email', 'between:7,200'],
             'phone' => ['required', 'string', 'between:8,20'],
             'location' => ['required', Rule::in(PropertyLocationEnum::frontendValues())],
             'property_type' => ['required', Rule::in(PropertyTypeEnum::frontendValues())],

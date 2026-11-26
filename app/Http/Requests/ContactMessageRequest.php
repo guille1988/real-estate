@@ -20,7 +20,7 @@ final class ContactMessageRequest extends FormRequest
         return [
             'first_name' => ['required', 'string', 'between:2,200'],
             'last_name' => ['required', 'string', 'between:2,200'],
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string', 'email', 'between:7,200'],
             'phone' => ['required', 'string', 'between:8,20'],
             'inquiry_type' => ['required', Rule::in(ContactMessageInquiryTypeEnum::frontendValues())],
             'source' => ['required', 'string', Rule::in(ContactMessageSourceEnum::frontendValues())],
