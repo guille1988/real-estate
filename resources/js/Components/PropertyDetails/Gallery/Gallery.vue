@@ -183,7 +183,7 @@
                         <img
                             :src="getCurrentImage.url"
                             alt="Property Photo"
-                            class="max-h-[80vh] w-auto max-w-full rounded-md"
+                            class="max-h-[65vh] w-auto max-w-full rounded-md"
                         />
                     </div>
                 </Modal>

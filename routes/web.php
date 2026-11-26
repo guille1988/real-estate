@@ -69,7 +69,8 @@ Route::post('properties/messages', PropertyMessageController::class)
     ->middleware(ThrottleRequests::using('form'));
 
 Route::post('subscribers', SubscriberController::class)
-    ->name('subscribers');
+    ->name('subscribers')
+    ->middleware(ThrottleRequests::using('form'));
 
 Route::get('admin', AdminController::class)
     ->name('admin');

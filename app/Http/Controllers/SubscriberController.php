@@ -12,7 +12,7 @@ final class SubscriberController
 {
     public function __invoke(SubscriberRequest $request): RedirectResponse
     {
-        Subscriber::create($request->validated());
+        Subscriber::firstOrCreate($request->validated());
 
         return back();
     }
