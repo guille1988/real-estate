@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Models\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Hash;
 
 final readonly class ProfileData extends AbstractData
 {
@@ -25,34 +23,11 @@ final readonly class ProfileData extends AbstractData
     }
 
     /*
-     * Check if the password is not null.
-     */
-    private function hasPassword(): bool
-    {
-        return is_string($this->password);
-    }
-
-    /*
      * Check if the thumbnail is not null.
      */
     public function hasThumbnail(): bool
     {
         return $this->thumbnail instanceof UploadedFile;
-    }
-
-    /*
-     * Check if the password is the same
-     * as the current password of the user.
-     */
-    public function hasCurrentPasswordOf(User $user): bool
-    {
-        /**
-         * @var string $password
-         */
-        $password = $this->password;
-
-        return $this->hasPassword() &&
-            Hash::check($password, $user->password);
     }
 
     /**

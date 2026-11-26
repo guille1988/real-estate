@@ -19,7 +19,8 @@ final class ProfileRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'between:2,100'],
-            'password' => ['nullable', 'confirmed', Password::defaults()],
+            'current_password' => ['nullable', 'required_with:password', 'current_password'],
+            'password' => ['nullable', 'confirmed', 'different:current_password', Password::defaults()],
             'thumbnail' => ['nullable', File::types(ImageFormatEnum::values())->max('2mb')],
         ];
     }

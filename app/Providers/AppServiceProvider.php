@@ -6,7 +6,6 @@ namespace App\Providers;
 
 use Carbon\CarbonImmutable;
 use Closure;
-use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Cache\Repository;
 use Illuminate\Database\Eloquent\Model;
@@ -21,14 +20,6 @@ use Illuminate\Validation\Rules\Password;
 
 final class AppServiceProvider extends ServiceProvider
 {
-    /*
-     * Configure authentication redirect.
-     */
-    private function configureAuthenticationRedirect(): void
-    {
-        Authenticate::redirectUsing(fn (): string => route('admin.login.create'));
-    }
-
     /*
      * Configure the cache.
      */
@@ -165,7 +156,6 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->configureAuthenticationRedirect();
         $this->configureCache();
         $this->configureCommands();
         $this->configureDates();
