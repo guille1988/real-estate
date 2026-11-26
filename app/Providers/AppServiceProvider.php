@@ -89,7 +89,6 @@ final class AppServiceProvider extends ServiceProvider
                 ->by($request->user()?->id ?: $request->ip());
         });
 
-        // Where the password of the panel is typed: five a minute for each email from each address.
         RateLimiter::for('login', function (Request $request): Limit {
             $throttleKey = $request->string('email')
                 ->lower()

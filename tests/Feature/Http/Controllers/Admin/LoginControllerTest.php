@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Support\Facades\Route;
 
 it('works on login page.', function (): void {
     $this->get(route('admin.login.create'))
@@ -105,17 +107,32 @@ it('answers an email nobody has with the same message as a wrong password.', fun
         ->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']);
 });
 
-it('returns 429 to the sixth attempt of a minute for the same email.', function (): void {
-    $attempt = fn () => $this->post(route('admin.login.store'), [
+it('refuses the sixth attempt of a minute for the same email and says how long to wait.', function (): void {
+    $this->freezeTime();
+
+    $attempt = fn () => $this->from(route('admin.login.create'))->post(route('admin.login.store'), [
         'email' => 'admin@example.com',
         'password' => 'a-wrong-password',
     ]);
 
     foreach (range(1, 5) as $ignored) {
-        $attempt()->assertRedirect();
+        $attempt()->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']);
     }
 
-    $attempt()->assertTooManyRequests();
+    $attempt()
+        ->assertRedirect(route('admin.login.create'))
+        ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 60 seconds.']);
+});
+
+it('keeps the plain answer of the throttle for a page that is only read.', function (): void {
+    Route::middleware(['web', ThrottleRequests::with(maxAttempts: 1)])
+        ->get('read-too-often', fn (): string => 'read');
+
+    $this->get('read-too-often')
+        ->assertOk();
+
+    $this->get('read-too-often')
+        ->assertTooManyRequests();
 });
 
 it('keeps counting the attempts of each email apart.', function (): void {

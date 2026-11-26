@@ -43,10 +43,24 @@ return Application::configure(basePath: dirname(__DIR__))
                     ->setStatusCode($statusCode);
             }
 
+            $isTooManyAttempts = $statusCode === Response::HTTP_TOO_MANY_REQUESTS && ! $request->isMethodSafe();
+
+            /*
+             * A form that is sent too often gets its answer where it shows its errors, with the
+             * time left to wait. A page that is only read keeps the plain answer of the throttle.
+             */
+            if ($isTooManyAttempts) {
+                $seconds = $response->headers->get('Retry-After');
+
+                return back()->withErrors([
+                    'email' => "Too many attempts. Please try again in $seconds seconds.",
+                ]);
+            }
+
             // 419 is not present inside Symfony HTTP error codes.
             if ($statusCode === 419) {
-                return back()->with([
-                    'message' => 'The page expired, please try again.',
+                return back()->withErrors([
+                    'email' => 'The page expired, please try again.',
                 ]);
             }
 
