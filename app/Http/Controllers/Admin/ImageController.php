@@ -5,15 +5,13 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\BulkDestroyImages;
+use App\Actions\MarkImageAsDefault;
 use App\Actions\StoreImages;
-use App\Actions\UpdateImage;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\Admin\ImageBulkDestroyRequest;
 use App\Http\Requests\Admin\ImageRequest;
 use App\Http\Requests\Admin\ImageStoreRequest;
-use App\Http\Requests\Admin\ImageUpdateRequest;
-use App\Http\Resources\Admin\EditImageResource;
 use App\Http\Resources\Admin\IndexImageResource;
 use App\Http\Resources\Admin\SelectPropertyResource;
 use App\Models\Image;
@@ -65,24 +63,6 @@ final class ImageController
     /**
      * @throws Throwable
      */
-    #[Authorize('edit', 'image')]
-    public function edit(Image $image): Response
-    {
-        $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::query()
-                ->get(['uuid', 'title'])
-                ->toResourceCollection(SelectPropertyResource::class);
-        }, CacheTagEnum::Properties);
-
-        return inertia()->render(PageEnum::AdminImagesEdit->value, [
-            'image' => fn (): JsonResource => $image->toResource(EditImageResource::class),
-            'properties' => fn (): ResourceCollection => $properties,
-        ]);
-    }
-
-    /**
-     * @throws Throwable
-     */
     #[Authorize('store', Image::class)]
     public function store(ImageStoreRequest $request, StoreImages $action): RedirectResponse
     {
@@ -104,10 +84,10 @@ final class ImageController
     /**
      * @throws Throwable
      */
-    #[Authorize('update', 'image')]
-    public function update(ImageUpdateRequest $request, Image $image, UpdateImage $action): RedirectResponse
+    #[Authorize('markAsDefault', 'image')]
+    public function markAsDefault(Image $image, MarkImageAsDefault $action): RedirectResponse
     {
-        $action->execute($request->toData(), $image);
+        $action->execute($image);
         cache()->flushTag(CacheTagEnum::Properties);
 
         return back();

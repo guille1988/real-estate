@@ -114,15 +114,35 @@
                                     <Text :text="image.createdAt ?? 'N/A'" />
                                     <Text :text="image.updatedAt ?? 'N/A'" />
                                     <Actions
-                                        :edit-url="
-                                            ImageController.edit(image.uuid).url
-                                        "
                                         :delete-url="
                                             ImageController.destroy(image.uuid)
                                                 .url
                                         "
                                         resource="image"
-                                    />
+                                    >
+                                        <span
+                                            v-if="image.isDefault"
+                                            title="Default Image"
+                                            class="text-yellow-400"
+                                        >
+                                            <StarIconSolid
+                                                class="size-6"
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                        <button
+                                            v-else
+                                            type="button"
+                                            title="Mark Image As Default"
+                                            class="text-purple-400 hover:text-yellow-300"
+                                            @click="markAsDefault(image.uuid)"
+                                        >
+                                            <StarIcon
+                                                class="size-6"
+                                                aria-hidden="true"
+                                            />
+                                        </button>
+                                    </Actions>
                                 </tr>
                             </tbody>
                         </WhenVisible>
@@ -158,6 +178,8 @@ import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexImageInterface } from '@/Types/Admin/Interfaces/IndexImageInterface';
 import { IndexImagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexImagePaginatedInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { StarIcon } from '@heroicons/vue/24/outline';
+import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
 import { Link, WhenVisible, router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -218,6 +240,19 @@ const toggleSelectAll = (): void => {
     }
 
     selected.value = new Set(selected.value);
+};
+
+const markAsDefault = (uuid: string): void => {
+    router.patch(
+        ImageController.markAsDefault(uuid).url,
+        {},
+        {
+            preserveScroll: true,
+            onSuccess: (): void => {
+                toast.success('Image has been marked as default successfully');
+            },
+        },
+    );
 };
 
 const bulkDeleteConfirmationMessage: string =

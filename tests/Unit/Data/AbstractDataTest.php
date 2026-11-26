@@ -4,11 +4,18 @@ declare(strict_types=1);
 
 use App\Data\AbstractData;
 use App\Data\Admin\ChartData;
-use App\Data\Admin\ImageUpdateData;
 use App\Models\Property;
 
+final readonly class ExampleData extends AbstractData
+{
+    public function __construct(
+        public string $property,
+        public bool $isDefault,
+    ) {}
+}
+
 it('reads snake_case keys into the camelCase properties.', function (): void {
-    $data = ImageUpdateData::from([
+    $data = ExampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
     ]);
@@ -18,7 +25,7 @@ it('reads snake_case keys into the camelCase properties.', function (): void {
 });
 
 it('gives the properties back with snake_case keys.', function (): void {
-    $data = ImageUpdateData::from([
+    $data = ExampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
     ]);
@@ -30,7 +37,7 @@ it('gives the properties back with snake_case keys.', function (): void {
 });
 
 it('refuses a key that is not one of its properties.', function (): void {
-    ImageUpdateData::from([
+    ExampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
         'is_admin' => true,
@@ -38,11 +45,11 @@ it('refuses a key that is not one of its properties.', function (): void {
 })->throws(Error::class, 'Unknown named parameter $isAdmin');
 
 it('refuses input that is missing a property.', function (): void {
-    ImageUpdateData::from(['property' => 'a-uuid']);
+    ExampleData::from(['property' => 'a-uuid']);
 })->throws(ArgumentCountError::class);
 
 it('refuses a value of the wrong type.', function (): void {
-    ImageUpdateData::from([
+    ExampleData::from([
         'property' => 'a-uuid',
         'is_default' => 'yes',
     ]);

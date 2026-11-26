@@ -19,6 +19,7 @@
             >
                 <PencilSquareIcon class="size-6" aria-hidden="true" />
             </Link>
+            <slot />
             <button
                 v-if="deleteUrl"
                 :title="getTitle(ActionEnum.Delete)"

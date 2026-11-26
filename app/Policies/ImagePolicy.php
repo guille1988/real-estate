@@ -18,11 +18,6 @@ final class ImagePolicy
         return $user->isAdmin();
     }
 
-    public function edit(User $user): bool
-    {
-        return $user->isAdmin();
-    }
-
     public function store(User $user): bool
     {
         return $user->isAdmin();
@@ -33,7 +28,7 @@ final class ImagePolicy
         return $user->isAdmin();
     }
 
-    public function update(User $user): bool
+    public function markAsDefault(User $user): bool
     {
         return $user->isAdmin();
     }

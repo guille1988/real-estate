@@ -114,7 +114,10 @@ Route::middleware([Authenticate::using('web'), EncryptHistory::class])
             ->name('properties.bulk-delete');
 
         Route::resource('images', ImageController::class)
-            ->except('show');
+            ->except(['show', 'edit', 'update']);
+
+        Route::patch('images/{image}/default', [ImageController::class, 'markAsDefault'])
+            ->name('images.default');
 
         Route::post('images/bulk-delete', [ImageController::class, 'bulkDestroy'])
             ->name('images.bulk-delete');

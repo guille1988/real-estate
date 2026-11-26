@@ -178,22 +178,6 @@ it('works showing create images page.', function (): void {
         });
 });
 
-it('edits an image.', function (): void {
-    $user = User::factory()
-        ->admin()
-        ->create();
-
-    $image = Image::factory()
-        ->create();
-
-    $this->actingAs($user)
-        ->get(route('admin.images.edit', $image->uuid))
-        ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::AdminImagesEdit->value)
-                ->has('properties');
-        });
-});
-
 it('stores images and redirects back.', function (): void {
     Storage::fake('images');
 
@@ -338,32 +322,7 @@ it('validates bulk delete request.', function (): void {
         ->toBeTrue();
 });
 
-it('updates image as non-default.', function (): void {
-    $user = User::factory()
-        ->admin()
-        ->create();
-
-    $image = Image::factory()
-        ->default()
-        ->create();
-
-    $property = Property::factory()
-        ->create();
-
-    $this->actingAs($user)
-        ->put(
-            route('admin.images.update', $image->uuid),
-            [
-                'property' => $property->uuid,
-                'is_default' => false,
-            ],
-        )->assertRedirectBack();
-
-    expect($image->fresh()->isDefault())
-        ->toBeFalse();
-});
-
-it('updates image as default.', function (): void {
+it('marks an image as the default one of its property and takes the mark from the previous one.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -371,27 +330,43 @@ it('updates image as default.', function (): void {
     $property = Property::factory()
         ->create();
 
-    $defaultImage = Image::factory()
+    $previousDefault = Image::factory()
         ->default()
-        ->create(['property_id' => $property->id]);
+        ->for($property)
+        ->create();
 
     $image = Image::factory()
         ->notDefault()
-        ->create(['property_id' => $property->id]);
+        ->for($property)
+        ->create();
+
+    $defaultOfAnotherProperty = Image::factory()
+        ->default()
+        ->create();
 
     $this->actingAs($user)
-        ->put(
-            route('admin.images.update', $image->uuid),
-            [
-                'property' => $property->uuid,
-                'is_default' => true,
-            ],
-        )->assertRedirectBack();
+        ->patch(route('admin.images.default', $image))
+        ->assertRedirectBack();
 
-    expect($image->fresh()->isDefault())
-        ->toBeTrue()
-        ->and($defaultImage->fresh()->isDefault())
-        ->toBeFalse();
+    expect($image->fresh()->isDefault())->toBeTrue()
+        ->and($previousDefault->fresh()->isDefault())->toBeFalse()
+        ->and($defaultOfAnotherProperty->fresh()->isDefault())->toBeTrue();
+});
+
+it('keeps an image that already is the default one as the default.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $image = Image::factory()
+        ->default()
+        ->create();
+
+    $this->actingAs($user)
+        ->patch(route('admin.images.default', $image))
+        ->assertRedirectBack();
+
+    expect($image->fresh()->isDefault())->toBeTrue();
 });
 
 it('destroys a single image completely and clears cache, keeping folder until last file is removed.', function (): void {

@@ -26,7 +26,6 @@ enum PageEnum: string
 
     case AdminImagesIndex = 'Admin/Images/Index';
     case AdminImagesCreate = 'Admin/Images/Create';
-    case AdminImagesEdit = 'Admin/Images/Edit';
 
     case AdminPricingDetailsIndex = 'Admin/PricingDetails/Index';
     case AdminPricingDetailsCreate = 'Admin/PricingDetails/Create';
