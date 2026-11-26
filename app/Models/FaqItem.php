@@ -6,6 +6,10 @@ namespace App\Models;
 
 use Carbon\CarbonImmutable;
 use Database\Factories\FaqItemFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,22 +24,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('faq_items')]
+#[Unguarded]
+#[RouteKey('uuid')]
+#[UseFactory(FaqItemFactory::class)]
 final class FaqItem extends Model
 {
     /** @use HasFactory<FaqItemFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'faq_items';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -47,14 +43,6 @@ final class FaqItem extends Model
         return [
             'paragraphs' => 'array',
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

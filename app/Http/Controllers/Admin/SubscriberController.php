@@ -11,10 +11,12 @@ use App\Http\Resources\Admin\IndexSubscriberResource;
 use App\Models\Subscriber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
 final class SubscriberController
 {
+    #[Authorize('index', Subscriber::class)]
     public function index(SubscriberIndexRequest $request): Response
     {
         $data = $request->toData();
@@ -32,6 +34,7 @@ final class SubscriberController
         ]);
     }
 
+    #[Authorize('bulkDestroy', Subscriber::class)]
     public function bulkDestroy(SubscriberBulkDestroyRequest $request): RedirectResponse
     {
         Subscriber::query()
@@ -41,6 +44,7 @@ final class SubscriberController
         return back();
     }
 
+    #[Authorize('destroy', 'subscriber')]
     public function destroy(Subscriber $subscriber): RedirectResponse
     {
         $subscriber->delete();

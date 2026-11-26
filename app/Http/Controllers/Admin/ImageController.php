@@ -21,11 +21,13 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 use Throwable;
 
 final class ImageController
 {
+    #[Authorize('index', Image::class)]
     public function index(ImageRequest $request): Response
     {
         $data = $request->toData();
@@ -46,6 +48,7 @@ final class ImageController
     /**
      * @throws Throwable
      */
+    #[Authorize('create', Image::class)]
     public function create(): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
@@ -62,6 +65,7 @@ final class ImageController
     /**
      * @throws Throwable
      */
+    #[Authorize('edit', 'image')]
     public function edit(Image $image): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
@@ -79,6 +83,7 @@ final class ImageController
     /**
      * @throws Throwable
      */
+    #[Authorize('store', Image::class)]
     public function store(ImageStoreRequest $request, StoreImages $action): RedirectResponse
     {
         $action->execute($request->toData());
@@ -87,6 +92,7 @@ final class ImageController
         return back();
     }
 
+    #[Authorize('bulkDestroy', Image::class)]
     public function bulkDestroy(ImageBulkDestroyRequest $request, BulkDestroyImages $action): RedirectResponse
     {
         $action->execute($request->toData());
@@ -98,6 +104,7 @@ final class ImageController
     /**
      * @throws Throwable
      */
+    #[Authorize('update', 'image')]
     public function update(ImageUpdateRequest $request, Image $image, UpdateImage $action): RedirectResponse
     {
         $action->execute($request->toData(), $image);
@@ -106,6 +113,7 @@ final class ImageController
         return back();
     }
 
+    #[Authorize('destroy', 'image')]
     public function destroy(Image $image): RedirectResponse
     {
         $image->deleteCompletely();

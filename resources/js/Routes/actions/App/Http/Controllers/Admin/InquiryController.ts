@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::index
-* @see app/Http/Controllers/Admin/InquiryController.php:19
+* @see app/Http/Controllers/Admin/InquiryController.php:21
 * @route '/admin/inquiries'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::index
-* @see app/Http/Controllers/Admin/InquiryController.php:19
+* @see app/Http/Controllers/Admin/InquiryController.php:21
 * @route '/admin/inquiries'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::index
-* @see app/Http/Controllers/Admin/InquiryController.php:19
+* @see app/Http/Controllers/Admin/InquiryController.php:21
 * @route '/admin/inquiries'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::index
-* @see app/Http/Controllers/Admin/InquiryController.php:19
+* @see app/Http/Controllers/Admin/InquiryController.php:21
 * @route '/admin/inquiries'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::show
-* @see app/Http/Controllers/Admin/InquiryController.php:36
+* @see app/Http/Controllers/Admin/InquiryController.php:39
 * @route '/admin/inquiries/{inquiry}'
 */
 export const show = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::show
-* @see app/Http/Controllers/Admin/InquiryController.php:36
+* @see app/Http/Controllers/Admin/InquiryController.php:39
 * @route '/admin/inquiries/{inquiry}'
 */
 show.url = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ show.url = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { 
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::show
-* @see app/Http/Controllers/Admin/InquiryController.php:36
+* @see app/Http/Controllers/Admin/InquiryController.php:39
 * @route '/admin/inquiries/{inquiry}'
 */
 show.get = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -103,7 +103,7 @@ show.get = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { 
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::show
-* @see app/Http/Controllers/Admin/InquiryController.php:36
+* @see app/Http/Controllers/Admin/InquiryController.php:39
 * @route '/admin/inquiries/{inquiry}'
 */
 show.head = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -113,7 +113,7 @@ show.head = (args: { inquiry: string | { uuid: string } } | [inquiry: string | {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::destroy
-* @see app/Http/Controllers/Admin/InquiryController.php:56
+* @see app/Http/Controllers/Admin/InquiryController.php:61
 * @route '/admin/inquiries/{inquiry}'
 */
 export const destroy = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -128,7 +128,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::destroy
-* @see app/Http/Controllers/Admin/InquiryController.php:56
+* @see app/Http/Controllers/Admin/InquiryController.php:61
 * @route '/admin/inquiries/{inquiry}'
 */
 destroy.url = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -161,7 +161,7 @@ destroy.url = (args: { inquiry: string | { uuid: string } } | [inquiry: string |
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::destroy
-* @see app/Http/Controllers/Admin/InquiryController.php:56
+* @see app/Http/Controllers/Admin/InquiryController.php:61
 * @route '/admin/inquiries/{inquiry}'
 */
 destroy.delete = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -171,7 +171,7 @@ destroy.delete = (args: { inquiry: string | { uuid: string } } | [inquiry: strin
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::bulkDestroy
-* @see app/Http/Controllers/Admin/InquiryController.php:47
+* @see app/Http/Controllers/Admin/InquiryController.php:51
 * @route '/admin/inquiries/bulk-delete'
 */
 export const bulkDestroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -186,7 +186,7 @@ bulkDestroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::bulkDestroy
-* @see app/Http/Controllers/Admin/InquiryController.php:47
+* @see app/Http/Controllers/Admin/InquiryController.php:51
 * @route '/admin/inquiries/bulk-delete'
 */
 bulkDestroy.url = (options?: RouteQueryOptions) => {
@@ -195,7 +195,7 @@ bulkDestroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::bulkDestroy
-* @see app/Http/Controllers/Admin/InquiryController.php:47
+* @see app/Http/Controllers/Admin/InquiryController.php:51
 * @route '/admin/inquiries/bulk-delete'
 */
 bulkDestroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

@@ -7,10 +7,16 @@ namespace App\Models;
 use App\Builders\PricingDetailBuilder;
 use App\Collections\PricingDetailCollection;
 use App\Enums\PricingDetailCategoryEnum;
+use App\Policies\PricingDetailPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\PricingDetailFactory;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -28,24 +34,17 @@ use Illuminate\Support\Number;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('pricing_details')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[CollectedBy(PricingDetailCollection::class)]
 #[UseEloquentBuilder(PricingDetailBuilder::class)]
+#[UseFactory(PricingDetailFactory::class)]
+#[UsePolicy(PricingDetailPolicy::class)]
 final class PricingDetail extends Model
 {
     /** @use HasFactory<PricingDetailFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'pricing_details';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -57,14 +56,6 @@ final class PricingDetail extends Model
         return [
             'category' => PricingDetailCategoryEnum::class,
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

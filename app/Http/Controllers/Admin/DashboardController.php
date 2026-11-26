@@ -11,10 +11,12 @@ use App\Actions\GetSubscribersStats;
 use App\Actions\GetTotalUnreadMessagesStats;
 use App\Data\Admin\StatsData;
 use App\Enums\PageEnum;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
 final class DashboardController
 {
+    #[Authorize('viewDashboard')]
     public function __invoke(
         GetLastTwelveMonthsMessages $getLastTwelveMonthsMessages,
         GetLastSevenDaysMessages $getLastSevenDaysMessages,

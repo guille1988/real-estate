@@ -12,10 +12,12 @@ use App\Http\Resources\Admin\ShowInquiryResource;
 use App\Models\Inquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
 final class InquiryController
 {
+    #[Authorize('index', Inquiry::class)]
     public function index(InquiryIndexRequest $request): Response
     {
         $data = $request->toData();
@@ -33,6 +35,7 @@ final class InquiryController
         ]);
     }
 
+    #[Authorize('show', 'inquiry')]
     public function show(Inquiry $inquiry): Response
     {
         if ($inquiry->unread()) {
@@ -44,6 +47,7 @@ final class InquiryController
         ]);
     }
 
+    #[Authorize('bulkDestroy', Inquiry::class)]
     public function bulkDestroy(InquiryBulkDestroyRequest $request): RedirectResponse
     {
         Inquiry::query()
@@ -53,6 +57,7 @@ final class InquiryController
         return back();
     }
 
+    #[Authorize('destroy', 'inquiry')]
     public function destroy(Inquiry $inquiry): RedirectResponse
     {
         $inquiry->delete();

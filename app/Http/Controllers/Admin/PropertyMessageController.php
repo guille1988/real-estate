@@ -14,11 +14,13 @@ use App\Http\Resources\Admin\ShowPropertyMessageResource;
 use App\Models\PropertyMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Collection;
 use Inertia\Response;
 
 final class PropertyMessageController
 {
+    #[Authorize('index', PropertyMessage::class)]
     public function index(PropertyMessageIndexRequest $request): Response
     {
         $data = $request->toData();
@@ -38,6 +40,7 @@ final class PropertyMessageController
         ]);
     }
 
+    #[Authorize('show', 'property_message')]
     public function show(PropertyMessage $propertyMessage): Response
     {
         if ($propertyMessage->unread()) {
@@ -49,6 +52,7 @@ final class PropertyMessageController
         ]);
     }
 
+    #[Authorize('bulkDestroy', PropertyMessage::class)]
     public function bulkDestroy(PropertyMessageBulkDestroyRequest $request): RedirectResponse
     {
         PropertyMessage::query()
@@ -58,6 +62,7 @@ final class PropertyMessageController
         return back();
     }
 
+    #[Authorize('destroy', 'property_message')]
     public function destroy(PropertyMessage $propertyMessage): RedirectResponse
     {
         $propertyMessage->delete();

@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Builders\ImageBuilder;
+use App\Policies\ImagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ImageFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -23,23 +29,16 @@ use Illuminate\Support\Facades\Storage;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('images')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[UseEloquentBuilder(ImageBuilder::class)]
+#[UseFactory(ImageFactory::class)]
+#[UsePolicy(ImagePolicy::class)]
 final class Image extends Model
 {
     /** @use HasFactory<ImageFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'images';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -49,14 +48,6 @@ final class Image extends Model
     protected function casts(): array // @pest-arch-ignore-line
     {
         return ['is_default' => 'boolean'];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

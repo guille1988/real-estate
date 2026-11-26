@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Builders\AmenityBuilder;
+use App\Policies\AmenityPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\AmenityFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -21,31 +27,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('amenities')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[UseEloquentBuilder(AmenityBuilder::class)]
+#[UseFactory(AmenityFactory::class)]
+#[UsePolicy(AmenityPolicy::class)]
 final class Amenity extends Model
 {
     /** @use HasFactory<AmenityFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'amenities';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
-    }
 
     /**
      * Get the fields from which will be unique.

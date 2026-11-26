@@ -18,7 +18,10 @@ final readonly class DestroyProperty
     public function execute(Property $property): void
     {
         DB::transaction(function () use ($property): void {
-            $this->action->execute($property);
+            if ($property->images()->exists()) {
+                $this->action->execute($property);
+            }
+
             $property->amenities()->delete();
             $property->pricingDetails()->delete();
             $property->delete();

@@ -22,12 +22,14 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
 final class PricingDetailController
 {
+    #[Authorize('index', PricingDetail::class)]
     public function index(PricingDetailIndexRequest $request): Response
     {
         $data = $request->toData();
@@ -49,6 +51,7 @@ final class PricingDetailController
     /**
      * @throws Throwable
      */
+    #[Authorize('create', PricingDetail::class)]
     public function create(): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
@@ -63,6 +66,7 @@ final class PricingDetailController
         ]);
     }
 
+    #[Authorize('show', 'pricing_detail')]
     public function show(PricingDetail $pricingDetail): Response
     {
         return inertia()->render(PageEnum::AdminPricingDetailsShow->value, [
@@ -73,6 +77,7 @@ final class PricingDetailController
     /**
      * @throws Throwable
      */
+    #[Authorize('edit', 'pricing_detail')]
     public function edit(PricingDetail $pricingDetail): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
@@ -88,6 +93,7 @@ final class PricingDetailController
         ]);
     }
 
+    #[Authorize('store', PricingDetail::class)]
     public function store(PricingDetailStoreRequest $request, StorePricingDetails $action): RedirectResponse
     {
         $action->execute($request->toData());
@@ -96,6 +102,7 @@ final class PricingDetailController
         return back();
     }
 
+    #[Authorize('bulkDestroy', PricingDetail::class)]
     public function bulkDestroy(PricingDetailBulkDestroyRequest $request): RedirectResponse
     {
         PricingDetail::query()
@@ -107,6 +114,7 @@ final class PricingDetailController
         return back();
     }
 
+    #[Authorize('update', 'pricing_detail')]
     public function update(
         PricingDetailUpdateRequest $request,
         PricingDetail $pricingDetail,
@@ -118,6 +126,7 @@ final class PricingDetailController
         return back();
     }
 
+    #[Authorize('destroy', 'pricing_detail')]
     public function destroy(PricingDetail $pricingDetail): RedirectResponse
     {
         $pricingDetail->delete();

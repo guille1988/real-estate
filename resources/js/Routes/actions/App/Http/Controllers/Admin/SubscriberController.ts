@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::index
-* @see app/Http/Controllers/Admin/SubscriberController.php:18
+* @see app/Http/Controllers/Admin/SubscriberController.php:20
 * @route '/admin/subscribers'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::index
-* @see app/Http/Controllers/Admin/SubscriberController.php:18
+* @see app/Http/Controllers/Admin/SubscriberController.php:20
 * @route '/admin/subscribers'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::index
-* @see app/Http/Controllers/Admin/SubscriberController.php:18
+* @see app/Http/Controllers/Admin/SubscriberController.php:20
 * @route '/admin/subscribers'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::index
-* @see app/Http/Controllers/Admin/SubscriberController.php:18
+* @see app/Http/Controllers/Admin/SubscriberController.php:20
 * @route '/admin/subscribers'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::destroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:44
+* @see app/Http/Controllers/Admin/SubscriberController.php:48
 * @route '/admin/subscribers/{subscriber}'
 */
 export const destroy = (args: { subscriber: string | { uuid: string } } | [subscriber: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -60,7 +60,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::destroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:44
+* @see app/Http/Controllers/Admin/SubscriberController.php:48
 * @route '/admin/subscribers/{subscriber}'
 */
 destroy.url = (args: { subscriber: string | { uuid: string } } | [subscriber: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ destroy.url = (args: { subscriber: string | { uuid: string } } | [subscriber: st
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::destroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:44
+* @see app/Http/Controllers/Admin/SubscriberController.php:48
 * @route '/admin/subscribers/{subscriber}'
 */
 destroy.delete = (args: { subscriber: string | { uuid: string } } | [subscriber: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -103,7 +103,7 @@ destroy.delete = (args: { subscriber: string | { uuid: string } } | [subscriber:
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::bulkDestroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:35
+* @see app/Http/Controllers/Admin/SubscriberController.php:38
 * @route '/admin/subscribers/bulk-delete'
 */
 export const bulkDestroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -118,7 +118,7 @@ bulkDestroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::bulkDestroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:35
+* @see app/Http/Controllers/Admin/SubscriberController.php:38
 * @route '/admin/subscribers/bulk-delete'
 */
 bulkDestroy.url = (options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ bulkDestroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::bulkDestroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:35
+* @see app/Http/Controllers/Admin/SubscriberController.php:38
 * @route '/admin/subscribers/bulk-delete'
 */
 bulkDestroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

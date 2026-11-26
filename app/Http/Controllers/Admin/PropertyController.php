@@ -20,6 +20,7 @@ use App\Http\Resources\Admin\ShowPropertyResource;
 use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
@@ -29,6 +30,7 @@ final class PropertyController
     /**
      * @throws Throwable
      */
+    #[Authorize('index', Property::class)]
     public function index(PropertyIndexRequest $request, GetRangeOfMax $action): Response
     {
         $data = $request->toData();
@@ -58,6 +60,7 @@ final class PropertyController
         ]);
     }
 
+    #[Authorize('create', Property::class)]
     public function create(): Response
     {
         return inertia()->render(PageEnum::AdminPropertiesCreate->value, [
@@ -66,6 +69,7 @@ final class PropertyController
         ]);
     }
 
+    #[Authorize('edit', 'property')]
     public function edit(Property $property): Response
     {
         return inertia()->render(PageEnum::AdminPropertiesEdit->value, [
@@ -79,6 +83,7 @@ final class PropertyController
         ]);
     }
 
+    #[Authorize('show', 'property')]
     public function show(Property $property): Response
     {
         return inertia()->render(PageEnum::AdminPropertiesShow->value, [
@@ -89,6 +94,7 @@ final class PropertyController
     /**
      * @throws Throwable
      */
+    #[Authorize('store', Property::class)]
     public function store(PropertyStoreRequest $request): RedirectResponse
     {
         Property::query()
@@ -102,6 +108,7 @@ final class PropertyController
     /**
      * @throws Throwable
      */
+    #[Authorize('bulkDestroy', Property::class)]
     public function bulkDestroy(PropertyBulkDestroyRequest $request, BulkDestroyProperties $action): RedirectResponse
     {
         $action->execute($request->toData());
@@ -111,6 +118,7 @@ final class PropertyController
         return back();
     }
 
+    #[Authorize('update', 'property')]
     public function update(Property $property, PropertyUpdateRequest $request): RedirectResponse
     {
         $property->update($request->toData()->toArray());
@@ -123,6 +131,7 @@ final class PropertyController
     /**
      * @throws Throwable
      */
+    #[Authorize('destroy', 'property')]
     public function destroy(Property $property, DestroyProperty $action): RedirectResponse
     {
         $action->execute($property);

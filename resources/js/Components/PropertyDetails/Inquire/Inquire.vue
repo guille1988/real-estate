@@ -260,7 +260,6 @@ const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
 const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
 
 const form: InertiaForm<InquireFormInterface> = useForm<InquireFormInterface>({
-    propertyUuid: propertyUuid,
     firstName: '',
     lastName: '',
     email: '',
@@ -282,7 +281,7 @@ const submit = (): void => {
         return;
     }
 
-    form.post(PropertyController.inquire().url, {
+    form.post(PropertyController.inquire(propertyUuid).url, {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

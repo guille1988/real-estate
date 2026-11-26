@@ -4,20 +4,18 @@
             {{ item.subtitle }}
         </h3>
 
-        <template v-for="(paragraph, index) in item.paragraphs" :key="index">
-            <p :class="{ 'mt-4': index > 0 }">
-                <span
-                    v-if="paragraph.includes('\n')"
-                    v-html="formatText(paragraph)"
-                ></span>
-                <span v-else>{{ paragraph }}</span>
-            </p>
-        </template>
+        <p
+            v-for="(paragraph, index) in item.paragraphs"
+            :key="index"
+            class="whitespace-pre-line"
+            :class="{ 'mt-4': index > 0 }"
+        >
+            {{ paragraph }}
+        </p>
     </div>
 </template>
 
 <script setup lang="ts">
-import { formatText } from '@/Composables/useTextFormatting';
 import { FaqItemInterface } from '@/Types/App/Interfaces/FaqItemInterface';
 
 const { item }: { item: FaqItemInterface } = defineProps<{

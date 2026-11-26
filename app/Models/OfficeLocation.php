@@ -7,6 +7,10 @@ namespace App\Models;
 use App\Enums\OfficeLocationTypeEnum;
 use Carbon\CarbonImmutable;
 use Database\Factories\OfficeLocationFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -25,22 +29,14 @@ use Illuminate\Database\Eloquent\Model;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('office_locations')]
+#[Unguarded]
+#[RouteKey('uuid')]
+#[UseFactory(OfficeLocationFactory::class)]
 final class OfficeLocation extends Model
 {
     /** @use HasFactory<OfficeLocationFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'office_locations';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -52,14 +48,6 @@ final class OfficeLocation extends Model
         return [
             'type' => OfficeLocationTypeEnum::class,
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

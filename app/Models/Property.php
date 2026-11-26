@@ -7,9 +7,15 @@ namespace App\Models;
 use App\Builders\PropertyBuilder;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Policies\PropertyPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\PropertyFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -36,23 +42,16 @@ use Throwable;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('properties')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[UseEloquentBuilder(PropertyBuilder::class)]
+#[UseFactory(PropertyFactory::class)]
+#[UsePolicy(PropertyPolicy::class)]
 final class Property extends Model
 {
     /** @use HasFactory<PropertyFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'properties';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -66,14 +65,6 @@ final class Property extends Model
             'location' => PropertyLocationEnum::class,
             'is_featured' => 'boolean',
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**
@@ -190,14 +181,6 @@ final class Property extends Model
         return is_null($defaultImage = $this->defaultImage)
             ? Storage::disk('images')->url('property_image_wildcard.jpeg')
             : $defaultImage->getUrl();
-    }
-
-    /*
-     * Returns 'can_show' property cache key.
-     */
-    public function getCanShowPropertyCacheKey(): string
-    {
-        return "can_show_property_$this->uuid";
     }
 
     /*

@@ -7,9 +7,15 @@ namespace App\Models;
 use App\Builders\ContactMessageBuilder;
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
+use App\Policies\ContactMessagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ContactMessageFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -28,23 +34,16 @@ use Illuminate\Database\Eloquent\Model;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('contact_messages')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[UseEloquentBuilder(ContactMessageBuilder::class)]
+#[UseFactory(ContactMessageFactory::class)]
+#[UsePolicy(ContactMessagePolicy::class)]
 final class ContactMessage extends Model
 {
     /** @use HasFactory<ContactMessageFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'contact_messages';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -58,14 +57,6 @@ final class ContactMessage extends Model
             'inquiry_type' => ContactMessageInquiryTypeEnum::class,
             'source' => ContactMessageSourceEnum::class,
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

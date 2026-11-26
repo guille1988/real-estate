@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use App\Models\Property;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 final class PropertyInquireRequest extends FormRequest
 {
@@ -16,7 +14,6 @@ final class PropertyInquireRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'property_uuid' => ['required', 'string', Rule::exists(Property::class, 'uuid')],
             'first_name' => ['required', 'string', 'between:2,200'],
             'last_name' => ['required', 'string', 'between:2,200'],
             'email' => ['required', 'string', 'email', 'between:7,200'],

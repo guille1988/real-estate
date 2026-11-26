@@ -21,11 +21,13 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 use Throwable;
 
 final class AmenityController
 {
+    #[Authorize('index', Amenity::class)]
     public function index(AmenityIndexRequest $request): Response
     {
         $data = $request->toData();
@@ -46,6 +48,7 @@ final class AmenityController
     /**
      * @throws Throwable
      */
+    #[Authorize('create', Amenity::class)]
     public function create(): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
@@ -59,6 +62,7 @@ final class AmenityController
         ]);
     }
 
+    #[Authorize('show', 'amenity')]
     public function show(Amenity $amenity): Response
     {
         return inertia()->render(PageEnum::AdminAmenitiesShow->value, [
@@ -69,6 +73,7 @@ final class AmenityController
     /**
      * @throws Throwable
      */
+    #[Authorize('edit', 'amenity')]
     public function edit(Amenity $amenity): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
@@ -83,6 +88,7 @@ final class AmenityController
         ]);
     }
 
+    #[Authorize('store', Amenity::class)]
     public function store(AmenityStoreRequest $request, StoreAmenities $action): RedirectResponse
     {
         $action->execute($request->toData());
@@ -91,6 +97,7 @@ final class AmenityController
         return back();
     }
 
+    #[Authorize('bulkDestroy', Amenity::class)]
     public function bulkDestroy(AmenityBulkDestroyRequest $request): RedirectResponse
     {
         Amenity::query()
@@ -102,6 +109,7 @@ final class AmenityController
         return back();
     }
 
+    #[Authorize('update', 'amenity')]
     public function update(
         AmenityUpdateRequest $request,
         Amenity $amenity,
@@ -113,6 +121,7 @@ final class AmenityController
         return back();
     }
 
+    #[Authorize('destroy', 'amenity')]
     public function destroy(Amenity $amenity): RedirectResponse
     {
         $amenity->delete();

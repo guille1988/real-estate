@@ -316,12 +316,12 @@ it("doesn't show a property if the property doesn't have pricing details.", func
 
 it('submits an inquiry.', function (array $data): void {
     $property = Property::factory()
-        ->featured()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory(), 'pricingDetails')
         ->create();
 
-    $data['property_uuid'] = $property->uuid;
-
-    $this->post(route('properties.inquiries'), $data)
+    $this->post(route('properties.inquiries', $property), $data)
         ->assertRedirect();
 
     expect($property->fresh()->inquiries->count())
@@ -444,6 +444,9 @@ it('answers a page of properties from the cache until it expires, four hours lat
 
 it('rejects an inquiry whose email is longer than two hundred characters.', function (): void {
     $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory(), 'pricingDetails')
         ->create();
 
     $email = str('a')
@@ -451,14 +454,28 @@ it('rejects an inquiry whose email is longer than two hundred characters.', func
         ->append('@example.com')
         ->toString();
 
-    $this->post(route('properties.inquiries'), [
-        'property_uuid' => $property->uuid,
+    $this->post(route('properties.inquiries', $property), [
         'first_name' => 'Ada',
         'last_name' => 'Lovelace',
         'email' => $email,
         'phone' => '+1 555 0100',
         'terms_agreed' => true,
     ])->assertSessionHasErrors('email');
+
+    expect($property->inquiries()->count())->toBe(0);
+});
+
+it('refuses an inquiry for a property the public site does not show.', function (): void {
+    $property = Property::factory()
+        ->create();
+
+    $this->post(route('properties.inquiries', $property), [
+        'first_name' => 'Ada',
+        'last_name' => 'Lovelace',
+        'email' => 'ada@example.com',
+        'phone' => '+1 555 0100',
+        'terms_agreed' => true,
+    ])->assertForbidden();
 
     expect($property->inquiries()->count())->toBe(0);
 });

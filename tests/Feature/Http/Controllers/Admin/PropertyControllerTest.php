@@ -591,3 +591,38 @@ it('empties the cache of the site when a property is updated.', function (): voi
     expect(propertiesCache()->has('properties'))->toBeFalse()
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
+
+it('destroys a property that has no images yet.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory(), 'pricingDetails')
+        ->create();
+
+    $this->actingAs($user)
+        ->delete(route('admin.properties.destroy', $property))
+        ->assertRedirectBack();
+
+    $this->assertModelMissing($property);
+
+    expect(Amenity::query()->count())->toBe(0)
+        ->and(PricingDetail::query()->count())->toBe(0);
+});
+
+it('bulk destroys every property of the selection when some have no images yet.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $properties = Property::factory(3)
+        ->create();
+
+    $this->actingAs($user)
+        ->post(route('admin.properties.bulk-delete'), ['uuids' => $properties->pluck('uuid')->toArray()])
+        ->assertRedirectBack();
+
+    expect(Property::query()->count())->toBe(0);
+});

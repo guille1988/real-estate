@@ -22,8 +22,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
 use Throwable;
 
@@ -69,19 +69,9 @@ final class PropertyController
     /**
      * @throws Throwable
      */
+    #[Authorize('showPublicly', 'property')]
     public function show(Property $property): Response
     {
-        /**
-         * @var bool $canShowProperty
-         */
-        $canShowProperty = cache()->rememberWithTtl(
-            $property->getCanShowPropertyCacheKey(),
-            fn (): bool => $property->canShowProperty(true),
-            CacheTagEnum::Properties,
-        );
-
-        Gate::allowIf($canShowProperty);
-
         $cachedProperty = cache()->rememberWithTtl(
             "property_$property->uuid",
             function () use ($property): JsonResource {
@@ -112,17 +102,13 @@ final class PropertyController
         ]);
     }
 
-    public function inquire(PropertyInquireRequest $request): RedirectResponse
+    #[Authorize('inquire', 'property')]
+    public function inquire(PropertyInquireRequest $request, Property $property): RedirectResponse
     {
-        /**
-         * @var Property $property
-         */
-        $property = Property::query()
-            ->firstWhere('uuid', $request->validated('property_uuid'));
         /**
          * @var array<string, mixed> $inquiry
          */
-        $inquiry = $request->safe()->except(['property_uuid', 'terms_agreed']);
+        $inquiry = $request->safe()->except('terms_agreed');
 
         $property->inquiries()->create($inquiry);
 

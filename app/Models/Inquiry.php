@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Builders\InquiryBuilder;
+use App\Policies\InquiryPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\InquiryFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -26,23 +32,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('inquiries')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[UseEloquentBuilder(InquiryBuilder::class)]
+#[UseFactory(InquiryFactory::class)]
+#[UsePolicy(InquiryPolicy::class)]
 final class Inquiry extends Model
 {
     /** @use HasFactory<InquiryFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'inquiries';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -54,14 +53,6 @@ final class Inquiry extends Model
         return [
             'read_at' => 'datetime',
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

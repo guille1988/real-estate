@@ -8,9 +8,15 @@ use App\Builders\PropertyMessageBuilder;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Policies\PropertyMessagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\PropertyMessageFactory;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -32,23 +38,16 @@ use Illuminate\Database\Eloquent\Model;
  *  @property-read CarbonImmutable|null $created_at
  *  @property-read CarbonImmutable|null $updated_at
  */
+#[Table('property_messages')]
+#[Unguarded]
+#[RouteKey('uuid')]
 #[UseEloquentBuilder(PropertyMessageBuilder::class)]
+#[UseFactory(PropertyMessageFactory::class)]
+#[UsePolicy(PropertyMessagePolicy::class)]
 final class PropertyMessage extends Model
 {
     /** @use HasFactory<PropertyMessageFactory> */
     use HasFactory, HasUuids;
-
-    /**
-     * @var string
-     */
-    protected $table = 'property_messages';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -63,14 +62,6 @@ final class PropertyMessage extends Model
             'property_type' => PropertyTypeEnum::class,
             'budget' => PropertyMessageBudgetEnum::class,
         ];
-    }
-
-    /**
-     * Get the field to use on route model binding.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 
     /**

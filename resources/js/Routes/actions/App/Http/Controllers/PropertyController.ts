@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\PropertyController::show
-* @see app/Http/Controllers/PropertyController.php:72
+* @see app/Http/Controllers/PropertyController.php:73
 * @route '/properties/{property}'
 */
 export const show = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\PropertyController::show
-* @see app/Http/Controllers/PropertyController.php:72
+* @see app/Http/Controllers/PropertyController.php:73
 * @route '/properties/{property}'
 */
 show.url = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ show.url = (args: { property: string | { uuid: string } } | [property: string | 
 
 /**
 * @see \App\Http\Controllers\PropertyController::show
-* @see app/Http/Controllers/PropertyController.php:72
+* @see app/Http/Controllers/PropertyController.php:73
 * @route '/properties/{property}'
 */
 show.get = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -103,7 +103,7 @@ show.get = (args: { property: string | { uuid: string } } | [property: string | 
 
 /**
 * @see \App\Http\Controllers\PropertyController::show
-* @see app/Http/Controllers/PropertyController.php:72
+* @see app/Http/Controllers/PropertyController.php:73
 * @route '/properties/{property}'
 */
 show.head = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -113,35 +113,59 @@ show.head = (args: { property: string | { uuid: string } } | [property: string |
 
 /**
 * @see \App\Http\Controllers\PropertyController::inquire
-* @see app/Http/Controllers/PropertyController.php:115
-* @route '/properties/inquiries'
+* @see app/Http/Controllers/PropertyController.php:106
+* @route '/properties/{property}/inquiries'
 */
-export const inquire = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: inquire.url(options),
+export const inquire = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: inquire.url(args, options),
     method: 'post',
 })
 
 inquire.definition = {
     methods: ["post"],
-    url: '/properties/inquiries',
+    url: '/properties/{property}/inquiries',
 } satisfies RouteDefinition<["post"]>
 
 /**
 * @see \App\Http\Controllers\PropertyController::inquire
-* @see app/Http/Controllers/PropertyController.php:115
-* @route '/properties/inquiries'
+* @see app/Http/Controllers/PropertyController.php:106
+* @route '/properties/{property}/inquiries'
 */
-inquire.url = (options?: RouteQueryOptions) => {
-    return inquire.definition.url + queryParams(options)
+inquire.url = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { property: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'uuid' in args) {
+        args = { property: args.uuid }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            property: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        property: typeof args.property === 'object'
+        ? args.property.uuid
+        : args.property,
+    }
+
+    return inquire.definition.url
+            .replace('{property}', parsedArgs.property.toString())
+            .replace(/\/+$/, '') + queryParams(options)
 }
 
 /**
 * @see \App\Http\Controllers\PropertyController::inquire
-* @see app/Http/Controllers/PropertyController.php:115
-* @route '/properties/inquiries'
+* @see app/Http/Controllers/PropertyController.php:106
+* @route '/properties/{property}/inquiries'
 */
-inquire.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: inquire.url(options),
+inquire.post = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: inquire.url(args, options),
     method: 'post',
 })
 

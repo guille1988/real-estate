@@ -22,7 +22,6 @@ use App\Http\Controllers\PropertyMessageController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Middleware\ClearHistoryMiddleware;
-use App\Http\Middleware\EnsureUserIsAdminMiddleware;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
@@ -59,7 +58,7 @@ Route::controller(PropertyController::class)
         Route::get('{property}', 'show')
             ->name('show');
 
-        Route::post('inquiries', 'inquire')
+        Route::post('{property}/inquiries', 'inquire')
             ->name('inquiries')
             ->middleware(ThrottleRequests::using('form'));
     });
@@ -91,7 +90,7 @@ Route::controller(LoginController::class)
             ->name('destroy');
     });
 
-Route::middleware([Authenticate::using('web'), EnsureUserIsAdminMiddleware::class, EncryptHistory::class])
+Route::middleware([Authenticate::using('web'), EncryptHistory::class])
     ->prefix('admin')
     ->name('admin.')
     ->group(function (): void {
