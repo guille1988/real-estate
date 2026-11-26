@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Requests\Admin;
 
 use App\Data\Admin\PropertyIndexData;
-use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertySortEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Enums\SortDirectionEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -23,7 +23,7 @@ final class PropertyIndexRequest extends FormRequest
             'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'sort' => ['nullable', 'string', Rule::in(PropertySortEnum::frontendValues())],
-            'direction' => ['nullable', 'string', Rule::in(PaginationDirectionEnum::frontendValues())],
+            'direction' => ['nullable', 'string', Rule::in(SortDirectionEnum::frontendValues())],
             'bedrooms' => ['nullable', 'integer', 'digits_between:1,20'],
             'bathrooms' => ['nullable', 'integer', 'digits_between:1,20'],
             'type' => ['nullable', Rule::in(PropertyTypeEnum::frontendValues())],
@@ -47,7 +47,7 @@ final class PropertyIndexRequest extends FormRequest
                 ? PropertySortEnum::fromFrontend($validated->string('sort')->toString())
                 : null,
             'direction' => $validated->filled('direction')
-                ? PaginationDirectionEnum::fromFrontend($validated->string('direction')->toString())
+                ? SortDirectionEnum::fromFrontend($validated->string('direction')->toString())
                 : null,
             'bedrooms' => $validated->filled('bedrooms')
                 ? $validated->integer('bedrooms')

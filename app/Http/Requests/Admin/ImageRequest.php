@@ -6,7 +6,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Data\Admin\ImageData;
 use App\Enums\ImageSortEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -21,7 +21,7 @@ final class ImageRequest extends FormRequest
             'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'sort' => ['nullable', 'string', Rule::in(ImageSortEnum::frontendValues())],
-            'direction' => ['nullable', 'string', Rule::in(PaginationDirectionEnum::frontendValues())],
+            'direction' => ['nullable', 'string', Rule::in(SortDirectionEnum::frontendValues())],
             'is_default' => ['nullable', 'boolean'],
         ];
     }
@@ -41,7 +41,7 @@ final class ImageRequest extends FormRequest
                 ? ImageSortEnum::fromFrontend($validated->string('sort')->toString())
                 : null,
             'direction' => $validated->filled('direction')
-                ? PaginationDirectionEnum::fromFrontend($validated->string('direction')->toString())
+                ? SortDirectionEnum::fromFrontend($validated->string('direction')->toString())
                 : null,
             'is_default' => $validated->filled('is_default')
                 ? $validated->boolean('is_default')

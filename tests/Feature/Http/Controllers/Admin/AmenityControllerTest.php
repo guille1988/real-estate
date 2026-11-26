@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\Amenity;
 use App\Models\Property;
 use App\Models\User;
@@ -103,7 +103,7 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['description' => 'Alpha']);
 
     $this->actingAs($user)
-        ->get(route('admin.amenities.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.amenities.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
@@ -167,7 +167,7 @@ it('orders by description desc when sort and direction are provided.', function 
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'description',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -196,7 +196,7 @@ it('works combining search, direction and page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'search' => 'AdminTest',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
             'page' => 1,
         ]))->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -255,7 +255,7 @@ it('orders by createdAt desc when sort and direction are provided.', function ()
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'createdAt',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($older, $newer): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -316,7 +316,7 @@ it('orders by updatedAt desc when sort and direction are provided.', function ()
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'updatedAt',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($lessRecentUpdate, $moreRecentUpdate): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)

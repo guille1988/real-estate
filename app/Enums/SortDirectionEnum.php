@@ -6,7 +6,7 @@ namespace App\Enums;
 
 use App\Enums\Traits\TravelsToFrontend;
 
-enum PaginationDirectionEnum: string
+enum SortDirectionEnum: string
 {
     use TravelsToFrontend;
 

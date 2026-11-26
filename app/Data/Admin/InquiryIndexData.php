@@ -6,7 +6,7 @@ namespace App\Data\Admin;
 
 use App\Data\AbstractData;
 use App\Enums\InquirySortEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 
 final readonly class InquiryIndexData extends AbstractData
 {
@@ -15,7 +15,7 @@ final readonly class InquiryIndexData extends AbstractData
         public ?int $page = null,
         public ?string $search = null,
         public ?InquirySortEnum $sort = null,
-        public ?PaginationDirectionEnum $direction = null,
+        public ?SortDirectionEnum $direction = null,
     ) {}
 
     /*
@@ -42,11 +42,11 @@ final readonly class InquiryIndexData extends AbstractData
     public function getDirection(): string
     {
         /**
-         * @var PaginationDirectionEnum $direction
+         * @var SortDirectionEnum $direction
          */
         $direction = $this->isNotNull('direction')
             ? $this->direction
-            : PaginationDirectionEnum::Asc;
+            : SortDirectionEnum::Asc;
 
         return $direction->value;
     }

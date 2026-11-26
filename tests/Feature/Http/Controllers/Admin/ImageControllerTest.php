@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\Image;
 use App\Models\Property;
 use App\Models\User;
@@ -129,7 +129,7 @@ it('works with sort created at and direction asc query strings.', function (): v
         ->create(['created_at' => now()]);
 
     $this->actingAs($user)
-        ->get(route('admin.images.index', ['sort' => 'createdAt', 'direction' => PaginationDirectionEnum::Asc->toFrontend()]))
+        ->get(route('admin.images.index', ['sort' => 'createdAt', 'direction' => SortDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($older, $middle, $newer): void {
             $page->component(PageEnum::AdminImagesIndex->value)
                 ->where('images.data.0.uuid', $older->uuid)
@@ -153,7 +153,7 @@ it('works with sort updated at and direction desc query strings.', function (): 
         ->create(['updated_at' => now()]);
 
     $this->actingAs($user)
-        ->get(route('admin.images.index', ['sort' => 'updatedAt', 'direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.images.index', ['sort' => 'updatedAt', 'direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second, $third): void {
             $page->component(PageEnum::AdminImagesIndex->value)
                 ->where('images.data.0.uuid', $third->uuid)

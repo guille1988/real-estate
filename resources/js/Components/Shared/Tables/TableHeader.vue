@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { SortDirection } from '@/Types/Admin/Enums/SortDirection';
+import { SortDirectionEnum } from '@/Types/Admin/Enums/SortDirectionEnum';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
 import { router, usePage } from '@inertiajs/vue3';
 import { computed, ComputedRef } from 'vue';
@@ -47,20 +47,20 @@ const currentSortBy: ComputedRef<null | string> = computed((): null | string =>
 const currentSortDirRaw: ComputedRef<null | string> = computed(
     (): null | string => currentQuery().get(dirKey),
 );
-const currentSortDir: ComputedRef<SortDirection> = computed(
-    (): SortDirection =>
-        currentSortDirRaw.value === SortDirection.Asc
-            ? SortDirection.Asc
-            : SortDirection.Desc,
+const currentSortDir: ComputedRef<SortDirectionEnum> = computed(
+    (): SortDirectionEnum =>
+        currentSortDirRaw.value === SortDirectionEnum.Asc
+            ? SortDirectionEnum.Asc
+            : SortDirectionEnum.Desc,
 );
 
 const isActive: ComputedRef<boolean> = computed(
     (): boolean => currentSortBy.value === column,
 );
 
-const sortDirLocal: ComputedRef<SortDirection> = computed(
-    (): SortDirection =>
-        isActive.value ? currentSortDir.value : SortDirection.Desc,
+const sortDirLocal: ComputedRef<SortDirectionEnum> = computed(
+    (): SortDirectionEnum =>
+        isActive.value ? currentSortDir.value : SortDirectionEnum.Desc,
 );
 
 const currentQuery = (): URLSearchParams => {
@@ -84,12 +84,12 @@ const onClick = (): void => {
 
     if (isActive.value) {
         data[dirKey] =
-            currentSortDir.value === SortDirection.Asc
-                ? SortDirection.Desc
-                : SortDirection.Asc;
+            currentSortDir.value === SortDirectionEnum.Asc
+                ? SortDirectionEnum.Desc
+                : SortDirectionEnum.Asc;
     } else {
         data[sortKey] = column;
-        data[dirKey] = SortDirection.Desc;
+        data[dirKey] = SortDirectionEnum.Desc;
     }
 
     router.get(window.location.pathname, data, {

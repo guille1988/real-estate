@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\ContactMessage;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -219,7 +219,7 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'lastName',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -243,7 +243,7 @@ it('orders by enum fields inquiry type.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'inquiryType',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($buy, $rent): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -266,7 +266,7 @@ it('orders by enum fields by source.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'source',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($search, $social): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)

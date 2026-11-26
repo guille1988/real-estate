@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
 use App\Enums\PricingDetailCategoryEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use App\Models\User;
@@ -125,7 +125,7 @@ it('works with sort price and direction asc query strings.', function (): void {
         ->create(['price' => 200]);
 
     $this->actingAs($user)
-        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => PaginationDirectionEnum::Asc->toFrontend()]))
+        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => SortDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->where('pricingDetails.data.0.price', '$1.00')
@@ -149,7 +149,7 @@ it('works with sort price and direction desc query strings.', function (): void 
         ->create(['price' => 200]);
 
     $this->actingAs($user)
-        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->where('pricingDetails.data.0.price', '$3.00')

@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\PropertyMessage;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -182,7 +182,7 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['first_name' => 'Alpha']);
 
     $this->actingAs($user)
-        ->get(route('admin.property-messages.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.property-messages.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 2)
@@ -246,7 +246,7 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', [
             'sort' => 'lastName',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminPropertyMessagesIndex->value)
@@ -290,7 +290,7 @@ it('orders by enum fields.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', [
             'sort' => 'propertyType',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))->assertInertia(function (Assert $page) use ($villa, $apartment): void {
             $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->where('propertyMessages.data.0.uuid', $villa->uuid)

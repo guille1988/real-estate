@@ -8,7 +8,7 @@ use App\Data\Admin\ContactIndexData;
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSortEnum;
 use App\Enums\ContactMessageSourceEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +26,7 @@ final class ContactIndexRequest extends FormRequest
             'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'sort' => ['nullable', 'string', Rule::in(ContactMessageSortEnum::frontendValues())],
-            'direction' => ['nullable', 'string', Rule::in(PaginationDirectionEnum::frontendValues())],
+            'direction' => ['nullable', 'string', Rule::in(SortDirectionEnum::frontendValues())],
         ];
     }
 
@@ -54,7 +54,7 @@ final class ContactIndexRequest extends FormRequest
                 ? ContactMessageSortEnum::fromFrontend($validated->string('sort')->toString())
                 : null,
             'direction' => $validated->filled('direction')
-                ? PaginationDirectionEnum::fromFrontend($validated->string('direction')->toString())
+                ? SortDirectionEnum::fromFrontend($validated->string('direction')->toString())
                 : null,
         ]);
     }

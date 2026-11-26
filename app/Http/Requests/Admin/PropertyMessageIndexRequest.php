@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Requests\Admin;
 
 use App\Data\Admin\PropertyMessageIndexData;
-use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyMessageSortEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Enums\SortDirectionEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +26,7 @@ final class PropertyMessageIndexRequest extends FormRequest
             'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'sort' => ['nullable', 'string', Rule::in(PropertyMessageSortEnum::frontendValues())],
-            'direction' => ['nullable', 'string', Rule::in(PaginationDirectionEnum::frontendValues())],
+            'direction' => ['nullable', 'string', Rule::in(SortDirectionEnum::frontendValues())],
         ];
     }
 
@@ -54,7 +54,7 @@ final class PropertyMessageIndexRequest extends FormRequest
                 ? PropertyMessageSortEnum::fromFrontend($validated->string('sort')->toString())
                 : null,
             'direction' => $validated->filled('direction')
-                ? PaginationDirectionEnum::fromFrontend($validated->string('direction')->toString())
+                ? SortDirectionEnum::fromFrontend($validated->string('direction')->toString())
                 : null,
         ]);
     }

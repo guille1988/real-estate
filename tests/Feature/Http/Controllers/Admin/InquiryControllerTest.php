@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\Inquiry;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -148,7 +148,7 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['first_name' => 'Alpha']);
 
     $this->actingAs($user)
-        ->get(route('admin.inquiries.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.inquiries.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 2)
@@ -212,7 +212,7 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', [
             'sort' => 'lastName',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)

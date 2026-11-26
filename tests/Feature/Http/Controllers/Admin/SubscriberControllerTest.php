@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\Subscriber;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -104,7 +104,7 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['email' => 'alpha@example.com']);
 
     $this->actingAs($user)
-        ->get(route('admin.subscribers.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.subscribers.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 2)
@@ -168,7 +168,7 @@ it('orders by email desc when sort and direction are provided.', function (): vo
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', [
             'sort' => 'email',
-            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
+            'direction' => SortDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)

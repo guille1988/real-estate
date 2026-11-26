@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Enums\SortDirectionEnum;
 use App\Models\Amenity;
 use App\Models\Image;
 use App\Models\PricingDetail;
@@ -196,7 +196,7 @@ it('works with sort title and direction asc query strings.', function (): void {
         ->create(['title' => 'Omega']);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', ['sort' => 'title', 'direction' => PaginationDirectionEnum::Asc->toFrontend()]))
+        ->get(route('admin.properties.index', ['sort' => 'title', 'direction' => SortDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->where('properties.data.0.title', 'Alpha')
@@ -220,7 +220,7 @@ it('works with sort price and direction desc query strings.', function (): void 
         ->create(['price' => 200]);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', ['sort' => 'price', 'direction' => PaginationDirectionEnum::Desc->toFrontend()]))
+        ->get(route('admin.properties.index', ['sort' => 'price', 'direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->where('properties.data.0.price', '$300')
