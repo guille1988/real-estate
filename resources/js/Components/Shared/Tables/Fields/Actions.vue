@@ -71,9 +71,11 @@ const deleteRecord = (): void => {
         return;
     }
 
-    router.delete(deleteUrl);
-    router.reload();
-
-    toast.success(`${title(resource)} has been deleted successfully`);
+    router.delete(deleteUrl, {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            toast.success(`${title(resource)} has been deleted successfully`);
+        },
+    });
 };
 </script>
