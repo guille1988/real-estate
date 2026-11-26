@@ -49,9 +49,9 @@ const currentSortDirRaw: ComputedRef<null | string> = computed(
 );
 const currentSortDir: ComputedRef<SortDirection> = computed(
     (): SortDirection =>
-        currentSortDirRaw.value === SortDirection.ASC
-            ? SortDirection.ASC
-            : SortDirection.DESC,
+        currentSortDirRaw.value === SortDirection.Asc
+            ? SortDirection.Asc
+            : SortDirection.Desc,
 );
 
 const isActive: ComputedRef<boolean> = computed(
@@ -60,7 +60,7 @@ const isActive: ComputedRef<boolean> = computed(
 
 const sortDirLocal: ComputedRef<SortDirection> = computed(
     (): SortDirection =>
-        isActive.value ? currentSortDir.value : SortDirection.DESC,
+        isActive.value ? currentSortDir.value : SortDirection.Desc,
 );
 
 const currentQuery = (): URLSearchParams => {
@@ -84,12 +84,12 @@ const onClick = (): void => {
 
     if (isActive.value) {
         data[dirKey] =
-            currentSortDir.value === SortDirection.ASC
-                ? SortDirection.DESC
-                : SortDirection.ASC;
+            currentSortDir.value === SortDirection.Asc
+                ? SortDirection.Desc
+                : SortDirection.Asc;
     } else {
         data[sortKey] = column;
-        data[dirKey] = SortDirection.DESC;
+        data[dirKey] = SortDirection.Desc;
     }
 
     router.get(window.location.pathname, data, {

@@ -39,8 +39,8 @@ final readonly class GetContactMessagesStats
         );
 
         $changeType = $contactMessagesCountOfThisMonth > $contactMessagesCountOfLastMonth
-            ? ChangeTypeEnum::INCREASE
-            : ChangeTypeEnum::DECREASE;
+            ? ChangeTypeEnum::Increase
+            : ChangeTypeEnum::Decrease;
 
         /**
          * @var string $stat

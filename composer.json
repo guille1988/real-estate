@@ -17,7 +17,6 @@
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.4",
-        "spatie/laravel-data": "^4.17",
         "ext-pdo": "*"
     },
     "require-dev": {

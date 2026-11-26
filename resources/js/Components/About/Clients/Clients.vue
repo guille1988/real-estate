@@ -28,10 +28,10 @@
                                 class="flex-shrink-0 pr-6"
                                 :class="{
                                     'w-full':
-                                        screenSize === ScreenSizeEnum.MOBILE,
+                                        screenSize === ScreenSizeEnum.Mobile,
                                     'w-1/2':
-                                        screenSize === ScreenSizeEnum.TABLET ||
-                                        screenSize === ScreenSizeEnum.DESKTOP,
+                                        screenSize === ScreenSizeEnum.Tablet ||
+                                        screenSize === ScreenSizeEnum.Desktop,
                                 }"
                             >
                                 <div
@@ -94,10 +94,10 @@
                                 class="flex-shrink-0 pr-6"
                                 :class="{
                                     'w-full':
-                                        screenSize === ScreenSizeEnum.MOBILE,
+                                        screenSize === ScreenSizeEnum.Mobile,
                                     'w-1/2':
-                                        screenSize === ScreenSizeEnum.TABLET ||
-                                        screenSize === ScreenSizeEnum.DESKTOP,
+                                        screenSize === ScreenSizeEnum.Tablet ||
+                                        screenSize === ScreenSizeEnum.Desktop,
                                 }"
                                 ref="slideItems"
                             >
@@ -120,7 +120,7 @@
                         :disabled="!canGoBack"
                         aria-label="Previous slide"
                     >
-                        <ChevronIcon :direction="ChevronDirectionEnum.LEFT" />
+                        <ChevronIcon :direction="ChevronDirectionEnum.Left" />
                     </button>
                     <button
                         class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
@@ -132,7 +132,7 @@
                         :disabled="!canGoForward"
                         aria-label="Next slide"
                     >
-                        <ChevronIcon :direction="ChevronDirectionEnum.RIGHT" />
+                        <ChevronIcon :direction="ChevronDirectionEnum.Right" />
                     </button>
                 </div>
             </div>
@@ -169,15 +169,15 @@ const slideItems: Ref<HTMLElement[]> = ref<HTMLElement[]>([]);
 const currentIndex: Ref<number> = ref<number>(0);
 const translateX: Ref<number> = ref<number>(0);
 const screenSize: Ref<ScreenSizeEnum> = ref<ScreenSizeEnum>(
-    ScreenSizeEnum.DESKTOP,
+    ScreenSizeEnum.Desktop,
 );
 const resizeTimeout: Ref<number | null> = ref<number | null>(null);
 
 const visibleCards: ComputedRef<number> = computed((): number => {
     const cards: Record<ScreenSizeEnum, number> = {
-        [ScreenSizeEnum.MOBILE]: 1,
-        [ScreenSizeEnum.TABLET]: 2,
-        [ScreenSizeEnum.DESKTOP]: 2,
+        [ScreenSizeEnum.Mobile]: 1,
+        [ScreenSizeEnum.Tablet]: 2,
+        [ScreenSizeEnum.Desktop]: 2,
     };
 
     return cards[screenSize.value] ?? 2;
@@ -224,8 +224,8 @@ const updateTranslateX = (): void => {
 
 const updateScreenSize = (): void => {
     const screenSizes: ScreenSizeConfigInterface[] = [
-        { max: 768, type: ScreenSizeEnum.MOBILE },
-        { max: 1024, type: ScreenSizeEnum.TABLET },
+        { max: 768, type: ScreenSizeEnum.Mobile },
+        { max: 1024, type: ScreenSizeEnum.Tablet },
     ];
 
     const width: number = window.innerWidth;
@@ -235,7 +235,7 @@ const updateScreenSize = (): void => {
     );
 
     screenSize.value =
-        match === undefined ? ScreenSizeEnum.DESKTOP : match.type;
+        match === undefined ? ScreenSizeEnum.Desktop : match.type;
 
     currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
 

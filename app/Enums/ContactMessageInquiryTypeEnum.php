@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Collection;
 
 enum ContactMessageInquiryTypeEnum: string
 {
-    case BUY = 'buy';
-    case SELL = 'sell';
-    case RENT = 'rent';
-    case OTHER = 'other';
+    use TravelsToFrontend;
+
+    case Buy = 'buy';
+    case Sell = 'sell';
+    case Rent = 'rent';
+    case Other = 'other';
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -23,7 +26,7 @@ enum ContactMessageInquiryTypeEnum: string
         return collect(self::cases())
             ->map(fn (self $inquiryType): array => [
                 'label' => $inquiryType->title(),
-                'value' => $inquiryType->value,
+                'value' => $inquiryType->toFrontend(),
             ]);
     }
 

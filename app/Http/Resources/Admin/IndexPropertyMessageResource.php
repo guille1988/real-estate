@@ -25,7 +25,7 @@ final class IndexPropertyMessageResource extends JsonResource
             'email' => $this->email,
             'bathrooms' => $this->bathrooms,
             'bedrooms' => $this->bedrooms,
-            'property_type' => $this->property_type,
+            'property_type' => $this->property_type->toFrontend(),
             'budget' => $this->budget,
             'read_at' => $this->read_at?->toDateTimeString(),
         ];

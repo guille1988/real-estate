@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\GetRangeOfMax;
-use App\Data\PropertyData;
-use App\Data\PropertyInquireData;
 use App\Enums\PageEnum;
 use App\Enums\PropertyAreaRangeEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Http\Requests\PropertyInquireRequest;
+use App\Http\Requests\PropertyRequest;
 use App\Http\Resources\IndexPropertyResource;
 use App\Http\Resources\ShowPropertyResource;
 use App\Models\Faq;
@@ -22,7 +22,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
@@ -31,8 +30,10 @@ final class PropertyController
     /**
      * @throws Throwable
      */
-    public function index(PropertyData $data, GetRangeOfMax $action): Response
+    public function index(PropertyRequest $request, GetRangeOfMax $action): Response
     {
+        $data = $request->toData();
+
         /**
          * @var array<string, mixed> $properties
          */
@@ -46,9 +47,9 @@ final class PropertyController
                     })->toArray();
             });
 
-        return Inertia::render(PageEnum::PROPERTIES->value, [
+        return inertia()->render(PageEnum::Properties->value, [
             'properties' => fn (): array => $properties,
-            'filters' => fn (): array => $data->toArray(),
+            'filters' => fn (): array => $data->toFilters(),
             'areas' => fn (): Collection => PropertyAreaRangeEnum::toResponse(),
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'prices' => fn (): Collection => PropertyPriceRangeEnum::toResponse(),
@@ -98,19 +99,21 @@ final class PropertyController
                     ])->toResourceCollection();
             });
 
-        return Inertia::render(PageEnum::PROPERTY_DETAILS->value, [
+        return inertia()->render(PageEnum::PropertyDetails->value, [
             'property' => fn (): JsonResource => $cachedProperty,
             'faq' => fn (): ResourceCollection => $faq,
         ]);
     }
 
-    public function inquire(PropertyInquireData $data): RedirectResponse
+    public function inquire(PropertyInquireRequest $request): RedirectResponse
     {
+        $data = $request->toData();
+
         /**
          * @var Property $property
          */
         $property = Property::firstWhere('uuid', $data->propertyUuid);
-        $property->inquiries()->create($data->toArray());
+        $property->inquiries()->create($data->toInquiry());
 
         return back();
     }

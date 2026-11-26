@@ -27,15 +27,15 @@ final class ShowPropertyResource extends JsonResource
             'caption' => $this->caption,
             'description' => $this->description,
             'address' => $this->getFullAddress(),
-            'type' => $this->type,
+            'type' => $this->type->toFrontend(),
             'location' => $this->location->title(),
             'bathrooms' => $this->getBathroomWithLeftPad(),
             'bedrooms' => $this->getBedroomWithLeftPad(),
             'price' => $this->getDollarPrice(),
             'area' => $this->getAreaOnSquareFeet(),
-            'isFeatured' => $this->is_featured ? 'Yes' : 'No',
-            'createdAt' => $this->created_at?->format('Y-m-d H:i:s'),
-            'updatedAt' => $this->updated_at?->format('Y-m-d H:i:s'),
+            'is_featured' => $this->is_featured ? 'Yes' : 'No',
+            'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
+            'updated_at' => $this->updated_at?->format('Y-m-d H:i:s'),
         ];
     }
 }

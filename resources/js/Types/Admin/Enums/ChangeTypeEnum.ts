@@ -1,4 +1,4 @@
 export enum ChangeTypeEnum {
-    INCREASE = 'increase',
-    DECREASE = 'decrease',
+    Increase = 'increase',
+    Decrease = 'decrease',
 }

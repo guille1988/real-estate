@@ -10,11 +10,11 @@ use Illuminate\Support\Stringable;
 
 enum PropertyAreaRangeEnum: string
 {
-    case BETWEEN_500_AND_1000 = '500-1000';
-    case BETWEEN_1_000_AND_1_500 = '1000-1500';
-    case BETWEEN_1_500_AND_2_000 = '1500-2000';
-    case BETWEEN_2_000_AND_3_000 = '2000-3000';
-    case MORE_THAN_3_000 = '3000-plus';
+    case Between500And1000 = '500-1000';
+    case Between1000And1500 = '1000-1500';
+    case Between1500And2000 = '1500-2000';
+    case Between2000And3000 = '2000-3000';
+    case MoreThan3000 = '3000-plus';
 
     /**
      * @return Collection<int, array{label: string, value: string}>

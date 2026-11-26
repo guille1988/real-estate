@@ -32,7 +32,7 @@ final readonly class GetStats
         /**
          * @var array<int, array<string, null|string|ChangeTypeEnum>> $data
          */
-        $data = array_map(fn (StatsData $stats): array => $stats->toArray(), $rawData);
+        $data = array_map(fn (StatsData $stats): array => $stats->toStat(), $rawData);
 
         return $data;
     }

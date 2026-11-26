@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Enums\PricingDetailCategoryEnum;
 use App\Models\PricingDetail;
 use App\Models\Property;
@@ -21,7 +21,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.index'))
         ->assertInertia(function (Assert $page) use ($perPage): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->has('pricingDetails')
                 ->has('pricingDetails.data', $perPage);
         });
@@ -40,7 +40,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->has('pricingDetails.data', 1);
         });
 });
@@ -62,7 +62,7 @@ it('works with search by name query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->has('pricingDetails.data', 2);
         });
 });
@@ -82,7 +82,7 @@ it('works searching by property title.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.index', ['search' => 'Admin']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->has('pricingDetails.data', 2);
         });
 });
@@ -101,9 +101,9 @@ it('works with category query string.', function (PricingDetailCategoryEnum $cat
         ->create(['category' => $oppositeCategory]);
 
     $this->actingAs($user)
-        ->get(route('admin.pricing-details.index', ['category' => $category->value]))
+        ->get(route('admin.pricing-details.index', ['category' => $category->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->has('pricingDetails.data', 2);
         });
 })->with(function (): array {
@@ -125,9 +125,9 @@ it('works with sort price and direction asc query strings.', function (): void {
         ->create(['price' => 200]);
 
     $this->actingAs($user)
-        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => PaginationDirection::ASC->value]))
+        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => PaginationDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->where('pricingDetails.data.0.price', '$1.00')
                 ->where('pricingDetails.data.1.price', '$2.00')
                 ->where('pricingDetails.data.2.price', '$3.00');
@@ -149,9 +149,9 @@ it('works with sort price and direction desc query strings.', function (): void 
         ->create(['price' => 200]);
 
     $this->actingAs($user)
-        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value)
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
                 ->where('pricingDetails.data.0.price', '$3.00')
                 ->where('pricingDetails.data.1.price', '$2.00')
                 ->where('pricingDetails.data.2.price', '$1.00');
@@ -166,7 +166,7 @@ it('works displaying create page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.create'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_CREATE->value)
+            $page->component(PageEnum::AdminPricingDetailsCreate->value)
                 ->has('categories')
                 ->has('properties');
         });
@@ -183,7 +183,7 @@ it('shows a pricing detail.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.show', $pricingDetail->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_SHOW->value)
+            $page->component(PageEnum::AdminPricingDetailsShow->value)
                 ->has('pricingDetail');
         });
 });
@@ -199,7 +199,7 @@ it('edits a pricing detail.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.pricing-details.edit', $pricingDetail->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PRICING_DETAILS_EDIT->value)
+            $page->component(PageEnum::AdminPricingDetailsEdit->value)
                 ->has('pricingDetail')
                 ->has('categories')
                 ->has('properties');
@@ -216,7 +216,7 @@ it('stores pricing details successfully and clears cache.', function (): void {
 
     $payload = [
         'property' => $property->uuid,
-        'category' => PricingDetailCategoryEnum::MONTHLY_COSTS->value,
+        'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
         'pricing_details' => [
             [
                 'name' => 'Test name one',
@@ -241,7 +241,7 @@ it('stores pricing details successfully and clears cache.', function (): void {
     expect($details)
         ->toHaveCount(2)
         ->and($details->pluck('category')->unique()->first())
-        ->toBe(PricingDetailCategoryEnum::MONTHLY_COSTS);
+        ->toBe(PricingDetailCategoryEnum::MonthlyCosts);
 });
 
 it('requires authentication to store pricing details.', function (): void {
@@ -250,7 +250,7 @@ it('requires authentication to store pricing details.', function (): void {
 
     $payload = [
         'property' => $property->uuid,
-        'category' => PricingDetailCategoryEnum::MONTHLY_COSTS->value,
+        'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
         'pricing_details' => [
             [
                 'name' => 'Test name one',
@@ -286,7 +286,7 @@ it('updates a pricing detail.', function (array $data): void {
     expect($freshPricingDetail->name)
         ->toBe($data['name'])
         ->and($freshPricingDetail->category)
-        ->toBe(PricingDetailCategoryEnum::from($data['category']))
+        ->toBe(PricingDetailCategoryEnum::fromFrontend($data['category']))
         ->and($freshPricingDetail->property_id)
         ->toBe($property->id)
         ->and($freshPricingDetail->price)
@@ -297,7 +297,7 @@ it('updates a pricing detail.', function (array $data): void {
     [
         [
             'name' => 'Test name.',
-            'category' => PricingDetailCategoryEnum::MONTHLY_COSTS->value,
+            'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
             'price' => 888888,
             'description' => 'Test description.',
         ],
@@ -336,4 +336,21 @@ it('bulks delete pricing details.', function (): void {
     $pricingDetails->each(function (PricingDetail $pricingDetail): void {
         $this->assertModelMissing($pricingDetail);
     });
+});
+
+it('sends the category of a pricing detail as the frontend writes it.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    PricingDetail::factory()
+        ->create(['category' => PricingDetailCategoryEnum::MonthlyCosts]);
+
+    $this->actingAs($user)
+        ->get(route('admin.pricing-details.index'))
+        ->assertInertia(function (Assert $page): void {
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
+                ->where('pricingDetails.data.0.category', 'monthlyCosts')
+                ->where('categories.1.value', 'monthlyCosts');
+        });
 });

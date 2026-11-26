@@ -9,7 +9,6 @@ use App\Models\Client;
 use App\Models\Team;
 use App\Support\AssetHelper;
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
@@ -60,7 +59,7 @@ final class AboutController
                     ])->toResourceCollection();
             });
 
-        return Inertia::render(PageEnum::ABOUT->value, [
+        return inertia()->render(PageEnum::About->value, [
             'assets' => fn (): array => $assets,
             'team' => fn (): ResourceCollection => $team,
             'clients' => fn (): ResourceCollection => $clients,

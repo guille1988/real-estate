@@ -8,12 +8,12 @@ use Illuminate\Support\Collection;
 
 enum PropertyMessageBudgetEnum: string
 {
-    case UNDER_100_000 = 'under-100000';
-    case BETWEEN_100_000_AND_250_000 = '100000-250000';
-    case BETWEEN_250_000_AND_500_000 = '250000-500000';
-    case BETWEEN_500_000_AND_750_000 = '500000-750000';
-    case BETWEEN_750_000_AND_1_000_000 = '750000-1000000';
-    case MORE_THAN_1_000_000 = '1000000-plus';
+    case Under100000 = 'under-100000';
+    case Between100000And250000 = '100000-250000';
+    case Between250000And500000 = '250000-500000';
+    case Between500000And750000 = '500000-750000';
+    case Between750000And1000000 = '750000-1000000';
+    case MoreThan1000000 = '1000000-plus';
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -35,12 +35,12 @@ enum PropertyMessageBudgetEnum: string
     public function getLabel(): string
     {
         return match ($this) {
-            self::UNDER_100_000 => 'Under $100,000',
-            self::BETWEEN_100_000_AND_250_000 => '$100,000 - $250,000',
-            self::BETWEEN_250_000_AND_500_000 => '$250,000 - $500,000',
-            self::BETWEEN_500_000_AND_750_000 => '$500,000 - $750,000',
-            self::BETWEEN_750_000_AND_1_000_000 => '$750,000 - $1,000,000',
-            self::MORE_THAN_1_000_000 => 'More than $1,000,000',
+            self::Under100000 => 'Under $100,000',
+            self::Between100000And250000 => '$100,000 - $250,000',
+            self::Between250000And500000 => '$250,000 - $500,000',
+            self::Between500000And750000 => '$500,000 - $750,000',
+            self::Between750000And1000000 => '$750,000 - $1,000,000',
+            self::MoreThan1000000 => 'More than $1,000,000',
         };
     }
 }

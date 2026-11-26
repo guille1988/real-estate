@@ -1,6 +1,6 @@
 export enum SocialLinkIconEnum {
-    FACEBOOK = 'facebook',
-    LINKEDIN = 'linkedin',
+    Facebook = 'facebook',
+    Linkedin = 'linkedin',
     X = 'x',
-    YOUTUBE = 'youtube',
+    Youtube = 'youtube',
 }

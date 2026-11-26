@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Models\ContactMessage;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -18,7 +18,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages')
                 ->has('inquiryTypes')
                 ->has('sources');
@@ -38,7 +38,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 1);
         });
 });
@@ -76,7 +76,7 @@ it('works with search query string for first name, last name, email and phone.',
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['search' => 'test']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 4);
         });
 });
@@ -95,7 +95,7 @@ it('filters by read flag true.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['read' => true]))
         ->assertInertia(function (Assert $page) use ($read): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 1)
                 ->where('contactMessages.data.0.uuid', $read->uuid)
                 ->where('contactMessages.data.0.readAt', $read->read_at->toDateTimeString());
@@ -116,7 +116,7 @@ it('filters by read flag false.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['read' => false]))
         ->assertInertia(function (Assert $page) use ($unread): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 1)
                 ->where('contactMessages.data.0.uuid', $unread->uuid)
                 ->where('contactMessages.data.0.readAt', null);
@@ -129,15 +129,15 @@ it('filters by inquiry type.', function (): void {
         ->create();
 
     $buy = ContactMessage::factory()
-        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::BUY]);
+        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Buy]);
 
     ContactMessage::factory()
-        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::RENT]);
+        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Rent]);
 
     $this->actingAs($user)
-        ->get(route('admin.contact-messages.index', ['inquiryType' => ContactMessageInquiryTypeEnum::BUY->value]))
+        ->get(route('admin.contact-messages.index', ['inquiryType' => ContactMessageInquiryTypeEnum::Buy->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($buy): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 1)
                 ->where('contactMessages.data.0.uuid', $buy->uuid);
         });
@@ -149,15 +149,15 @@ it('filters by source.', function (): void {
         ->create();
 
     $search = ContactMessage::factory()
-        ->create(['source' => ContactMessageSourceEnum::SEARCH]);
+        ->create(['source' => ContactMessageSourceEnum::Search]);
 
     ContactMessage::factory()
-        ->create(['source' => ContactMessageSourceEnum::SOCIAL]);
+        ->create(['source' => ContactMessageSourceEnum::Social]);
 
     $this->actingAs($user)
-        ->get(route('admin.contact-messages.index', ['source' => ContactMessageSourceEnum::SEARCH->value]))
+        ->get(route('admin.contact-messages.index', ['source' => ContactMessageSourceEnum::Search->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($search): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 1)
                 ->where('contactMessages.data.0.uuid', $search->uuid);
         });
@@ -177,7 +177,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 2)
                 ->where('contactMessages.data.0.uuid', $first->uuid)
                 ->where('contactMessages.data.1.uuid', $second->uuid);
@@ -198,7 +198,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['sort' => 'firstName']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 2)
                 ->where('contactMessages.data.0.uuid', $alpha->uuid)
                 ->where('contactMessages.data.1.uuid', $zeta->uuid);
@@ -219,10 +219,10 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'lastName',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 2)
                 ->where('contactMessages.data.0.uuid', $zeta->uuid)
                 ->where('contactMessages.data.1.uuid', $alpha->uuid);
@@ -235,18 +235,18 @@ it('orders by enum fields inquiry type.', function (): void {
         ->create();
 
     $buy = ContactMessage::factory()
-        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::BUY]);
+        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Buy]);
 
     $rent = ContactMessage::factory()
-        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::RENT]);
+        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Rent]);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'inquiryType',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($buy, $rent): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->where('contactMessages.data.0.uuid', $rent->uuid)
                 ->where('contactMessages.data.1.uuid', $buy->uuid);
         });
@@ -258,18 +258,18 @@ it('orders by enum fields by source.', function (): void {
         ->create();
 
     $search = ContactMessage::factory()
-        ->create(['source' => ContactMessageSourceEnum::SEARCH]);
+        ->create(['source' => ContactMessageSourceEnum::Search]);
 
     $social = ContactMessage::factory()
-        ->create(['source' => ContactMessageSourceEnum::SOCIAL]);
+        ->create(['source' => ContactMessageSourceEnum::Social]);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'source',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($search, $social): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->where('contactMessages.data.0.uuid', $social->uuid)
                 ->where('contactMessages.data.1.uuid', $search->uuid);
         });
@@ -303,7 +303,7 @@ it('includes inquiry types and sources with all enum values.', function (): void
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('inquiryTypes', count(ContactMessageInquiryTypeEnum::cases()))
                 ->has('sources', count(ContactMessageSourceEnum::cases()));
         });
@@ -317,7 +317,7 @@ it('returns empty dataset when no records exist.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 0);
         });
 });
@@ -333,7 +333,7 @@ it('shows a contact message.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.contact-messages.show', $contactMessage->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_CONTACT_MESSAGES_SHOW->value)
+            $page->component(PageEnum::AdminContactMessagesShow->value)
                 ->has('contactMessage');
         });
 

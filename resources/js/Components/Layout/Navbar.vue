@@ -48,7 +48,7 @@
                     class="rounded-md bg-purple-600 px-6 py-2 text-sm font-medium text-white transition-colors hover:text-black"
                     :class="{
                         'pointer-events-none opacity-0': isPage(
-                            PageEnum.CONTACT,
+                            PageEnum.Contact,
                         ),
                     }"
                 >
@@ -79,7 +79,7 @@
                             {{ navigationPage.name }}
                         </Link>
                     </li>
-                    <li v-if="isNotPage(PageEnum.CONTACT)">
+                    <li v-if="isNotPage(PageEnum.Contact)">
                         <Link
                             prefetch
                             :href="ContactController.index().url"
@@ -112,22 +112,22 @@ const navigationPages: NavigationPagesInterface[] = [
     {
         name: 'Home',
         url: HomeController().url,
-        page: PageEnum.HOME,
+        page: PageEnum.Home,
     },
     {
         name: 'About Us',
         url: AboutController().url,
-        page: PageEnum.ABOUT,
+        page: PageEnum.About,
     },
     {
         name: 'Properties',
         url: PropertyController.index().url,
-        page: PageEnum.PROPERTIES,
+        page: PageEnum.Properties,
     },
     {
         name: 'Services',
         url: ServiceController().url,
-        page: PageEnum.SERVICES,
+        page: PageEnum.Services,
     },
 ];
 

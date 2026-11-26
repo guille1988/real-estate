@@ -17,9 +17,9 @@
                             :key="property.uuid"
                             class="flex-shrink-0 pr-4 md:pr-6"
                             :class="{
-                                'w-full': screenSize === ScreenSizeEnum.MOBILE,
-                                'w-1/2': screenSize === ScreenSizeEnum.TABLET,
-                                'w-1/3': screenSize === ScreenSizeEnum.DESKTOP,
+                                'w-full': screenSize === ScreenSizeEnum.Mobile,
+                                'w-1/2': screenSize === ScreenSizeEnum.Tablet,
+                                'w-1/3': screenSize === ScreenSizeEnum.Desktop,
                             }"
                             ref="slideItems"
                         >
@@ -44,7 +44,7 @@
                             aria-label="Previous slide"
                         >
                             <ChevronIcon
-                                :direction="ChevronDirectionEnum.LEFT"
+                                :direction="ChevronDirectionEnum.Left"
                             />
                         </button>
                         <button
@@ -58,7 +58,7 @@
                             aria-label="Next slide"
                         >
                             <ChevronIcon
-                                :direction="ChevronDirectionEnum.RIGHT"
+                                :direction="ChevronDirectionEnum.Right"
                             />
                         </button>
                     </div>
@@ -115,7 +115,7 @@ const loadedPages: Ref<Set<number>> = ref<Set<number>>(
 const currentIndex: Ref<number> = ref<number>(0);
 const translateX: Ref<number> = ref<number>(0);
 const screenSize: Ref<ScreenSizeEnum> = ref<ScreenSizeEnum>(
-    ScreenSizeEnum.DESKTOP,
+    ScreenSizeEnum.Desktop,
 );
 const resizeTimeout: Ref<number | null> = ref<number | null>(null);
 
@@ -133,9 +133,9 @@ const slidesTotal: ComputedRef<string> = computed((): string =>
 
 const visibleCards: ComputedRef<number> = computed((): number => {
     const cards: Record<ScreenSizeEnum, number> = {
-        [ScreenSizeEnum.MOBILE]: 1,
-        [ScreenSizeEnum.TABLET]: 2,
-        [ScreenSizeEnum.DESKTOP]: 3,
+        [ScreenSizeEnum.Mobile]: 1,
+        [ScreenSizeEnum.Tablet]: 2,
+        [ScreenSizeEnum.Desktop]: 3,
     };
 
     return cards[screenSize.value] ?? 3;
@@ -247,8 +247,8 @@ const updateTranslateX = (): void => {
 
 const updateScreenSize = (): void => {
     const screenSizes: ScreenSizeConfigInterface[] = [
-        { max: 768, type: ScreenSizeEnum.MOBILE },
-        { max: 1024, type: ScreenSizeEnum.TABLET },
+        { max: 768, type: ScreenSizeEnum.Mobile },
+        { max: 1024, type: ScreenSizeEnum.Tablet },
     ];
 
     const width: number = window.innerWidth;
@@ -258,7 +258,7 @@ const updateScreenSize = (): void => {
     );
 
     screenSize.value =
-        match === undefined ? ScreenSizeEnum.DESKTOP : match.type;
+        match === undefined ? ScreenSizeEnum.Desktop : match.type;
 
     currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
 

@@ -11,7 +11,7 @@ import contactMessages from './contact-messages'
 import subscribers from './subscribers'
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::__invoke
-* @see app/Http/Controllers/Admin/DashboardController.php:16
+* @see app/Http/Controllers/Admin/DashboardController.php:15
 * @route '/admin/dashboard'
 */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -26,7 +26,7 @@ dashboard.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::__invoke
-* @see app/Http/Controllers/Admin/DashboardController.php:16
+* @see app/Http/Controllers/Admin/DashboardController.php:15
 * @route '/admin/dashboard'
 */
 dashboard.url = (options?: RouteQueryOptions) => {
@@ -35,7 +35,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::__invoke
-* @see app/Http/Controllers/Admin/DashboardController.php:16
+* @see app/Http/Controllers/Admin/DashboardController.php:15
 * @route '/admin/dashboard'
 */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -45,7 +45,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::__invoke
-* @see app/Http/Controllers/Admin/DashboardController.php:16
+* @see app/Http/Controllers/Admin/DashboardController.php:15
 * @route '/admin/dashboard'
 */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -55,8 +55,8 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 const admin = {
     login: Object.assign(login, login),
-    profile: Object.assign(profile, profile),
     dashboard: Object.assign(dashboard, dashboard),
+    profile: Object.assign(profile, profile),
     properties: Object.assign(properties, properties),
     images: Object.assign(images, images),
     pricingDetails: Object.assign(pricingDetails, pricingDetails),

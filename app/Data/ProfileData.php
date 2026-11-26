@@ -4,18 +4,11 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Enums\ImageFormatEnum;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\File;
-use Illuminate\Validation\Rules\Password;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
-#[MapName(SnakeCaseMapper::class)]
-final class ProfileData extends Data
+final readonly class ProfileData extends AbstractData
 {
     public function __construct(
         public string $name,
@@ -37,18 +30,6 @@ final class ProfileData extends Data
     private function hasPassword(): bool
     {
         return is_string($this->password);
-    }
-
-    /**
-     * @return array<string, array<int, mixed>>
-     */
-    public static function rules(): array
-    {
-        return [
-            'name' => ['required', 'string', 'between:2,100'],
-            'password' => ['nullable', 'confirmed', Password::defaults()],
-            'thumbnail' => ['nullable', File::types(ImageFormatEnum::values())->max('2mb')],
-        ];
     }
 
     /*
@@ -75,23 +56,18 @@ final class ProfileData extends Data
     }
 
     /**
-     * Converts the data to an array.
+     * The user as it is stored: the thumbnail is stored apart, and the password only when a new one came.
      *
      * @return array<string, mixed>
      */
-    public function toArray(): array
+    public function toUser(): array
     {
-        /**
-         * @var array<string, mixed> $data
-         */
-        $data = parent::toArray();
+        $fieldsStoredApart = $this->doesntHavePassword()
+            ? ['thumbnail', 'password']
+            : ['thumbnail'];
 
-        if ($this->doesntHavePassword()) {
-            unset($data['password']);
-        }
-
-        unset($data['thumbnail']);
-
-        return $data;
+        return collect($this->toArray())
+            ->except($fieldsStoredApart)
+            ->toArray();
     }
 }

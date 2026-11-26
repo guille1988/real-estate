@@ -193,7 +193,7 @@
                         class="rounded-full bg-gray-800 p-2 transition-colors hover:bg-gray-700"
                         @click="previousImage"
                     >
-                        <ChevronIcon :direction="ChevronDirectionEnum.LEFT" />
+                        <ChevronIcon :direction="ChevronDirectionEnum.Left" />
                     </button>
 
                     <div
@@ -214,7 +214,7 @@
                         class="rounded-full bg-gray-800 p-2 transition-colors hover:bg-gray-700"
                         @click="nextImage"
                     >
-                        <ChevronIcon :direction="ChevronDirectionEnum.RIGHT" />
+                        <ChevronIcon :direction="ChevronDirectionEnum.Right" />
                     </button>
                 </div>
 

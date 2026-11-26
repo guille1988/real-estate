@@ -1,5 +1,5 @@
 export enum ScreenSizeEnum {
-    MOBILE = 'mobile',
-    TABLET = 'tablet',
-    DESKTOP = 'desktop',
+    Mobile = 'mobile',
+    Tablet = 'tablet',
+    Desktop = 'desktop',
 }

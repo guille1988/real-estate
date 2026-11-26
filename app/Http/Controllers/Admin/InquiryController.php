@@ -4,30 +4,31 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Data\Admin\InquiryBulkDestroyData;
-use App\Data\Admin\InquiryIndexData;
 use App\Enums\PageEnum;
+use App\Http\Requests\Admin\InquiryBulkDestroyRequest;
+use App\Http\Requests\Admin\InquiryIndexRequest;
 use App\Http\Resources\Admin\IndexInquiryResource;
 use App\Http\Resources\Admin\ShowInquiryResource;
 use App\Models\Inquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Inertia\Inertia;
 use Inertia\Response;
 
 final class InquiryController
 {
-    public function index(InquiryIndexData $data): Response
+    public function index(InquiryIndexRequest $request): Response
     {
+        $data = $request->toData();
+
         $inquiries = Inquiry::query()
             ->forIndexing($data)
             ->paginate(9, page: $data->page)
-            ->withQueryString()
+            ->appends($data->toQueryString())
             ->through(function (Inquiry $inquiry): JsonResource {
                 return $inquiry->toResource(IndexInquiryResource::class);
             })->toArray();
 
-        return Inertia::render(PageEnum::ADMIN_INQUIRIES_INDEX->value, [
+        return inertia()->render(PageEnum::AdminInquiriesIndex->value, [
             'inquiries' => fn (): array => $inquiries,
         ]);
     }
@@ -40,15 +41,15 @@ final class InquiryController
             cache()->flush();
         }
 
-        return Inertia::render(PageEnum::ADMIN_INQUIRIES_SHOW->value, [
+        return inertia()->render(PageEnum::AdminInquiriesShow->value, [
             'inquiry' => fn (): JsonResource => $inquiry->toResource(ShowInquiryResource::class),
         ]);
     }
 
-    public function bulkDestroy(InquiryBulkDestroyData $data): RedirectResponse
+    public function bulkDestroy(InquiryBulkDestroyRequest $request): RedirectResponse
     {
         Inquiry::query()
-            ->whereIn('uuid', $data->uuids)
+            ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
         cache()->flush();

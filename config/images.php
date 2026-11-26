@@ -31,6 +31,6 @@ return [
     |
     */
 
-    'default_format' => ImageFormatEnum::JPEG->value,
+    'default_format' => ImageFormatEnum::Jpeg->value,
 
 ];

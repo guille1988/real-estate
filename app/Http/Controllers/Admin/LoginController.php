@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Data\LoginData;
 use App\Enums\PageEnum;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Http\RedirectResponse;
-use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 final class LoginController
 {
     public function create(): Response
     {
-        return Inertia::render(PageEnum::ADMIN_LOGIN->value);
+        return inertia()->render(PageEnum::AdminLogin->value);
     }
 
-    public function store(LoginData $data): RedirectResponse
+    public function store(LoginRequest $request): SymfonyResponse
     {
-        if (! auth()->attempt($data->toArray())) {
+        if (! auth()->attempt($request->toData()->toUser())) {
             return back()->withErrors([
                 'email' => 'The provided credentials do not match our records.',
             ])->onlyInput('email');
@@ -27,7 +27,17 @@ final class LoginController
 
         request()->session()->regenerate();
 
-        return redirect()->intended(route('admin.dashboard'));
+        $intended = redirect()->intended(route('admin.dashboard'));
+
+        /*
+         * Horizon is not an Inertia page: Inertia would show it inside a modal
+         * over the login, so the browser is told to visit it as a whole page.
+         */
+        $wantsHorizon = str($intended->getTargetUrl())->startsWith(route('horizon.index'));
+
+        return $wantsHorizon
+            ? inertia()->location($intended)
+            : $intended;
     }
 
     public function destroy(): RedirectResponse

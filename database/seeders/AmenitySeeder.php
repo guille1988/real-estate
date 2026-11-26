@@ -26,6 +26,11 @@ final class AmenitySeeder extends Seeder
      */
     public function run(): void
     {
+        // Made-up records to develop with: production has nothing to seed here.
+        if (app()->isProduction()) {
+            return;
+        }
+
         /**
          * @var array<int, array<string, mixed>> $amenities
          */

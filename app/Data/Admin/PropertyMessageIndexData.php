@@ -4,16 +4,13 @@ declare(strict_types=1);
 
 namespace App\Data\Admin;
 
-use App\Enums\PaginationDirection;
+use App\Data\AbstractData;
+use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyMessageBudgetEnum;
+use App\Enums\PropertyMessageSortEnum;
 use App\Enums\PropertyTypeEnum;
-use Illuminate\Validation\Rule;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
-#[MapName(SnakeCaseMapper::class)]
-final class PropertyMessageIndexData extends Data
+final readonly class PropertyMessageIndexData extends AbstractData
 {
     public function __construct(
         public ?bool $read,
@@ -21,25 +18,9 @@ final class PropertyMessageIndexData extends Data
         public ?PropertyMessageBudgetEnum $budget,
         public ?int $page = null,
         public ?string $search = null,
-        public ?string $sort = null,
-        public ?PaginationDirection $direction = null,
+        public ?PropertyMessageSortEnum $sort = null,
+        public ?PaginationDirectionEnum $direction = null,
     ) {}
-
-    /**
-     * @return array<string, array<int, mixed>>
-     */
-    public static function rules(): array
-    {
-        return [
-            'read' => ['nullable', 'boolean'],
-            'property_type' => ['nullable', 'string', Rule::enum(PropertyTypeEnum::class)],
-            'budget' => ['nullable', 'string', Rule::enum(PropertyMessageBudgetEnum::class)],
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
-            'search' => ['nullable', 'string', 'between:1,200'],
-            'sort' => ['nullable', 'string', 'in:firstName,lastName,email,bathrooms,bedrooms,propertyType,budget'],
-            'direction' => ['nullable', 'string', Rule::enum(PaginationDirection::class)],
-        ];
-    }
 
     /*
      * Check if the field is not null.
@@ -54,9 +35,7 @@ final class PropertyMessageIndexData extends Data
      */
     public function getSort(): string
     {
-        return $this->isNotNull('sort')
-            ? str($this->sort)->snake()->toString()
-            : 'id';
+        return $this->sort->value ?? 'id';
     }
 
     /**
@@ -67,12 +46,29 @@ final class PropertyMessageIndexData extends Data
     public function getDirection(): string
     {
         /**
-         * @var PaginationDirection $direction
+         * @var PaginationDirectionEnum $direction
          */
         $direction = $this->isNotNull('direction')
             ? $this->direction
-            : PaginationDirection::ASC;
+            : PaginationDirectionEnum::Asc;
 
         return $direction->value;
+    }
+
+    /**
+     * The filters go back to the browser in the links of the pages, so they are written as the frontend reads them.
+     *
+     * @return array<string, bool|int|string|null>
+     */
+    public function toQueryString(): array
+    {
+        return [
+            'search' => $this->search,
+            'sort' => $this->sort?->toFrontend(),
+            'direction' => $this->direction?->toFrontend(),
+            'read' => $this->read,
+            'propertyType' => $this->propertyType?->toFrontend(),
+            'budget' => $this->budget?->value,
+        ];
     }
 }

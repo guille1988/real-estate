@@ -19,7 +19,7 @@ it('works with authenticated user.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.dashboard'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_DASHBOARD->value)
+            $page->component(PageEnum::AdminDashboard->value)
                 ->has('lastTwelveMonthsMessages.labels', 12)
                 ->has('lastTwelveMonthsMessages.counts', 12)
                 ->has('lastSevenDaysMessages.labels', 7)

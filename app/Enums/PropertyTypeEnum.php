@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Collection;
 
 enum PropertyTypeEnum: string
 {
-    case APARTMENT = 'apartment';
-    case HOUSE = 'house';
-    case LOFT = 'loft';
-    case VILLA = 'villa';
+    use TravelsToFrontend;
+
+    case Apartment = 'apartment';
+    case House = 'house';
+    case Loft = 'loft';
+    case Villa = 'villa';
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -23,7 +26,7 @@ enum PropertyTypeEnum: string
         return collect(self::cases())
             ->map(fn (self $propertyType): array => [
                 'label' => $propertyType->title(),
-                'value' => $propertyType->value,
+                'value' => $propertyType->toFrontend(),
             ]);
     }
 

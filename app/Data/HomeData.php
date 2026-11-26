@@ -4,26 +4,11 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
-
-#[MapName(SnakeCaseMapper::class)]
-final class HomeData extends Data
+final readonly class HomeData extends AbstractData
 {
     public function __construct(
         public ?int $page = null,
     ) {}
-
-    /**
-     * @return array<string, array<int, mixed>>
-     */
-    public static function rules(): array
-    {
-        return [
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
-        ];
-    }
 
     /*
      * Get the cache key for the data.

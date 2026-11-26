@@ -21,7 +21,7 @@ final class OfficeLocationResource extends JsonResource
         return [
             'uuid' => $this->uuid,
             'email' => $this->email,
-            'type' => $this->type,
+            'type' => $this->type->toFrontend(),
             'title' => $this->title,
             'address' => $this->address,
             'description' => $this->description,

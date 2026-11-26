@@ -49,23 +49,23 @@ const userDropdown: UserDropdownInterface[] = [
     {
         name: 'Sign out',
         route: LoginController.destroy().url,
-        method: FormMethodEnum.DELETE,
+        method: FormMethodEnum.Delete,
     },
 ];
 
 const isGetMethod = (method?: FormMethodEnum): boolean => {
-    return (method ?? FormMethodEnum.GET) === FormMethodEnum.GET;
+    return (method ?? FormMethodEnum.Get) === FormMethodEnum.Get;
 };
 
 const routeHandlers: Record<FormMethodEnum, (route: string) => void> = {
-    [FormMethodEnum.GET]: (route: string) => router.get(route),
-    [FormMethodEnum.POST]: (route: string) => router.post(route),
-    [FormMethodEnum.PUT]: (route: string) => router.put(route),
-    [FormMethodEnum.PATCH]: (route: string) => router.patch(route),
-    [FormMethodEnum.DELETE]: (route: string) => router.delete(route),
+    [FormMethodEnum.Get]: (route: string) => router.get(route),
+    [FormMethodEnum.Post]: (route: string) => router.post(route),
+    [FormMethodEnum.Put]: (route: string) => router.put(route),
+    [FormMethodEnum.Patch]: (route: string) => router.patch(route),
+    [FormMethodEnum.Delete]: (route: string) => router.delete(route),
 };
 
 const submit = (item: UserDropdownInterface): void => {
-    routeHandlers[item.method ?? FormMethodEnum.POST](item.route);
+    routeHandlers[item.method ?? FormMethodEnum.Post](item.route);
 };
 </script>

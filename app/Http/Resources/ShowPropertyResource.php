@@ -26,7 +26,7 @@ final class ShowPropertyResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'address' => $this->getFullAddress(),
-            'type' => $this->type,
+            'type' => $this->type->toFrontend(),
             'bathrooms' => $this->getBathroomWithLeftPad(),
             'bedrooms' => $this->getBedroomWithLeftPad(),
             'price' => $this->getDollarPrice(),

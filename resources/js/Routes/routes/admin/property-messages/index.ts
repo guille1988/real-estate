@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::index
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:23
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:22
 * @route '/admin/property-messages'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::index
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:23
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:22
 * @route '/admin/property-messages'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::index
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:23
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:22
 * @route '/admin/property-messages'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::index
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:23
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:22
 * @route '/admin/property-messages'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::show
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:40
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:41
 * @route '/admin/property-messages/{property_message}'
 */
 export const show = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::show
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:40
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:41
 * @route '/admin/property-messages/{property_message}'
 */
 show.url = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ show.url = (args: { property_message: string | { uuid: string } } | [property_me
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::show
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:40
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:41
 * @route '/admin/property-messages/{property_message}'
 */
 show.get = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -103,7 +103,7 @@ show.get = (args: { property_message: string | { uuid: string } } | [property_me
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::show
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:40
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:41
 * @route '/admin/property-messages/{property_message}'
 */
 show.head = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -113,7 +113,7 @@ show.head = (args: { property_message: string | { uuid: string } } | [property_m
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::destroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:64
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:65
 * @route '/admin/property-messages/{property_message}'
 */
 export const destroy = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -128,7 +128,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::destroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:64
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:65
 * @route '/admin/property-messages/{property_message}'
 */
 destroy.url = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -161,7 +161,7 @@ destroy.url = (args: { property_message: string | { uuid: string } } | [property
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::destroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:64
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:65
 * @route '/admin/property-messages/{property_message}'
 */
 destroy.delete = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -171,7 +171,7 @@ destroy.delete = (args: { property_message: string | { uuid: string } } | [prope
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::bulkDelete
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:53
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:54
 * @route '/admin/property-messages/bulk-delete'
 */
 export const bulkDelete = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -186,7 +186,7 @@ bulkDelete.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::bulkDelete
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:53
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:54
 * @route '/admin/property-messages/bulk-delete'
 */
 bulkDelete.url = (options?: RouteQueryOptions) => {
@@ -195,7 +195,7 @@ bulkDelete.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::bulkDelete
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:53
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:54
 * @route '/admin/property-messages/bulk-delete'
 */
 bulkDelete.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

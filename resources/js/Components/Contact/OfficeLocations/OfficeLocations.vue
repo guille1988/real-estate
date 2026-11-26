@@ -19,10 +19,10 @@
             <div class="mb-10">
                 <div class="inline-flex rounded-md bg-neutral-900/50 p-1">
                     <button
-                        @click="setActiveTab(OfficeLocationTypeEnum.ALL)"
+                        @click="setActiveTab(OfficeLocationTypeEnum.All)"
                         :class="[
                             'rounded-md px-6 py-2 text-sm transition-colors duration-200',
-                            activeTabEqualsTo(OfficeLocationTypeEnum.ALL)
+                            activeTabEqualsTo(OfficeLocationTypeEnum.All)
                                 ? 'bg-neutral-800 outline outline-1 outline-black'
                                 : 'text-gray-400 hover:text-white',
                         ]"
@@ -30,10 +30,10 @@
                         All
                     </button>
                     <button
-                        @click="setActiveTab(OfficeLocationTypeEnum.REGIONAL)"
+                        @click="setActiveTab(OfficeLocationTypeEnum.Regional)"
                         :class="[
                             'rounded-md px-6 py-2 text-sm transition-colors duration-200',
-                            activeTabEqualsTo(OfficeLocationTypeEnum.REGIONAL)
+                            activeTabEqualsTo(OfficeLocationTypeEnum.Regional)
                                 ? 'bg-neutral-800 outline outline-1 outline-black'
                                 : 'text-gray-400 hover:text-white',
                         ]"
@@ -42,12 +42,12 @@
                     </button>
                     <button
                         @click="
-                            setActiveTab(OfficeLocationTypeEnum.INTERNATIONAL)
+                            setActiveTab(OfficeLocationTypeEnum.International)
                         "
                         :class="[
                             'rounded-md px-6 py-2 text-sm transition-colors duration-200',
                             activeTabEqualsTo(
-                                OfficeLocationTypeEnum.INTERNATIONAL,
+                                OfficeLocationTypeEnum.International,
                             )
                                 ? 'bg-neutral-800 outline outline-1 outline-black'
                                 : 'text-gray-400 hover:text-white',
@@ -73,12 +73,12 @@
                                     :class="{
                                         'w-full':
                                             screenSize ===
-                                            ScreenSizeEnum.MOBILE,
+                                            ScreenSizeEnum.Mobile,
                                         'w-1/2':
                                             screenSize ===
-                                                ScreenSizeEnum.TABLET ||
+                                                ScreenSizeEnum.Tablet ||
                                             screenSize ===
-                                                ScreenSizeEnum.DESKTOP,
+                                                ScreenSizeEnum.Desktop,
                                     }"
                                 >
                                     <div
@@ -139,12 +139,12 @@
                                     :class="{
                                         'w-full':
                                             screenSize ===
-                                            ScreenSizeEnum.MOBILE,
+                                            ScreenSizeEnum.Mobile,
                                         'w-1/2':
                                             screenSize ===
-                                                ScreenSizeEnum.TABLET ||
+                                                ScreenSizeEnum.Tablet ||
                                             screenSize ===
-                                                ScreenSizeEnum.DESKTOP,
+                                                ScreenSizeEnum.Desktop,
                                     }"
                                     ref="slideItems"
                                 >
@@ -168,7 +168,7 @@
                             aria-label="Previous slide"
                         >
                             <ChevronIcon
-                                :direction="ChevronDirectionEnum.LEFT"
+                                :direction="ChevronDirectionEnum.Left"
                             />
                         </button>
                         <button
@@ -182,7 +182,7 @@
                             aria-label="Next slide"
                         >
                             <ChevronIcon
-                                :direction="ChevronDirectionEnum.RIGHT"
+                                :direction="ChevronDirectionEnum.Right"
                             />
                         </button>
                     </div>
@@ -237,7 +237,7 @@ const { officeLocations }: { officeLocations: OfficeLocationInterface[] } =
     }>();
 
 const activeTab: Ref<string> = ref<OfficeLocationTypeEnum>(
-    OfficeLocationTypeEnum.ALL,
+    OfficeLocationTypeEnum.All,
 );
 
 const sliderTrack: Ref<HTMLElement | null> = ref<HTMLElement | null>(null);
@@ -245,7 +245,7 @@ const slideItems: Ref<HTMLElement[]> = ref<HTMLElement[]>([]);
 const currentIndex: Ref<number> = ref<number>(0);
 const translateX: Ref<number> = ref<number>(0);
 const screenSize: Ref<ScreenSizeEnum> = ref<ScreenSizeEnum>(
-    ScreenSizeEnum.DESKTOP,
+    ScreenSizeEnum.Desktop,
 );
 const resizeTimeout: Ref<number | null> = ref<number | null>(null);
 
@@ -258,7 +258,7 @@ const setActiveTab = (tab: OfficeLocationTypeEnum): void => {
 
 const filteredCards: ComputedRef<OfficeLocationInterface[]> = computed(
     (): OfficeLocationInterface[] =>
-        activeTabEqualsTo(OfficeLocationTypeEnum.ALL)
+        activeTabEqualsTo(OfficeLocationTypeEnum.All)
             ? officeLocations
             : officeLocations.filter(
                   (officeLocation: OfficeLocationInterface): boolean =>
@@ -268,9 +268,9 @@ const filteredCards: ComputedRef<OfficeLocationInterface[]> = computed(
 
 const visibleCards: ComputedRef<number> = computed((): number => {
     const cards: Record<ScreenSizeEnum, number> = {
-        [ScreenSizeEnum.MOBILE]: 1,
-        [ScreenSizeEnum.TABLET]: 2,
-        [ScreenSizeEnum.DESKTOP]: 2,
+        [ScreenSizeEnum.Mobile]: 1,
+        [ScreenSizeEnum.Tablet]: 2,
+        [ScreenSizeEnum.Desktop]: 2,
     };
 
     return cards[screenSize.value] ?? 2;
@@ -332,8 +332,8 @@ const updateTranslateX = (): void => {
 
 const updateScreenSize = (): void => {
     const screenSizes: ScreenSizeConfigInterface[] = [
-        { max: 768, type: ScreenSizeEnum.MOBILE },
-        { max: 1024, type: ScreenSizeEnum.TABLET },
+        { max: 768, type: ScreenSizeEnum.Mobile },
+        { max: 1024, type: ScreenSizeEnum.Tablet },
     ];
 
     const width: number = window.innerWidth;
@@ -343,7 +343,7 @@ const updateScreenSize = (): void => {
     );
 
     screenSize.value =
-        match === undefined ? ScreenSizeEnum.DESKTOP : match.type;
+        match === undefined ? ScreenSizeEnum.Desktop : match.type;
 
     currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
 

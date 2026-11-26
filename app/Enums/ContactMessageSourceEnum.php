@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Collection;
 
 enum ContactMessageSourceEnum: string
 {
-    case SEARCH = 'search';
-    case SOCIAL = 'social';
-    case REFERRAL = 'referral';
-    case OTHER = 'other';
+    use TravelsToFrontend;
+
+    case Search = 'search';
+    case Social = 'social';
+    case Referral = 'referral';
+    case Other = 'other';
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -23,7 +26,7 @@ enum ContactMessageSourceEnum: string
         return collect(self::cases())
             ->map(fn (self $source): array => [
                 'label' => $source->title(),
-                'value' => $source->value,
+                'value' => $source->toFrontend(),
             ]);
     }
 

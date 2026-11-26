@@ -19,7 +19,7 @@ it('displays profile page.', function (): void {
 it("doesn't update if the password is the same.", function (): void {
     $data = [
         'name' => fake()->name(),
-        'password' => $password = config()->string('app.admin_password'),
+        'password' => $password = config()->string('admin.credentials.password'),
         'password_confirmation' => $password,
     ];
 
@@ -163,3 +163,8 @@ it('updates profile with all thumbnail formats with previous thumbnail saved.', 
         ],
     ],
 ])->with(ImageFormatEnum::eachAsArray());
+
+it('redirects a guest to the login instead of showing or updating the profile.', function (string $method): void {
+    $this->call($method, route('admin.profile.edit'))
+        ->assertRedirect(route('admin.login.create'));
+})->with(['GET', 'PATCH']);

@@ -1,5 +1,5 @@
 export enum ChevronDirectionEnum {
-    DOWN = 'down',
-    LEFT = 'left',
-    RIGHT = 'right',
+    Down = 'down',
+    Left = 'left',
+    Right = 'right',
 }

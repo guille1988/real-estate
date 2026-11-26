@@ -9,11 +9,11 @@ use Illuminate\Support\Stringable;
 
 enum ImageFormatEnum: string
 {
-    case AVIF = 'avif';
-    case JPG = 'jpg';
-    case JPEG = 'jpeg';
-    case PNG = 'png';
-    case WEBP = 'webp';
+    case Avif = 'avif';
+    case Jpg = 'jpg';
+    case Jpeg = 'jpeg';
+    case Png = 'png';
+    case Webp = 'webp';
 
     /**
      * Returns all the values of the enum.
@@ -52,7 +52,7 @@ enum ImageFormatEnum: string
      */
     public function isJpg(): bool
     {
-        return $this === self::JPG;
+        return $this === self::Jpg;
     }
 
     /*
@@ -95,10 +95,10 @@ enum ImageFormatEnum: string
     public function getEncodeMethod(Image $image): Image
     {
         return match ($this) {
-            self::AVIF => $image->toAvif(),
-            self::JPG, self::JPEG => $image->toJpeg(),
-            self::PNG => $image->toPng(),
-            self::WEBP => $image->toWebp(),
+            self::Avif => $image->toAvif(),
+            self::Jpg, self::Jpeg => $image->toJpeg(),
+            self::Png => $image->toPng(),
+            self::Webp => $image->toWebp(),
         };
     }
 
@@ -110,7 +110,7 @@ enum ImageFormatEnum: string
         return str($this->value)
             ->when(
                 $this->isJpg(),
-                fn (): Stringable => str(self::JPEG->value)
+                fn (): Stringable => str(self::Jpeg->value)
             )
             ->prepend('.')
             ->toString();

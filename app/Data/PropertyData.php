@@ -8,14 +8,10 @@ use App\Enums\PropertyAreaRangeEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\PropertyTypeEnum;
+use BackedEnum;
 use Illuminate\Support\Collection;
-use Illuminate\Validation\Rule;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
-#[MapName(SnakeCaseMapper::class)]
-final class PropertyData extends Data
+final readonly class PropertyData extends AbstractData
 {
     public function __construct(
         public ?int $page = null,
@@ -28,18 +24,20 @@ final class PropertyData extends Data
     ) {}
 
     /**
-     * @return array<string, array<int, mixed>>
+     * The filters as the frontend reads them.
+     *
+     * @return array<string, bool|int|string|null>
      */
-    public static function rules(): array
+    public function toFilters(): array
     {
         return [
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
-            'search' => ['nullable', 'string', 'between:1,200'],
-            'location' => ['nullable', Rule::enum(PropertyLocationEnum::class)],
-            'type' => ['nullable', Rule::enum(PropertyTypeEnum::class)],
-            'price' => ['nullable', Rule::enum(PropertyPriceRangeEnum::class)],
-            'area' => ['nullable', Rule::enum(PropertyAreaRangeEnum::class)],
-            'is_featured' => ['nullable', 'boolean'],
+            'page' => $this->page,
+            'search' => $this->search,
+            'location' => $this->location?->toFrontend(),
+            'type' => $this->type?->toFrontend(),
+            'price' => $this->price?->value,
+            'area' => $this->area?->value,
+            'is_featured' => $this->isFeatured,
         ];
     }
 
@@ -79,6 +77,10 @@ final class PropertyData extends Data
         $key = collect($this->toArray())
             ->filter(fn (mixed $value): bool => isset($value))
             ->map(function (mixed $value, string $key): string {
+                if ($value instanceof BackedEnum) {
+                    $value = $value->value;
+                }
+
                 if (is_bool($value)) {
                     $value = $value
                         ? 'true'

@@ -4,30 +4,33 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Collection;
 
 enum PropertyLocationEnum: string
 {
-    case AUSTIN = 'austin';
-    case CHARLOTTE = 'charlotte';
-    case CHICAGO = 'chicago';
-    case COLUMBUS = 'columbus';
-    case DALLAS = 'dallas';
-    case DENVER = 'denver';
-    case FORT_WORTH = 'fort_worth';
-    case HOUSTON = 'houston';
-    case INDIANAPOLIS = 'indianapolis';
-    case JACKSONVILLE = 'jacksonville';
-    case LOS_ANGELES = 'los_angeles';
-    case MIAMI = 'miami';
-    case NEW_YORK = 'new_york';
-    case PHILADELPHIA = 'philadelphia';
-    case PHOENIX = 'phoenix';
-    case SAN_DIEGO = 'san_diego';
-    case SAN_FRANCISCO = 'san_francisco';
-    case SAN_JOSE = 'san_jose';
-    case SEATTLE = 'seattle';
-    case WASHINGTON = 'washington';
+    use TravelsToFrontend;
+
+    case Austin = 'austin';
+    case Charlotte = 'charlotte';
+    case Chicago = 'chicago';
+    case Columbus = 'columbus';
+    case Dallas = 'dallas';
+    case Denver = 'denver';
+    case FortWorth = 'fort_worth';
+    case Houston = 'houston';
+    case Indianapolis = 'indianapolis';
+    case Jacksonville = 'jacksonville';
+    case LosAngeles = 'los_angeles';
+    case Miami = 'miami';
+    case NewYork = 'new_york';
+    case Philadelphia = 'philadelphia';
+    case Phoenix = 'phoenix';
+    case SanDiego = 'san_diego';
+    case SanFrancisco = 'san_francisco';
+    case SanJose = 'san_jose';
+    case Seattle = 'seattle';
+    case Washington = 'washington';
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -39,7 +42,7 @@ enum PropertyLocationEnum: string
         return collect(self::cases())
             ->map(fn (self $case): array => [
                 'label' => $case->title(),
-                'value' => $case->value,
+                'value' => $case->toFrontend(),
             ]);
     }
 

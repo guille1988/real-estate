@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\Middleware\HorizonAuthorizationMiddleware;
+use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Support\Str;
 
 return [
@@ -73,7 +73,7 @@ return [
     |
     */
 
-    'middleware' => ['web', HorizonAuthorizationMiddleware::class],
+    'middleware' => ['web', Authenticate::class],
 
     /*
     |--------------------------------------------------------------------------

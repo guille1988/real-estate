@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Models\Amenity;
 use App\Models\Property;
 use App\Models\User;
@@ -17,7 +17,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value);
+            $page->component(PageEnum::AdminAmenitiesIndex->value);
         });
 });
 
@@ -33,7 +33,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 1);
         });
 });
@@ -65,7 +65,7 @@ it('works with search query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2);
         });
 });
@@ -84,7 +84,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $first->uuid)
                 ->where('amenities.data.1.uuid', $second->uuid);
@@ -103,9 +103,9 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['description' => 'Alpha']);
 
     $this->actingAs($user)
-        ->get(route('admin.amenities.index', ['direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.amenities.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $second->uuid)
                 ->where('amenities.data.1.uuid', $first->uuid);
@@ -146,7 +146,7 @@ it('orders by description asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'description']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $alpha->uuid)
                 ->where('amenities.data.1.uuid', $zeta->uuid);
@@ -167,10 +167,10 @@ it('orders by description desc when sort and direction are provided.', function 
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'description',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $zeta->uuid)
                 ->where('amenities.data.1.uuid', $alpha->uuid);
@@ -196,10 +196,10 @@ it('works combining search, direction and page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'search' => 'AdminTest',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
             'page' => 1,
         ]))->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2);
         });
 });
@@ -226,7 +226,7 @@ it('orders by createdAt asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'createdAt']))
         ->assertInertia(function (Assert $page) use ($older, $newer): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $older->uuid)
                 ->where('amenities.data.1.uuid', $newer->uuid);
@@ -255,10 +255,10 @@ it('orders by createdAt desc when sort and direction are provided.', function ()
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'createdAt',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($older, $newer): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $newer->uuid)
                 ->where('amenities.data.1.uuid', $older->uuid);
@@ -287,7 +287,7 @@ it('orders by updatedAt asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'updatedAt']))
         ->assertInertia(function (Assert $page) use ($lessRecentUpdate, $moreRecentUpdate): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $lessRecentUpdate->uuid)
                 ->where('amenities.data.1.uuid', $moreRecentUpdate->uuid);
@@ -316,10 +316,10 @@ it('orders by updatedAt desc when sort and direction are provided.', function ()
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'updatedAt',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($lessRecentUpdate, $moreRecentUpdate): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 2)
                 ->where('amenities.data.0.uuid', $moreRecentUpdate->uuid)
                 ->where('amenities.data.1.uuid', $lessRecentUpdate->uuid);
@@ -356,7 +356,7 @@ it('searches by property title when search matches related property.', function 
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_INDEX->value)
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
                 ->has('amenities.data', 1);
         });
 });
@@ -369,7 +369,7 @@ it('shows create page of amenities.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.create'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_CREATE->value)
+            $page->component(PageEnum::AdminAmenitiesCreate->value)
                 ->has('properties');
         });
 });
@@ -422,7 +422,7 @@ it('shows an amenity.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.show', $amenity->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_SHOW->value)
+            $page->component(PageEnum::AdminAmenitiesShow->value)
                 ->has('amenity');
         });
 });
@@ -438,7 +438,7 @@ it('edits an amenity.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.amenities.edit', $amenity->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_AMENITIES_EDIT->value)
+            $page->component(PageEnum::AdminAmenitiesEdit->value)
                 ->has('amenity')
                 ->has('properties');
         });

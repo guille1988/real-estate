@@ -1,16 +1,16 @@
 export enum ContactMessageInquiryTypeEnum {
-    BUY = 'buy',
-    SELL = 'sell',
-    RENT = 'rent',
-    OTHER = 'other',
+    Buy = 'buy',
+    Sell = 'sell',
+    Rent = 'rent',
+    Other = 'other',
 }
 
 export const ContactMessageInquiryTypeColors: Record<
     ContactMessageInquiryTypeEnum,
     string
 > = {
-    [ContactMessageInquiryTypeEnum.BUY]: 'green',
-    [ContactMessageInquiryTypeEnum.SELL]: 'indigo',
-    [ContactMessageInquiryTypeEnum.RENT]: 'yellow',
-    [ContactMessageInquiryTypeEnum.OTHER]: 'purple',
+    [ContactMessageInquiryTypeEnum.Buy]: 'green',
+    [ContactMessageInquiryTypeEnum.Sell]: 'indigo',
+    [ContactMessageInquiryTypeEnum.Rent]: 'yellow',
+    [ContactMessageInquiryTypeEnum.Other]: 'purple',
 };

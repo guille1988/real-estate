@@ -6,12 +6,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Actions\StorePricingDetails;
 use App\Actions\UpdatePricingDetail;
-use App\Data\Admin\PricingDetailBulkDestroyData;
-use App\Data\Admin\PricingDetailIndexData;
-use App\Data\Admin\PricingDetailStoreData;
-use App\Data\Admin\PricingDetailUpdateData;
 use App\Enums\PageEnum;
 use App\Enums\PricingDetailCategoryEnum;
+use App\Http\Requests\Admin\PricingDetailBulkDestroyRequest;
+use App\Http\Requests\Admin\PricingDetailIndexRequest;
+use App\Http\Requests\Admin\PricingDetailStoreRequest;
+use App\Http\Requests\Admin\PricingDetailUpdateRequest;
 use App\Http\Resources\Admin\EditPricingDetailResource;
 use App\Http\Resources\Admin\IndexPricingDetailResource;
 use App\Http\Resources\Admin\SelectPropertyResource;
@@ -22,23 +22,24 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Support\Collection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
 final class PricingDetailController
 {
-    public function index(PricingDetailIndexData $data): Response
+    public function index(PricingDetailIndexRequest $request): Response
     {
+        $data = $request->toData();
+
         $pricingDetails = PricingDetail::query()
             ->forIndexing($data)
             ->paginate(7, page: $data->page)
-            ->withQueryString()
+            ->appends($data->toQueryString())
             ->through(function (PricingDetail $pricingDetail): JsonResource {
                 return $pricingDetail->toResource(IndexPricingDetailResource::class);
             })->toArray();
 
-        return Inertia::render(PageEnum::ADMIN_PRICING_DETAILS_INDEX->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsIndex->value, [
             'pricing_details' => fn (): array => $pricingDetails,
             'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
         ]);
@@ -54,7 +55,7 @@ final class PricingDetailController
                 ->toResourceCollection(SelectPropertyResource::class);
         });
 
-        return Inertia::render(PageEnum::ADMIN_PRICING_DETAILS_CREATE->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsCreate->value, [
             'properties' => fn (): ResourceCollection => $properties,
             'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
         ]);
@@ -62,7 +63,7 @@ final class PricingDetailController
 
     public function show(PricingDetail $pricingDetail): Response
     {
-        return Inertia::render(PageEnum::ADMIN_PRICING_DETAILS_SHOW->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsShow->value, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(ShowPricingDetailResource::class),
         ]);
     }
@@ -77,25 +78,25 @@ final class PricingDetailController
                 ->toResourceCollection(SelectPropertyResource::class);
         });
 
-        return Inertia::render(PageEnum::ADMIN_PRICING_DETAILS_EDIT->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsEdit->value, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(EditPricingDetailResource::class),
             'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
 
-    public function store(PricingDetailStoreData $data, StorePricingDetails $action): RedirectResponse
+    public function store(PricingDetailStoreRequest $request, StorePricingDetails $action): RedirectResponse
     {
-        $action->execute($data);
+        $action->execute($request->toData());
         cache()->flush();
 
         return back();
     }
 
-    public function bulkDestroy(PricingDetailBulkDestroyData $data): RedirectResponse
+    public function bulkDestroy(PricingDetailBulkDestroyRequest $request): RedirectResponse
     {
         PricingDetail::query()
-            ->whereIn('uuid', $data->uuids)
+            ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
         cache()->flush();
@@ -104,11 +105,11 @@ final class PricingDetailController
     }
 
     public function update(
-        PricingDetailUpdateData $data,
+        PricingDetailUpdateRequest $request,
         PricingDetail $pricingDetail,
         UpdatePricingDetail $action,
     ): RedirectResponse {
-        $action->execute($data, $pricingDetail);
+        $action->execute($request->toData(), $pricingDetail);
         cache()->flush();
 
         return back();

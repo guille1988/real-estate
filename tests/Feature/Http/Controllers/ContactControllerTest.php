@@ -28,7 +28,7 @@ it('renders contact page.', function (): void {
 
     $this->get(route('contact.index'))
         ->assertInertia(function (Assert $page) use ($contactPageResponse): void {
-            $component = $page->component(PageEnum::CONTACT->value);
+            $component = $page->component(PageEnum::Contact->value);
 
             foreach ($contactPageResponse as $key => $count) {
                 $component->has(toCamel($key), $count);
@@ -42,8 +42,8 @@ it('stores a contact message.', function (ContactMessageInquiryTypeEnum $inquiry
         'last_name' => fake()->lastName(),
         'email' => fake()->unique()->safeEmail(),
         'phone' => fake()->phoneNumber(),
-        'inquiry_type' => $inquiryType->value,
-        'source' => $source->value,
+        'inquiry_type' => $inquiryType->toFrontend(),
+        'source' => $source->toFrontend(),
         'message' => fake()->realText(),
         'terms_agreed' => true,
     ];

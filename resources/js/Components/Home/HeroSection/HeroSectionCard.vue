@@ -11,7 +11,7 @@
                 </div>
                 <ArrowIcon
                     class="h-5 w-5"
-                    :direction="ArrowDirectionEnum.RIGHT"
+                    :direction="ArrowDirectionEnum.Right"
                 />
             </div>
             <h3 class="font-medium">{{ card.description }}</h3>

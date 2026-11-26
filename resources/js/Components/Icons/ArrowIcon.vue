@@ -23,8 +23,8 @@ const { direction }: { direction: ArrowDirectionEnum } = defineProps<{
 
 const getDirection = (): string => {
     const directions: Record<ArrowDirectionEnum, string> = {
-        [ArrowDirectionEnum.RIGHT]: 'M14 5l7 7m0 0l-7 7m7-7H3',
-        [ArrowDirectionEnum.UP_RIGHT]: 'M7 17L17 7M17 7H7M17 7V17',
+        [ArrowDirectionEnum.Right]: 'M14 5l7 7m0 0l-7 7m7-7H3',
+        [ArrowDirectionEnum.UpRight]: 'M7 17L17 7M17 7H7M17 7V17',
     };
 
     return directions[direction];

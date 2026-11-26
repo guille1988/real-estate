@@ -5,13 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use App\Support\AssetHelper;
-use App\Support\InertiaRequestHelper;
-use App\Support\InertiaResponseHelper;
-use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\Middleware;
-use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
 final class HandleInertiaRequestMiddleware extends Middleware
@@ -34,7 +30,7 @@ final class HandleInertiaRequestMiddleware extends Middleware
     /**
      * Define the props that are shared by default.
      *
-     * @return array<int|string, mixed>
+     * @return array<string, mixed>
      *
      * @throws Throwable
      */
@@ -56,44 +52,12 @@ final class HandleInertiaRequestMiddleware extends Middleware
                 return $assets;
             });
 
-        /**
-         * @var array<string, mixed> $data
-         */
-        $data = [
+        return [
             ...$sharedProperties,
             'global_assets' => fn (): array => $globalAssets,
             'auth' => [
                 'user' => fn (): ?JsonResource => $request->user()?->toResource(),
             ],
         ];
-
-        /**
-         * @var array<int|string, mixed>
-         */
-        return app()->call(
-            InertiaResponseHelper::class,
-            compact('data'),
-        );
-    }
-
-    /*
-     * Handle the incoming request.
-     */
-    public function handle(Request $request, Closure $next): Response
-    {
-        /*
-            Replace all the data of the request
-            for the snake case version of it.
-        */
-        if (count($data = $request->all()) > 0) {
-            /**
-             * @var array<int|string, mixed> $snakeCaseData
-             */
-            $snakeCaseData = app()->call(InertiaRequestHelper::class, compact('data'));
-
-            $request->replace($snakeCaseData);
-        }
-
-        return parent::handle($request, $next);
     }
 }

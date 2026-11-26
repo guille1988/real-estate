@@ -4,37 +4,38 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Data\Admin\SubscriberBulkDestroyData;
-use App\Data\Admin\SubscriberIndexData;
 use App\Enums\PageEnum;
+use App\Http\Requests\Admin\SubscriberBulkDestroyRequest;
+use App\Http\Requests\Admin\SubscriberIndexRequest;
 use App\Http\Resources\Admin\IndexSubscriberResource;
 use App\Models\Subscriber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Inertia\Inertia;
 use Inertia\Response;
 
 final class SubscriberController
 {
-    public function index(SubscriberIndexData $data): Response
+    public function index(SubscriberIndexRequest $request): Response
     {
+        $data = $request->toData();
+
         $subscriber = Subscriber::query()
             ->forIndexing($data)
             ->paginate(10, page: $data->page)
-            ->withQueryString()
+            ->appends($data->toQueryString())
             ->through(function (Subscriber $subscriber): JsonResource {
                 return $subscriber->toResource(IndexSubscriberResource::class);
             })->toArray();
 
-        return Inertia::render(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value, [
+        return inertia()->render(PageEnum::AdminSubscribersIndex->value, [
             'subscribers' => fn (): array => $subscriber,
         ]);
     }
 
-    public function bulkDestroy(SubscriberBulkDestroyData $data): RedirectResponse
+    public function bulkDestroy(SubscriberBulkDestroyRequest $request): RedirectResponse
     {
         Subscriber::query()
-            ->whereIn('uuid', $data->uuids)
+            ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
         cache()->flush();

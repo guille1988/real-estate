@@ -4,23 +4,18 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Exceptions\Handler;
-use App\Responses\InertiaResponse;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
-use Inertia\ResponseFactory;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -46,22 +41,6 @@ final class AppServiceProvider extends ServiceProvider
     private function configureDates(): void
     {
         Date::use(CarbonImmutable::class);
-    }
-
-    /*
-     * Configure the application exception handler.
-     */
-    private function configureExceptionHandler(): void
-    {
-        $this->app->singleton(ExceptionHandler::class, Handler::class);
-    }
-
-    /*
-     * Configure Inertia response.
-     */
-    private function configureInertiaResponse(): void
-    {
-        $this->app->singleton(ResponseFactory::class, InertiaResponse::class);
     }
 
     /*
@@ -109,6 +88,17 @@ final class AppServiceProvider extends ServiceProvider
             return Limit::perSecond(1)
                 ->by($request->user()?->id ?: $request->ip());
         });
+
+        // Where the password of the panel is typed: five a minute for each email from each address.
+        RateLimiter::for('login', function (Request $request): Limit {
+            $throttleKey = $request->string('email')
+                ->lower()
+                ->append('|', (string) $request->ip())
+                ->transliterate()
+                ->toString();
+
+            return Limit::perMinute(5)->by($throttleKey);
+        });
     }
 
     /*
@@ -124,7 +114,7 @@ final class AppServiceProvider extends ServiceProvider
      */
     private function configureUrl(): void
     {
-        URL::forceHttps($this->app->isProduction());
+        url()->forceHttps($this->app->isProduction());
     }
 
     /*
@@ -136,14 +126,6 @@ final class AppServiceProvider extends ServiceProvider
     }
 
     /*
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        $this->configureInertiaResponse();
-    }
-
-    /*
      * Bootstrap any application services.
      */
     public function boot(): void
@@ -151,7 +133,6 @@ final class AppServiceProvider extends ServiceProvider
         $this->configureAuthenticationRedirect();
         $this->configureCommands();
         $this->configureDates();
-        $this->configureExceptionHandler();
         $this->configureModels();
         $this->configurePasswordValidation();
         $this->configureRateLimiting();

@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Collection;
 
 enum PricingDetailCategoryEnum: string
 {
-    case ADDITIONAL_FEES = 'additional_fees';
-    case MONTHLY_COSTS = 'monthly_costs';
-    case TOTAL_INITIAL_COSTS = 'total_initial_costs';
-    case MONTHLY_EXPENSES = 'monthly_expenses';
+    use TravelsToFrontend;
+
+    case AdditionalFees = 'additional_fees';
+    case MonthlyCosts = 'monthly_costs';
+    case TotalInitialCosts = 'total_initial_costs';
+    case MonthlyExpenses = 'monthly_expenses';
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -23,7 +26,7 @@ enum PricingDetailCategoryEnum: string
         return collect(self::cases())
             ->map(fn (self $case): array => [
                 'label' => $case->title(),
-                'value' => $case->value,
+                'value' => $case->toFrontend(),
             ]);
     }
 
@@ -51,8 +54,8 @@ enum PricingDetailCategoryEnum: string
     public function getSpecialPrice(): string
     {
         return match ($this) {
-            self::ADDITIONAL_FEES => 'Varies',
-            self::MONTHLY_EXPENSES => 'If Applicable',
+            self::AdditionalFees => 'Varies',
+            self::MonthlyExpenses => 'If Applicable',
             default => 'N/A'
         };
     }

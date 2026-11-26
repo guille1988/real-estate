@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 const ServiceController = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ ServiceController.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 ServiceController.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ ServiceController.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 ServiceController.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ ServiceController.get = (options?: RouteQueryOptions): RouteDefinition<'get'> =>
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 ServiceController.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

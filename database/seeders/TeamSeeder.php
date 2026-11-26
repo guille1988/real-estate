@@ -78,7 +78,17 @@ final class TeamSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->deleteCurrentTeam();
+        $isProduction = app()->isProduction();
+
+        // Production keeps the content it already has, and never deletes its images.
+        if ($isProduction && Team::query()->exists()) {
+            return;
+        }
+
+        if (! $isProduction) {
+            $this->deleteCurrentTeam();
+        }
+
         $this->copyTeamToSeed();
         $this->seedTeam();
     }

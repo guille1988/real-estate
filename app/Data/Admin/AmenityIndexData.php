@@ -4,34 +4,18 @@ declare(strict_types=1);
 
 namespace App\Data\Admin;
 
-use App\Enums\PaginationDirection;
-use Illuminate\Validation\Rule;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
+use App\Data\AbstractData;
+use App\Enums\AmenitySortEnum;
+use App\Enums\PaginationDirectionEnum;
 
-#[MapName(SnakeCaseMapper::class)]
-final class AmenityIndexData extends Data
+final readonly class AmenityIndexData extends AbstractData
 {
     public function __construct(
         public ?int $page = null,
         public ?string $search = null,
-        public ?string $sort = null,
-        public ?PaginationDirection $direction = null,
+        public ?AmenitySortEnum $sort = null,
+        public ?PaginationDirectionEnum $direction = null,
     ) {}
-
-    /**
-     * @return array<string, array<int, mixed>>
-     */
-    public static function rules(): array
-    {
-        return [
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
-            'search' => ['nullable', 'string', 'between:1,200'],
-            'sort' => ['nullable', 'string', 'in:description,createdAt,updatedAt'],
-            'direction' => ['nullable', 'string', Rule::enum(PaginationDirection::class)],
-        ];
-    }
 
     /*
      * Check if the field is not null.
@@ -46,9 +30,7 @@ final class AmenityIndexData extends Data
      */
     public function getSort(): string
     {
-        return $this->isNotNull('sort')
-            ? str($this->sort)->snake()->toString()
-            : 'id';
+        return $this->sort->value ?? 'id';
     }
 
     /**
@@ -59,12 +41,26 @@ final class AmenityIndexData extends Data
     public function getDirection(): string
     {
         /**
-         * @var PaginationDirection $direction
+         * @var PaginationDirectionEnum $direction
          */
         $direction = $this->isNotNull('direction')
             ? $this->direction
-            : PaginationDirection::ASC;
+            : PaginationDirectionEnum::Asc;
 
         return $direction->value;
+    }
+
+    /**
+     * The filters go back to the browser in the links of the pages, so they are written as the frontend reads them.
+     *
+     * @return array<string, bool|int|string|null>
+     */
+    public function toQueryString(): array
+    {
+        return [
+            'search' => $this->search,
+            'sort' => $this->sort?->toFrontend(),
+            'direction' => $this->direction?->toFrontend(),
+        ];
     }
 }

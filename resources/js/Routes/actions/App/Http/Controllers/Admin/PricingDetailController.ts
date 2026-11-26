@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::index
-* @see app/Http/Controllers/Admin/PricingDetailController.php:31
+* @see app/Http/Controllers/Admin/PricingDetailController.php:30
 * @route '/admin/pricing-details'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::index
-* @see app/Http/Controllers/Admin/PricingDetailController.php:31
+* @see app/Http/Controllers/Admin/PricingDetailController.php:30
 * @route '/admin/pricing-details'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::index
-* @see app/Http/Controllers/Admin/PricingDetailController.php:31
+* @see app/Http/Controllers/Admin/PricingDetailController.php:30
 * @route '/admin/pricing-details'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::index
-* @see app/Http/Controllers/Admin/PricingDetailController.php:31
+* @see app/Http/Controllers/Admin/PricingDetailController.php:30
 * @route '/admin/pricing-details'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::create
-* @see app/Http/Controllers/Admin/PricingDetailController.php:50
+* @see app/Http/Controllers/Admin/PricingDetailController.php:51
 * @route '/admin/pricing-details/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::create
-* @see app/Http/Controllers/Admin/PricingDetailController.php:50
+* @see app/Http/Controllers/Admin/PricingDetailController.php:51
 * @route '/admin/pricing-details/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -69,7 +69,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::create
-* @see app/Http/Controllers/Admin/PricingDetailController.php:50
+* @see app/Http/Controllers/Admin/PricingDetailController.php:51
 * @route '/admin/pricing-details/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -79,7 +79,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::create
-* @see app/Http/Controllers/Admin/PricingDetailController.php:50
+* @see app/Http/Controllers/Admin/PricingDetailController.php:51
 * @route '/admin/pricing-details/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -89,7 +89,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::store
-* @see app/Http/Controllers/Admin/PricingDetailController.php:87
+* @see app/Http/Controllers/Admin/PricingDetailController.php:88
 * @route '/admin/pricing-details'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -104,7 +104,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::store
-* @see app/Http/Controllers/Admin/PricingDetailController.php:87
+* @see app/Http/Controllers/Admin/PricingDetailController.php:88
 * @route '/admin/pricing-details'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -113,7 +113,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::store
-* @see app/Http/Controllers/Admin/PricingDetailController.php:87
+* @see app/Http/Controllers/Admin/PricingDetailController.php:88
 * @route '/admin/pricing-details'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::show
-* @see app/Http/Controllers/Admin/PricingDetailController.php:63
+* @see app/Http/Controllers/Admin/PricingDetailController.php:64
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 export const show = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -138,7 +138,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::show
-* @see app/Http/Controllers/Admin/PricingDetailController.php:63
+* @see app/Http/Controllers/Admin/PricingDetailController.php:64
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 show.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -171,7 +171,7 @@ show.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_detai
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::show
-* @see app/Http/Controllers/Admin/PricingDetailController.php:63
+* @see app/Http/Controllers/Admin/PricingDetailController.php:64
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 show.get = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -181,7 +181,7 @@ show.get = (args: { pricing_detail: string | { uuid: string } } | [pricing_detai
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::show
-* @see app/Http/Controllers/Admin/PricingDetailController.php:63
+* @see app/Http/Controllers/Admin/PricingDetailController.php:64
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 show.head = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -191,7 +191,7 @@ show.head = (args: { pricing_detail: string | { uuid: string } } | [pricing_deta
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::edit
-* @see app/Http/Controllers/Admin/PricingDetailController.php:73
+* @see app/Http/Controllers/Admin/PricingDetailController.php:74
 * @route '/admin/pricing-details/{pricing_detail}/edit'
 */
 export const edit = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -206,7 +206,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::edit
-* @see app/Http/Controllers/Admin/PricingDetailController.php:73
+* @see app/Http/Controllers/Admin/PricingDetailController.php:74
 * @route '/admin/pricing-details/{pricing_detail}/edit'
 */
 edit.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -239,7 +239,7 @@ edit.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_detai
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::edit
-* @see app/Http/Controllers/Admin/PricingDetailController.php:73
+* @see app/Http/Controllers/Admin/PricingDetailController.php:74
 * @route '/admin/pricing-details/{pricing_detail}/edit'
 */
 edit.get = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -249,7 +249,7 @@ edit.get = (args: { pricing_detail: string | { uuid: string } } | [pricing_detai
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::edit
-* @see app/Http/Controllers/Admin/PricingDetailController.php:73
+* @see app/Http/Controllers/Admin/PricingDetailController.php:74
 * @route '/admin/pricing-details/{pricing_detail}/edit'
 */
 edit.head = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -259,7 +259,7 @@ edit.head = (args: { pricing_detail: string | { uuid: string } } | [pricing_deta
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::update
-* @see app/Http/Controllers/Admin/PricingDetailController.php:106
+* @see app/Http/Controllers/Admin/PricingDetailController.php:107
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 export const update = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -274,7 +274,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::update
-* @see app/Http/Controllers/Admin/PricingDetailController.php:106
+* @see app/Http/Controllers/Admin/PricingDetailController.php:107
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 update.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -307,7 +307,7 @@ update.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_det
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::update
-* @see app/Http/Controllers/Admin/PricingDetailController.php:106
+* @see app/Http/Controllers/Admin/PricingDetailController.php:107
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 update.put = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -317,7 +317,7 @@ update.put = (args: { pricing_detail: string | { uuid: string } } | [pricing_det
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::update
-* @see app/Http/Controllers/Admin/PricingDetailController.php:106
+* @see app/Http/Controllers/Admin/PricingDetailController.php:107
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 update.patch = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -327,7 +327,7 @@ update.patch = (args: { pricing_detail: string | { uuid: string } } | [pricing_d
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::destroy
-* @see app/Http/Controllers/Admin/PricingDetailController.php:117
+* @see app/Http/Controllers/Admin/PricingDetailController.php:118
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 export const destroy = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -342,7 +342,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::destroy
-* @see app/Http/Controllers/Admin/PricingDetailController.php:117
+* @see app/Http/Controllers/Admin/PricingDetailController.php:118
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 destroy.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -375,7 +375,7 @@ destroy.url = (args: { pricing_detail: string | { uuid: string } } | [pricing_de
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::destroy
-* @see app/Http/Controllers/Admin/PricingDetailController.php:117
+* @see app/Http/Controllers/Admin/PricingDetailController.php:118
 * @route '/admin/pricing-details/{pricing_detail}'
 */
 destroy.delete = (args: { pricing_detail: string | { uuid: string } } | [pricing_detail: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -385,7 +385,7 @@ destroy.delete = (args: { pricing_detail: string | { uuid: string } } | [pricing
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::bulkDestroy
-* @see app/Http/Controllers/Admin/PricingDetailController.php:95
+* @see app/Http/Controllers/Admin/PricingDetailController.php:96
 * @route '/admin/pricing-details/bulk-delete'
 */
 export const bulkDestroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -400,7 +400,7 @@ bulkDestroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::bulkDestroy
-* @see app/Http/Controllers/Admin/PricingDetailController.php:95
+* @see app/Http/Controllers/Admin/PricingDetailController.php:96
 * @route '/admin/pricing-details/bulk-delete'
 */
 bulkDestroy.url = (options?: RouteQueryOptions) => {
@@ -409,7 +409,7 @@ bulkDestroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PricingDetailController::bulkDestroy
-* @see app/Http/Controllers/Admin/PricingDetailController.php:95
+* @see app/Http/Controllers/Admin/PricingDetailController.php:96
 * @route '/admin/pricing-details/bulk-delete'
 */
 bulkDestroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

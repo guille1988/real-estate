@@ -79,7 +79,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\LoginController::destroy
-* @see app/Http/Controllers/Admin/LoginController.php:33
+* @see app/Http/Controllers/Admin/LoginController.php:43
 * @route '/admin/login'
 */
 export const destroy = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -94,7 +94,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\LoginController::destroy
-* @see app/Http/Controllers/Admin/LoginController.php:33
+* @see app/Http/Controllers/Admin/LoginController.php:43
 * @route '/admin/login'
 */
 destroy.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ destroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\LoginController::destroy
-* @see app/Http/Controllers/Admin/LoginController.php:33
+* @see app/Http/Controllers/Admin/LoginController.php:43
 * @route '/admin/login'
 */
 destroy.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

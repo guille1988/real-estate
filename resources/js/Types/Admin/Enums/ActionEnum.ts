@@ -1,5 +1,5 @@
 export enum ActionEnum {
-    SHOW = 'show',
-    EDIT = 'edit',
-    DELETE = 'delete',
+    Show = 'show',
+    Edit = 'edit',
+    Delete = 'delete',
 }

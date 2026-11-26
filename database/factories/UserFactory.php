@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use App\Data\AdminCredentialsData;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -40,10 +41,8 @@ final class UserFactory extends Factory
     public function admin(): self
     {
         return $this->state([
-            'name' => 'Guillermo Felipetti',
-            'email' => 'guill388@hotmail.com',
+            ...AdminCredentialsData::fromConfig()->toArray(),
             'email_verified_at' => now(),
-            'password' => bcrypt(config()->string('app.admin_password')),
             'is_admin' => true,
         ]);
     }

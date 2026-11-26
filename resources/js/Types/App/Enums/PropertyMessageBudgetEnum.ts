@@ -1,36 +1,33 @@
 export enum PropertyMessageBudgetEnum {
-    UNDER_100_000 = 'under-100000',
-    BETWEEN_100_000_AND_250_000 = '100000-250000',
-    BETWEEN_250_000_AND_500_000 = '250000-500000',
-    BETWEEN_500_000_AND_750_000 = '500000-750000',
-    BETWEEN_750_000_AND_1_000_000 = '750000-1000000',
-    MORE_THAN_1_000_000 = '1000000-plus',
+    Under100000 = 'under-100000',
+    Between100000And250000 = '100000-250000',
+    Between250000And500000 = '250000-500000',
+    Between500000And750000 = '500000-750000',
+    Between750000And1000000 = '750000-1000000',
+    MoreThan1000000 = '1000000-plus',
 }
 
 export const PropertyMessageBudgetColors: Record<
     PropertyMessageBudgetEnum,
     string
 > = {
-    [PropertyMessageBudgetEnum.UNDER_100_000]: 'green',
-    [PropertyMessageBudgetEnum.BETWEEN_100_000_AND_250_000]: 'indigo',
-    [PropertyMessageBudgetEnum.BETWEEN_250_000_AND_500_000]: 'yellow',
-    [PropertyMessageBudgetEnum.BETWEEN_500_000_AND_750_000]: 'purple',
-    [PropertyMessageBudgetEnum.BETWEEN_750_000_AND_1_000_000]: 'red',
-    [PropertyMessageBudgetEnum.MORE_THAN_1_000_000]: 'white',
+    [PropertyMessageBudgetEnum.Under100000]: 'green',
+    [PropertyMessageBudgetEnum.Between100000And250000]: 'indigo',
+    [PropertyMessageBudgetEnum.Between250000And500000]: 'yellow',
+    [PropertyMessageBudgetEnum.Between500000And750000]: 'purple',
+    [PropertyMessageBudgetEnum.Between750000And1000000]: 'red',
+    [PropertyMessageBudgetEnum.MoreThan1000000]: 'white',
 };
 
 export const PropertyMessageBudgetLabels: Record<
     PropertyMessageBudgetEnum,
     string
 > = {
-    [PropertyMessageBudgetEnum.UNDER_100_000]: 'Under $100,000',
-    [PropertyMessageBudgetEnum.BETWEEN_100_000_AND_250_000]:
-        '$100,000 - $250,000',
-    [PropertyMessageBudgetEnum.BETWEEN_250_000_AND_500_000]:
-        '$250,000 - $500,000',
-    [PropertyMessageBudgetEnum.BETWEEN_500_000_AND_750_000]:
-        '$500,000 - $750,000',
-    [PropertyMessageBudgetEnum.BETWEEN_750_000_AND_1_000_000]:
+    [PropertyMessageBudgetEnum.Under100000]: 'Under $100,000',
+    [PropertyMessageBudgetEnum.Between100000And250000]: '$100,000 - $250,000',
+    [PropertyMessageBudgetEnum.Between250000And500000]: '$250,000 - $500,000',
+    [PropertyMessageBudgetEnum.Between500000And750000]: '$500,000 - $750,000',
+    [PropertyMessageBudgetEnum.Between750000And1000000]:
         '$750,000 - $1,000,000',
-    [PropertyMessageBudgetEnum.MORE_THAN_1_000_000]: 'More than $1,000,000',
+    [PropertyMessageBudgetEnum.MoreThan1000000]: 'More than $1,000,000',
 };

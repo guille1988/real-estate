@@ -36,16 +36,27 @@ final class GetRangeOfMax
             Response::HTTP_UNPROCESSABLE_ENTITY,
         );
 
-        $maxNumber = cache()
-            ->rememberForever("max_$field", function () use ($field): int {
-                /**
-                 * @var int $max
-                 */
-                $max = Property::max($field);
+        $cacheKey = "max_$field";
 
-                return $max;
-            });
+        $maxNumber = cache()->get($cacheKey);
 
+        if ($maxNumber === null) {
+            $maxNumber = Property::max($field);
+
+            /*
+             * Without properties there is no maximum, so there are no options to offer.
+             * Nothing is cached: the first property must not find an empty range.
+             */
+            if ($maxNumber === null) {
+                return [];
+            }
+
+            cache()->forever($cacheKey, $maxNumber);
+        }
+
+        /**
+         * @var int $maxNumber
+         */
         return array_map(function (int $number): array {
             /**
              * @var string $label
@@ -57,6 +68,5 @@ final class GetRangeOfMax
                 'value' => $number,
             ];
         }, range(1, $maxNumber));
-
     }
 }

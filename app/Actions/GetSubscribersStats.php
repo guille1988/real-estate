@@ -39,8 +39,8 @@ final readonly class GetSubscribersStats
         );
 
         $changeType = $subscribersCountOfThisMonth > $subscribersCountOfLastMonth
-            ? ChangeTypeEnum::INCREASE
-            : ChangeTypeEnum::DECREASE;
+            ? ChangeTypeEnum::Increase
+            : ChangeTypeEnum::Decrease;
 
         /**
          * @var string $stat

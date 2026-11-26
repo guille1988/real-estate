@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Data\HomeData;
 use App\Enums\PageEnum;
+use App\Http\Requests\HomeRequest;
 use App\Http\Resources\IndexPropertyResource;
 use App\Models\Faq;
 use App\Models\Property;
@@ -13,7 +13,6 @@ use App\Models\Testimonial;
 use App\Support\AssetHelper;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
@@ -22,8 +21,10 @@ final class HomeController
     /**
      * @throws Throwable
      */
-    public function __invoke(HomeData $data): Response
+    public function __invoke(HomeRequest $request): Response
     {
+        $data = $request->toData();
+
         $assets = cache()
             ->rememberForever('home_assets', function (): array {
 
@@ -76,7 +77,7 @@ final class HomeController
                     ])->toResourceCollection();
             });
 
-        return Inertia::render(PageEnum::HOME->value, [
+        return inertia()->render(PageEnum::Home->value, [
             'assets' => fn (): array => $assets,
             'properties' => fn (): array => $properties,
             'page' => fn (): ?int => $data->page,

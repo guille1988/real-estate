@@ -8,7 +8,6 @@ use App\Actions\GetLastSevenDaysMessages;
 use App\Actions\GetLastTwelveMonthsMessages;
 use App\Actions\GetStats;
 use App\Enums\PageEnum;
-use Inertia\Inertia;
 use Inertia\Response;
 
 final class DashboardController
@@ -18,7 +17,7 @@ final class DashboardController
         GetLastSevenDaysMessages $getLastSevenDaysMessages,
         GetStats $getStats,
     ): Response {
-        return Inertia::render(PageEnum::ADMIN_DASHBOARD->value, [
+        return inertia()->render(PageEnum::AdminDashboard->value, [
             'last_twelve_months_messages' => fn (): array => $getLastTwelveMonthsMessages->execute(),
             'last_seven_days_messages' => fn (): array => $getLastSevenDaysMessages->execute(),
             'stats' => fn (): array => $getStats->execute(),

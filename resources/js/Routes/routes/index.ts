@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../wayfinder'
 /**
 * @see \App\Http\Controllers\HomeController::__invoke
-* @see app/Http/Controllers/HomeController.php:25
+* @see app/Http/Controllers/HomeController.php:24
 * @route '/'
 */
 export const home = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ home.definition = {
 
 /**
 * @see \App\Http\Controllers\HomeController::__invoke
-* @see app/Http/Controllers/HomeController.php:25
+* @see app/Http/Controllers/HomeController.php:24
 * @route '/'
 */
 home.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ home.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\HomeController::__invoke
-* @see app/Http/Controllers/HomeController.php:25
+* @see app/Http/Controllers/HomeController.php:24
 * @route '/'
 */
 home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\HomeController::__invoke
-* @see app/Http/Controllers/HomeController.php:25
+* @see app/Http/Controllers/HomeController.php:24
 * @route '/'
 */
 home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AboutController::__invoke
-* @see app/Http/Controllers/AboutController.php:21
+* @see app/Http/Controllers/AboutController.php:20
 * @route '/about'
 */
 export const about = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ about.definition = {
 
 /**
 * @see \App\Http\Controllers\AboutController::__invoke
-* @see app/Http/Controllers/AboutController.php:21
+* @see app/Http/Controllers/AboutController.php:20
 * @route '/about'
 */
 about.url = (options?: RouteQueryOptions) => {
@@ -69,7 +69,7 @@ about.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AboutController::__invoke
-* @see app/Http/Controllers/AboutController.php:21
+* @see app/Http/Controllers/AboutController.php:20
 * @route '/about'
 */
 about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -79,7 +79,7 @@ about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AboutController::__invoke
-* @see app/Http/Controllers/AboutController.php:21
+* @see app/Http/Controllers/AboutController.php:20
 * @route '/about'
 */
 about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -89,7 +89,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 export const services = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -104,7 +104,7 @@ services.definition = {
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 services.url = (options?: RouteQueryOptions) => {
@@ -113,7 +113,7 @@ services.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 services.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -123,7 +123,7 @@ services.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\ServiceController::__invoke
-* @see app/Http/Controllers/ServiceController.php:13
+* @see app/Http/Controllers/ServiceController.php:12
 * @route '/services'
 */
 services.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({

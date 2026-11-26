@@ -24,8 +24,8 @@ final class IndexContactMessageResource extends JsonResource
             'last_name' => $this->last_name,
             'email' => $this->email,
             'phone' => $this->phone,
-            'inquiry_type' => $this->inquiry_type,
-            'source' => $this->source,
+            'inquiry_type' => $this->inquiry_type->toFrontend(),
+            'source' => $this->source->toFrontend(),
             'read_at' => $this->read_at?->toDateTimeString(),
         ];
     }

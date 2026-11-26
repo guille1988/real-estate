@@ -10,11 +10,11 @@ use Illuminate\Support\Stringable;
 
 enum PropertyPriceRangeEnum: string
 {
-    case BETWEEN_100_000_AND_300_000 = '100000-300000';
-    case BETWEEN_300_000_AND_500_000 = '300000-500000';
-    case BETWEEN_500_000_AND_800_000 = '500000-800000';
-    case BETWEEN_800_000_AND_1_200_000 = '800000-1200000';
-    case MORE_THAN_1_200_000 = '1200000-plus';
+    case Between100000And300000 = '100000-300000';
+    case Between300000And500000 = '300000-500000';
+    case Between500000And800000 = '500000-800000';
+    case Between800000And1200000 = '800000-1200000';
+    case MoreThan1200000 = '1200000-plus';
 
     /**
      * @return Collection<int, array{label: string, value: string}>

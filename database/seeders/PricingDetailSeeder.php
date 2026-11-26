@@ -19,91 +19,91 @@ final class PricingDetailSeeder extends Seeder
         [
             'name' => 'Property Transfer Tax',
             'description' => 'Based on the sale price and local regulations',
-            'category' => PricingDetailCategoryEnum::ADDITIONAL_FEES,
+            'category' => PricingDetailCategoryEnum::AdditionalFees,
             'price' => 2500000,
         ],
         [
             'name' => 'Legal Fees',
             'description' => 'Approximate cost for legal services including title transfer',
-            'category' => PricingDetailCategoryEnum::ADDITIONAL_FEES,
+            'category' => PricingDetailCategoryEnum::AdditionalFees,
             'price' => 300000,
         ],
         [
             'name' => 'Home Inspection',
             'description' => 'Recommended for due diligence',
-            'category' => PricingDetailCategoryEnum::ADDITIONAL_FEES,
+            'category' => PricingDetailCategoryEnum::AdditionalFees,
             'price' => 50000,
         ],
         [
             'name' => 'Property Insurance',
             'description' => 'Annual cost for comprehensive property insurance',
-            'category' => PricingDetailCategoryEnum::ADDITIONAL_FEES,
+            'category' => PricingDetailCategoryEnum::AdditionalFees,
             'price' => 120000,
         ],
         [
             'name' => 'Brokerage Fees',
             'description' => 'If applicable, consult with your broker for specific details',
-            'category' => PricingDetailCategoryEnum::ADDITIONAL_FEES,
+            'category' => PricingDetailCategoryEnum::AdditionalFees,
             'price' => 0,
         ],
         [
             'name' => 'Property Taxes',
             'description' => 'Approximate monthly property tax based on the sale price and local rates',
-            'category' => PricingDetailCategoryEnum::MONTHLY_COSTS,
+            'category' => PricingDetailCategoryEnum::MonthlyCosts,
             'price' => 125000,
         ],
         [
             'name' => 'HOA Association Fee',
             'description' => 'Monthly fee for common area maintenance and security',
-            'category' => PricingDetailCategoryEnum::MONTHLY_COSTS,
+            'category' => PricingDetailCategoryEnum::MonthlyCosts,
             'price' => 30000,
         ],
         [
             'name' => 'Listing Price',
             'description' => '',
-            'category' => PricingDetailCategoryEnum::TOTAL_INITIAL_COSTS,
+            'category' => PricingDetailCategoryEnum::TotalInitialCosts,
             'price' => 125000000,
         ],
         [
             'name' => 'Additional Fees',
             'description' => 'Property transfer tax, legal fees, inspection, insurance',
-            'category' => PricingDetailCategoryEnum::TOTAL_INITIAL_COSTS,
+            'category' => PricingDetailCategoryEnum::TotalInitialCosts,
             'price' => 2970000,
         ],
         [
             'name' => 'Down Payment',
             'description' => '20%',
-            'category' => PricingDetailCategoryEnum::TOTAL_INITIAL_COSTS,
+            'category' => PricingDetailCategoryEnum::TotalInitialCosts,
             'price' => 25000000,
         ],
         [
             'name' => 'Mortgage Amount',
             'description' => 'If applicable',
-            'category' => PricingDetailCategoryEnum::TOTAL_INITIAL_COSTS,
+            'category' => PricingDetailCategoryEnum::TotalInitialCosts,
             'price' => 100000000,
         ],
         [
             'name' => 'Property Taxes',
             'description' => '',
-            'category' => PricingDetailCategoryEnum::MONTHLY_EXPENSES,
+            'category' => PricingDetailCategoryEnum::MonthlyExpenses,
             'price' => 125000,
         ],
         [
             'name' => 'HOA Association Fee',
             'description' => '',
-            'category' => PricingDetailCategoryEnum::MONTHLY_EXPENSES,
+            'category' => PricingDetailCategoryEnum::MonthlyExpenses,
             'price' => 30000,
         ],
         [
             'name' => 'Mortgage Payment',
             'description' => 'Varies based on terms and interest rate',
-            'category' => PricingDetailCategoryEnum::MONTHLY_EXPENSES,
+            'category' => PricingDetailCategoryEnum::MonthlyExpenses,
             'price' => 0,
         ],
         [
             'name' => 'Property Insurance',
             'description' => 'Approximate monthly cost',
-            'category' => PricingDetailCategoryEnum::MONTHLY_EXPENSES,
+            'category' => PricingDetailCategoryEnum::MonthlyExpenses,
             'price' => 10000,
         ],
     ];
@@ -113,6 +113,11 @@ final class PricingDetailSeeder extends Seeder
      */
     public function run(): void
     {
+        // Made-up records to develop with: production has nothing to seed here.
+        if (app()->isProduction()) {
+            return;
+        }
+
         Property::query()
             ->get('id')
             ->flatMap(function (Property $property): array {

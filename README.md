@@ -160,7 +160,7 @@ Requirements: Docker and Docker Compose.
 cp .env.example .env
 
 # 2. Adjust .env: APP_NAME, DB/Redis credentials if needed,
-#    and especially ADMIN_PASSWORD (see the environment variables section)
+#    and especially ADMIN_EMAIL and ADMIN_PASSWORD (see the environment variables section)
 
 # 3. Bring up the containers, install dependencies, migrate, and build
 make init
@@ -228,7 +228,7 @@ Summary of what's relevant in `.env.example` (see the full file for the rest):
 | `CACHE_STORE` / `SESSION_DRIVER` / `QUEUE_CONNECTION` | `redis` | Everything runs on the `redis` service |
 | `FILESYSTEM_DISK` | `local` | `AWS_*` variables are ready to enable S3, but empty by default |
 | `MAIL_MAILER` | `log` | Supports Postmark/SES/Resend via `config/services.php` |
-| `ADMIN_PASSWORD` | — | Password used to seed the initial admin user. **Change it before seeding any environment other than your local machine**; the example value committed in the repo should never be used as-is. |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | — | Credentials of the administrator the seeder creates. Both are required and have no default: seeding fails while either is missing. Never commit real values. |
 | `BROADCAST_CONNECTION` | `reverb` | ⚠️ Present but **not functional** (see Roadmap). |
 
 ## Roadmap / known limitations

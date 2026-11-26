@@ -5,7 +5,7 @@
     >
         <div class="absolute right-4 top-4">
             <ArrowIcon
-                :direction="ArrowDirectionEnum.UP_RIGHT"
+                :direction="ArrowDirectionEnum.UpRight"
                 class="h-4 w-4 text-gray-400 group-hover:text-purple-500"
             />
         </div>

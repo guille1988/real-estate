@@ -41,7 +41,7 @@ it('returns increase when this month exceeds the previous one.', function (): vo
         ->and($data->previousStat)
         ->toBe(Number::format($firstCount))
         ->and($data->changeType)
-        ->toBe(ChangeTypeEnum::INCREASE)
+        ->toBe(ChangeTypeEnum::Increase)
         ->and($data->change)
         ->toBe(Number::percentage((($secondCount - $firstCount) / $firstCount) * 100));
 });
@@ -75,7 +75,7 @@ it('returns decrease when this month is less than the previous one.', function (
         ->and($data->previousStat)
         ->toBe(Number::format($firstCount))
         ->and($data->changeType)
-        ->toBe(ChangeTypeEnum::DECREASE)
+        ->toBe(ChangeTypeEnum::Decrease)
         ->and($data->change)
         ->toBe(Number::percentage((($secondCount - $firstCount) / $firstCount) * 100));
 });

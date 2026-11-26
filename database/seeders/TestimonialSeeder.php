@@ -83,7 +83,17 @@ final class TestimonialSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->deleteCurrentTestimonials();
+        $isProduction = app()->isProduction();
+
+        // Production keeps the content it already has, and never deletes its images.
+        if ($isProduction && Testimonial::query()->exists()) {
+            return;
+        }
+
+        if (! $isProduction) {
+            $this->deleteCurrentTestimonials();
+        }
+
         $this->copyTestimonialsToSeed();
         $this->seedTestimonials();
     }

@@ -24,9 +24,9 @@ const { direction }: { direction: ChevronDirectionEnum } = defineProps<{
 
 const getDirection = (): string => {
     const directions: Record<ChevronDirectionEnum, string> = {
-        [ChevronDirectionEnum.RIGHT]: 'M9 18l6-6-6-6',
-        [ChevronDirectionEnum.LEFT]: 'M15 18l-6-6 6-6',
-        [ChevronDirectionEnum.DOWN]: 'm6 9 6 6 6-6',
+        [ChevronDirectionEnum.Right]: 'M9 18l6-6-6-6',
+        [ChevronDirectionEnum.Left]: 'M15 18l-6-6 6-6',
+        [ChevronDirectionEnum.Down]: 'm6 9 6 6 6-6',
     };
 
     return directions[direction];

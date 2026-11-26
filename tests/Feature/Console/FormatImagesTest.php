@@ -32,7 +32,7 @@ it('formats images.', function (ImageFormatEnum $format): void {
 })->with(ImageFormatEnum::cases());
 
 it("doesn't perform formatting if there are no images to format.", function (): void {
-    $format = ImageFormatEnum::AVIF;
+    $format = ImageFormatEnum::Avif;
     $basePath = base_path('tests/Fixtures/Feature/Console/format_images/default_images');
     $path = base_path('tests/Fixtures/Feature/Console/format_images/images');
 
@@ -52,7 +52,7 @@ it("doesn't perform formatting if there are no images to format.", function (): 
 });
 
 it("doesn't perform formatting if all images are of the same destination format.", function (): void {
-    $format = ImageFormatEnum::JPEG;
+    $format = ImageFormatEnum::Jpeg;
     $basePath = base_path('tests/Fixtures/Feature/Console/format_images/default_images');
     $path = base_path('tests/Fixtures/Feature/Console/format_images/images');
 
@@ -75,7 +75,7 @@ it('ignores files.', function (): void {
 
     $this->artisan('format:images', [
         '--path' => $path,
-        '--format' => ImageFormatEnum::JPEG->value,
+        '--format' => ImageFormatEnum::Jpeg->value,
     ])->assertSuccessful();
 
     expect(File::exists($fileName))
@@ -85,7 +85,7 @@ it('ignores files.', function (): void {
 it('should fail due to invalid path.', function (): void {
     $this->artisan('format:images', [
         '--path' => 'invalid/path',
-        '--format' => ImageFormatEnum::JPEG->value,
+        '--format' => ImageFormatEnum::Jpeg->value,
     ])
         ->expectsOutputToContain("The path must be a path inside the project's directory.")
         ->assertFailed();

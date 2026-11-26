@@ -107,7 +107,7 @@
                                 class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6"
                             >
                                 <label
-                                    for="password_confirmation"
+                                    for="passwordConfirmation"
                                     class="block text-sm/6 font-medium text-white sm:pt-1.5"
                                     >Password Confirmation</label
                                 >
@@ -209,7 +209,7 @@ const submit = (): void => {
         return {
             ...data,
             name: name.value,
-            _method: FormMethodEnum.PATCH,
+            _method: FormMethodEnum.Patch,
         };
     });
 

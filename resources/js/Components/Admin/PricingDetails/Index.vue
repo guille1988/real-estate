@@ -245,7 +245,7 @@ const bulkDelete = (): void => {
     }
 
     router.visit(PricingDetailController.bulkDestroy().url, {
-        method: FormMethodEnum.POST,
+        method: FormMethodEnum.Post,
         data: { uuids: Array.from(selected.value) },
         onSuccess: (): void => {
             selected.value.clear();

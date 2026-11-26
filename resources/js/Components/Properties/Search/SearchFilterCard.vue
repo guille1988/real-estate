@@ -22,7 +22,7 @@
             <ChevronIcon
                 :class="{ 'rotate-180': isOpen }"
                 class="h-5 w-5 flex-shrink-0 text-gray-500"
-                :direction="ChevronDirectionEnum.DOWN"
+                :direction="ChevronDirectionEnum.Down"
             />
         </button>
 

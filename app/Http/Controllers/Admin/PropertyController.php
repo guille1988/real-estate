@@ -7,20 +7,19 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\BulkDestroyProperties;
 use App\Actions\DestroyProperty;
 use App\Actions\GetRangeOfMax;
-use App\Data\Admin\PropertyBulkDestroyData;
-use App\Data\Admin\PropertyIndexData;
-use App\Data\Admin\PropertyStoreData;
-use App\Data\Admin\PropertyUpdateData;
 use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Http\Requests\Admin\PropertyBulkDestroyRequest;
+use App\Http\Requests\Admin\PropertyIndexRequest;
+use App\Http\Requests\Admin\PropertyStoreRequest;
+use App\Http\Requests\Admin\PropertyUpdateRequest;
 use App\Http\Resources\Admin\IndexPropertyResource;
 use App\Http\Resources\Admin\ShowPropertyResource;
 use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
@@ -29,17 +28,19 @@ final class PropertyController
     /**
      * @throws Throwable
      */
-    public function index(PropertyIndexData $data, GetRangeOfMax $action): Response
+    public function index(PropertyIndexRequest $request, GetRangeOfMax $action): Response
     {
+        $data = $request->toData();
+
         $properties = Property::query()
             ->forIndexing($data)
             ->paginate(7, page: $data->page)
-            ->withQueryString()
+            ->appends($data->toQueryString())
             ->through(function (Property $property): JsonResource {
                 return $property->toResource(IndexPropertyResource::class);
             })->toArray();
 
-        return Inertia::render(PageEnum::ADMIN_PROPERTIES_INDEX->value, [
+        return inertia()->render(PageEnum::AdminPropertiesIndex->value, [
             'properties' => fn (): array => $properties,
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
@@ -50,7 +51,7 @@ final class PropertyController
 
     public function create(): Response
     {
-        return Inertia::render(PageEnum::ADMIN_PROPERTIES_CREATE->value, [
+        return inertia()->render(PageEnum::AdminPropertiesCreate->value, [
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
         ]);
@@ -58,16 +59,20 @@ final class PropertyController
 
     public function edit(Property $property): Response
     {
-        return Inertia::render(PageEnum::ADMIN_PROPERTIES_EDIT->value, [
+        return inertia()->render(PageEnum::AdminPropertiesEdit->value, [
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
-            'property' => fn (): array => $property->except(['id', 'created_at', 'updated_at']),
+            'property' => fn (): array => [
+                ...$property->except(['id', 'created_at', 'updated_at']),
+                'type' => $property->type->toFrontend(),
+                'location' => $property->location->toFrontend(),
+            ],
         ]);
     }
 
     public function show(Property $property): Response
     {
-        return Inertia::render(PageEnum::ADMIN_PROPERTIES_SHOW->value, [
+        return inertia()->render(PageEnum::AdminPropertiesShow->value, [
             'property' => fn (): JsonResource => $property->toResource(ShowPropertyResource::class),
         ]);
     }
@@ -75,9 +80,9 @@ final class PropertyController
     /**
      * @throws Throwable
      */
-    public function store(PropertyStoreData $data): RedirectResponse
+    public function store(PropertyStoreRequest $request): RedirectResponse
     {
-        Property::create($data->toArray());
+        Property::create($request->toData()->toArray());
 
         cache()->flush();
 
@@ -87,18 +92,18 @@ final class PropertyController
     /**
      * @throws Throwable
      */
-    public function bulkDestroy(PropertyBulkDestroyData $data, BulkDestroyProperties $action): RedirectResponse
+    public function bulkDestroy(PropertyBulkDestroyRequest $request, BulkDestroyProperties $action): RedirectResponse
     {
-        $action->execute($data);
+        $action->execute($request->toData());
 
         cache()->flush();
 
         return back();
     }
 
-    public function update(Property $property, PropertyUpdateData $data): RedirectResponse
+    public function update(Property $property, PropertyUpdateRequest $request): RedirectResponse
     {
-        $property->update($data->toArray());
+        $property->update($request->toData()->toArray());
 
         cache()->flush();
 

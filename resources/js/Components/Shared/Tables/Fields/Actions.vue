@@ -4,7 +4,7 @@
             <Link
                 v-if="showUrl"
                 prefetch
-                :title="getTitle(ActionEnum.SHOW)"
+                :title="getTitle(ActionEnum.Show)"
                 :href="showUrl"
                 class="text-purple-400 hover:text-purple-300"
             >
@@ -14,14 +14,14 @@
                 v-if="editUrl"
                 prefetch
                 :href="editUrl"
-                :title="getTitle(ActionEnum.EDIT)"
+                :title="getTitle(ActionEnum.Edit)"
                 class="text-purple-400 hover:text-purple-300"
             >
                 <PencilSquareIcon class="size-6" aria-hidden="true" />
             </Link>
             <button
                 v-if="deleteUrl"
-                :title="getTitle(ActionEnum.DELETE)"
+                :title="getTitle(ActionEnum.Delete)"
                 type="button"
                 class="text-purple-400 hover:text-purple-300"
                 @click="deleteRecord()"

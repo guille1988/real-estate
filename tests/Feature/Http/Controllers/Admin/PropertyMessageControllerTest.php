@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\PropertyMessage;
@@ -18,7 +18,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages')
                 ->has('propertyTypes');
         });
@@ -37,7 +37,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 1);
         });
 });
@@ -72,7 +72,7 @@ it('works with search query string for first name, last name and email.', functi
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 3);
         });
 });
@@ -91,7 +91,7 @@ it('filters by read flag true.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['read' => true]))
         ->assertInertia(function (Assert $page) use ($read): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 1)
                 ->where('propertyMessages.data.0.uuid', $read->uuid)
                 ->where('propertyMessages.data.0.readAt', $read->read_at->toDateTimeString());
@@ -112,7 +112,7 @@ it('filters by read flag false.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['read' => false]))
         ->assertInertia(function (Assert $page) use ($unread): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 1)
                 ->where('propertyMessages.data.0.uuid', $unread->uuid)
                 ->where('propertyMessages.data.0.readAt', null);
@@ -125,15 +125,15 @@ it('filters by property type query string.', function (): void {
         ->create();
 
     $apt = PropertyMessage::factory()
-        ->create(['property_type' => PropertyTypeEnum::APARTMENT]);
+        ->create(['property_type' => PropertyTypeEnum::Apartment]);
 
     PropertyMessage::factory()
-        ->create(['property_type' => PropertyTypeEnum::HOUSE]);
+        ->create(['property_type' => PropertyTypeEnum::House]);
 
     $this->actingAs($user)
-        ->get(route('admin.property-messages.index', ['property_type' => PropertyTypeEnum::APARTMENT->value]))
+        ->get(route('admin.property-messages.index', ['property_type' => PropertyTypeEnum::Apartment->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($apt): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 1)
                 ->where('propertyMessages.data.0.uuid', $apt->uuid);
         });
@@ -146,7 +146,7 @@ it('validates property type query string.', function (): void {
 
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['property_type' => 'castle']))
-        ->assertSessionHasErrors('propertyType');
+        ->assertSessionHasErrors('property_type');
 });
 
 it('orders by default id asc when sort is not provided.', function (): void {
@@ -163,7 +163,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 2)
                 ->where('propertyMessages.data.0.uuid', $first->uuid)
                 ->where('propertyMessages.data.1.uuid', $second->uuid);
@@ -182,9 +182,9 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['first_name' => 'Alpha']);
 
     $this->actingAs($user)
-        ->get(route('admin.property-messages.index', ['direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.property-messages.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 2)
                 ->where('propertyMessages.data.0.uuid', $second->uuid)
                 ->where('propertyMessages.data.1.uuid', $first->uuid);
@@ -225,7 +225,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['sort' => 'firstName']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 2)
                 ->where('propertyMessages.data.0.uuid', $alpha->uuid)
                 ->where('propertyMessages.data.1.uuid', $zeta->uuid);
@@ -246,10 +246,10 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', [
             'sort' => 'lastName',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 2)
                 ->where('propertyMessages.data.0.uuid', $zeta->uuid)
                 ->where('propertyMessages.data.1.uuid', $alpha->uuid);
@@ -270,7 +270,7 @@ it('orders by numeric fields.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['sort' => 'bedrooms']))
         ->assertInertia(function (Assert $page) use ($lowBedrooms, $highBedrooms): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->where('propertyMessages.data.0.uuid', $lowBedrooms->uuid)
                 ->where('propertyMessages.data.1.uuid', $highBedrooms->uuid);
         });
@@ -282,17 +282,17 @@ it('orders by enum fields.', function (): void {
         ->create();
 
     $villa = PropertyMessage::factory()
-        ->create(['property_type' => PropertyTypeEnum::VILLA]);
+        ->create(['property_type' => PropertyTypeEnum::Villa]);
 
     $apartment = PropertyMessage::factory()
-        ->create(['property_type' => PropertyTypeEnum::APARTMENT]);
+        ->create(['property_type' => PropertyTypeEnum::Apartment]);
 
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', [
             'sort' => 'propertyType',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))->assertInertia(function (Assert $page) use ($villa, $apartment): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->where('propertyMessages.data.0.uuid', $villa->uuid)
                 ->where('propertyMessages.data.1.uuid', $apartment->uuid);
         });
@@ -304,15 +304,15 @@ it('filters by budget query string.', function (): void {
         ->create();
 
     $low = PropertyMessage::factory()
-        ->create(['budget' => PropertyMessageBudgetEnum::UNDER_100_000]);
+        ->create(['budget' => PropertyMessageBudgetEnum::Under100000]);
 
     PropertyMessage::factory()
-        ->create(['budget' => PropertyMessageBudgetEnum::MORE_THAN_1_000_000]);
+        ->create(['budget' => PropertyMessageBudgetEnum::MoreThan1000000]);
 
     $this->actingAs($user)
-        ->get(route('admin.property-messages.index', ['budget' => PropertyMessageBudgetEnum::UNDER_100_000->value]))
+        ->get(route('admin.property-messages.index', ['budget' => PropertyMessageBudgetEnum::Under100000->value]))
         ->assertInertia(function (Assert $page) use ($low): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 1)
                 ->where('propertyMessages.data.0.uuid', $low->uuid);
         });
@@ -336,7 +336,7 @@ it('includes property types with all enum values.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyTypes', count(PropertyTypeEnum::cases()));
         });
 });
@@ -349,7 +349,7 @@ it('returns empty dataset when no records exist.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_INDEX->value)
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 0);
         });
 });
@@ -366,7 +366,7 @@ it('shows a property message.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.property-messages.show', $propertyMessage->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTY_MESSAGES_SHOW->value)
+            $page->component(PageEnum::AdminPropertyMessagesShow->value)
                 ->has('propertyMessage');
         });
 

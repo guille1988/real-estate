@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Models\Subscriber;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -16,7 +16,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.subscribers.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers');
         });
 });
@@ -34,7 +34,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 1);
         });
 });
@@ -66,7 +66,7 @@ it('works with search query string for email.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', ['search' => 'admin-test']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 2);
         });
 });
@@ -85,7 +85,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.subscribers.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 2)
                 ->where('subscribers.data.0.uuid', $first->uuid)
                 ->where('subscribers.data.1.uuid', $second->uuid);
@@ -104,9 +104,9 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['email' => 'alpha@example.com']);
 
     $this->actingAs($user)
-        ->get(route('admin.subscribers.index', ['direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.subscribers.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 2)
                 ->where('subscribers.data.0.uuid', $second->uuid)
                 ->where('subscribers.data.1.uuid', $first->uuid);
@@ -147,7 +147,7 @@ it('orders by email asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', ['sort' => 'email']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 2)
                 ->where('subscribers.data.0.uuid', $alpha->uuid)
                 ->where('subscribers.data.1.uuid', $zeta->uuid);
@@ -168,10 +168,10 @@ it('orders by email desc when sort and direction are provided.', function (): vo
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', [
             'sort' => 'email',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 2)
                 ->where('subscribers.data.0.uuid', $zeta->uuid)
                 ->where('subscribers.data.1.uuid', $alpha->uuid);
@@ -186,7 +186,7 @@ it('returns empty dataset when no records exist.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.subscribers.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_SUBSCRIBERS_INDEX->value)
+            $page->component(PageEnum::AdminSubscribersIndex->value)
                 ->has('subscribers.data', 0);
         });
 });

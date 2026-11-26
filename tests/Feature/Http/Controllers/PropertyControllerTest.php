@@ -37,7 +37,7 @@ it('indexes properties.', function (): void {
 
     $this->get(route('properties.index'))
         ->assertInertia(function (Assert $page) use ($propertyPageResponse): void {
-            $component = $page->component(PageEnum::PROPERTIES->value);
+            $component = $page->component(PageEnum::Properties->value);
 
             foreach ($propertyPageResponse as $key => $count) {
                 $component->has($key, $count);
@@ -58,7 +58,7 @@ it('works with pagination.', function (): void {
 
     $this->get(route('properties.index', ['page' => 1]))
         ->assertInertia(function (Assert $page) use ($perPage): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', $perPage);
         });
 });
@@ -84,7 +84,7 @@ it('works searching for a property.', function (string $title): void {
 
     $this->get(route('properties.index', ['search' => $title]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 2);
         });
 })->with(['Test']);
@@ -104,9 +104,9 @@ it('works searching for a property by location.', function (PropertyLocationEnum
         ->default()
         ->create(['property_id' => $propertyTwo->id]);
 
-    $this->get(route('properties.index', ['location' => $location->value]))
+    $this->get(route('properties.index', ['location' => $location->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 2);
         });
 })->with(PropertyLocationEnum::cases());
@@ -126,9 +126,9 @@ it('works searching for a property by type.', function (PropertyTypeEnum $type):
         ->default()
         ->create(['property_id' => $propertyTwo->id]);
 
-    $this->get(route('properties.index', ['type' => $type->value]))
+    $this->get(route('properties.index', ['type' => $type->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 2);
         });
 })->with(PropertyTypeEnum::cases());
@@ -145,7 +145,7 @@ it('works searching for a property by price range.', function (PropertyPriceRang
 
     $this->get(route('properties.index', ['price' => $range->value]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1);
         });
 })->with(PropertyPriceRangeEnum::cases());
@@ -172,7 +172,7 @@ it('works searching for a property by area range.', function (PropertyAreaRangeE
 
     $this->get(route('properties.index', ['area' => $range->value]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1);
         });
 })->with(PropertyAreaRangeEnum::cases());
@@ -204,7 +204,7 @@ it('works searching for a property by featured.', function (bool $isFeatured): v
 
     $this->get(route('properties.index', ['is_featured' => $isFeatured]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::PROPERTIES->value)
+            $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 2);
         });
 })->with([true, false]);
@@ -241,11 +241,11 @@ it('works showing a specific property.', function (): void {
 
     $this->get(route('properties.show', $property->uuid))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::PROPERTY_DETAILS->value)
+            $page->component(PageEnum::PropertyDetails->value)
                 ->has('property');
 
             foreach (range(0, $count - 1) as $index) {
-                $page->component(PageEnum::PROPERTY_DETAILS->value)
+                $page->component(PageEnum::PropertyDetails->value)
                     ->has('faq', $count)
                     ->has("faq.$index.faqItems", $count);
             }
@@ -338,3 +338,26 @@ it('submits an inquiry.', function (array $data): void {
         ],
     ],
 ]);
+
+it('sends the filters back as the frontend writes them.', function (): void {
+    Property::factory()
+        ->create(['location' => PropertyLocationEnum::NewYork, 'is_featured' => true]);
+
+    $this->get(route('properties.index', ['location' => 'newYork', 'isFeatured' => 1]))
+        ->assertInertia(function (Assert $page): void {
+            $page->component(PageEnum::Properties->value)
+                ->where('filters.location', 'newYork')
+                ->where('filters.isFeatured', true);
+        });
+});
+
+it('renders the properties page without filters of rooms when there are no properties.', function (): void {
+    $this->get(route('properties.index'))
+        ->assertOk()
+        ->assertInertia(function (Assert $page): void {
+            $page->component(PageEnum::Properties->value)
+                ->has('properties.data', 0)
+                ->has('bedrooms', 0)
+                ->has('bathrooms', 0);
+        });
+});

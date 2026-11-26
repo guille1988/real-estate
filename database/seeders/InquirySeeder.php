@@ -103,6 +103,11 @@ final class InquirySeeder extends Seeder
      */
     public function run(): void
     {
+        // Made-up records to develop with: production has nothing to seed here.
+        if (app()->isProduction()) {
+            return;
+        }
+
         $properties = Property::query()
             ->limit(20)
             ->get(['id']);

@@ -23,7 +23,7 @@ final class IndexPropertyResource extends JsonResource
             'caption' => $this->caption,
             'title' => $this->title,
             'description' => $this->description,
-            'type' => $this->type,
+            'type' => $this->type->toFrontend(),
             'bathrooms' => $this->bathrooms,
             'bedrooms' => $this->bedrooms,
             'price' => $this->getDollarPrice(),

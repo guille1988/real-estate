@@ -65,5 +65,5 @@ defineProps<{
 }>();
 
 const hasIncreased = (stat: StatsInterface): boolean =>
-    stat.changeType === ChangeTypeEnum.INCREASE;
+    stat.changeType === ChangeTypeEnum.Increase;
 </script>

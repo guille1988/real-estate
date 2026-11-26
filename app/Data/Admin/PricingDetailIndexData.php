@@ -4,37 +4,20 @@ declare(strict_types=1);
 
 namespace App\Data\Admin;
 
-use App\Enums\PaginationDirection;
+use App\Data\AbstractData;
+use App\Enums\PaginationDirectionEnum;
 use App\Enums\PricingDetailCategoryEnum;
-use Illuminate\Validation\Rule;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
+use App\Enums\PricingDetailSortEnum;
 
-#[MapName(SnakeCaseMapper::class)]
-final class PricingDetailIndexData extends Data
+final readonly class PricingDetailIndexData extends AbstractData
 {
     public function __construct(
         public ?int $page = null,
         public ?string $search = null,
-        public ?string $sort = null,
-        public ?PaginationDirection $direction = null,
+        public ?PricingDetailSortEnum $sort = null,
+        public ?PaginationDirectionEnum $direction = null,
         public ?PricingDetailCategoryEnum $category = null,
     ) {}
-
-    /**
-     * @return array<string, array<int, mixed>>
-     */
-    public static function rules(): array
-    {
-        return [
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
-            'search' => ['nullable', 'string', 'between:1,200'],
-            'sort' => ['nullable', 'string', 'in:name,price,category'],
-            'direction' => ['nullable', 'string', Rule::enum(PaginationDirection::class)],
-            'category' => ['nullable', Rule::enum(PricingDetailCategoryEnum::class)],
-        ];
-    }
 
     /*
      * Check if the field is not null.
@@ -49,14 +32,7 @@ final class PricingDetailIndexData extends Data
      */
     public function getSort(): string
     {
-        /**
-         * @var string $sort
-         */
-        $sort = $this->isNotNull('sort')
-            ? $this->sort
-            : 'id';
-
-        return $sort;
+        return $this->sort->value ?? 'id';
     }
 
     /**
@@ -67,12 +43,27 @@ final class PricingDetailIndexData extends Data
     public function getDirection(): string
     {
         /**
-         * @var PaginationDirection $direction
+         * @var PaginationDirectionEnum $direction
          */
         $direction = $this->isNotNull('direction')
             ? $this->direction
-            : PaginationDirection::ASC;
+            : PaginationDirectionEnum::Asc;
 
         return $direction->value;
+    }
+
+    /**
+     * The filters go back to the browser in the links of the pages, so they are written as the frontend reads them.
+     *
+     * @return array<string, bool|int|string|null>
+     */
+    public function toQueryString(): array
+    {
+        return [
+            'search' => $this->search,
+            'sort' => $this->sort?->toFrontend(),
+            'direction' => $this->direction?->toFrontend(),
+            'category' => $this->category?->toFrontend(),
+        ];
     }
 }

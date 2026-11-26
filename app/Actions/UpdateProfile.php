@@ -29,6 +29,6 @@ final readonly class UpdateProfile
             app(UpdateUserThumbnail::class)->execute($user, $thumbnail);
         }
 
-        $user->update($data->toArray());
+        $user->update($data->toUser());
     }
 }

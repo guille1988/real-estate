@@ -1,13 +1,13 @@
 export enum PropertyTypeEnum {
-    APARTMENT = 'apartment',
-    HOUSE = 'house',
-    LOFT = 'loft',
-    VILLA = 'villa',
+    Apartment = 'apartment',
+    House = 'house',
+    Loft = 'loft',
+    Villa = 'villa',
 }
 
 export const PropertyTypeColors: Record<PropertyTypeEnum, string> = {
-    [PropertyTypeEnum.APARTMENT]: 'green',
-    [PropertyTypeEnum.HOUSE]: 'indigo',
-    [PropertyTypeEnum.LOFT]: 'yellow',
-    [PropertyTypeEnum.VILLA]: 'purple',
+    [PropertyTypeEnum.Apartment]: 'green',
+    [PropertyTypeEnum.House]: 'indigo',
+    [PropertyTypeEnum.Loft]: 'yellow',
+    [PropertyTypeEnum.Villa]: 'purple',
 };

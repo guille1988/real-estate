@@ -52,6 +52,11 @@ final class ClientSeeder extends Seeder
      */
     public function run(): void
     {
+        // Production keeps the content it already has.
+        if (app()->isProduction() && Client::query()->exists()) {
+            return;
+        }
+
         Client::fillAndInsert($this->clients);
     }
 }

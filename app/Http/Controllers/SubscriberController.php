@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Data\SubscriberData;
+use App\Http\Requests\SubscriberRequest;
 use App\Models\Subscriber;
 use Illuminate\Http\RedirectResponse;
 
 final class SubscriberController
 {
-    public function __invoke(SubscriberData $data): RedirectResponse
+    public function __invoke(SubscriberRequest $request): RedirectResponse
     {
-        Subscriber::create($data->toArray());
+        Subscriber::create($request->validated());
 
         return back();
     }

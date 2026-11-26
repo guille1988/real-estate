@@ -7,11 +7,11 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\BulkDestroyImages;
 use App\Actions\StoreImages;
 use App\Actions\UpdateImage;
-use App\Data\Admin\ImageBulkDestroyData;
-use App\Data\Admin\ImageData;
-use App\Data\Admin\ImageStoreData;
-use App\Data\Admin\ImageUpdateData;
 use App\Enums\PageEnum;
+use App\Http\Requests\Admin\ImageBulkDestroyRequest;
+use App\Http\Requests\Admin\ImageRequest;
+use App\Http\Requests\Admin\ImageStoreRequest;
+use App\Http\Requests\Admin\ImageUpdateRequest;
 use App\Http\Resources\Admin\EditImageResource;
 use App\Http\Resources\Admin\IndexImageResource;
 use App\Http\Resources\Admin\SelectPropertyResource;
@@ -20,23 +20,24 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
 final class ImageController
 {
-    public function index(ImageData $data): Response
+    public function index(ImageRequest $request): Response
     {
+        $data = $request->toData();
+
         $images = Image::query()
             ->forIndexing($data)
             ->paginate(7, page: $data->page)
-            ->withQueryString()
+            ->appends($data->toQueryString())
             ->through(function (Image $image): JsonResource {
                 return $image->toResource(IndexImageResource::class);
             })->toArray();
 
-        return Inertia::render(PageEnum::ADMIN_IMAGES_INDEX->value, [
+        return inertia()->render(PageEnum::AdminImagesIndex->value, [
             'images' => fn (): array => $images,
         ]);
     }
@@ -51,7 +52,7 @@ final class ImageController
                 ->toResourceCollection(SelectPropertyResource::class);
         });
 
-        return Inertia::render(PageEnum::ADMIN_IMAGES_CREATE->value, [
+        return inertia()->render(PageEnum::AdminImagesCreate->value, [
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
@@ -66,7 +67,7 @@ final class ImageController
                 ->toResourceCollection(SelectPropertyResource::class);
         });
 
-        return Inertia::render(PageEnum::ADMIN_IMAGES_EDIT->value, [
+        return inertia()->render(PageEnum::AdminImagesEdit->value, [
             'image' => fn (): JsonResource => $image->toResource(EditImageResource::class),
             'properties' => fn (): ResourceCollection => $properties,
         ]);
@@ -75,17 +76,17 @@ final class ImageController
     /**
      * @throws Throwable
      */
-    public function store(ImageStoreData $data, StoreImages $action): RedirectResponse
+    public function store(ImageStoreRequest $request, StoreImages $action): RedirectResponse
     {
-        $action->execute($data);
+        $action->execute($request->toData());
         cache()->flush();
 
         return back();
     }
 
-    public function bulkDestroy(ImageBulkDestroyData $data, BulkDestroyImages $action): RedirectResponse
+    public function bulkDestroy(ImageBulkDestroyRequest $request, BulkDestroyImages $action): RedirectResponse
     {
-        $action->execute($data);
+        $action->execute($request->toData());
         cache()->flush();
 
         return back();
@@ -94,9 +95,9 @@ final class ImageController
     /**
      * @throws Throwable
      */
-    public function update(ImageUpdateData $data, Image $image, UpdateImage $action): RedirectResponse
+    public function update(ImageUpdateRequest $request, Image $image, UpdateImage $action): RedirectResponse
     {
-        $action->execute($data, $image);
+        $action->execute($request->toData(), $image);
         cache()->flush();
 
         return back();

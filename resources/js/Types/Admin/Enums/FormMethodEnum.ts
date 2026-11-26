@@ -1,7 +1,7 @@
 export enum FormMethodEnum {
-    GET = 'get',
-    POST = 'post',
-    PATCH = 'patch',
-    PUT = 'put',
-    DELETE = 'delete',
+    Get = 'get',
+    Post = 'post',
+    Patch = 'patch',
+    Put = 'put',
+    Delete = 'delete',
 }

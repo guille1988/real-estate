@@ -22,7 +22,7 @@ it('renders properties on home page.', function (string $key): void {
 
     $this->get(route('home'))
         ->assertInertia(function (Assert $page) use ($properties, $key): void {
-            $page->component(PageEnum::HOME->value)
+            $page->component(PageEnum::Home->value)
                 ->has("$key.data", $properties->count());
         });
 })->with(['properties']);
@@ -41,7 +41,7 @@ it('works with pagination.', function (): void {
 
     $this->get(route('home', ['page' => 1]))
         ->assertInertia(function (Assert $page) use ($perPage): void {
-            $page->component(PageEnum::HOME->value)
+            $page->component(PageEnum::Home->value)
                 ->has('properties.data', $perPage);
         });
 });
@@ -52,7 +52,7 @@ it('renders testimonials on home page.', function (string $key): void {
 
     $this->get(route('home'))
         ->assertInertia(function (Assert $page) use ($key, $testimonials): void {
-            $page->component(PageEnum::HOME->value)
+            $page->component(PageEnum::Home->value)
                 ->has($key, $testimonials->count());
         });
 })->with(['testimonials']);
@@ -72,7 +72,7 @@ it('renders frequently asked questions with respective items on home page.', fun
                 ->toString();
 
             foreach (range(0, $count - 1) as $index) {
-                $page->component(PageEnum::HOME->value)
+                $page->component(PageEnum::Home->value)
                     ->has($key, $count)
                     ->has("$key.$index.$field", $count);
             }

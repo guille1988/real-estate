@@ -4,15 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Models\User;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
-
-#[MapName(SnakeCaseMapper::class)]
-final class LoginData extends Data
+final readonly class LoginData extends AbstractData
 {
     public function __construct(
         public string $email,
@@ -20,13 +12,16 @@ final class LoginData extends Data
     ) {}
 
     /**
-     * @return array<string, array<int, mixed>>
+     * The user these credentials may sign in as: only an administrator enters the panel.
+     *
+     * @return array{email: string, password: string, is_admin: true}
      */
-    public static function rules(): array
+    public function toUser(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'between:2,200', Rule::exists(User::class, 'email')],
-            'password' => ['required', Password::defaults()],
+            'email' => $this->email,
+            'password' => $this->password,
+            'is_admin' => true,
         ];
     }
 }

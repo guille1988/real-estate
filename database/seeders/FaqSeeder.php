@@ -44,6 +44,11 @@ final class FaqSeeder extends Seeder
      */
     public function run(): void
     {
+        // Production keeps the content it already has.
+        if (app()->isProduction() && Faq::query()->exists()) {
+            return;
+        }
+
         Faq::fillAndInsert($this->faq);
     }
 }

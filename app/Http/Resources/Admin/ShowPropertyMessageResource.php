@@ -26,7 +26,7 @@ final class ShowPropertyMessageResource extends JsonResource
             'phone' => $this->phone,
             'bathrooms' => $this->bathrooms,
             'bedrooms' => $this->bedrooms,
-            'property_type' => $this->property_type,
+            'property_type' => $this->property_type->toFrontend(),
             'budget' => $this->budget,
             'message' => $this->getMessage(),
             'read_at' => $this->read_at?->toDateTimeString(),

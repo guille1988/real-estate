@@ -22,7 +22,7 @@ final class IndexPricingDetailResource extends JsonResource
             'uuid' => $this->uuid,
             'name' => $this->name,
             'price' => $this->getDollarPrice(),
-            'category' => $this->category,
+            'category' => $this->category->toFrontend(),
             'property_title' => $this->property?->title,
             'property_default_image' => $this->property?->getDefaultImage(),
         ];

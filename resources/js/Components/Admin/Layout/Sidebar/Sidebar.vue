@@ -35,55 +35,55 @@ import { computed, ComputedRef } from 'vue';
 
 const navigationItems: SidebarNavigationInterface[] = [
     {
-        name: PageEnum.DASHBOARD,
+        name: PageEnum.Dashboard,
         route: DashboardController.url(),
         icon: ChartPieIcon,
         current: true,
     },
     {
-        name: PageEnum.PROPERTIES,
+        name: PageEnum.Properties,
         route: PropertyController.index().url,
         icon: HomeIcon,
         current: false,
     },
     {
-        name: PageEnum.IMAGES,
+        name: PageEnum.Images,
         route: ImageController.index().url,
         icon: PhotoIcon,
         current: false,
     },
     {
-        name: PageEnum.PRICING_DETAILS,
+        name: PageEnum.PricingDetails,
         route: PricingDetailController.index().url,
         icon: CurrencyDollarIcon,
         current: false,
     },
     {
-        name: PageEnum.AMENITIES,
+        name: PageEnum.Amenities,
         route: AmenityController.index().url,
         icon: GiftIcon,
         current: false,
     },
     {
-        name: PageEnum.PROPERTY_MESSAGES,
+        name: PageEnum.PropertyMessages,
         route: PropertyMessageController.index().url,
         icon: EnvelopeIcon,
         current: false,
     },
     {
-        name: PageEnum.INQUIRIES,
+        name: PageEnum.Inquiries,
         route: InquiryController.index().url,
         icon: InboxIcon,
         current: false,
     },
     {
-        name: PageEnum.CONTACT_MESSAGES,
+        name: PageEnum.ContactMessages,
         route: ContactMessageController.index().url,
         icon: InboxStackIcon,
         current: false,
     },
     {
-        name: PageEnum.SUBSCRIBERS,
+        name: PageEnum.Subscribers,
         route: SubscriberController.index().url,
         icon: UserGroupIcon,
         current: false,
@@ -126,7 +126,7 @@ const items = computed<SidebarNavigationInterface[]>(
                     item: SidebarNavigationInterface,
                 ): SidebarNavigationInterface => ({
                     ...item,
-                    current: item.name === PageEnum.DASHBOARD,
+                    current: item.name === PageEnum.Dashboard,
                 }),
             );
         }

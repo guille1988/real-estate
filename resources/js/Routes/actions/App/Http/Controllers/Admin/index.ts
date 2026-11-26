@@ -1,7 +1,7 @@
 import AdminController from './AdminController'
 import LoginController from './LoginController'
-import ProfileController from './ProfileController'
 import DashboardController from './DashboardController'
+import ProfileController from './ProfileController'
 import PropertyController from './PropertyController'
 import ImageController from './ImageController'
 import PricingDetailController from './PricingDetailController'
@@ -14,8 +14,8 @@ import SubscriberController from './SubscriberController'
 const Admin = {
     AdminController: Object.assign(AdminController, AdminController),
     LoginController: Object.assign(LoginController, LoginController),
-    ProfileController: Object.assign(ProfileController, ProfileController),
     DashboardController: Object.assign(DashboardController, DashboardController),
+    ProfileController: Object.assign(ProfileController, ProfileController),
     PropertyController: Object.assign(PropertyController, PropertyController),
     ImageController: Object.assign(ImageController, ImageController),
     PricingDetailController: Object.assign(PricingDetailController, PricingDetailController),

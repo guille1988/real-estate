@@ -21,7 +21,7 @@ final class ShowPricingDetailResource extends JsonResource
         return [
             'uuid' => $this->uuid,
             'name' => $this->name,
-            'category' => $this->category,
+            'category' => $this->category->toFrontend(),
             'description' => $this->description,
             'price' => $this->getDollarPrice(),
             'created_at' => $this->created_at?->format('Y-m-d H:i:s'),

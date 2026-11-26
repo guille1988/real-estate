@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Models\Image;
 use App\Models\Property;
 use App\Models\User;
@@ -22,7 +22,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.images.index'))
         ->assertInertia(function (Assert $page) use ($perPage): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->has('images')
                 ->has('images.data', $perPage);
         });
@@ -41,7 +41,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.images.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->has('images.data', 1);
         });
 });
@@ -67,7 +67,7 @@ it('works with search query string (by related property title).', function (): v
     $this->actingAs($user)
         ->get(route('admin.images.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->has('images.data', 2);
         });
 });
@@ -88,7 +88,7 @@ it('works with is default true query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.images.index', ['isDefault' => true]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->has('images.data', $count);
         });
 });
@@ -109,7 +109,7 @@ it('works with is default false query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.images.index', ['is_default' => false]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->has('images.data', $count);
         });
 });
@@ -129,9 +129,9 @@ it('works with sort created at and direction asc query strings.', function (): v
         ->create(['created_at' => now()]);
 
     $this->actingAs($user)
-        ->get(route('admin.images.index', ['sort' => 'createdAt', 'direction' => PaginationDirection::ASC->value]))
+        ->get(route('admin.images.index', ['sort' => 'createdAt', 'direction' => PaginationDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($older, $middle, $newer): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->where('images.data.0.uuid', $older->uuid)
                 ->where('images.data.1.uuid', $middle->uuid)
                 ->where('images.data.2.uuid', $newer->uuid);
@@ -153,9 +153,9 @@ it('works with sort updated at and direction desc query strings.', function (): 
         ->create(['updated_at' => now()]);
 
     $this->actingAs($user)
-        ->get(route('admin.images.index', ['sort' => 'updatedAt', 'direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.images.index', ['sort' => 'updatedAt', 'direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second, $third): void {
-            $page->component(PageEnum::ADMIN_IMAGES_INDEX->value)
+            $page->component(PageEnum::AdminImagesIndex->value)
                 ->where('images.data.0.uuid', $third->uuid)
                 ->where('images.data.1.uuid', $second->uuid)
                 ->where('images.data.2.uuid', $first->uuid);
@@ -173,7 +173,7 @@ it('works showing create images page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.images.create'))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_IMAGES_CREATE->value)
+            $page->component(PageEnum::AdminImagesCreate->value)
                 ->has('properties', $count);
         });
 });
@@ -189,7 +189,7 @@ it('edits an image.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.images.edit', $image->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_IMAGES_EDIT->value)
+            $page->component(PageEnum::AdminImagesEdit->value)
                 ->has('properties');
         });
 });

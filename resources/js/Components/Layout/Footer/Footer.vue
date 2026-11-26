@@ -285,12 +285,12 @@ const submit = (): void => {
 const socialLinks: SocialLinkInterface[] = [
     {
         id: 1,
-        icon: SocialLinkIconEnum.FACEBOOK,
+        icon: SocialLinkIconEnum.Facebook,
         url: 'https://www.facebook.com',
     },
     {
         id: 2,
-        icon: SocialLinkIconEnum.LINKEDIN,
+        icon: SocialLinkIconEnum.Linkedin,
         url: 'https://www.linkedin.com',
     },
     {
@@ -300,7 +300,7 @@ const socialLinks: SocialLinkInterface[] = [
     },
     {
         id: 4,
-        icon: SocialLinkIconEnum.YOUTUBE,
+        icon: SocialLinkIconEnum.Youtube,
         url: 'https://www.youtube.com',
     },
 ];

@@ -1,16 +1,16 @@
 export enum ContactMessageSourceEnum {
-    SEARCH = 'search',
-    SOCIAL = 'social',
-    REFERRAL = 'referral',
-    OTHER = 'other',
+    Search = 'search',
+    Social = 'social',
+    Referral = 'referral',
+    Other = 'other',
 }
 
 export const ContactMessageSourceColors: Record<
     ContactMessageSourceEnum,
     string
 > = {
-    [ContactMessageSourceEnum.SEARCH]: 'green',
-    [ContactMessageSourceEnum.SOCIAL]: 'indigo',
-    [ContactMessageSourceEnum.REFERRAL]: 'yellow',
-    [ContactMessageSourceEnum.OTHER]: 'purple',
+    [ContactMessageSourceEnum.Search]: 'green',
+    [ContactMessageSourceEnum.Social]: 'indigo',
+    [ContactMessageSourceEnum.Referral]: 'yellow',
+    [ContactMessageSourceEnum.Other]: 'purple',
 };

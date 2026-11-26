@@ -21,7 +21,7 @@ final class EditPricingDetailResource extends JsonResource
         return [
             'uuid' => $this->uuid,
             'name' => $this->name,
-            'category' => $this->category,
+            'category' => $this->category->toFrontend(),
             'description' => $this->description,
             'price' => $this->price,
             'property' => $this->property?->uuid,

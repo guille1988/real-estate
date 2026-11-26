@@ -4,14 +4,9 @@ declare(strict_types=1);
 
 namespace App\Data\Admin;
 
-use App\Models\Image;
-use Illuminate\Validation\Rule;
-use Spatie\LaravelData\Attributes\MapName;
-use Spatie\LaravelData\Data;
-use Spatie\LaravelData\Mappers\SnakeCaseMapper;
+use App\Data\AbstractData;
 
-#[MapName(SnakeCaseMapper::class)]
-final class ImageBulkDestroyData extends Data
+final readonly class ImageBulkDestroyData extends AbstractData
 {
     public function __construct(
         /**
@@ -20,14 +15,4 @@ final class ImageBulkDestroyData extends Data
         public array $uuids
     ) {}
 
-    /**
-     * @return array<string, array<int, mixed>>
-     */
-    public static function rules(): array
-    {
-        return [
-            'uuids' => ['required', 'array', 'min:1'],
-            'uuids.*' => ['required', 'string', 'between:1,200', Rule::exists(Image::class, 'uuid')],
-        ];
-    }
 }

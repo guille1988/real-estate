@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Models\Inquiry;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -16,7 +16,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries');
         });
 });
@@ -33,7 +33,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 1);
         });
 });
@@ -68,7 +68,7 @@ it('works with search query string for first name, last name and email.', functi
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 3);
         });
 });
@@ -87,7 +87,7 @@ it('filters by read flag true.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['read' => true]))
         ->assertInertia(function (Assert $page) use ($read): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 1)
                 ->where('inquiries.data.0.uuid', $read->uuid)
                 ->where('inquiries.data.0.readAt', $read->read_at->toDateTimeString());
@@ -108,7 +108,7 @@ it('filters by read flag false.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['read' => false]))
         ->assertInertia(function (Assert $page) use ($unread): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 1)
                 ->where('inquiries.data.0.uuid', $unread->uuid)
                 ->where('inquiries.data.0.readAt', null);
@@ -129,7 +129,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 2)
                 ->where('inquiries.data.0.uuid', $first->uuid)
                 ->where('inquiries.data.1.uuid', $second->uuid);
@@ -148,9 +148,9 @@ it('orders by id desc when direction is provided.', function (): void {
         ->create(['first_name' => 'Alpha']);
 
     $this->actingAs($user)
-        ->get(route('admin.inquiries.index', ['direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.inquiries.index', ['direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 2)
                 ->where('inquiries.data.0.uuid', $second->uuid)
                 ->where('inquiries.data.1.uuid', $first->uuid);
@@ -191,7 +191,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['sort' => 'firstName']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 2)
                 ->where('inquiries.data.0.uuid', $alpha->uuid)
                 ->where('inquiries.data.1.uuid', $zeta->uuid);
@@ -212,10 +212,10 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', [
             'sort' => 'lastName',
-            'direction' => PaginationDirection::DESC->value,
+            'direction' => PaginationDirectionEnum::Desc->toFrontend(),
         ]))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 2)
                 ->where('inquiries.data.0.uuid', $zeta->uuid)
                 ->where('inquiries.data.1.uuid', $alpha->uuid);
@@ -230,7 +230,7 @@ it('returns empty dataset when no records exist.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.index'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_INDEX->value)
+            $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 0);
         });
 });
@@ -247,7 +247,7 @@ it('shows an inquiry.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.inquiries.show', $inquiry->uuid))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_INQUIRIES_SHOW->value)
+            $page->component(PageEnum::AdminInquiriesShow->value)
                 ->has('inquiry');
         });
 

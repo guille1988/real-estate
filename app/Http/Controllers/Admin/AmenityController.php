@@ -6,11 +6,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Actions\StoreAmenities;
 use App\Actions\UpdateAmenity;
-use App\Data\Admin\AmenityBulkDestroyData;
-use App\Data\Admin\AmenityIndexData;
-use App\Data\Admin\AmenityStoreData;
-use App\Data\Admin\AmenityUpdateData;
 use App\Enums\PageEnum;
+use App\Http\Requests\Admin\AmenityBulkDestroyRequest;
+use App\Http\Requests\Admin\AmenityIndexRequest;
+use App\Http\Requests\Admin\AmenityStoreRequest;
+use App\Http\Requests\Admin\AmenityUpdateRequest;
 use App\Http\Resources\Admin\EditAmenityResource;
 use App\Http\Resources\Admin\IndexAmenityResource;
 use App\Http\Resources\Admin\SelectPropertyResource;
@@ -20,23 +20,24 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
 final class AmenityController
 {
-    public function index(AmenityIndexData $data): Response
+    public function index(AmenityIndexRequest $request): Response
     {
+        $data = $request->toData();
+
         $amenities = Amenity::query()
             ->forIndexing($data)
             ->paginate(7, page: $data->page)
-            ->withQueryString()
+            ->appends($data->toQueryString())
             ->through(function (Amenity $amenity): JsonResource {
                 return $amenity->toResource(IndexAmenityResource::class);
             })->toArray();
 
-        return Inertia::render(PageEnum::ADMIN_AMENITIES_INDEX->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesIndex->value, [
             'amenities' => fn (): array => $amenities,
         ]);
     }
@@ -51,14 +52,14 @@ final class AmenityController
                 ->toResourceCollection(SelectPropertyResource::class);
         });
 
-        return Inertia::render(PageEnum::ADMIN_AMENITIES_CREATE->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesCreate->value, [
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
 
     public function show(Amenity $amenity): Response
     {
-        return Inertia::render(PageEnum::ADMIN_AMENITIES_SHOW->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesShow->value, [
             'amenity' => fn (): JsonResource => $amenity->toResource(ShowAmenityResource::class),
         ]);
     }
@@ -73,24 +74,24 @@ final class AmenityController
                 ->toResourceCollection(SelectPropertyResource::class);
         });
 
-        return Inertia::render(PageEnum::ADMIN_AMENITIES_EDIT->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesEdit->value, [
             'amenity' => fn (): JsonResource => $amenity->toResource(EditAmenityResource::class),
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
 
-    public function store(AmenityStoreData $data, StoreAmenities $action): RedirectResponse
+    public function store(AmenityStoreRequest $request, StoreAmenities $action): RedirectResponse
     {
-        $action->execute($data);
+        $action->execute($request->toData());
         cache()->flush();
 
         return back();
     }
 
-    public function bulkDestroy(AmenityBulkDestroyData $data): RedirectResponse
+    public function bulkDestroy(AmenityBulkDestroyRequest $request): RedirectResponse
     {
         Amenity::query()
-            ->whereIn('uuid', $data->uuids)
+            ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
         cache()->flush();
@@ -99,11 +100,11 @@ final class AmenityController
     }
 
     public function update(
-        AmenityUpdateData $data,
+        AmenityUpdateRequest $request,
         Amenity $amenity,
         UpdateAmenity $action,
     ): RedirectResponse {
-        $action->execute($data, $amenity);
+        $action->execute($request->toData(), $amenity);
         cache()->flush();
 
         return back();

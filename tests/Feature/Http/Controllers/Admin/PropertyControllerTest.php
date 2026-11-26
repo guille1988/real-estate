@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
-use App\Enums\PaginationDirection;
+use App\Enums\PaginationDirectionEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\Amenity;
@@ -24,7 +24,7 @@ it('works on index page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index'))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count)
                 ->has('types')
                 ->has('bathrooms')
@@ -44,7 +44,7 @@ it('works with page query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', 1);
         });
 });
@@ -67,7 +67,7 @@ it('works with search query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page) use ($cases): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', count($cases));
         });
 });
@@ -86,7 +86,7 @@ it('works with bathrooms query string.', function (int $bathrooms): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index', ['bathrooms' => $bathrooms]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count);
         });
 })->with([1, 2]);
@@ -105,7 +105,7 @@ it('works with bedrooms query string.', function (int $bedrooms): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index', ['bedrooms' => $bedrooms]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count);
         });
 })->with([1, 3]);
@@ -119,9 +119,9 @@ it('works with type query string.', function (PropertyTypeEnum $type): void {
         ->create(['type' => $type]);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', ['type' => $type->value]))
+        ->get(route('admin.properties.index', ['type' => $type->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count);
         });
 })->with(PropertyTypeEnum::cases());
@@ -135,15 +135,15 @@ it('works with location query string.', function (PropertyLocationEnum $location
         ->create(['location' => $location]);
 
     Property::factory()
-        ->create(['location' => PropertyLocationEnum::CHARLOTTE]);
+        ->create(['location' => PropertyLocationEnum::Charlotte]);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', ['location' => $location->value]))
+        ->get(route('admin.properties.index', ['location' => $location->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count);
         });
-})->with([PropertyLocationEnum::AUSTIN, PropertyLocationEnum::MIAMI]);
+})->with([PropertyLocationEnum::Austin, PropertyLocationEnum::Miami]);
 
 it('works with is featured true query string.', function (): void {
     $user = User::factory()
@@ -159,7 +159,7 @@ it('works with is featured true query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index', ['is_featured' => true]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count);
         });
 });
@@ -178,7 +178,7 @@ it('works with is featured false query string.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.index', ['is_featured' => false]))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->has('properties.data', $count);
         });
 });
@@ -196,9 +196,9 @@ it('works with sort title and direction asc query strings.', function (): void {
         ->create(['title' => 'Omega']);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', ['sort' => 'title', 'direction' => PaginationDirection::ASC->value]))
+        ->get(route('admin.properties.index', ['sort' => 'title', 'direction' => PaginationDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->where('properties.data.0.title', 'Alpha')
                 ->where('properties.data.1.title', 'Omega')
                 ->where('properties.data.2.title', 'Zeta');
@@ -220,9 +220,9 @@ it('works with sort price and direction desc query strings.', function (): void 
         ->create(['price' => 200]);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', ['sort' => 'price', 'direction' => PaginationDirection::DESC->value]))
+        ->get(route('admin.properties.index', ['sort' => 'price', 'direction' => PaginationDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_INDEX->value)
+            $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->where('properties.data.0.price', '$300')
                 ->where('properties.data.1.price', '$200')
                 ->where('properties.data.2.price', '$100');
@@ -237,7 +237,7 @@ it('works on create page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.create'))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_CREATE->value)
+            $page->component(PageEnum::AdminPropertiesCreate->value)
                 ->has('types')
                 ->has('locations');
         });
@@ -254,7 +254,7 @@ it('works on edit page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.edit', compact('property')))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_EDIT->value)
+            $page->component(PageEnum::AdminPropertiesEdit->value)
                 ->has('types')
                 ->has('locations')
                 ->has('property');
@@ -272,7 +272,7 @@ it('works on show page.', function (): void {
     $this->actingAs($user)
         ->get(route('admin.properties.show', compact('property')))
         ->assertInertia(function (Assert $page): void {
-            $page->component(PageEnum::ADMIN_PROPERTIES_SHOW->value)
+            $page->component(PageEnum::AdminPropertiesShow->value)
                 ->has('property');
         });
 });
@@ -283,11 +283,15 @@ it('works on storing property.', function (): void {
         ->create();
 
     $data = Property::factory()
-        ->make()
+        ->make(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork])
         ->toArray();
 
     $this->actingAs($user)
-        ->post(route('admin.properties.store'), $data)
+        ->post(route('admin.properties.store'), [
+            ...$data,
+            'type' => PropertyTypeEnum::House->toFrontend(),
+            'location' => PropertyLocationEnum::NewYork->toFrontend(),
+        ])
         ->assertRedirectBack();
 
     $this->assertDatabaseHas(Property::class, $data);
@@ -302,11 +306,15 @@ it('works on updating property.', function (): void {
         ->create();
 
     $data = Property::factory()
-        ->make()
+        ->make(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork])
         ->toArray();
 
     $this->actingAs($user)
-        ->patch(route('admin.properties.update', compact('property')), $data)
+        ->patch(route('admin.properties.update', compact('property')), [
+            ...$data,
+            'type' => PropertyTypeEnum::House->toFrontend(),
+            'location' => PropertyLocationEnum::NewYork->toFrontend(),
+        ])
         ->assertRedirectBack();
 
     $freshProperty = $property->fresh()
@@ -486,4 +494,73 @@ it('works on bulk destroying properties.', function (): void {
         expect(File::exists($path))
             ->toBeFalse();
     }
+});
+
+it('sends the location and the type of the property to edit as the frontend writes them.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork]);
+
+    $this->actingAs($user)
+        ->get(route('admin.properties.edit', compact('property')))
+        ->assertInertia(function (Assert $page): void {
+            $page->component(PageEnum::AdminPropertiesEdit->value)
+                ->where('property.type', 'house')
+                ->where('property.location', 'newYork')
+                ->where('locations.12.value', 'newYork');
+        });
+});
+
+it('rejects a location written as the backend stores it.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $this->actingAs($user)
+        ->get(route('admin.properties.index', ['location' => 'new_york']))
+        ->assertSessionHasErrors('location');
+});
+
+it('keeps the filters in the links of the pages as the frontend writes them.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    Property::factory(8)
+        ->create(['location' => PropertyLocationEnum::NewYork, 'is_featured' => true]);
+
+    $this->actingAs($user)
+        ->get(route('admin.properties.index', ['location' => 'newYork', 'isFeatured' => 1, 'sort' => 'title', 'direction' => 'desc']))
+        ->assertInertia(function (Assert $page): void {
+            $page->component(PageEnum::AdminPropertiesIndex->value)
+                ->where('properties.nextPageUrl', function (string $nextPageUrl): bool {
+                    return str_contains($nextPageUrl, 'location=newYork')
+                        && str_contains($nextPageUrl, 'isFeatured=1')
+                        && str_contains($nextPageUrl, 'sort=title')
+                        && str_contains($nextPageUrl, 'direction=desc')
+                        && ! str_contains($nextPageUrl, 'is_featured');
+                });
+        });
+});
+
+it('sends the property to show with the names the frontend reads.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create(['is_featured' => true]);
+
+    $this->actingAs($user)
+        ->get(route('admin.properties.show', compact('property')))
+        ->assertInertia(function (Assert $page): void {
+            $page->component(PageEnum::AdminPropertiesShow->value)
+                ->where('property.isFeatured', 'Yes')
+                ->has('property.createdAt')
+                ->has('property.updatedAt')
+                ->missing('property.is_featured');
+        });
 });

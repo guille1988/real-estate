@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Data\ContactMessageData;
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
+use App\Http\Requests\ContactMessageRequest;
 use App\Models\ContactMessage;
 use App\Models\OfficeLocation;
 use App\Support\AssetHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Support\Collection;
-use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
@@ -61,7 +60,7 @@ final class ContactController
                     ])->toResourceCollection();
             });
 
-        return Inertia::render(PageEnum::CONTACT->value, [
+        return inertia()->render(PageEnum::Contact->value, [
             'assets' => fn (): array => $assets,
             'office_locations' => fn (): ResourceCollection => $officeLocations,
             'inquiry_types' => fn (): Collection => ContactMessageInquiryTypeEnum::toResponse(),
@@ -69,9 +68,9 @@ final class ContactController
         ]);
     }
 
-    public function store(ContactMessageData $data): RedirectResponse
+    public function store(ContactMessageRequest $request): RedirectResponse
     {
-        ContactMessage::create($data->toArray());
+        ContactMessage::create($request->toData()->toContactMessage());
 
         return back();
     }

@@ -27,10 +27,10 @@ const { icon }: { icon: SocialLinkIconEnum } = defineProps<{
 
 const getComponent = (): PathComponentType => {
     const paths: Record<SocialLinkIconEnum, PathComponentType> = {
-        [SocialLinkIconEnum.FACEBOOK]: FacebookPath,
-        [SocialLinkIconEnum.LINKEDIN]: LinkedinPath,
+        [SocialLinkIconEnum.Facebook]: FacebookPath,
+        [SocialLinkIconEnum.Linkedin]: LinkedinPath,
         [SocialLinkIconEnum.X]: XPath,
-        [SocialLinkIconEnum.YOUTUBE]: YoutubePath,
+        [SocialLinkIconEnum.Youtube]: YoutubePath,
     };
 
     return paths[icon];

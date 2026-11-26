@@ -16,7 +16,7 @@ it('renders team on about page.', function (): void {
 
     $this->get(route('about'))
         ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::ABOUT->value)
+            $page->component(PageEnum::About->value)
                 ->has('team', $count)
                 ->has('clients', $count);
         });

@@ -74,6 +74,11 @@ final class FaqItemSeeder extends Seeder
      */
     public function run(): void
     {
+        // Production keeps the content it already has.
+        if (app()->isProduction() && FaqItem::query()->exists()) {
+            return;
+        }
+
         Faq::query()
             ->get('id')
             ->each(function (Faq $faq): void {

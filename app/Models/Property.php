@@ -210,24 +210,17 @@ final class Property extends Model
      */
     public function canShowProperty(bool $loadCount = false): bool
     {
-        $relations = ['amenities', 'images', 'pricingDetails'];
+        $countsByRelation = [
+            'amenities' => 'amenities_count',
+            'images' => 'images_count',
+            'pricingDetails' => 'pricing_details_count',
+        ];
 
         if ($loadCount) {
-            $this->loadCount($relations);
+            $this->loadCount(array_keys($countsByRelation));
         }
 
-        foreach ($relations as $relation) {
-            $field = str($relation)
-                ->snake()
-                ->append('_count')
-                ->toString();
-
-            if (! isset($this->$field) || $this->$field === 0) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($countsByRelation, fn (string $field): bool => isset($this->$field) && $this->$field !== 0);
     }
 
     /*

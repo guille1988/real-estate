@@ -261,7 +261,7 @@ const isFeatured: Ref<boolean | undefined> = ref<boolean | undefined>(
 );
 
 const isSearching: Ref<boolean> = ref<boolean>(false);
-const screenSize = ref<ScreenSizeEnum>(ScreenSizeEnum.DESKTOP);
+const screenSize = ref<ScreenSizeEnum>(ScreenSizeEnum.Desktop);
 const resizeTimeout = ref<number | null>(null);
 const selectedFilters = ref<Record<number, SearchFilterOptionInterface>>({});
 
@@ -394,15 +394,15 @@ const clearFilters = (): void => {
 
 const updateScreenSize = (): void => {
     const screenSizes: ScreenSizeConfigInterface[] = [
-        { max: 768, type: ScreenSizeEnum.MOBILE },
-        { max: 1024, type: ScreenSizeEnum.TABLET },
+        { max: 768, type: ScreenSizeEnum.Mobile },
+        { max: 1024, type: ScreenSizeEnum.Tablet },
     ];
 
     const width: number =
         typeof window !== 'undefined' ? window.innerWidth : 1920;
     const match = screenSizes.find((cfg) => width < cfg.max);
     screenSize.value =
-        match === undefined ? ScreenSizeEnum.DESKTOP : match.type;
+        match === undefined ? ScreenSizeEnum.Desktop : match.type;
 };
 
 const handleResize = (): void => {
@@ -416,9 +416,9 @@ const handleResize = (): void => {
 
 const visibleSkeletonCards: ComputedRef<number> = computed((): number => {
     const map: Record<ScreenSizeEnum, number> = {
-        [ScreenSizeEnum.MOBILE]: 1,
-        [ScreenSizeEnum.TABLET]: 2,
-        [ScreenSizeEnum.DESKTOP]: 3,
+        [ScreenSizeEnum.Mobile]: 1,
+        [ScreenSizeEnum.Tablet]: 2,
+        [ScreenSizeEnum.Desktop]: 3,
     };
     return map[screenSize.value] ?? 3;
 });

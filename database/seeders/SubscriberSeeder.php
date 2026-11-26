@@ -14,6 +14,11 @@ final class SubscriberSeeder extends Seeder
      */
     public function run(): void
     {
+        // Made-up records to develop with: production has nothing to seed here.
+        if (app()->isProduction()) {
+            return;
+        }
+
         $now = now()->toImmutable();
 
         $lastMonth = $now->subMonth()

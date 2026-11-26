@@ -21,7 +21,7 @@ final class IndexPropertyResource extends JsonResource
         return [
             'uuid' => $this->uuid,
             'title' => $this->title,
-            'type' => $this->type,
+            'type' => $this->type->toFrontend(),
             'bathrooms' => $this->bathrooms,
             'bedrooms' => $this->bedrooms,
             'is_featured' => $this->is_featured,

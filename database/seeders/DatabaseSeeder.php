@@ -9,10 +9,12 @@ use Illuminate\Database\Seeder;
 final class DatabaseSeeder extends Seeder
 {
     /**
+     * Every seeder runs in every environment: each one decides what it seeds in production.
+     *
      * @var array<class-string<Seeder>>
      */
     private array $seeders = [
-        UserSeeder::class,
+        AdminSeeder::class,
         PropertySeeder::class,
         AmenitySeeder::class,
         PricingDetailSeeder::class,
@@ -28,9 +30,6 @@ final class DatabaseSeeder extends Seeder
         SubscriberSeeder::class,
     ];
 
-    /**
-     * Run all the database seeders.
-     */
     public function run(): void
     {
         foreach ($this->seeders as $seeder) {

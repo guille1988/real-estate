@@ -137,6 +137,11 @@ final class PropertySeeder extends Seeder
      */
     public function run(): void
     {
+        // Made-up records to develop with: production has nothing to seed here.
+        if (app()->isProduction()) {
+            return;
+        }
+
         $this->deleteCurrentImages();
         $this->copyImagesToSeed();
         $this->seedImages();

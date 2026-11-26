@@ -8,7 +8,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
-            'throttle:app',
+            ThrottleRequests::using('app'),
             HandleInertiaRequestMiddleware::class,
         ]);
     })
@@ -38,7 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $statusCode = $response->getStatusCode();
 
             if (app()->isProduction() && in_array($statusCode, $statusCodes)) {
-                return Inertia::render(PageEnum::ERROR->value, ['status_code' => $statusCode])
+                return inertia()->render(PageEnum::Error->value, ['status_code' => $statusCode])
                     ->toResponse($request)
                     ->setStatusCode($statusCode);
             }

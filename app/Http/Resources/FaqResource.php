@@ -25,7 +25,7 @@ final class FaqResource extends JsonResource
             'uuid' => $this->uuid,
             'title' => $this->title,
             'description' => $this->description,
-            'faqItems' => $this->faqItems->toResourceCollection(),
+            'faq_items' => $this->faqItems->toResourceCollection(),
         ];
     }
 }
