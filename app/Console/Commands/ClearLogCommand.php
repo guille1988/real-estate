@@ -26,68 +26,35 @@ final class ClearLogCommand extends Command
         );
     }
 
-    /**
-     * Gets the log file name and path.
-     *
-     * @return array<int,string>
-     */
-    private function getLogData(): array
-    {
-        $this->validateLog($log = $this->argument('log'));
-
-        return [
-            $logFileName = "$log.log",
-            storage_path("logs/$logFileName"),
-        ];
-    }
-
-    /*
-     * Validates the log file name.
-     */
-    private function validateLog(string $log): void
-    {
-        if ($this->isNotPermittedLog($log)) {
-            $this->components->error("The '$log' log is not permitted.");
-        }
-    }
-
-    /*
-     * Checks if the log is permitted.
-     */
-    private function isNotPermittedLog(string $log): bool
-    {
-        return ! in_array($log, $this->permittedLogs);
-    }
-
-    /*
-     * Handles the log clearing.
-     */
-    private function handleLogClearing(string $logFilePath, string $logFileName): void
-    {
-        $result = File::put($logFilePath, '');
-
-        $this->isLogCleared($result)
-            ? $this->components->task($logFileName)
-            : $this->components->error("Something went wrong and the '$logFileName' file was not cleared.");
-    }
-
-    /*
-     * Checks if the log file is cleared.
-     */
-    private function isLogCleared(bool|int $result): bool
-    {
-        return is_int($result);
-    }
-
     /*
      * Executes the clear:log command.
      */
-    public function handle(): void
+    public function handle(): int
     {
-        [$logFileName, $logFilePath] = $this->getLogData();
+        $log = $this->argument('log');
+        $logFileName = "$log.log";
+        $logFilePath = storage_path("logs/$logFileName");
 
-        File::exists($logFilePath)
-            ? $this->handleLogClearing($logFilePath, $logFileName)
-            : $this->components->error("The '$logFileName' file doesn't exist.");
+        /*
+         * The conditions are checked in order and the first one that is met
+         * wins: the file is emptied by the last one, only when the log is
+         * permitted and exists.
+         */
+        $error = match (true) {
+            ! in_array($log, $this->permittedLogs, true) => "The '$log' log is not permitted.",
+            ! File::exists($logFilePath) => "The '$logFileName' file doesn't exist.",
+            File::put($logFilePath, '') === false => "Something went wrong and the '$logFileName' file was not cleared.",
+            default => null,
+        };
+
+        if (isset($error)) {
+            $this->components->error($error);
+
+            return self::FAILURE;
+        }
+
+        $this->components->task($logFileName);
+
+        return self::SUCCESS;
     }
 }
