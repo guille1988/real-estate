@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Actions\StoreAmenities;
 use App\Actions\UpdateAmenity;
+use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\Admin\AmenityBulkDestroyRequest;
 use App\Http\Requests\Admin\AmenityIndexRequest;
@@ -48,9 +49,10 @@ final class AmenityController
     public function create(): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::all(['uuid', 'title'])
+            return Property::query()
+                ->get(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
-        });
+        }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminAmenitiesCreate->value, [
             'properties' => fn (): ResourceCollection => $properties,
@@ -70,9 +72,10 @@ final class AmenityController
     public function edit(Amenity $amenity): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::all(['uuid', 'title'])
+            return Property::query()
+                ->get(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
-        });
+        }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminAmenitiesEdit->value, [
             'amenity' => fn (): JsonResource => $amenity->toResource(EditAmenityResource::class),
@@ -83,7 +86,7 @@ final class AmenityController
     public function store(AmenityStoreRequest $request, StoreAmenities $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -94,7 +97,7 @@ final class AmenityController
             ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -105,7 +108,7 @@ final class AmenityController
         UpdateAmenity $action,
     ): RedirectResponse {
         $action->execute($request->toData(), $amenity);
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -113,7 +116,7 @@ final class AmenityController
     public function destroy(Amenity $amenity): RedirectResponse
     {
         $amenity->delete();
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }

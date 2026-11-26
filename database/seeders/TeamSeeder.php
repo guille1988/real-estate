@@ -70,7 +70,8 @@ final class TeamSeeder extends Seeder
      */
     private function seedTeam(): void
     {
-        Team::fillAndInsert($this->team);
+        Team::query()
+            ->fillAndInsert($this->team);
     }
 
     /*

@@ -25,7 +25,7 @@ it('submits property message form.', function (PropertyLocationEnum $location, P
     $this->post(route('properties.messages'), $data)
         ->assertRedirect();
 
-    expect(PropertyMessage::count())
+    expect(PropertyMessage::query()->count())
         ->toBe(1);
 })->with(PropertyLocationEnum::cases(), PropertyTypeEnum::cases(), PropertyMessageBudgetEnum::cases());
 
@@ -48,5 +48,5 @@ it('rejects an email longer than two hundred characters.', function (): void {
         'terms_agreed' => true,
     ])->assertSessionHasErrors('email');
 
-    expect(PropertyMessage::count())->toBe(0);
+    expect(PropertyMessage::query()->count())->toBe(0);
 });

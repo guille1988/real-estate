@@ -83,7 +83,7 @@ it('keeps nothing in the cache for a page of featured properties that does not e
     $this->get(route('home', ['page' => 999]))
         ->assertOk();
 
-    expect(cache()->has('featured_properties_page:999'))->toBeFalse();
+    expect(propertiesCache()->has('featured_properties_page:999'))->toBeFalse();
 });
 
 it('rejects a page beyond the hundred thousand.', function (): void {

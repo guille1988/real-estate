@@ -42,7 +42,7 @@ it('offers the options again once the first property exists.', function (): void
     Property::factory()
         ->create(['bedrooms' => 2]);
 
-    expect($action->execute('bedrooms')->map->toArray()->toArray())->toBe([
+    expect($action->execute('bedrooms')->toArray())->toBe([
         ['label' => 'One', 'value' => 1],
         ['label' => 'Two', 'value' => 2],
     ]);

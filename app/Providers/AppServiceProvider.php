@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Enums\CacheTagEnum;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -28,19 +29,28 @@ final class AppServiceProvider extends ServiceProvider
         /*
          * Nothing is remembered forever: every item expires after the time to live
          * of the application, so what changes outside the panel corrects itself.
+         * An item that depends on something the panel changes carries its tag.
          */
-        Repository::macro('rememberWithTtl', function (string $key, Closure $callback): mixed {
+        Repository::macro('rememberWithTtl', function (string $key, Closure $callback, ?CacheTagEnum $tag = null): mixed {
             /** @var Repository $this */
-            return $this->remember($key, config()->integer('cache.ttl'), fn (): mixed => $callback());
+            $store = isset($tag)
+                ? $this->tags($tag->value)
+                : $this;
+
+            return $store->remember($key, config()->integer('cache.ttl'), fn (): mixed => $callback());
         });
 
         /*
          * A listing with no records is not kept: the pages nobody has, or the
          * options of an empty table, would stay in the cache as if they were real.
          */
-        Repository::macro('rememberUnlessEmpty', function (string $key, Closure $callback): mixed {
+        Repository::macro('rememberUnlessEmpty', function (string $key, Closure $callback, ?CacheTagEnum $tag = null): mixed {
             /** @var Repository $this */
-            $cached = $this->get($key);
+            $store = isset($tag)
+                ? $this->tags($tag->value)
+                : $this;
+
+            $cached = $store->get($key);
 
             if (isset($cached)) {
                 return $cached;
@@ -49,8 +59,17 @@ final class AppServiceProvider extends ServiceProvider
             $value = $callback();
 
             return filled($value)
-                ? $this->rememberWithTtl($key, fn (): mixed => $value)
+                ? $this->rememberWithTtl($key, fn (): mixed => $value, $tag)
                 : $value;
+        });
+
+        /*
+         * Empties only the items that carry the tag: the rest of the cache and the
+         * counters of the rate limiters, which live in the same store, stay.
+         */
+        Repository::macro('flushTag', function (CacheTagEnum $tag): bool {
+            /** @var Repository $this */
+            return $this->tags($tag->value)->flush();
         });
     }
 

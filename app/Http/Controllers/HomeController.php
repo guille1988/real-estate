@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\HomeRequest;
 use App\Http\Resources\IndexPropertyResource;
@@ -74,6 +75,7 @@ final class HomeController
                     ->through(function (Property $property): array {
                         return $property->toResource(IndexPropertyResource::class)->resolve();
                     }),
+                CacheTagEnum::Properties,
             ),
             'page' => fn (): ?int => $data->page,
             'testimonials' => fn (): ResourceCollection => $testimonials,

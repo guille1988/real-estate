@@ -43,6 +43,7 @@ final class AmenitySeeder extends Seeder
                 ], $this->amenities);
             })->toArray();
 
-        Amenity::fillAndInsert($amenities);
+        Amenity::query()
+            ->fillAndInsert($amenities);
     }
 }

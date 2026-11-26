@@ -38,7 +38,8 @@ final class GetRangeOfMax
             Response::HTTP_UNPROCESSABLE_ENTITY,
         );
 
-        $maxNumber = Property::max($field);
+        $maxNumber = Property::query()
+            ->max($field);
 
         // Without properties there is no maximum, so there are no options to offer.
         if (is_null($maxNumber)) {

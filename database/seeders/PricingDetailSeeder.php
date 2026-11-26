@@ -135,7 +135,8 @@ final class PricingDetailSeeder extends Seeder
                  */
                 $pricingDetails = $pricingDetailsChunk->toArray();
 
-                PricingDetail::fillAndInsert($pricingDetails);
+                PricingDetail::query()
+                    ->fillAndInsert($pricingDetails);
             });
     }
 }

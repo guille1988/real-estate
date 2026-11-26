@@ -19,7 +19,8 @@ final readonly class StorePricingDetails
         /**
          * @var Property $property
          */
-        $property = Property::firstWhere('uuid', $data->property);
+        $property = Property::query()
+            ->firstWhere('uuid', $data->property);
 
         $property->pricingDetails()
             ->createMany($pricingDetails);

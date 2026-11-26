@@ -533,13 +533,15 @@ it('empties the cache of the site when an amenity is deleted.', function (): voi
     $amenity = Amenity::factory()
         ->create();
 
-    cache()->put('properties', 'the listing the public site has cached');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
         ->delete(route('admin.amenities.destroy', $amenity->uuid))
         ->assertRedirect();
 
-    expect(cache()->has('properties'))->toBeFalse();
+    expect(propertiesCache()->has('properties'))->toBeFalse()
+        ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
 
 it('empties the cache of the site when several amenities are deleted at once.', function (): void {
@@ -550,11 +552,13 @@ it('empties the cache of the site when several amenities are deleted at once.', 
     $amenitys = Amenity::factory(2)
         ->create();
 
-    cache()->put('properties', 'the listing the public site has cached');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
         ->post(route('admin.amenities.bulk-delete'), ['uuids' => $amenitys->pluck('uuid')->toArray()])
         ->assertRedirect();
 
-    expect(cache()->has('properties'))->toBeFalse();
+    expect(propertiesCache()->has('properties'))->toBeFalse()
+        ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });

@@ -70,7 +70,8 @@ final class ContactController
 
     public function store(ContactMessageRequest $request): RedirectResponse
     {
-        ContactMessage::create($request->toData()->toArray());
+        ContactMessage::query()
+            ->create($request->toData()->toArray());
 
         return back();
     }

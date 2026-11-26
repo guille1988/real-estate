@@ -15,7 +15,8 @@ final readonly class UpdateAmenity
         /**
          * @var Property $property
          */
-        $property = Property::firstWhere('uuid', $data->property);
+        $property = Property::query()
+            ->firstWhere('uuid', $data->property);
 
         $amenity->update([
             'description' => $data->description,

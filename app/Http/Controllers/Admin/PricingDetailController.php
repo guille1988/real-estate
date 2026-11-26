@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Actions\StorePricingDetails;
 use App\Actions\UpdatePricingDetail;
+use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Enums\PricingDetailCategoryEnum;
 use App\Http\Requests\Admin\PricingDetailBulkDestroyRequest;
@@ -51,9 +52,10 @@ final class PricingDetailController
     public function create(): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::all(['uuid', 'title'])
+            return Property::query()
+                ->get(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
-        });
+        }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminPricingDetailsCreate->value, [
             'properties' => fn (): ResourceCollection => $properties,
@@ -74,9 +76,10 @@ final class PricingDetailController
     public function edit(PricingDetail $pricingDetail): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::all(['uuid', 'title'])
+            return Property::query()
+                ->get(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
-        });
+        }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminPricingDetailsEdit->value, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(EditPricingDetailResource::class),
@@ -88,7 +91,7 @@ final class PricingDetailController
     public function store(PricingDetailStoreRequest $request, StorePricingDetails $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -99,7 +102,7 @@ final class PricingDetailController
             ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -110,7 +113,7 @@ final class PricingDetailController
         UpdatePricingDetail $action,
     ): RedirectResponse {
         $action->execute($request->toData(), $pricingDetail);
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -118,7 +121,7 @@ final class PricingDetailController
     public function destroy(PricingDetail $pricingDetail): RedirectResponse
     {
         $pricingDetail->delete();
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }

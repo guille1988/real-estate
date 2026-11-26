@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\BulkDestroyProperties;
 use App\Actions\DestroyProperty;
 use App\Actions\GetRangeOfMax;
+use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
@@ -44,8 +45,16 @@ final class PropertyController
             'properties' => fn (): array => $properties,
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
-            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty('bathrooms_range', fn (): array => $action->execute('bathrooms')->map->toArray()->toArray()),
-            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty('bedrooms_range', fn (): array => $action->execute('bedrooms')->map->toArray()->toArray()),
+            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty(
+                'bathrooms_range',
+                fn (): array => $action->execute('bathrooms')->toArray(),
+                CacheTagEnum::Properties,
+            ),
+            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty(
+                'bedrooms_range',
+                fn (): array => $action->execute('bedrooms')->toArray(),
+                CacheTagEnum::Properties,
+            ),
         ]);
     }
 
@@ -82,9 +91,10 @@ final class PropertyController
      */
     public function store(PropertyStoreRequest $request): RedirectResponse
     {
-        Property::create($request->toData()->toArray());
+        Property::query()
+            ->create($request->toData()->toArray());
 
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -96,7 +106,7 @@ final class PropertyController
     {
         $action->execute($request->toData());
 
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -105,7 +115,7 @@ final class PropertyController
     {
         $property->update($request->toData()->toArray());
 
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -117,7 +127,7 @@ final class PropertyController
     {
         $action->execute($property);
 
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }

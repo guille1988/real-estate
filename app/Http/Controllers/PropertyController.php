@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\GetRangeOfMax;
+use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Enums\PropertyAreaRangeEnum;
 use App\Enums\PropertyLocationEnum;
@@ -44,7 +45,7 @@ final class PropertyController
 
         return inertia()->render(PageEnum::Properties->value, [
             'properties' => fn (): LengthAwarePaginator => $data->isCacheable()
-                ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing)
+                ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
                 : $listing(),
             'filters' => fn (): array => $data->toFilters(),
             'areas' => fn (): Collection => PropertyAreaRangeEnum::toResponse(),
@@ -52,8 +53,16 @@ final class PropertyController
             'prices' => fn (): Collection => PropertyPriceRangeEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
             'budgets' => fn (): Collection => PropertyMessageBudgetEnum::toResponse(),
-            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty('bathrooms_range', fn (): array => $action->execute('bathrooms')->map->toArray()->toArray()),
-            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty('bedrooms_range', fn (): array => $action->execute('bedrooms')->map->toArray()->toArray()),
+            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty(
+                'bathrooms_range',
+                fn (): array => $action->execute('bathrooms')->toArray(),
+                CacheTagEnum::Properties,
+            ),
+            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty(
+                'bedrooms_range',
+                fn (): array => $action->execute('bedrooms')->toArray(),
+                CacheTagEnum::Properties,
+            ),
         ]);
     }
 
@@ -65,11 +74,11 @@ final class PropertyController
         /**
          * @var bool $canShowProperty
          */
-        $canShowProperty = cache()
-            ->get(
-                $property->getCanShowPropertyCacheKey(),
-                $property->canShowProperty(true),
-            );
+        $canShowProperty = cache()->rememberWithTtl(
+            $property->getCanShowPropertyCacheKey(),
+            fn (): bool => $property->canShowProperty(true),
+            CacheTagEnum::Properties,
+        );
 
         Gate::allowIf($canShowProperty);
 
@@ -81,7 +90,8 @@ final class PropertyController
                     'images',
                     'pricingDetails',
                 ])->toResource(ShowPropertyResource::class);
-            }
+            },
+            CacheTagEnum::Properties,
         );
 
         $faq = cache()
@@ -107,7 +117,8 @@ final class PropertyController
         /**
          * @var Property $property
          */
-        $property = Property::firstWhere('uuid', $request->validated('property_uuid'));
+        $property = Property::query()
+            ->firstWhere('uuid', $request->validated('property_uuid'));
         /**
          * @var array<string, mixed> $inquiry
          */

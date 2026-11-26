@@ -89,7 +89,8 @@ final class FaqItemSeeder extends Seeder
                     $faqItems[] = $faqItem;
                 }
 
-                FaqItem::fillAndInsert($faqItems);
+                FaqItem::query()
+                    ->fillAndInsert($faqItems);
             });
     }
 }

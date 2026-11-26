@@ -369,7 +369,7 @@ it('keeps in the cache a page of properties that exists.', function (): void {
     $this->get(route('properties.index'))
         ->assertOk();
 
-    expect(cache()->has('properties'))->toBeTrue();
+    expect(propertiesCache()->has('properties'))->toBeTrue();
 });
 
 it('keeps nothing in the cache for a search by text.', function (): void {
@@ -379,7 +379,7 @@ it('keeps nothing in the cache for a search by text.', function (): void {
     $this->get(route('properties.index', ['search' => 'Alpha']))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 1));
 
-    expect(cache()->has('properties_search:Alpha'))->toBeFalse();
+    expect(propertiesCache()->has('properties_search:Alpha'))->toBeFalse();
 });
 
 it('keeps nothing in the cache for a page of properties that does not exist.', function (): void {
@@ -389,7 +389,7 @@ it('keeps nothing in the cache for a page of properties that does not exist.', f
     $this->get(route('properties.index', ['page' => 999]))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 0));
 
-    expect(cache()->has('properties_page:999'))->toBeFalse();
+    expect(propertiesCache()->has('properties_page:999'))->toBeFalse();
 });
 
 it('rejects a page beyond the hundred thousand.', function (): void {
@@ -401,7 +401,7 @@ it('keeps the options of the rooms in the cache only once a property exists.', f
     $this->get(route('properties.index'))
         ->assertOk();
 
-    expect(cache()->has('bedrooms_range'))->toBeFalse();
+    expect(propertiesCache()->has('bedrooms_range'))->toBeFalse();
 
     Property::factory()
         ->create(['bedrooms' => 2]);
@@ -409,7 +409,7 @@ it('keeps the options of the rooms in the cache only once a property exists.', f
     $this->get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('bedrooms', 2));
 
-    expect(cache()->has('bedrooms_range'))->toBeTrue();
+    expect(propertiesCache()->has('bedrooms_range'))->toBeTrue();
 });
 
 it('keeps the resolved records in the cache, not the models.', function (): void {
@@ -419,7 +419,7 @@ it('keeps the resolved records in the cache, not the models.', function (): void
     $this->get(route('properties.index'))
         ->assertOk();
 
-    expect(cache()->get('properties')->items())->each->toBeArray();
+    expect(propertiesCache()->get('properties')->items())->each->toBeArray();
 });
 
 it('answers a page of properties from the cache until it expires, four hours later.', function (): void {

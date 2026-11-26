@@ -75,7 +75,8 @@ final class TestimonialSeeder extends Seeder
      */
     private function seedTestimonials(): void
     {
-        Testimonial::fillAndInsert($this->testimonials);
+        Testimonial::query()
+            ->fillAndInsert($this->testimonials);
     }
 
     /*

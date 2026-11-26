@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Enums\CacheTagEnum;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -30,7 +31,8 @@ final class IndexPropertyResource extends JsonResource
             'image' => $this->getDefaultImage(),
             'can_show_property' => cache()->rememberWithTtl(
                 $this->getCanShowPropertyCacheKey(),
-                fn (): bool => $this->canShowProperty()
+                fn (): bool => $this->canShowProperty(),
+                CacheTagEnum::Properties,
             ),
         ];
     }

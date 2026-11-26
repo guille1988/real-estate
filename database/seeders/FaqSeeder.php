@@ -49,6 +49,7 @@ final class FaqSeeder extends Seeder
             return;
         }
 
-        Faq::fillAndInsert($this->faq);
+        Faq::query()
+            ->fillAndInsert($this->faq);
     }
 }

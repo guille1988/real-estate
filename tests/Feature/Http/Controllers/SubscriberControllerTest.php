@@ -8,7 +8,7 @@ it('subscribes.', function (string $email): void {
     $this->post(route('subscribers'), compact('email'))
         ->assertRedirect();
 
-    expect(Subscriber::count())
+    expect(Subscriber::query()->count())
         ->toBe(1);
 })->with([fake()->unique()->safeEmail()]);
 
@@ -34,7 +34,7 @@ it('rejects an email longer than two hundred characters.', function (): void {
     $this->post(route('subscribers'), compact('email'))
         ->assertSessionHasErrors('email');
 
-    expect(Subscriber::count())->toBe(0);
+    expect(Subscriber::query()->count())->toBe(0);
 });
 
 it('asks to wait when the form is sent twice in a second.', function (): void {
@@ -47,5 +47,5 @@ it('asks to wait when the form is sent twice in a second.', function (): void {
         ->assertRedirect(route('home'))
         ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 1 second.']);
 
-    expect(Subscriber::count())->toBe(1);
+    expect(Subscriber::query()->count())->toBe(1);
 });

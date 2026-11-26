@@ -54,3 +54,11 @@ function something(): void
 {
     // ..
 }
+
+/**
+ * The part of the cache that holds what depends on the properties, which the panel empties when one changes.
+ */
+function propertiesCache(): Illuminate\Cache\TaggedCache
+{
+    return cache()->tags(App\Enums\CacheTagEnum::Properties->value);
+}

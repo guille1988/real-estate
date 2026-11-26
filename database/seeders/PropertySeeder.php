@@ -92,12 +92,13 @@ final class PropertySeeder extends Seeder
             ->remove(storage_path('app/public/images/'))
             ->toString();
 
-        Image::create([
-            'path' => $path,
-            'property_id' => $propertyId,
-            'is_default' => str($image->getFilename())
-                ->contains('default'),
-        ]);
+        Image::query()
+            ->create([
+                'path' => $path,
+                'property_id' => $propertyId,
+                'is_default' => str($image->getFilename())
+                    ->contains('default'),
+            ]);
     }
 
     /**
@@ -125,7 +126,8 @@ final class PropertySeeder extends Seeder
                         ->each->only(['path', 'is_default'])
                         ->toArray();
 
-                    Image::fillAndInsert($images);
+                    Image::query()
+                        ->fillAndInsert($images);
                 });
             });
     }

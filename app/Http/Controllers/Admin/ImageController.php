@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\BulkDestroyImages;
 use App\Actions\StoreImages;
 use App\Actions\UpdateImage;
+use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\Admin\ImageBulkDestroyRequest;
 use App\Http\Requests\Admin\ImageRequest;
@@ -48,9 +49,10 @@ final class ImageController
     public function create(): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::all(['uuid', 'title'])
+            return Property::query()
+                ->get(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
-        });
+        }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminImagesCreate->value, [
             'properties' => fn (): ResourceCollection => $properties,
@@ -63,9 +65,10 @@ final class ImageController
     public function edit(Image $image): Response
     {
         $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
-            return Property::all(['uuid', 'title'])
+            return Property::query()
+                ->get(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
-        });
+        }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminImagesEdit->value, [
             'image' => fn (): JsonResource => $image->toResource(EditImageResource::class),
@@ -79,7 +82,7 @@ final class ImageController
     public function store(ImageStoreRequest $request, StoreImages $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -87,7 +90,7 @@ final class ImageController
     public function bulkDestroy(ImageBulkDestroyRequest $request, BulkDestroyImages $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -98,7 +101,7 @@ final class ImageController
     public function update(ImageUpdateRequest $request, Image $image, UpdateImage $action): RedirectResponse
     {
         $action->execute($request->toData(), $image);
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }
@@ -106,7 +109,7 @@ final class ImageController
     public function destroy(Image $image): RedirectResponse
     {
         $image->deleteCompletely();
-        cache()->flush();
+        cache()->flushTag(CacheTagEnum::Properties);
 
         return back();
     }

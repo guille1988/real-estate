@@ -13,9 +13,12 @@ final readonly class GetTotalUnreadMessagesStats
 {
     public function execute(): StatsData
     {
-        $contactMessages = ContactMessage::all(['id', 'read_at']);
-        $propertyMessages = PropertyMessage::all(['id', 'read_at']);
-        $inquiries = Inquiry::all(['id', 'read_at']);
+        $contactMessages = ContactMessage::query()
+            ->get(['id', 'read_at']);
+        $propertyMessages = PropertyMessage::query()
+            ->get(['id', 'read_at']);
+        $inquiries = Inquiry::query()
+            ->get(['id', 'read_at']);
 
         $contactMessagesCount = $contactMessages->count();
         $propertyMessagesCount = $propertyMessages->count();

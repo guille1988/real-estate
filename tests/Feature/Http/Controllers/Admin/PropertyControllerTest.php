@@ -577,7 +577,8 @@ it('empties the cache of the site when a property is updated.', function (): voi
         ->make(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork])
         ->toArray();
 
-    cache()->put('properties', 'the listing the public site has cached');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
         ->patch(route('admin.properties.update', compact('property')), [
@@ -587,5 +588,6 @@ it('empties the cache of the site when a property is updated.', function (): voi
         ])
         ->assertSessionHasNoErrors();
 
-    expect(cache()->has('properties'))->toBeFalse();
+    expect(propertiesCache()->has('properties'))->toBeFalse()
+        ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });

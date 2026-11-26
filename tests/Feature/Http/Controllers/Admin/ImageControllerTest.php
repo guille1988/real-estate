@@ -294,7 +294,8 @@ it('bulk deletes images and clears cache, removing files from storage.', functio
             ->put($image->path, 'content');
     }
 
-    cache()->put('to-clear', 'yes');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->from(route('admin.images.index'))
         ->actingAs($user)
@@ -310,8 +311,10 @@ it('bulk deletes images and clears cache, removing files from storage.', functio
             ->toBeFalse();
     }
 
-    expect(cache()->has('to-clear'))
-        ->toBeFalse();
+    expect(propertiesCache()->has('properties'))
+        ->toBeFalse()
+        ->and(cache()->get('faq'))
+        ->toBe('the questions the public site has cached');
 });
 
 it('validates bulk delete request.', function (): void {
@@ -416,7 +419,8 @@ it('destroys a single image completely and clears cache, keeping folder until la
     Storage::disk('images')
         ->put($second->path, 'b');
 
-    cache()->put('bar', 'baz');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->from(route('admin.images.index'))
         ->actingAs($user)
@@ -431,10 +435,13 @@ it('destroys a single image completely and clears cache, keeping folder until la
 
     expect(Image::query()->whereKey($first->getKey())->exists())
         ->toBeFalse()
-        ->and(cache()->has('bar'))
-        ->toBeFalse();
+        ->and(propertiesCache()->has('properties'))
+        ->toBeFalse()
+        ->and(cache()->get('faq'))
+        ->toBe('the questions the public site has cached');
 
-    cache()->put('bar', 'baz');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->from(route('admin.images.index'))
         ->actingAs($user)

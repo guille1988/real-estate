@@ -57,6 +57,7 @@ final class ClientSeeder extends Seeder
             return;
         }
 
-        Client::fillAndInsert($this->clients);
+        Client::query()
+            ->fillAndInsert($this->clients);
     }
 }

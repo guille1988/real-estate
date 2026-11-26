@@ -14,7 +14,8 @@ final readonly class StoreAmenities
         /**
          * @var Property $property
          */
-        $property = Property::firstWhere('uuid', $data->property);
+        $property = Property::query()
+            ->firstWhere('uuid', $data->property);
 
         $property->amenities()
             ->createMany($data->amenities);

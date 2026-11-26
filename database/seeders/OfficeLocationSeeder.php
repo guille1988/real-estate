@@ -56,6 +56,7 @@ final class OfficeLocationSeeder extends Seeder
             return;
         }
 
-        OfficeLocation::fillAndInsert($this->officeLocations);
+        OfficeLocation::query()
+            ->fillAndInsert($this->officeLocations);
     }
 }

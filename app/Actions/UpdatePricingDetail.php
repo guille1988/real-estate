@@ -15,7 +15,9 @@ final readonly class UpdatePricingDetail
         /**
          * @var Property $property
          */
-        $property = Property::firstWhere('uuid', $data->property);
+        $property = Property::query()
+            ->firstWhere('uuid', $data->property);
+
         $newPricingDetail = $data->toPricingDetail() + ['property_id' => $property->id];
 
         $pricingDetail->update($newPricingDetail);

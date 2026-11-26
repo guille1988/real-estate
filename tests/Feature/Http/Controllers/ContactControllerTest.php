@@ -51,7 +51,7 @@ it('stores a contact message.', function (ContactMessageInquiryTypeEnum $inquiry
     $this->post(route('contact.store'), $data)
         ->assertRedirect();
 
-    expect(ContactMessage::count())
+    expect(ContactMessage::query()->count())
         ->toBe(1);
 })->with(ContactMessageInquiryTypeEnum::cases(), ContactMessageSourceEnum::cases());
 
@@ -71,5 +71,5 @@ it('rejects an email longer than two hundred characters.', function (): void {
         'terms_agreed' => true,
     ])->assertSessionHasErrors('email');
 
-    expect(ContactMessage::count())->toBe(0);
+    expect(ContactMessage::query()->count())->toBe(0);
 });

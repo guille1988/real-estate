@@ -386,13 +386,15 @@ it('empties the cache of the site when a pricing detail is deleted.', function (
     $pricingDetail = PricingDetail::factory()
         ->create();
 
-    cache()->put('properties', 'the listing the public site has cached');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
         ->delete(route('admin.pricing-details.destroy', $pricingDetail->uuid))
         ->assertRedirect();
 
-    expect(cache()->has('properties'))->toBeFalse();
+    expect(propertiesCache()->has('properties'))->toBeFalse()
+        ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
 
 it('empties the cache of the site when several pricing details are deleted at once.', function (): void {
@@ -403,11 +405,13 @@ it('empties the cache of the site when several pricing details are deleted at on
     $pricingDetails = PricingDetail::factory(2)
         ->create();
 
-    cache()->put('properties', 'the listing the public site has cached');
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
         ->post(route('admin.pricing-details.bulk-delete'), ['uuids' => $pricingDetails->pluck('uuid')->toArray()])
         ->assertRedirect();
 
-    expect(cache()->has('properties'))->toBeFalse();
+    expect(propertiesCache()->has('properties'))->toBeFalse()
+        ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
