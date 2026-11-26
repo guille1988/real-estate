@@ -239,3 +239,20 @@ it('signs out a session that was opened before the password changed.', function 
 
     $this->assertGuest();
 });
+
+it('rejects a thumbnail wider than six thousand pixels.', function (): void {
+    Storage::fake('public');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $this->actingAs($user)
+        ->patch(route('admin.profile.update'), [
+            'name' => 'Ada Lovelace',
+            'thumbnail' => UploadedFile::fake()->image('huge.jpg', 6001, 10),
+        ])
+        ->assertSessionHasErrors(['thumbnail' => 'The thumbnail must not be larger than 6000 × 6000 pixels.']);
+
+    expect($user->fresh()->thumbnail)->toBeNull();
+});

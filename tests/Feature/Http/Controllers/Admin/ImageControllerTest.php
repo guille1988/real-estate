@@ -460,3 +460,90 @@ it('requires authentication to store images.', function (): void {
     $this->post(route('admin.images.store'))
         ->assertRedirect(route('admin.login.create'));
 });
+
+it('keeps the images stored before and removes only the new ones when an upload fails.', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $storedBefore = $property->getFolderPathForNewImages().'/stored-before.webp';
+
+    Storage::disk('images')->put($storedBefore, 'an image uploaded last week');
+
+    // The second image of the upload fails once its file is already written.
+    $created = 0;
+
+    Image::creating(function () use (&$created): void {
+        throw_if(++$created === 2, RuntimeException::class, 'The image could not be saved.');
+    });
+
+    $this->actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('first.jpg'), 'is_default' => false],
+                ['file' => UploadedFile::fake()->image('second.jpg'), 'is_default' => false],
+            ],
+        ])
+        ->assertServerError();
+
+    expect(Storage::disk('images')->files($property->getFolderPathForNewImages()))->toBe([$storedBefore])
+        ->and($property->images()->count())->toBe(0);
+});
+
+it('rejects an image wider or taller than six thousand pixels.', function (int $width, int $height): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $this->actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('huge.jpg', $width, $height), 'is_default' => false],
+            ],
+        ])
+        ->assertSessionHasErrors('images.0.file');
+
+    expect($property->images()->count())->toBe(0);
+})->with([
+    'too wide' => [6001, 10],
+    'too tall' => [10, 6001],
+]);
+
+it('says which image of the upload each error is about.', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $this->actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('fine.jpg'), 'is_default' => false],
+                ['file' => UploadedFile::fake()->image('huge.jpg', 6001, 10), 'is_default' => false],
+                ['file' => UploadedFile::fake()->image('heavy.jpg')->size(3000), 'is_default' => false],
+                ['is_default' => false],
+            ],
+        ])
+        ->assertSessionHasErrors([
+            'images.1.file' => 'The 2nd image must not be larger than 6000 × 6000 pixels.',
+            'images.2.file' => 'The 3rd image must not be greater than 2MB.',
+            'images.3.file' => 'The 4th image field is required.',
+        ]);
+});

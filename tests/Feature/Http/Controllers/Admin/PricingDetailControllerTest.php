@@ -354,3 +354,26 @@ it('sends the category of a pricing detail as the frontend writes it.', function
                 ->where('categories.1.value', 'monthlyCosts');
         });
 });
+
+it('says which pricing detail of the list each error is about.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $this->actingAs($user)
+        ->post(route('admin.pricing-details.store'), [
+            'property' => $property->uuid,
+            'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
+            'pricing_details' => [
+                ['name' => 'Property taxes', 'description' => 'Paid every month', 'price' => 100],
+                ['name' => '', 'description' => 'Paid every month', 'price' => 'free'],
+            ],
+        ])
+        ->assertSessionHasErrors([
+            'pricing_details.1.name' => 'The name of the 2nd pricing detail field is required.',
+            'pricing_details.1.price' => 'The price of the 2nd pricing detail field must be an integer.',
+        ]);
+});

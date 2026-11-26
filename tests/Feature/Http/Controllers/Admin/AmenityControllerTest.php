@@ -505,3 +505,22 @@ it('bulks delete amenities.', function (): void {
         $this->assertModelMissing($amenity);
     });
 });
+
+it('says which amenity of the list each error is about.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $this->actingAs($user)
+        ->post(route('admin.amenities.store'), [
+            'property' => $property->uuid,
+            'amenities' => [
+                ['description' => 'Swimming pool'],
+                ['description' => ''],
+            ],
+        ])
+        ->assertSessionHasErrors(['amenities.1.description' => 'The description of the 2nd amenity field is required.']);
+});

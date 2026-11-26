@@ -19,7 +19,21 @@ final class ImageStoreRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'images.*.file.max' => 'Image must not be greater than 2MB.',
+            'images.*.file.max' => 'The :ordinal-position image must not be greater than 2MB.',
+            'images.*.file.dimensions' => 'The :ordinal-position image must not be larger than 6000 × 6000 pixels.',
+        ];
+    }
+
+    /**
+     * The names the messages give to the fields of a list: each one says which item it is about.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'images.*.file' => ':ordinal-position image',
+            'images.*.is_default' => 'default option of the :ordinal-position image',
         ];
     }
 
@@ -31,7 +45,11 @@ final class ImageStoreRequest extends FormRequest
         return [
             'property' => ['required', 'string', Rule::exists(Property::class, 'uuid')],
             'images' => ['required', 'array', 'between:1,30'],
-            'images.*.file' => ['required', File::types(ImageFormatEnum::values())->max('2mb')],
+            'images.*.file' => [
+                'required',
+                File::types(ImageFormatEnum::values())->max('2mb'),
+                Rule::dimensions()->maxWidth(6000)->maxHeight(6000),
+            ],
             'images.*.is_default' => ['required', 'boolean'],
         ];
     }

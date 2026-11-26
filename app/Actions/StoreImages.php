@@ -20,13 +20,17 @@ final readonly class StoreImages
      */
     public function execute(ImageStoreData $data): void
     {
+        /**
+         * @var Property $property
+         */
+        $property = Property::firstWhere('uuid', $data->property);
+
+        $disk = Storage::disk('images');
+        $folder = $property->getFolderPathForNewImages();
+        $filesBeforeTheUpload = $disk->files($folder);
+
         try {
             DB::beginTransaction();
-
-            /**
-             * @var Property $property
-             */
-            $property = Property::firstWhere('uuid', $data->property);
 
             // Maintains one default image per property.
             if ($data->containsDefaultImage()) {
@@ -41,14 +45,10 @@ final readonly class StoreImages
             }
 
             DB::commit();
-
         } catch (Throwable $exception) {
             DB::rollBack();
 
-            if (isset($property)) {
-                Storage::disk('images')
-                    ->deleteDirectory($property->getFolderPathForNewImages());
-            }
+            $disk->delete(array_diff($disk->files($folder), $filesBeforeTheUpload));
 
             throw $exception;
         }

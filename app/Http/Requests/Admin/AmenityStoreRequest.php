@@ -12,6 +12,18 @@ use Illuminate\Validation\Rule;
 final class AmenityStoreRequest extends FormRequest
 {
     /**
+     * The names the messages give to the fields of a list: each one says which item it is about.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'amenities.*.description' => 'description of the :ordinal-position amenity',
+        ];
+    }
+
+    /**
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
