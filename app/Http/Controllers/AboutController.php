@@ -20,7 +20,7 @@ final class AboutController
     public function __invoke(): Response
     {
         $assets = cache()
-            ->rememberForever('about_assets', function (): array {
+            ->rememberWithTtl('about_assets', function (): array {
 
                 /**
                  * @var array<string, string> $assets
@@ -33,7 +33,7 @@ final class AboutController
             });
 
         $team = cache()
-            ->rememberForever('team', function (): ResourceCollection {
+            ->rememberWithTtl('team', function (): ResourceCollection {
                 return Team::query()
                     ->get([
                         'id',
@@ -45,7 +45,7 @@ final class AboutController
             });
 
         $clients = cache()
-            ->rememberForever('clients', function (): ResourceCollection {
+            ->rememberWithTtl('clients', function (): ResourceCollection {
                 return Client::query()
                     ->get([
                         'id',

@@ -9,7 +9,6 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 final class UpdateUserThumbnail
 {
@@ -20,7 +19,7 @@ final class UpdateUserThumbnail
     {
         $parts = [
             '/',
-            Str::random(40),
+            str()->random(40),
             '.',
             $format,
         ];

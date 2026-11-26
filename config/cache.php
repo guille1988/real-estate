@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Str;
-
 return [
 
     /*
@@ -18,6 +16,19 @@ return [
     */
 
     'default' => env('CACHE_STORE', 'database'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Time To Live
+    |--------------------------------------------------------------------------
+    |
+    | The seconds an item the application remembers stays in the cache. The
+    | panel empties the cache when something changes; this is the safety
+    | net for what changes without going through it. Four hours.
+    |
+    */
+
+    'ttl' => (int) env('CACHE_TTL', 14400),
 
     /*
     |--------------------------------------------------------------------------
@@ -105,6 +116,6 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
+    'prefix' => env('CACHE_PREFIX', str((string) env('APP_NAME', 'laravel'))->slug()->append('-cache-')->toString()),
 
 ];

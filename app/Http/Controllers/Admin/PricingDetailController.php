@@ -50,7 +50,7 @@ final class PricingDetailController
      */
     public function create(): Response
     {
-        $properties = cache()->rememberForever('admin_property_select', function (): ResourceCollection {
+        $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
             return Property::all(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
         });
@@ -73,7 +73,7 @@ final class PricingDetailController
      */
     public function edit(PricingDetail $pricingDetail): Response
     {
-        $properties = cache()->rememberForever('admin_property_select', function (): ResourceCollection {
+        $properties = cache()->rememberWithTtl('admin_property_select', function (): ResourceCollection {
             return Property::all(['uuid', 'title'])
                 ->toResourceCollection(SelectPropertyResource::class);
         });

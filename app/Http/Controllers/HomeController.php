@@ -11,8 +11,8 @@ use App\Models\Faq;
 use App\Models\Property;
 use App\Models\Testimonial;
 use App\Support\AssetHelper;
-use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Response;
 use Throwable;
 
@@ -26,7 +26,7 @@ final class HomeController
         $data = $request->toData();
 
         $assets = cache()
-            ->rememberForever('home_assets', function (): array {
+            ->rememberWithTtl('home_assets', function (): array {
 
                 /**
                  * @var array<string, string> $assets
@@ -38,21 +38,8 @@ final class HomeController
                 return $assets;
             });
 
-        /**
-         * @var array<string, mixed> $properties
-         */
-        $properties = cache()
-            ->rememberForever($data->getCacheKey(), function () use ($data) {
-                return Property::query()
-                    ->featured()
-                    ->paginate(20, page: $data->page)
-                    ->through(function (Property $property): JsonResource {
-                        return $property->toResource(IndexPropertyResource::class);
-                    })->toArray();
-            });
-
         $testimonials = cache()
-            ->rememberForever('testimonials', function (): ResourceCollection {
+            ->rememberWithTtl('testimonials', function (): ResourceCollection {
                 return Testimonial::query()
                     ->get([
                         'id',
@@ -66,7 +53,7 @@ final class HomeController
             });
 
         $faq = cache()
-            ->rememberForever('faq', function (): ResourceCollection {
+            ->rememberWithTtl('faq', function (): ResourceCollection {
                 return Faq::query()
                     ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
                     ->get([
@@ -79,7 +66,15 @@ final class HomeController
 
         return inertia()->render(PageEnum::Home->value, [
             'assets' => fn (): array => $assets,
-            'properties' => fn (): array => $properties,
+            'properties' => fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
+                $data->getCacheKey(),
+                fn (): LengthAwarePaginator => Property::query()
+                    ->featured()
+                    ->paginate(20, page: $data->page)
+                    ->through(function (Property $property): array {
+                        return $property->toResource(IndexPropertyResource::class)->resolve();
+                    }),
+            ),
             'page' => fn (): ?int => $data->page,
             'testimonials' => fn (): ResourceCollection => $testimonials,
             'faq' => fn (): ResourceCollection => $faq,

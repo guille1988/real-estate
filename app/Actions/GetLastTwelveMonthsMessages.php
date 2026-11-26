@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Data\Admin\ChartData;
 use App\Models\Inquiry;
 use App\Models\PropertyMessage;
 use Illuminate\Support\Carbon;
@@ -11,10 +12,7 @@ use Illuminate\Support\Collection;
 
 final readonly class GetLastTwelveMonthsMessages
 {
-    /**
-     * @return array<string, array<int|string>>
-     */
-    public function execute(): array
+    public function execute(): ChartData
     {
         $now = now()->toImmutable();
 
@@ -57,15 +55,9 @@ final readonly class GetLastTwelveMonthsMessages
             return $date->format("M 'y");
         })->values();
 
-        /** @var Collection<int,int> $rawCounts */
-        $rawCounts = $lastTwelveMonthsTotal->values();
-
-        /** @var array<int, string> $labels */
-        $labels = $rawLabels->toArray();
-
-        /** @var array<int,int> $counts */
-        $counts = $rawCounts->toArray();
-
-        return compact(['labels', 'counts']);
+        return ChartData::from([
+            'labels' => $rawLabels,
+            'counts' => $lastTwelveMonthsTotal->values(),
+        ]);
     }
 }

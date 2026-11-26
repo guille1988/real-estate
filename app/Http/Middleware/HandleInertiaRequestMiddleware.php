@@ -40,7 +40,7 @@ final class HandleInertiaRequestMiddleware extends Middleware
         $sharedProperties = parent::share($request);
 
         $globalAssets = cache()
-            ->rememberForever('global-assets', function (): array {
+            ->rememberWithTtl('global-assets', function (): array {
 
                 /**
                  * @var array<string, string> $assets

@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Closure;
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Cache\Repository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -25,6 +27,40 @@ final class AppServiceProvider extends ServiceProvider
     private function configureAuthenticationRedirect(): void
     {
         Authenticate::redirectUsing(fn (): string => route('admin.login.create'));
+    }
+
+    /*
+     * Configure the cache.
+     */
+    private function configureCache(): void
+    {
+        /*
+         * Nothing is remembered forever: every item expires after the time to live
+         * of the application, so what changes outside the panel corrects itself.
+         */
+        Repository::macro('rememberWithTtl', function (string $key, Closure $callback): mixed {
+            /** @var Repository $this */
+            return $this->remember($key, config()->integer('cache.ttl'), fn (): mixed => $callback());
+        });
+
+        /*
+         * A listing with no records is not kept: the pages nobody has, or the
+         * options of an empty table, would stay in the cache as if they were real.
+         */
+        Repository::macro('rememberUnlessEmpty', function (string $key, Closure $callback): mixed {
+            /** @var Repository $this */
+            $cached = $this->get($key);
+
+            if (isset($cached)) {
+                return $cached;
+            }
+
+            $value = $callback();
+
+            return filled($value)
+                ? $this->rememberWithTtl($key, fn (): mixed => $value)
+                : $value;
+        });
     }
 
     /*
@@ -130,6 +166,7 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureAuthenticationRedirect();
+        $this->configureCache();
         $this->configureCommands();
         $this->configureDates();
         $this->configureModels();

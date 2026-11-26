@@ -20,6 +20,7 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
@@ -34,29 +35,25 @@ final class PropertyController
     {
         $data = $request->toData();
 
-        /**
-         * @var array<string, mixed> $properties
-         */
-        $properties = cache()
-            ->rememberForever($data->getCacheKey(), function () use ($data) {
-                return Property::query()
-                    ->search($data)
-                    ->paginate(20, page: $data->page)
-                    ->through(function (Property $property): JsonResource {
-                        return $property->toResource(IndexPropertyResource::class);
-                    })->toArray();
+        $listing = fn (): LengthAwarePaginator => Property::query()
+            ->search($data)
+            ->paginate(20, page: $data->page)
+            ->through(function (Property $property): array {
+                return $property->toResource(IndexPropertyResource::class)->resolve();
             });
 
         return inertia()->render(PageEnum::Properties->value, [
-            'properties' => fn (): array => $properties,
+            'properties' => fn (): LengthAwarePaginator => $data->isCacheable()
+                ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing)
+                : $listing(),
             'filters' => fn (): array => $data->toFilters(),
             'areas' => fn (): Collection => PropertyAreaRangeEnum::toResponse(),
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'prices' => fn (): Collection => PropertyPriceRangeEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
             'budgets' => fn (): Collection => PropertyMessageBudgetEnum::toResponse(),
-            'bathrooms' => fn (): array => $action->execute('bathrooms'),
-            'bedrooms' => fn (): array => $action->execute('bedrooms'),
+            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty('bathrooms_range', fn (): array => $action->execute('bathrooms')->map->toArray()->toArray()),
+            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty('bedrooms_range', fn (): array => $action->execute('bedrooms')->map->toArray()->toArray()),
         ]);
     }
 
@@ -76,7 +73,7 @@ final class PropertyController
 
         Gate::allowIf($canShowProperty);
 
-        $cachedProperty = cache()->rememberForever(
+        $cachedProperty = cache()->rememberWithTtl(
             "property_$property->uuid",
             function () use ($property): JsonResource {
                 return $property->load([
@@ -88,7 +85,7 @@ final class PropertyController
         );
 
         $faq = cache()
-            ->rememberForever('faq', function (): ResourceCollection {
+            ->rememberWithTtl('faq', function (): ResourceCollection {
                 return Faq::query()
                     ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
                     ->get([
@@ -107,13 +104,16 @@ final class PropertyController
 
     public function inquire(PropertyInquireRequest $request): RedirectResponse
     {
-        $data = $request->toData();
-
         /**
          * @var Property $property
          */
-        $property = Property::firstWhere('uuid', $data->propertyUuid);
-        $property->inquiries()->create($data->toInquiry());
+        $property = Property::firstWhere('uuid', $request->validated('property_uuid'));
+        /**
+         * @var array<string, mixed> $inquiry
+         */
+        $inquiry = $request->safe()->except(['property_uuid', 'terms_agreed']);
+
+        $property->inquiries()->create($inquiry);
 
         return back();
     }

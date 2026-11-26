@@ -23,7 +23,7 @@ final class PropertyMessageIndexRequest extends FormRequest
             'read' => ['nullable', 'boolean'],
             'property_type' => ['nullable', 'string', Rule::in(PropertyTypeEnum::frontendValues())],
             'budget' => ['nullable', 'string', Rule::enum(PropertyMessageBudgetEnum::class)],
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
+            'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'sort' => ['nullable', 'string', Rule::in(PropertyMessageSortEnum::frontendValues())],
             'direction' => ['nullable', 'string', Rule::in(PaginationDirectionEnum::frontendValues())],

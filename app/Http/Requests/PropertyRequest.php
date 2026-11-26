@@ -20,7 +20,7 @@ final class PropertyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
+            'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'location' => ['nullable', Rule::in(PropertyLocationEnum::frontendValues())],
             'type' => ['nullable', Rule::in(PropertyTypeEnum::frontendValues())],

@@ -42,6 +42,14 @@ final readonly class PropertyData extends AbstractData
     }
 
     /*
+     * A search by text is never kept in the cache: its texts have no end.
+     */
+    public function isCacheable(): bool
+    {
+        return is_null($this->search);
+    }
+
+    /*
      * Check if the field is not null.
      */
     public function isNotNull(string $field): bool

@@ -12,7 +12,7 @@ final class PropertyMessageController
 {
     public function __invoke(PropertyMessageRequest $request): RedirectResponse
     {
-        PropertyMessage::create($request->toData()->toPropertyMessage());
+        PropertyMessage::create($request->toData()->toArray());
 
         return back();
     }

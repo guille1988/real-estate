@@ -8,7 +8,7 @@ use App\Data\AbstractData;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
 
-final readonly class PropertyStoreData extends AbstractData
+final readonly class PropertyStoreOrUpdateData extends AbstractData
 {
     public function __construct(
         public string $title,

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Data\OptionData;
 use App\Models\Property;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Number;
 use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,13 +23,13 @@ final class GetRangeOfMax
     ];
 
     /**
-     * @return array<int, array{label: string, value: int}>
+     * @return Collection<int, OptionData>
      *
      * @throws Throwable
      *
      * Generate a range of label value numbers.
      */
-    public function execute(string $field): array
+    public function execute(string $field): Collection
     {
         throw_if(
             ! in_array($field, $this->permittedFields),
@@ -36,37 +38,27 @@ final class GetRangeOfMax
             Response::HTTP_UNPROCESSABLE_ENTITY,
         );
 
-        $cacheKey = "max_$field";
+        $maxNumber = Property::max($field);
 
-        $maxNumber = cache()->get($cacheKey);
-
-        if ($maxNumber === null) {
-            $maxNumber = Property::max($field);
-
-            /*
-             * Without properties there is no maximum, so there are no options to offer.
-             * Nothing is cached: the first property must not find an empty range.
-             */
-            if ($maxNumber === null) {
-                return [];
-            }
-
-            cache()->forever($cacheKey, $maxNumber);
+        // Without properties there is no maximum, so there are no options to offer.
+        if (is_null($maxNumber)) {
+            return collect();
         }
 
         /**
          * @var int $maxNumber
          */
-        return array_map(function (int $number): array {
-            /**
-             * @var string $label
-             */
-            $label = Number::spell($number);
+        return collect(range(1, $maxNumber))
+            ->map(function (int $number): OptionData {
+                /**
+                 * @var string $label
+                 */
+                $label = Number::spell($number);
 
-            return [
-                'label' => ucfirst($label),
-                'value' => $number,
-            ];
-        }, range(1, $maxNumber));
+                return OptionData::from([
+                    'label' => ucfirst($label),
+                    'value' => $number,
+                ]);
+            });
     }
 }

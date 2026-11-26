@@ -25,7 +25,7 @@ final class ContactController
     public function index(): Response
     {
         $assets = cache()
-            ->rememberForever('contact_assets', function (): array {
+            ->rememberWithTtl('contact_assets', function (): array {
 
                 /**
                  * @var array<string, string> $assets
@@ -45,7 +45,7 @@ final class ContactController
             });
 
         $officeLocations = cache()
-            ->rememberForever('office_locations', function (): ResourceCollection {
+            ->rememberWithTtl('office_locations', function (): ResourceCollection {
                 return OfficeLocation::query()
                     ->get([
                         'uuid',
@@ -70,7 +70,7 @@ final class ContactController
 
     public function store(ContactMessageRequest $request): RedirectResponse
     {
-        ContactMessage::create($request->toData()->toContactMessage());
+        ContactMessage::create($request->toData()->toArray());
 
         return back();
     }

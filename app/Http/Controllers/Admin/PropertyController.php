@@ -44,8 +44,8 @@ final class PropertyController
             'properties' => fn (): array => $properties,
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
-            'bathrooms' => fn (): array => $action->execute('bathrooms'),
-            'bedrooms' => fn (): array => $action->execute('bedrooms'),
+            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty('bathrooms_range', fn (): array => $action->execute('bathrooms')->map->toArray()->toArray()),
+            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty('bedrooms_range', fn (): array => $action->execute('bedrooms')->map->toArray()->toArray()),
         ]);
     }
 

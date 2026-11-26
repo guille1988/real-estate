@@ -17,18 +17,5 @@ final readonly class ContactMessageData extends AbstractData
         public ContactMessageInquiryTypeEnum $inquiryType,
         public ContactMessageSourceEnum $source,
         public ?string $message,
-        public bool $termsAgreed,
     ) {}
-
-    /**
-     * The message as it is stored: agreeing to the terms is not kept.
-     *
-     * @return array<string, mixed>
-     */
-    public function toContactMessage(): array
-    {
-        return collect($this->toArray())
-            ->except(['terms_agreed'])
-            ->toArray();
-    }
 }

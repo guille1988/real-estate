@@ -21,18 +21,5 @@ final readonly class PropertyMessageData extends AbstractData
         public int $bedrooms,
         public int $bathrooms,
         public ?string $message,
-        public bool $termsAgreed,
     ) {}
-
-    /**
-     * The message as it is stored: agreeing to the terms is not kept.
-     *
-     * @return array<string, mixed>
-     */
-    public function toPropertyMessage(): array
-    {
-        return collect($this->toArray())
-            ->except(['terms_agreed'])
-            ->toArray();
-    }
 }

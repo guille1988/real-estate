@@ -50,7 +50,6 @@ final class PropertyMessageRequest extends FormRequest
             'message' => $validated->filled('message')
                 ? $validated->string('message')->toString()
                 : null,
-            'terms_agreed' => $validated->boolean('terms_agreed'),
         ]);
     }
 }

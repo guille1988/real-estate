@@ -17,7 +17,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
-use Illuminate\Support\Str;
 use Throwable;
 
 /**
@@ -177,7 +176,7 @@ final class Property extends Model
     public function getFilePathForNewImages(): string
     {
         return str($this->getFolderPathForNewImages())
-            ->append('/', Str::random())
+            ->append('/', str()->random())
             ->append('.', config()->string('images.default_format'))
             ->toString();
     }

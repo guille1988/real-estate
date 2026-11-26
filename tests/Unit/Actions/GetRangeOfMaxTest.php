@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Actions\GetRangeOfMax;
 use App\Models\Property;
-use Illuminate\Support\Number;
 
 it("doesn't get range with invalid fields.", function (): void {
     $this->app->make(GetRangeOfMax::class)->execute('invalid');
@@ -23,19 +22,16 @@ it('get ranges with bedrooms and bathrooms.', function (string $field): void {
 
     $result = $this->app->make(GetRangeOfMax::class)->execute($field);
 
-    $lastLabel = data_get($result, array_key_last($result).'.label');
-    $spelledCount = ucfirst(Number::spell($max));
+    expect($result->last()->label)->toBe('Eight')
+        ->and($result->last()->value)->toBe(8)
+        ->and($result)->toHaveCount(8);
 
-    expect($lastLabel)->toBe($spelledCount);
-
-    cache()->forget("max_$field");
 })->with(['bathrooms', 'bedrooms']);
 
-it('returns no options and caches nothing when there are no properties.', function (string $field): void {
+it('returns no options when there are no properties.', function (string $field): void {
     $result = $this->app->make(GetRangeOfMax::class)->execute($field);
 
-    expect($result)->toBeEmpty()
-        ->and(cache()->has("max_$field"))->toBeFalse();
+    expect($result)->toBeEmpty();
 })->with(['bathrooms', 'bedrooms']);
 
 it('offers the options again once the first property exists.', function (): void {
@@ -46,7 +42,7 @@ it('offers the options again once the first property exists.', function (): void
     Property::factory()
         ->create(['bedrooms' => 2]);
 
-    expect($action->execute('bedrooms'))->toBe([
+    expect($action->execute('bedrooms')->map->toArray()->toArray())->toBe([
         ['label' => 'One', 'value' => 1],
         ['label' => 'Two', 'value' => 2],
     ]);

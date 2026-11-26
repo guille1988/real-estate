@@ -28,7 +28,7 @@ final class IndexPropertyResource extends JsonResource
             'bedrooms' => $this->bedrooms,
             'price' => $this->getDollarPrice(),
             'image' => $this->getDefaultImage(),
-            'can_show_property' => cache()->rememberForever(
+            'can_show_property' => cache()->rememberWithTtl(
                 $this->getCanShowPropertyCacheKey(),
                 fn (): bool => $this->canShowProperty()
             ),

@@ -15,7 +15,7 @@ final class HomeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
+            'page' => ['nullable', 'integer', 'between:1,100000'],
         ];
     }
 

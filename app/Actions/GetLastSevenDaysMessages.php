@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Data\Admin\ChartData;
 use App\Models\Inquiry;
 use App\Models\PropertyMessage;
 use Illuminate\Support\Carbon;
@@ -11,10 +12,7 @@ use Illuminate\Support\Collection;
 
 final readonly class GetLastSevenDaysMessages
 {
-    /**
-     * @return array<string, array<int|string>>
-     */
-    public function execute(): array
+    public function execute(): ChartData
     {
         $now = now()->toImmutable();
 
@@ -58,15 +56,9 @@ final readonly class GetLastSevenDaysMessages
             return $date->format('D d');
         })->values();
 
-        /** @var Collection<int,int> $rawCounts */
-        $rawCounts = $lastSevenDaysTotal->values();
-
-        /** @var array<int, string> $labels */
-        $labels = $rawLabels->toArray();
-
-        /** @var array<int,int> $counts */
-        $counts = $rawCounts->toArray();
-
-        return compact(['labels', 'counts']);
+        return ChartData::from([
+            'labels' => $rawLabels,
+            'counts' => $lastSevenDaysTotal->values(),
+        ]);
     }
 }

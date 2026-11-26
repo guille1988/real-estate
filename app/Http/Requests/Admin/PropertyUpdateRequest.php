@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin;
 
-use App\Data\Admin\PropertyUpdateData;
+use App\Data\Admin\PropertyStoreOrUpdateData;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\Property;
@@ -40,11 +40,11 @@ final class PropertyUpdateRequest extends FormRequest
         ];
     }
 
-    public function toData(): PropertyUpdateData
+    public function toData(): PropertyStoreOrUpdateData
     {
         $validated = $this->safe();
 
-        return PropertyUpdateData::from([
+        return PropertyStoreOrUpdateData::from([
             'title' => $validated->string('title')->toString(),
             'caption' => $validated->string('caption')->toString(),
             'address' => $validated->string('address')->toString(),

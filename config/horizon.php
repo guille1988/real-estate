@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Illuminate\Auth\Middleware\Authenticate;
-use Illuminate\Support\Str;
 
 return [
 
@@ -59,7 +58,7 @@ return [
 
     'prefix' => env(
         'HORIZON_PREFIX',
-        Str::slug((string) env('APP_NAME', 'laravel'), '_').'_horizon:'
+        str((string) env('APP_NAME', 'laravel'))->slug('_')->append('_horizon:')->toString()
     ),
 
     /*

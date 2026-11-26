@@ -78,3 +78,15 @@ it('renders frequently asked questions with respective items on home page.', fun
             }
         });
 })->with(['faq'], ['faq_items']);
+
+it('keeps nothing in the cache for a page of featured properties that does not exist.', function (): void {
+    $this->get(route('home', ['page' => 999]))
+        ->assertOk();
+
+    expect(cache()->has('featured_properties_page:999'))->toBeFalse();
+});
+
+it('rejects a page beyond the hundred thousand.', function (): void {
+    $this->get(route('home', ['page' => 100001]))
+        ->assertSessionHasErrors('page');
+});

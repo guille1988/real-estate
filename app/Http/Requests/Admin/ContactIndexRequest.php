@@ -23,7 +23,7 @@ final class ContactIndexRequest extends FormRequest
             'read' => ['nullable', 'boolean'],
             'inquiry_type' => ['nullable', 'string', Rule::in(ContactMessageInquiryTypeEnum::frontendValues())],
             'source' => ['nullable', 'string', Rule::in(ContactMessageSourceEnum::frontendValues())],
-            'page' => ['nullable', 'integer', 'digits_between:1,100'],
+            'page' => ['nullable', 'integer', 'between:1,100000'],
             'search' => ['nullable', 'string', 'between:1,200'],
             'sort' => ['nullable', 'string', Rule::in(ContactMessageSortEnum::frontendValues())],
             'direction' => ['nullable', 'string', Rule::in(PaginationDirectionEnum::frontendValues())],
