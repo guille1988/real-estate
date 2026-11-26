@@ -18,7 +18,7 @@ final class PricingDetailUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'property' => ['required', 'string', 'between:2,100', Rule::exists(Property::class, 'uuid')],
+            'property' => ['required', 'string', Rule::exists(Property::class, 'uuid')],
             'name' => ['required', 'string', 'between:2,200'],
             'category' => ['required', 'string', Rule::in(PricingDetailCategoryEnum::frontendValues())],
             'price' => ['required', 'integer', 'between:1,100000000'],

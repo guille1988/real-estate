@@ -4,17 +4,25 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Number;
 use Illuminate\Support\Stringable;
 
 enum PropertyPriceRangeEnum: string
 {
+    use TravelsToFrontend;
+
     case Between100000And300000 = '100000-300000';
     case Between300000And500000 = '300000-500000';
     case Between500000And800000 = '500000-800000';
     case Between800000And1200000 = '800000-1200000';
     case MoreThan1200000 = '1200000-plus';
+
+    private static function toBackend(string $value): string
+    {
+        return $value;
+    }
 
     /**
      * @return Collection<int, array{label: string, value: string}>
@@ -26,8 +34,17 @@ enum PropertyPriceRangeEnum: string
         return collect(self::cases())
             ->map(fn (self $case): array => [
                 'label' => $case->getLabel(),
-                'value' => $case->value,
+                'value' => $case->toFrontend(),
             ]);
+    }
+
+    /*
+     * A range is written the same on both sides: turning it
+     * to camelCase would break it, so it travels as it is.
+     */
+    public function toFrontend(): string
+    {
+        return $this->value;
     }
 
     /*

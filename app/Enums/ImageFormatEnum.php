@@ -72,14 +72,6 @@ enum ImageFormatEnum: string
     }
 
     /*
-     * Returns true if the format value is equal to the given format.
-     */
-    public function valueEqualsToLowered(string $format): bool
-    {
-        return $this->value === mb_strtolower($format);
-    }
-
-    /*
      * Returns the format in uppercase.
      */
     public function toUpper(): string

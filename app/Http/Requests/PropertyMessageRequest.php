@@ -25,9 +25,9 @@ final class PropertyMessageRequest extends FormRequest
             'phone' => ['required', 'string', 'between:8,20'],
             'location' => ['required', Rule::in(PropertyLocationEnum::frontendValues())],
             'property_type' => ['required', Rule::in(PropertyTypeEnum::frontendValues())],
-            'budget' => ['required', 'string', Rule::enum(PropertyMessageBudgetEnum::class)],
-            'bedrooms' => ['required', 'integer', 'digits_between:1,8'],
-            'bathrooms' => ['required', 'integer', 'digits_between:1,8'],
+            'budget' => ['required', 'string', Rule::in(PropertyMessageBudgetEnum::frontendValues())],
+            'bedrooms' => ['required', 'integer', 'between:1,10'],
+            'bathrooms' => ['required', 'integer', 'between:1,10'],
             'message' => ['nullable', 'string', 'between:2,2000'],
             'terms_agreed' => ['accepted'],
         ];
@@ -44,7 +44,7 @@ final class PropertyMessageRequest extends FormRequest
             'phone' => $validated->string('phone')->toString(),
             'location' => PropertyLocationEnum::fromFrontend($validated->string('location')->toString()),
             'property_type' => PropertyTypeEnum::fromFrontend($validated->string('property_type')->toString()),
-            'budget' => PropertyMessageBudgetEnum::from($validated->string('budget')->toString()),
+            'budget' => PropertyMessageBudgetEnum::fromFrontend($validated->string('budget')->toString()),
             'bedrooms' => $validated->integer('bedrooms'),
             'bathrooms' => $validated->integer('bathrooms'),
             'message' => $validated->filled('message')

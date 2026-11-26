@@ -24,6 +24,7 @@ final readonly class DestroyProperty
 
             $property->amenities()->delete();
             $property->pricingDetails()->delete();
+            $property->inquiries()->delete();
             $property->delete();
         });
     }

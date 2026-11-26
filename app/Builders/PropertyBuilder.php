@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Builders;
 
-use App\Data\Admin\PropertyIndexData as AdminPropertyData;
+use App\Data\Admin\PropertyIndexData;
 use App\Data\PropertyData;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -114,7 +114,7 @@ final class PropertyBuilder extends Builder
     /**
      * @return self<TModel>
      */
-    public function forIndexing(AdminPropertyData $data): self
+    public function forIndexing(PropertyIndexData $data): self
     {
         $columns = [
             'id',

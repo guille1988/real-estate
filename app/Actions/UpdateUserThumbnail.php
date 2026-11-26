@@ -41,20 +41,11 @@ final class UpdateUserThumbnail
         $path = $this->getPath($format);
 
         /*
-         * Second, we check if the thumbnail is already in
-         * the desired format. If it is, we just store it.
-         * Otherwise, we encode it and store it.
-         *
-         * The first part of the if statement is covered by the
-         * @codeCoverageIgnore tag because it's not possible to
-         * test it with Pest.
+         * Second, we encode the thumbnail in the
+         * format of the application and store it.
          */
-        if ($defaultFormat->valueEqualsToLowered($thumbnail->getExtension())) {
-            $thumbnail->storeAs(path: $path, options: ['disk' => 'users']); // @codeCoverageIgnore
-        } else {
-            $defaultFormat->getEncodeMethod(Image::fromUpload($thumbnail))
-                ->storeAs($path, disk: 'users');
-        }
+        $defaultFormat->getEncodeMethod(Image::fromUpload($thumbnail))
+            ->storeAs($path, disk: 'users');
 
         /*
          * At last, we update the user's thumbnail

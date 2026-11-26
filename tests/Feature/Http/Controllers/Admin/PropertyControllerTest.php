@@ -8,6 +8,7 @@ use App\Enums\PropertyTypeEnum;
 use App\Enums\SortDirectionEnum;
 use App\Models\Amenity;
 use App\Models\Image;
+use App\Models\Inquiry;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use App\Models\User;
@@ -625,4 +626,36 @@ it('bulk destroys every property of the selection when some have no images yet.'
         ->assertRedirectBack();
 
     expect(Property::query()->count())->toBe(0);
+});
+
+it('refuses to filter the properties by more bedrooms or bathrooms than a property can have.', function (string $field): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $this->actingAs($user)
+        ->get(route('admin.properties.index', [$field => 11]))
+        ->assertSessionHasErrors($field);
+})->with(['bedrooms', 'bathrooms']);
+
+it('destroys a property together with the inquiries made about it.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->has(Inquiry::factory(2))
+        ->create();
+
+    $inquiryOfAnotherProperty = Inquiry::factory()
+        ->create();
+
+    $this->actingAs($user)
+        ->delete(route('admin.properties.destroy', $property))
+        ->assertRedirectBack();
+
+    $this->assertModelMissing($property);
+    $this->assertModelExists($inquiryOfAnotherProperty);
+
+    expect(Inquiry::query()->count())->toBe(1);
 });

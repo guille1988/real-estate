@@ -17,7 +17,7 @@ final class AmenityUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'property' => ['required', 'string', 'between:2,100', Rule::exists(Property::class, 'uuid')],
+            'property' => ['required', 'string', Rule::exists(Property::class, 'uuid')],
             'description' => ['required', 'string', 'between:2,200'],
         ];
     }

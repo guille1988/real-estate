@@ -38,7 +38,8 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 | Frontend bridge | Inertia.js v2 (`inertiajs/inertia-laravel`) |
 | Queues / monitoring | Laravel Horizon (Redis) |
 | Auth | Custom session auth for the admin panel + Laravel Sanctum installed |
-| DTOs / validation | `spatie/laravel-data` (one DTO per use case: Store/Update/Index/BulkDestroy) |
+| Validation / DTOs | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class |
+| Authorization | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method |
 | Images | `intervention/image` (configurable Imagick/GD driver) |
 | Typed frontend routes | `laravel/wayfinder` |
 
@@ -69,13 +70,15 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 The backend does **not** use the repository pattern or a third-party admin package. It follows its own layered architecture, designed to keep controllers thin and the domain testable:
 
 ```
-Request → Controller → Data (DTO) → Builder (query) → Action (side effects) → Resource (output) → Inertia::render
+Request → FormRequest (validation) → Controller → Data → Builder (query) → Action (side effects) → Resource (output) → inertia()->render
 ```
 
 - **`app/Http/Controllers`** — thin controllers with no business logic. Simple pages use single-action, invokable (`__invoke`) controllers (e.g. `HomeController`, `AboutController`, `Admin/DashboardController`); resources with multiple operations use regular resourceful controllers (e.g. `PropertyController`, `ContactController`, and most of `Admin/*`).
-- **`app/Data`** — `spatie/laravel-data` DTOs that validate the request and type the payload. Split between the public site (`PropertyData`, `ContactMessageData`, ...) and the admin panel (`app/Data/Admin/*`, with Index/Store/Update/BulkDestroy variants per resource).
+- **`app/Http/Requests`** — one FormRequest per endpoint: rules, messages and, when the input travels to another class, `toData()`.
+- **`app/Data`** — pure `final readonly` objects that carry validated input to builders and actions. They do not validate. Split between the public site (`PropertyData`, `ContactMessageData`, ...) and the admin panel (`app/Data/Admin/*`).
+- **`app/Policies`** — who may do what; controllers apply them with `#[Authorize]`.
 - **`app/Builders`** — custom query builders per model (attached via `#[UseEloquentBuilder]`), holding search/filter scopes (e.g. `PropertyBuilder::search()`, `::featured()`).
-- **`app/Actions`** — one invokable class per side-effecting operation (bulk delete, dashboard stats calculation, image/profile storage).
+- **`app/Actions`** — one `final readonly` class with a single `execute()` per operation (bulk delete, dashboard stats calculation, image/profile storage). They know nothing about HTTP: no cache and no pagination.
 - **`app/Http/Resources`** — shape the data sent to the frontend, split into public resources and `Resources/Admin/*`.
 - **`app/Enums`** — the entire domain vocabulary lives in typed enums (`PropertyTypeEnum`, `PropertyLocationEnum`, `PricingDetailCategoryEnum`, etc.), including the Inertia page mapping (`PageEnum`).
 

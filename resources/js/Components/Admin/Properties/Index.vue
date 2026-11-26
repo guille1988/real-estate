@@ -203,7 +203,7 @@ const {
 }>();
 
 const deleteConfirmationMessage: string =
-    'If you continue, you will delete all images, amenities and pricing details related to this property. This action cannot be undone. Are you sure you want to continue?.';
+    'If you continue, you will delete all images, amenities, pricing details and inquiries related to this property. This action cannot be undone. Are you sure you want to continue?.';
 
 const isFeatured: SelectFilterOptionType[] = [
     { label: 'Yes', value: '1' },
@@ -260,7 +260,7 @@ const toggleSelectAll = (): void => {
 };
 
 const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected properties? This will also remove all images, amenities and pricing details for each property. This action cannot be undone.';
+    'Are you sure you want to delete the selected properties? This will also remove all images, amenities, pricing details and inquiries for each property. This action cannot be undone.';
 
 const bulkDelete = (): void => {
     if (selected.value.size === 0) {

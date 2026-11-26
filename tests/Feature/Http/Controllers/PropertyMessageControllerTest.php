@@ -50,3 +50,21 @@ it('rejects an email longer than two hundred characters.', function (): void {
 
     expect(PropertyMessage::query()->count())->toBe(0);
 });
+
+it('refuses more bedrooms or bathrooms than a property can have.', function (string $field): void {
+    $this->post(route('properties.messages'), [
+        'first_name' => 'Ada',
+        'last_name' => 'Lovelace',
+        'email' => 'ada@example.com',
+        'phone' => '+1 555 0100',
+        'location' => PropertyLocationEnum::Austin->toFrontend(),
+        'property_type' => PropertyTypeEnum::House->toFrontend(),
+        'budget' => PropertyMessageBudgetEnum::Under100000->toFrontend(),
+        'bedrooms' => 2,
+        'bathrooms' => 1,
+        'terms_agreed' => true,
+        $field => 11,
+    ])->assertSessionHasErrors($field);
+
+    expect(PropertyMessage::query()->count())->toBe(0);
+})->with(['bedrooms', 'bathrooms']);

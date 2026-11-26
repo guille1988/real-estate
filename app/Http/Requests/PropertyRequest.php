@@ -24,8 +24,8 @@ final class PropertyRequest extends FormRequest
             'search' => ['nullable', 'string', 'between:1,200'],
             'location' => ['nullable', Rule::in(PropertyLocationEnum::frontendValues())],
             'type' => ['nullable', Rule::in(PropertyTypeEnum::frontendValues())],
-            'price' => ['nullable', Rule::enum(PropertyPriceRangeEnum::class)],
-            'area' => ['nullable', Rule::enum(PropertyAreaRangeEnum::class)],
+            'price' => ['nullable', Rule::in(PropertyPriceRangeEnum::frontendValues())],
+            'area' => ['nullable', Rule::in(PropertyAreaRangeEnum::frontendValues())],
             'is_featured' => ['nullable', 'boolean'],
         ];
     }
@@ -48,10 +48,10 @@ final class PropertyRequest extends FormRequest
                 ? PropertyTypeEnum::fromFrontend($validated->string('type')->toString())
                 : null,
             'price' => $validated->filled('price')
-                ? PropertyPriceRangeEnum::from($validated->string('price')->toString())
+                ? PropertyPriceRangeEnum::fromFrontend($validated->string('price')->toString())
                 : null,
             'area' => $validated->filled('area')
-                ? PropertyAreaRangeEnum::from($validated->string('area')->toString())
+                ? PropertyAreaRangeEnum::fromFrontend($validated->string('area')->toString())
                 : null,
             'is_featured' => $validated->filled('is_featured')
                 ? $validated->boolean('is_featured')
