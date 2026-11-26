@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::destroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:46
+* @see app/Http/Controllers/Admin/SubscriberController.php:44
 * @route '/admin/subscribers/{subscriber}'
 */
 export const destroy = (args: { subscriber: string | { uuid: string } } | [subscriber: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -60,7 +60,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::destroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:46
+* @see app/Http/Controllers/Admin/SubscriberController.php:44
 * @route '/admin/subscribers/{subscriber}'
 */
 destroy.url = (args: { subscriber: string | { uuid: string } } | [subscriber: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -93,7 +93,7 @@ destroy.url = (args: { subscriber: string | { uuid: string } } | [subscriber: st
 
 /**
 * @see \App\Http\Controllers\Admin\SubscriberController::destroy
-* @see app/Http/Controllers/Admin/SubscriberController.php:46
+* @see app/Http/Controllers/Admin/SubscriberController.php:44
 * @route '/admin/subscribers/{subscriber}'
 */
 destroy.delete = (args: { subscriber: string | { uuid: string } } | [subscriber: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({

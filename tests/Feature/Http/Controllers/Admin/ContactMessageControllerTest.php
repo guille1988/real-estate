@@ -375,3 +375,57 @@ it('bulks delete contact messages.', function (): void {
         $this->assertModelMissing($contactMessage);
     });
 });
+
+it('keeps the cache of the site when an unread contact message is opened, and marks it as read.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $contactMessage = ContactMessage::factory()
+        ->create(['read_at' => null]);
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->get(route('admin.contact-messages.show', $contactMessage->uuid))
+        ->assertOk();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and($contactMessage->fresh()->read_at)->not->toBeNull();
+});
+
+it('keeps the cache of the site when a contact message is deleted.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $contactMessage = ContactMessage::factory()
+        ->create();
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->delete(route('admin.contact-messages.destroy', $contactMessage->uuid))
+        ->assertRedirect();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and(ContactMessage::query()->count())->toBe(0);
+});
+
+it('keeps the cache of the site when several contact messages are deleted at once.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $contactMessages = ContactMessage::factory(2)
+        ->create();
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->post(route('admin.contact-messages.bulk-delete'), ['uuids' => $contactMessages->pluck('uuid')->toArray()])
+        ->assertRedirect();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and(ContactMessage::query()->count())->toBe(0);
+});

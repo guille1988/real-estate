@@ -524,3 +524,37 @@ it('says which amenity of the list each error is about.', function (): void {
         ])
         ->assertSessionHasErrors(['amenities.1.description' => 'The description of the 2nd amenity field is required.']);
 });
+
+it('empties the cache of the site when an amenity is deleted.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $amenity = Amenity::factory()
+        ->create();
+
+    cache()->put('properties', 'the listing the public site has cached');
+
+    $this->actingAs($user)
+        ->delete(route('admin.amenities.destroy', $amenity->uuid))
+        ->assertRedirect();
+
+    expect(cache()->has('properties'))->toBeFalse();
+});
+
+it('empties the cache of the site when several amenities are deleted at once.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $amenitys = Amenity::factory(2)
+        ->create();
+
+    cache()->put('properties', 'the listing the public site has cached');
+
+    $this->actingAs($user)
+        ->post(route('admin.amenities.bulk-delete'), ['uuids' => $amenitys->pluck('uuid')->toArray()])
+        ->assertRedirect();
+
+    expect(cache()->has('properties'))->toBeFalse();
+});

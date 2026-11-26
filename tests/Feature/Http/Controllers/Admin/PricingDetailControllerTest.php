@@ -377,3 +377,37 @@ it('says which pricing detail of the list each error is about.', function (): vo
             'pricing_details.1.price' => 'The price of the 2nd pricing detail field must be an integer.',
         ]);
 });
+
+it('empties the cache of the site when a pricing detail is deleted.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $pricingDetail = PricingDetail::factory()
+        ->create();
+
+    cache()->put('properties', 'the listing the public site has cached');
+
+    $this->actingAs($user)
+        ->delete(route('admin.pricing-details.destroy', $pricingDetail->uuid))
+        ->assertRedirect();
+
+    expect(cache()->has('properties'))->toBeFalse();
+});
+
+it('empties the cache of the site when several pricing details are deleted at once.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $pricingDetails = PricingDetail::factory(2)
+        ->create();
+
+    cache()->put('properties', 'the listing the public site has cached');
+
+    $this->actingAs($user)
+        ->post(route('admin.pricing-details.bulk-delete'), ['uuids' => $pricingDetails->pluck('uuid')->toArray()])
+        ->assertRedirect();
+
+    expect(cache()->has('properties'))->toBeFalse();
+});

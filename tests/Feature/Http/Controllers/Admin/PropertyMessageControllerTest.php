@@ -408,3 +408,57 @@ it('bulks delete property messages.', function (): void {
         $this->assertModelMissing($propertyMessage);
     });
 });
+
+it('keeps the cache of the site when an unread property message is opened, and marks it as read.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $propertyMessage = PropertyMessage::factory()
+        ->create(['read_at' => null]);
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->get(route('admin.property-messages.show', $propertyMessage->uuid))
+        ->assertOk();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and($propertyMessage->fresh()->read_at)->not->toBeNull();
+});
+
+it('keeps the cache of the site when a property message is deleted.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $propertyMessage = PropertyMessage::factory()
+        ->create();
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->delete(route('admin.property-messages.destroy', $propertyMessage->uuid))
+        ->assertRedirect();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and(PropertyMessage::query()->count())->toBe(0);
+});
+
+it('keeps the cache of the site when several property messages are deleted at once.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $propertyMessages = PropertyMessage::factory(2)
+        ->create();
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->post(route('admin.property-messages.bulk-delete'), ['uuids' => $propertyMessages->pluck('uuid')->toArray()])
+        ->assertRedirect();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and(PropertyMessage::query()->count())->toBe(0);
+});

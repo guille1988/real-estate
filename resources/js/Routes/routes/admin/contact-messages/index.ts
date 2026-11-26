@@ -113,7 +113,7 @@ show.head = (args: { contact_message: string | { uuid: string } } | [contact_mes
 
 /**
 * @see \App\Http\Controllers\Admin\ContactMessageController::destroy
-* @see app/Http/Controllers/Admin/ContactMessageController.php:65
+* @see app/Http/Controllers/Admin/ContactMessageController.php:61
 * @route '/admin/contact-messages/{contact_message}'
 */
 export const destroy = (args: { contact_message: string | { uuid: string } } | [contact_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -128,7 +128,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ContactMessageController::destroy
-* @see app/Http/Controllers/Admin/ContactMessageController.php:65
+* @see app/Http/Controllers/Admin/ContactMessageController.php:61
 * @route '/admin/contact-messages/{contact_message}'
 */
 destroy.url = (args: { contact_message: string | { uuid: string } } | [contact_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -161,7 +161,7 @@ destroy.url = (args: { contact_message: string | { uuid: string } } | [contact_m
 
 /**
 * @see \App\Http\Controllers\Admin\ContactMessageController::destroy
-* @see app/Http/Controllers/Admin/ContactMessageController.php:65
+* @see app/Http/Controllers/Admin/ContactMessageController.php:61
 * @route '/admin/contact-messages/{contact_message}'
 */
 destroy.delete = (args: { contact_message: string | { uuid: string } } | [contact_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -171,7 +171,7 @@ destroy.delete = (args: { contact_message: string | { uuid: string } } | [contac
 
 /**
 * @see \App\Http\Controllers\Admin\ContactMessageController::bulkDelete
-* @see app/Http/Controllers/Admin/ContactMessageController.php:54
+* @see app/Http/Controllers/Admin/ContactMessageController.php:52
 * @route '/admin/contact-messages/bulk-delete'
 */
 export const bulkDelete = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -186,7 +186,7 @@ bulkDelete.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ContactMessageController::bulkDelete
-* @see app/Http/Controllers/Admin/ContactMessageController.php:54
+* @see app/Http/Controllers/Admin/ContactMessageController.php:52
 * @route '/admin/contact-messages/bulk-delete'
 */
 bulkDelete.url = (options?: RouteQueryOptions) => {
@@ -195,7 +195,7 @@ bulkDelete.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\ContactMessageController::bulkDelete
-* @see app/Http/Controllers/Admin/ContactMessageController.php:54
+* @see app/Http/Controllers/Admin/ContactMessageController.php:52
 * @route '/admin/contact-messages/bulk-delete'
 */
 bulkDelete.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

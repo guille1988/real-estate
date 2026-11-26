@@ -224,3 +224,39 @@ it('bulks delete subscribers.', function (): void {
         $this->assertModelMissing($subscriber);
     });
 });
+
+it('keeps the cache of the site when a subscriber is deleted.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $subscriber = Subscriber::factory()
+        ->create();
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->delete(route('admin.subscribers.destroy', $subscriber->uuid))
+        ->assertRedirect();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and(Subscriber::query()->count())->toBe(0);
+});
+
+it('keeps the cache of the site when several subscribers are deleted at once.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $subscribers = Subscriber::factory(2)
+        ->create();
+
+    cache()->put('faq', 'the questions the public site has cached');
+
+    $this->actingAs($user)
+        ->post(route('admin.subscribers.bulk-delete'), ['uuids' => $subscribers->pluck('uuid')->toArray()])
+        ->assertRedirect();
+
+    expect(cache()->get('faq'))->toBe('the questions the public site has cached')
+        ->and(Subscriber::query()->count())->toBe(0);
+});

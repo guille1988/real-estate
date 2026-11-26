@@ -564,3 +564,28 @@ it('sends the property to show with the names the frontend reads.', function ():
                 ->missing('property.is_featured');
         });
 });
+
+it('empties the cache of the site when a property is updated.', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $data = Property::factory()
+        ->make(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork])
+        ->toArray();
+
+    cache()->put('properties', 'the listing the public site has cached');
+
+    $this->actingAs($user)
+        ->patch(route('admin.properties.update', compact('property')), [
+            ...$data,
+            'type' => PropertyTypeEnum::House->toFrontend(),
+            'location' => PropertyLocationEnum::NewYork->toFrontend(),
+        ])
+        ->assertSessionHasNoErrors();
+
+    expect(cache()->has('properties'))->toBeFalse();
+});

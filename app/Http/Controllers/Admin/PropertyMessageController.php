@@ -42,8 +42,6 @@ final class PropertyMessageController
     {
         if ($propertyMessage->unread()) {
             $propertyMessage = $propertyMessage->markAsRead();
-
-            cache()->flush();
         }
 
         return inertia()->render(PageEnum::AdminPropertyMessagesShow->value, [
@@ -57,15 +55,12 @@ final class PropertyMessageController
             ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
-        cache()->flush();
-
         return back();
     }
 
     public function destroy(PropertyMessage $propertyMessage): RedirectResponse
     {
         $propertyMessage->delete();
-        cache()->flush();
 
         return back();
     }

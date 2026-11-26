@@ -38,15 +38,12 @@ final class SubscriberController
             ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
-        cache()->flush();
-
         return back();
     }
 
     public function destroy(Subscriber $subscriber): RedirectResponse
     {
         $subscriber->delete();
-        cache()->flush();
 
         return back();
     }

@@ -113,7 +113,7 @@ show.head = (args: { property_message: string | { uuid: string } } | [property_m
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::destroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:65
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:61
 * @route '/admin/property-messages/{property_message}'
 */
 export const destroy = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -128,7 +128,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::destroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:65
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:61
 * @route '/admin/property-messages/{property_message}'
 */
 destroy.url = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -161,7 +161,7 @@ destroy.url = (args: { property_message: string | { uuid: string } } | [property
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::destroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:65
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:61
 * @route '/admin/property-messages/{property_message}'
 */
 destroy.delete = (args: { property_message: string | { uuid: string } } | [property_message: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -171,7 +171,7 @@ destroy.delete = (args: { property_message: string | { uuid: string } } | [prope
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::bulkDestroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:54
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:52
 * @route '/admin/property-messages/bulk-delete'
 */
 export const bulkDestroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -186,7 +186,7 @@ bulkDestroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::bulkDestroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:54
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:52
 * @route '/admin/property-messages/bulk-delete'
 */
 bulkDestroy.url = (options?: RouteQueryOptions) => {
@@ -195,7 +195,7 @@ bulkDestroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PropertyMessageController::bulkDestroy
-* @see app/Http/Controllers/Admin/PropertyMessageController.php:54
+* @see app/Http/Controllers/Admin/PropertyMessageController.php:52
 * @route '/admin/property-messages/bulk-delete'
 */
 bulkDestroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

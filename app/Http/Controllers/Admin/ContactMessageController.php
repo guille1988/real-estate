@@ -42,8 +42,6 @@ final class ContactMessageController
     {
         if ($contactMessage->unread()) {
             $contactMessage = $contactMessage->markAsRead();
-
-            cache()->flush();
         }
 
         return inertia()->render(PageEnum::AdminContactMessagesShow->value, [
@@ -57,15 +55,12 @@ final class ContactMessageController
             ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
-        cache()->flush();
-
         return back();
     }
 
     public function destroy(ContactMessage $contactMessage): RedirectResponse
     {
         $contactMessage->delete();
-        cache()->flush();
 
         return back();
     }

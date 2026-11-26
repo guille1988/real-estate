@@ -37,8 +37,6 @@ final class InquiryController
     {
         if ($inquiry->unread()) {
             $inquiry = $inquiry->markAsRead();
-
-            cache()->flush();
         }
 
         return inertia()->render(PageEnum::AdminInquiriesShow->value, [
@@ -52,15 +50,12 @@ final class InquiryController
             ->whereIn('uuid', $request->safe()->array('uuids'))
             ->delete();
 
-        cache()->flush();
-
         return back();
     }
 
     public function destroy(Inquiry $inquiry): RedirectResponse
     {
         $inquiry->delete();
-        cache()->flush();
 
         return back();
     }

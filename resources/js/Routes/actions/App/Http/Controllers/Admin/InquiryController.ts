@@ -113,7 +113,7 @@ show.head = (args: { inquiry: string | { uuid: string } } | [inquiry: string | {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::destroy
-* @see app/Http/Controllers/Admin/InquiryController.php:60
+* @see app/Http/Controllers/Admin/InquiryController.php:56
 * @route '/admin/inquiries/{inquiry}'
 */
 export const destroy = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -128,7 +128,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::destroy
-* @see app/Http/Controllers/Admin/InquiryController.php:60
+* @see app/Http/Controllers/Admin/InquiryController.php:56
 * @route '/admin/inquiries/{inquiry}'
 */
 destroy.url = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -161,7 +161,7 @@ destroy.url = (args: { inquiry: string | { uuid: string } } | [inquiry: string |
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::destroy
-* @see app/Http/Controllers/Admin/InquiryController.php:60
+* @see app/Http/Controllers/Admin/InquiryController.php:56
 * @route '/admin/inquiries/{inquiry}'
 */
 destroy.delete = (args: { inquiry: string | { uuid: string } } | [inquiry: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -171,7 +171,7 @@ destroy.delete = (args: { inquiry: string | { uuid: string } } | [inquiry: strin
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::bulkDestroy
-* @see app/Http/Controllers/Admin/InquiryController.php:49
+* @see app/Http/Controllers/Admin/InquiryController.php:47
 * @route '/admin/inquiries/bulk-delete'
 */
 export const bulkDestroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -186,7 +186,7 @@ bulkDestroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::bulkDestroy
-* @see app/Http/Controllers/Admin/InquiryController.php:49
+* @see app/Http/Controllers/Admin/InquiryController.php:47
 * @route '/admin/inquiries/bulk-delete'
 */
 bulkDestroy.url = (options?: RouteQueryOptions) => {
@@ -195,7 +195,7 @@ bulkDestroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\InquiryController::bulkDestroy
-* @see app/Http/Controllers/Admin/InquiryController.php:49
+* @see app/Http/Controllers/Admin/InquiryController.php:47
 * @route '/admin/inquiries/bulk-delete'
 */
 bulkDestroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

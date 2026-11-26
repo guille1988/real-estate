@@ -143,3 +143,28 @@ it('keeps counting the attempts of each email apart.', function (): void {
     $this->post(route('admin.login.store'), ['email' => 'another@example.com', 'password' => 'a-wrong-password'])
         ->assertRedirect();
 });
+
+it('keeps refusing the attempts of an email after the administrator opens an unread message.', function (): void {
+    $this->freezeTime();
+
+    $administrator = User::factory()
+        ->admin()
+        ->create();
+
+    $message = App\Models\ContactMessage::factory()
+        ->create(['read_at' => null]);
+
+    foreach (range(1, 5) as $ignored) {
+        $this->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password']);
+    }
+
+    $this->actingAs($administrator)
+        ->get(route('admin.contact-messages.show', $message->uuid))
+        ->assertOk();
+
+    auth()->logout();
+
+    $this->from(route('admin.login.create'))
+        ->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password'])
+        ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 60 seconds.']);
+});
