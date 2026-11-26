@@ -216,9 +216,11 @@ import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import Modal from '@/Components/Shared/Modals/Modal.vue';
+import { displayFormErrors } from '@/Composables/useErrorHandling';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { onBeforeUnmount, ref, Ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -348,10 +350,8 @@ const submit = (): void => {
             form.reset();
             toast.success('Images were created successfully.');
         },
-        onError: (): void => {
-            toast.error(
-                'There are some errors on the form. Please check and try again.',
-            );
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
 
             setTimeout((): void => {
                 form.clearErrors();

@@ -69,10 +69,12 @@
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
+import { displayFormErrors } from '@/Composables/useErrorHandling';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { EditImageInterface } from '@/Types/Admin/Interfaces/EditImageInterface';
 import { UpdateImageInterface } from '@/Types/Admin/Interfaces/UpdateImageInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { InertiaForm, router, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -102,10 +104,8 @@ const submit = (): void => {
             router.reload();
             toast.success('Image updated successfully.');
         },
-        onError: (): void => {
-            toast.error(
-                'There are some errors on the form. Please check and try again.',
-            );
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
             setTimeout((): void => {
                 form.clearErrors();
             }, 4000);

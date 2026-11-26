@@ -233,10 +233,12 @@ import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
+import { displayFormErrors } from '@/Composables/useErrorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { StorePricingDetailInterface } from '@/Types/Admin/Interfaces/StorePricingDetailInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -304,10 +306,8 @@ const submit = (): void => {
             form.reset();
             toast.success('Pricing details were created successfully.');
         },
-        onError: (): void => {
-            toast.error(
-                'There are some errors on the form. Please check and try again.',
-            );
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
 
             setTimeout((): void => {
                 form.clearErrors();

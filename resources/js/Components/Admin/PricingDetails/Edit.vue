@@ -126,11 +126,13 @@ import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
+import { displayFormErrors } from '@/Composables/useErrorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { UpdatePricingDetailInterface } from '@/Types/Admin/Interfaces/UpdatePricingDetailInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { InertiaForm, router, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -166,10 +168,8 @@ const submit = (): void => {
             router.reload();
             toast.success('Pricing detail updated successfully.');
         },
-        onError: (): void => {
-            toast.error(
-                'There are some errors on the form. Please check and try again.',
-            );
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
             setTimeout((): void => {
                 form.clearErrors();
             }, 4000);

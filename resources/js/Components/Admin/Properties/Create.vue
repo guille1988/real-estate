@@ -220,8 +220,10 @@ import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
+import { displayFormErrors } from '@/Composables/useErrorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
+import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
 import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
@@ -263,10 +265,8 @@ const submit = (): void => {
             form.reset();
             toast.success('Property created successfully.');
         },
-        onError: (): void => {
-            toast.error(
-                'There are some errors on the form. Please check and try again.',
-            );
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
 
             setTimeout((): void => {
                 form.clearErrors();

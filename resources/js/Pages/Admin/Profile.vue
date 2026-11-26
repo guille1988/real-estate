@@ -181,9 +181,11 @@
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
+import { displayFormErrors } from '@/Composables/useErrorHandling';
 import ProfileController from '@/Routes/actions/App/Http/Controllers/Admin/ProfileController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { ProfileFormInterface } from '@/Types/Admin/Interfaces/ProfileFormInterface';
+import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { UserInterface } from '@/Types/App/Interfaces/UserInterface';
 import { InertiaForm, router, useForm, usePage } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
@@ -231,7 +233,9 @@ const submit = (): void => {
                 showSuccessMessage.value = false;
             }, 4000);
         },
-        onError: (): void => {
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+
             setTimeout((): void => {
                 form.clearErrors();
             }, 4000);

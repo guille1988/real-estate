@@ -50,10 +50,11 @@ return Application::configure(basePath: dirname(__DIR__))
              * time left to wait. A page that is only read keeps the plain answer of the throttle.
              */
             if ($isTooManyAttempts) {
-                $seconds = $response->headers->get('Retry-After');
+                $seconds = max(1, (int) $response->headers->get('Retry-After'));
+                $unit = str('second')->plural($seconds);
 
                 return back()->withErrors([
-                    'email' => "Too many attempts. Please try again in $seconds seconds.",
+                    'email' => "Too many attempts. Please try again in $seconds $unit.",
                 ]);
             }
 
