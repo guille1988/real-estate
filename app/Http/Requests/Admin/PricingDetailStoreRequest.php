@@ -37,7 +37,7 @@ final class PricingDetailStoreRequest extends FormRequest
             'pricing_details' => ['required', 'array', 'min:1'],
             'pricing_details.*.name' => ['required', 'string', 'between:2,200'],
             'pricing_details.*.description' => ['required', 'string', 'between:2,200'],
-            'pricing_details.*.price' => ['required', 'integer', 'digits_between:1,1000000000'],
+            'pricing_details.*.price' => ['required', 'integer', 'between:1,100000000'],
         ];
     }
 

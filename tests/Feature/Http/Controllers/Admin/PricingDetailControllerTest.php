@@ -415,3 +415,28 @@ it('empties the cache of the site when several pricing details are deleted at on
     expect(propertiesCache()->has('properties'))->toBeFalse()
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
+
+it('refuses to store a pricing detail whose price is outside the range the edition accepts.', function (int $price): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $this->actingAs($user)
+        ->post(route('admin.pricing-details.store'), [
+            'property' => $property->uuid,
+            'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
+            'pricing_details' => [
+                ['name' => 'Property taxes', 'description' => 'Paid every month', 'price' => $price],
+            ],
+        ])
+        ->assertSessionHasErrors('pricing_details.0.price');
+
+    expect(PricingDetail::query()->count())->toBe(0);
+})->with([
+    'zero' => [0],
+    'above one hundred million' => [100_000_001],
+    'more than the column holds' => [99_999_999_999],
+]);
