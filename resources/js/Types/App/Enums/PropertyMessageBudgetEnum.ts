@@ -16,7 +16,7 @@ export const PropertyMessageBudgetColors: Record<
     [PropertyMessageBudgetEnum.Between250000And500000]: 'yellow',
     [PropertyMessageBudgetEnum.Between500000And750000]: 'purple',
     [PropertyMessageBudgetEnum.Between750000And1000000]: 'red',
-    [PropertyMessageBudgetEnum.MoreThan1000000]: 'white',
+    [PropertyMessageBudgetEnum.MoreThan1000000]: 'blue',
 };
 
 export const PropertyMessageBudgetLabels: Record<

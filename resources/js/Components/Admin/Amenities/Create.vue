@@ -217,9 +217,7 @@ const removeAllAmenities = (): void => {
         return;
     }
     form.amenities.splice(0, form.amenities.length);
-    if (typeof form.clearErrors === 'function') {
-        form.clearErrors();
-    }
+    form.clearErrors();
 };
 
 const submit = (): void => {

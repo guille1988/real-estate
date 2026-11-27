@@ -300,9 +300,7 @@ const removeAllImages = (): void => {
         multiFileInput.value.value = '';
     }
 
-    if (typeof form.clearErrors === 'function') {
-        form.clearErrors();
-    }
+    form.clearErrors();
 };
 
 const isPreviewOpen: Ref<boolean> = ref<boolean>(false);

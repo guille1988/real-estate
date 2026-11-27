@@ -20,9 +20,13 @@ export default {
 
     plugins: [forms],
     safelist: [
+        /*
+         * The badges of the panel build these three classes from a color name
+         * at runtime, so Tailwind cannot find them by reading the templates.
+         */
         {
             pattern:
-                /(bg|text|ring)-(green|indigo|yellow|purple)-(100|200|300|400|500|600|700|800|900)(\/(10|20|30|40|50|60|70|80|90))?/,
+                /^(bg-(green|indigo|yellow|purple|red|blue)-900\/30|text-(green|indigo|yellow|purple|red|blue)-400|ring-(green|indigo|yellow|purple|red|blue)-500\/50)$/,
         },
     ],
 };

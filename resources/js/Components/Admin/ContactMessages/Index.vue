@@ -19,7 +19,7 @@
             <div class="mt-4 sm:mt-0 sm:flex-none">
                 <div class="flex items-center gap-3">
                     <ResetFilters />
-                    <FilterHandler v-model="filtersOpen" :filters="filters" />
+                    <FilterHandler :filters="filters" />
 
                     <button
                         v-if="selected.size > 0"
@@ -200,8 +200,6 @@ const badgeColorMapping: Record<string, string> = {
     read: 'green',
     unread: 'red',
 };
-
-const filtersOpen: Ref<boolean> = ref<boolean>(false);
 
 const getReadBadge = (read: undefined | null | string): string =>
     read === undefined || read === null ? 'unread' : 'read';

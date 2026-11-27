@@ -288,9 +288,7 @@ const removeAllPricingDetails = (): void => {
         return;
     }
     form.pricingDetails.splice(0, form.pricingDetails.length);
-    if (typeof form.clearErrors === 'function') {
-        form.clearErrors();
-    }
+    form.clearErrors();
 };
 
 const submit = (): void => {

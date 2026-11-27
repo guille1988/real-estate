@@ -74,7 +74,6 @@
 <script setup lang="ts">
 import Filter from '@/Components/Shared/Tables/FilterHandler/Filter.vue';
 import { FiltersInterface } from '@/Types/Admin/Interfaces/FiltersInterface';
-import { EmitFilterType } from '@/Types/Admin/Types/EmitFilterType';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { PageProps } from '@/Types/Core';
 import { FunnelIcon, XMarkIcon } from '@heroicons/vue/24/outline';
@@ -82,11 +81,11 @@ import { Page } from '@inertiajs/core';
 import { router, usePage } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, Ref, ref, watch } from 'vue';
 
-const { modelValue = false, filters } = defineProps<FiltersInterface>();
+const { filters } = defineProps<FiltersInterface>();
 
 const page: Page<PageProps> = usePage();
 const label: string = 'Filters';
-const isOpen: Ref<boolean> = ref<boolean>(modelValue);
+const isOpen: Ref<boolean> = ref<boolean>(false);
 const container: Ref<HTMLElement | null> = ref<HTMLElement | null>(null);
 const selected: Ref<Record<string, boolean | number | string>> = ref({});
 
@@ -151,11 +150,8 @@ const formatLabel = (name: string): string => {
         .trim();
 };
 
-const emit: EmitFilterType = defineEmits<EmitFilterType>();
-
 const toggle = (): void => {
     isOpen.value = !isOpen.value;
-    emit('toggle', isOpen.value);
 };
 
 const handleClickOutside = (event: MouseEvent): void => {
@@ -197,7 +193,6 @@ const apply = (): void => {
         preserveState: true,
     });
 
-    emit('apply');
     isOpen.value = false;
 };
 
@@ -225,26 +220,11 @@ const clear = (): void => {
         preserveScroll: true,
         preserveState: true,
     });
-
-    emit('clear');
 };
 
 const closeDropdown = (): void => {
     isOpen.value = false;
 };
-
-watch(
-    (): boolean => modelValue,
-    (value: boolean): void => {
-        if (value !== isOpen.value) {
-            isOpen.value = value;
-        }
-    },
-);
-
-watch(isOpen, (value: boolean): void => {
-    emit('update:modelValue', value);
-});
 
 watch(
     (): string => page.url,
