@@ -43,7 +43,6 @@ final class AdminSeeder extends Seeder
             ->create([
                 ...$credentials->toArray(),
                 'is_admin' => true,
-                'email_verified_at' => now(),
             ]);
     }
 

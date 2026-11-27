@@ -22,8 +22,6 @@ final class EditAmenityResource extends JsonResource
             'uuid' => $this->uuid,
             'description' => $this->description,
             'property' => $this->property?->uuid,
-            'created_at' => $this->created_at?->toDateTimeString(),
-            'updated_at' => $this->updated_at?->toDateTimeString(),
         ];
     }
 }

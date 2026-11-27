@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\PageEnum;
+use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Enums\SortDirectionEnum;
@@ -361,13 +362,13 @@ it('shows a property message.', function (): void {
 
     $propertyMessage = PropertyMessage::factory()
         ->unread()
-        ->create();
+        ->create(['location' => PropertyLocationEnum::NewYork]);
 
     $this->actingAs($user)
         ->get(route('admin.property-messages.show', $propertyMessage->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertyMessagesShow->value)
-                ->has('propertyMessage');
+                ->where('propertyMessage.location', 'New York');
         });
 
     expect($propertyMessage->fresh()->read_at)

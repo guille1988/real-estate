@@ -28,21 +28,14 @@ final readonly class GetLastSevenDaysMessages
             ->lastSevenDays($now)
             ->pluck('total', 'period');
 
-        $propertyMessageWeekly = $propertyMessages
-            ->mapWithKeys(fn (int $count, string $period): array => [$period => $count]);
-
         /** @var Collection<string,int> $inquiries */
         $inquiries = Inquiry::query()
             ->lastSevenDays($now)
             ->pluck('total', 'period');
 
-        $inquiryWeekly = $inquiries->mapWithKeys(
-            fn (int $count, string $period): array => [$period => $count]
-        );
-
         /** @var Collection<string,int> $lastSevenDaysTotal */
-        $lastSevenDaysTotal = $baseDays->map(function (int $zero, string $yearMonthDay) use ($propertyMessageWeekly, $inquiryWeekly): int {
-            return $propertyMessageWeekly->get($yearMonthDay, 0) + $inquiryWeekly->get($yearMonthDay, 0);
+        $lastSevenDaysTotal = $baseDays->map(function (int $zero, string $yearMonthDay) use ($propertyMessages, $inquiries): int {
+            return $propertyMessages->get($yearMonthDay, 0) + $inquiries->get($yearMonthDay, 0);
         });
 
         /** @var Collection<int,string> $keys */

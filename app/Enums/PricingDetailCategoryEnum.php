@@ -31,24 +31,6 @@ enum PricingDetailCategoryEnum: string
     }
 
     /*
-     * Returns true if the pricing detail category
-     * is the same as the given category.
-     */
-    public function equalsTo(self $category): bool
-    {
-        return $this->value === $category->value;
-    }
-
-    /*
-     * Returns true if the pricing detail category
-     * is different from the given category.
-     */
-    public function isNotEqualTo(self $category): bool
-    {
-        return ! $this->equalsTo($category);
-    }
-
-    /*
      * Returns the special price for the pricing detail category.
      */
     public function getSpecialPrice(): string

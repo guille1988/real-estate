@@ -79,14 +79,6 @@ return [
             'throw' => false,
         ],
 
-        'tmp' => [
-            'driver' => 'local',
-            'root' => storage_path('app/public/tmp'),
-            'url' => env('APP_URL').'/storage/tmp',
-            'visibility' => 'public',
-            'throw' => false,
-        ],
-
         'users' => [
             'driver' => 'local',
             'root' => storage_path('app/public/users'),

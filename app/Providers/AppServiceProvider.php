@@ -106,7 +106,6 @@ final class AppServiceProvider extends ServiceProvider
     {
         Model::shouldBeStrict(! $this->app->isProduction());
         Model::automaticallyEagerLoadRelationships();
-        Model::unguard();
     }
 
     /**

@@ -28,7 +28,6 @@ final class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
             'password' => self::$password ??= bcrypt('password'),
             'thumbnail' => null,
             'is_admin' => false,
@@ -42,7 +41,6 @@ final class UserFactory extends Factory
     {
         return $this->state([
             ...AdminCredentialsData::fromConfig()->toArray(),
-            'email_verified_at' => now(),
             'is_admin' => true,
         ]);
     }

@@ -28,20 +28,14 @@ final readonly class GetLastTwelveMonthsMessages
             ->lastTwelveMonths($now)
             ->pluck('total', 'period');
 
-        $propertyMessageLastTwelveMonths = $propertyMessages->mapWithKeys(
-            fn (int $count, string $period): array => [$period => $count]
-        );
-
         /** @var Collection<string,int> $inquiries */
         $inquiries = Inquiry::query()
             ->lastTwelveMonths($now)
             ->pluck('total', 'period');
 
-        $inquiryLastTwelveMonths = $inquiries->mapWithKeys(fn (int $count, string $period): array => [$period => $count]);
-
         /** @var Collection<string,int> $lastTwelveMonthsTotal */
-        $lastTwelveMonthsTotal = $baseMonths->map(function (int $zero, string $yearMonth) use ($propertyMessageLastTwelveMonths, $inquiryLastTwelveMonths): int {
-            return $propertyMessageLastTwelveMonths->get($yearMonth, 0) + $inquiryLastTwelveMonths->get($yearMonth, 0);
+        $lastTwelveMonthsTotal = $baseMonths->map(function (int $zero, string $yearMonth) use ($propertyMessages, $inquiries): int {
+            return $propertyMessages->get($yearMonth, 0) + $inquiries->get($yearMonth, 0);
         });
 
         /** @var Collection<int,string> $keys */

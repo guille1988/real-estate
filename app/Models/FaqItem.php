@@ -13,7 +13,6 @@ use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  *  @property-read int $id
@@ -53,15 +52,5 @@ final class FaqItem extends Model
     public function uniqueIds(): array
     {
         return ['uuid'];
-    }
-
-    /**
-     * Get the faq that owns the faq item.
-     *
-     * @return BelongsTo<Faq, $this>
-     */
-    public function faq(): BelongsTo
-    {
-        return $this->belongsTo(Faq::class);
     }
 }

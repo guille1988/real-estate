@@ -9,6 +9,7 @@ export interface ShowPropertyMessageInterface {
     phone: string;
     bathrooms: number;
     bedrooms: number;
+    location: string;
     propertyType: PropertyTypeEnum;
     budget: PropertyMessageBudgetEnum;
     message: string;

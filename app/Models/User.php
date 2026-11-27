@@ -14,14 +14,12 @@ use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
 
 /**
  *  @property-read string $uuid
  *  @property-read string $name
  *  @property-read string $email
- *  @property-read CarbonImmutable|null $email_verified_at
  *  @property-read string $password
  *  @property-read string|null $thumbnail
  *  @property-read bool $is_admin
@@ -30,13 +28,13 @@ use Illuminate\Support\Facades\Storage;
  */
 #[Table('users')]
 #[Unguarded]
-#[Hidden('password', 'remember_token')]
+#[Hidden('password')]
 #[RouteKey('uuid')]
 #[UseFactory(UserFactory::class)]
 final class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasUuids, Notifiable;
+    use HasFactory, HasUuids;
 
     /**
      * Get the attributes that should be cast.
@@ -46,7 +44,6 @@ final class User extends Authenticatable
     protected function casts(): array // @pest-arch-ignore-line
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
         ];

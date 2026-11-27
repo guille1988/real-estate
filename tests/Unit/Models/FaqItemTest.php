@@ -30,8 +30,3 @@ it('has the correct fields to implement unique ids.', function (): void {
     expect(FaqItem::factory()->create()->uniqueIds())
         ->toContain('uuid');
 });
-
-it('has a frequently asked question.', function (): void {
-    expect(FaqItem::factory()->create()->faq)
-        ->not->toBeNull();
-});

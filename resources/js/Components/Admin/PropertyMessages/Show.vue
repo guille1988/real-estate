@@ -114,6 +114,15 @@
                         </div>
                     </div>
 
+                    <div>
+                        <label class="mb-2 block text-sm">Location</label>
+                        <div
+                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                        >
+                            {{ propertyMessage.location }}
+                        </div>
+                    </div>
+
                     <div
                         v-if="
                             propertyMessage.createdAt &&

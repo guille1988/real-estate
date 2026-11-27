@@ -123,7 +123,6 @@ final class PropertySeeder extends Seeder
                         ->notDefault()
                         ->make(['property_id' => $property->id])
                         ->prepend($defaultImage)
-                        ->each->only(['path', 'is_default'])
                         ->toArray();
 
                     Image::query()
