@@ -5,7 +5,7 @@
       "args": [
         "exec",
         "-i",
-        "real_estate-laravel.test-1",
+        "real-estate-app-1",
         "php",
         "/var/www/html/artisan",
         "boost:mcp"

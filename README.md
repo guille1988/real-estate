@@ -48,7 +48,7 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 | Component | Detail |
 |---|---|
 | Framework | Vue 3 (Composition API) + TypeScript |
-| SPA bridge | Inertia.js v2, with SSR enabled (`vite build --ssr`) |
+| SPA bridge | Inertia.js v2. The SSR bundle is built by `npm run build`; its server is not part of the development services and is started on demand with `make init-ssr` |
 | Build | Vite 6 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`) |
 | Styling | Tailwind CSS + `@tailwindcss/forms` |
 | UI | Headless UI, Heroicons |
@@ -140,15 +140,15 @@ The development environment runs entirely on **Laravel Sail** (`docker-compose.y
 
 | Service | Image / build | Role |
 |---|---|---|
-| `laravel.test` | Sail PHP 8.5 runtime | Application (HTTP + Vite dev server) |
+| `app` | Sail PHP 8.5 runtime | Application (HTTP + Vite dev server) |
 | `mysql` | `mysql/mysql-server:8.0` | Database |
 | `redis` | `redis:alpine` | Cache, session, and queues |
-| `worker` | `docker/local/worker` | Runs Laravel Horizon via Supervisor (`docker/local/worker/supervisord.conf`) |
-| `scheduler` | `docker/local/scheduler` | Runs `php artisan schedule:run` in a loop every 60s |
+| `horizon` | Sail PHP 8.5 runtime (same image as `app`) | Runs Laravel Horizon (`php artisan horizon:listen --poll`) |
+| `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`) |
 
 This setup is intended for **local development**. Today the repo does not include:
 
-- A Dockerfile or build configuration for production (the `worker`/`scheduler` Dockerfiles are for local `docker-compose` use only).
+- A Dockerfile or build configuration for production.
 - A CI/CD pipeline (no GitHub Actions or equivalent).
 - Deployment configuration (no Forge, Vapor, Envoyer, or Deployer).
 
@@ -190,6 +190,7 @@ Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 | Command | What it does |
 |---|---|
 | `make init` | Brings up containers + full setup + `npm run dev` |
+| `make init-ssr` | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
 | `make al` | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches |
 | `make all` | `al` + the full test suite |
 | `make whole` | `composer update` + `all` |

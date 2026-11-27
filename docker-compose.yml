@@ -1,5 +1,5 @@
 services:
-    laravel.test:
+    app:
         build:
             context: './vendor/laravel/sail/runtimes/8.5'
             dockerfile: Dockerfile
@@ -24,30 +24,40 @@ services:
         depends_on:
             - mysql
             - redis
+    horizon:
+        image: 'sail-8.5/app'
+        command: php artisan horizon:listen --poll
+        restart: unless-stopped
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - real_estate
+        depends_on:
+            - app
+            - mysql
+            - redis
     scheduler:
-        build:
-            context: .
-            dockerfile: ./docker/local/scheduler/Dockerfile
-        command: sh -c "./docker/local/scheduler/scheduler.sh"
+        image: 'sail-8.5/app'
+        command: php artisan schedule:work
         restart: unless-stopped
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
         volumes:
-            - .:/var/www
+            - '.:/var/www/html'
         networks:
             - real_estate
         depends_on:
-            - laravel.test
-    worker:
-        build:
-            context: .
-            dockerfile: ./docker/local/worker/Dockerfile
-        command: sh -c "./docker/local/worker/worker.sh"
-        restart: unless-stopped
-        volumes:
-            - .:/var/www
-        networks:
-            - real_estate
-        depends_on:
-            - laravel.test
+            - app
+            - mysql
+            - redis
     mysql:
         image: 'mysql/mysql-server:8.0'
         ports:

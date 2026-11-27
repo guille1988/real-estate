@@ -34,6 +34,13 @@ init:
 	make whole
 	@./vendor/bin/sail npm run dev
 
+init-ssr:
+	@echo Initiating with server-side rendering...
+	@./vendor/bin/sail up -d
+	make whole
+	@./vendor/bin/sail npm run build
+	@./vendor/bin/sail artisan inertia:start-ssr
+
 build:
 	@echo Building...
 	@./vendor/bin/sail build --no-cache
