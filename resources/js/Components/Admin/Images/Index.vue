@@ -161,71 +161,52 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { IndexImageInterface } from '@/Types/Admin/Interfaces/IndexImageInterface';
-import { IndexImagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexImagePaginatedInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { StarIcon } from '@heroicons/vue/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
 import { Link, router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const {
     images,
 }: {
-    images: IndexImagePaginatedInterface;
+    images: PaginatedInterface<IndexImageInterface>;
 } = defineProps<{
-    images: IndexImagePaginatedInterface;
+    images: PaginatedInterface<IndexImageInterface>;
 }>();
 
-const isDefault: SelectFilterOptionType[] = [
+const isDefault: OptionInterface<number | string>[] = [
     { label: 'Yes', value: '1' },
     { label: 'No', value: '0' },
 ];
 
-const filters: Record<string, SelectFilterOptionType[]> = {
+const filters: Record<string, OptionInterface<number | string>[]> = {
     isDefault: isDefault,
 };
 
 const showPagination = (): boolean => images.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!images?.data?.length) {
-        return false;
-    }
-    return images.data.every((image: IndexImageInterface): boolean =>
-        selected.value.has(image.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = images.data.map(
-        (image: IndexImageInterface): string => image.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => images.data,
+    {
+        bulkDestroyUrl: ImageController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected images?. This action cannot be undone.',
+        success: 'Images has been deleted successfully',
+    },
+);
 
 const markAsDefault = (uuid: string): void => {
     router.patch(
@@ -235,32 +216,6 @@ const markAsDefault = (uuid: string): void => {
             preserveScroll: true,
             onSuccess: (): void => {
                 toast.success('Image has been marked as default successfully');
-            },
-        },
-    );
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected images?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        ImageController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Images has been deleted successfully');
             },
         },
     );

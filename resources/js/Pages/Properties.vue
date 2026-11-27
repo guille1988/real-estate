@@ -22,33 +22,24 @@
 import Layout from '@/Components/Layout/Layout.vue';
 import MakeItHappen from '@/Components/Properties/MakeItHappen/MakeItHappen.vue';
 import Search from '@/Components/Properties/Search/Search.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import { PropertyAreaRangeEnum } from '@/Types/App/Enums/PropertyAreaRangeEnum';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
+import { PropertyPriceRangeEnum } from '@/Types/App/Enums/PropertyPriceRangeEnum';
+import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import { PropertyAreaRangeInterface } from '@/Types/App/Interfaces/PropertyAreaRangeInterface';
-import { PropertyBathroomInterface } from '@/Types/App/Interfaces/PropertyBathroomInterface';
-import { PropertyBedroomInterface } from '@/Types/App/Interfaces/PropertyBedroomInterface';
-import { PropertyBudgetInterface } from '@/Types/App/Interfaces/PropertyBudgetInterface';
-import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
-import { PropertyPriceRangeInterface } from '@/Types/App/Interfaces/PropertyPriceRangeInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { onMounted } from 'vue';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     properties: IndexPropertyPaginatedInterface;
     filters: FilterInterface;
-    areas: PropertyAreaRangeInterface[];
-    locations: PropertyLocationInterface[];
-    prices: PropertyPriceRangeInterface[];
-    types: PropertyTypeInterface[];
-    budgets: PropertyBudgetInterface[];
-    bathrooms: PropertyBathroomInterface[];
-    bedrooms: PropertyBedroomInterface[];
-    errors: ErrorInterface;
+    areas: OptionInterface<PropertyAreaRangeEnum>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
+    prices: OptionInterface<PropertyPriceRangeEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
+    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

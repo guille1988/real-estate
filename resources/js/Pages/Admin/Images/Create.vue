@@ -10,17 +10,9 @@
 <script setup lang="ts">
 import Create from '@/Components/Admin/Images/Create.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    properties: SelectFilterOptionType[];
-    errors: ErrorInterface;
+defineProps<{
+    properties: OptionInterface<number | string>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

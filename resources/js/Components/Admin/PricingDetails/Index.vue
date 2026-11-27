@@ -153,95 +153,49 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
-import { PricingDetailCategoryColors } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import {
+    PricingDetailCategoryColors,
+    PricingDetailCategoryEnum,
+} from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
 import { IndexPricingDetailInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailInterface';
-import { IndexPricingDetailsPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailsPaginatedInterface';
-import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { Link, router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import { Link } from '@inertiajs/vue3';
 
 const {
     pricingDetails,
     categories,
 }: {
-    pricingDetails: IndexPricingDetailsPaginatedInterface;
-    categories: PricingDetailCategoryInterface[];
+    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
 } = defineProps<{
-    pricingDetails: IndexPricingDetailsPaginatedInterface;
-    categories: PricingDetailCategoryInterface[];
+    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
 }>();
 
-const filters: Record<string, SelectFilterOptionType[]> = {
+const filters: Record<string, OptionInterface<number | string>[]> = {
     category: categories,
 };
 
 const showPagination = (): boolean => pricingDetails.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!pricingDetails?.data?.length) {
-        return false;
-    }
-    return pricingDetails.data.every(
-        (pricingDetail: IndexPricingDetailInterface): boolean =>
-            selected.value.has(pricingDetail.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = pricingDetails.data.map(
-        (pricingDetail: IndexPricingDetailInterface): string =>
-            pricingDetail.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected pricing details?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        PricingDetailController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Pricing Details has been deleted successfully');
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => pricingDetails.data,
+    {
+        bulkDestroyUrl: PricingDetailController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected pricing details?. This action cannot be undone.',
+        success: 'Pricing Details has been deleted successfully',
+    },
+);
 </script>

@@ -78,15 +78,15 @@ import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
 import { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
 import { UpdateAmenityInterface } from '@/Types/Admin/Interfaces/UpdateAmenityInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const { amenity }: { amenity: EditAmenityInterface } = defineProps<{
     amenity: EditAmenityInterface;
-    properties: SelectFilterOptionType[];
+    properties: OptionInterface<number | string>[];
 }>();
 
 const disabled: Ref<boolean> = ref<boolean>(false);

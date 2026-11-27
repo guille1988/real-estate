@@ -75,15 +75,27 @@
                                 <label class="mb-2 block text-sm"
                                     >Property Type</label
                                 >
-                                <span :class="getInquiryTypeClass()">
+                                <ColorBadge
+                                    :color="
+                                        ContactMessageInquiryTypeColors[
+                                            contactMessage.inquiryType
+                                        ]
+                                    "
+                                >
                                     {{ contactMessage.inquiryType }}
-                                </span>
+                                </ColorBadge>
                             </div>
                             <div>
                                 <label class="mb-2 block text-sm">Source</label>
-                                <span :class="getSourceClass()">
+                                <ColorBadge
+                                    :color="
+                                        ContactMessageSourceColors[
+                                            contactMessage.source
+                                        ]
+                                    "
+                                >
                                     {{ contactMessage.source }}
-                                </span>
+                                </ColorBadge>
                             </div>
                         </div>
                     </div>
@@ -132,6 +144,7 @@
 </template>
 
 <script setup lang="ts">
+import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
 import { ShowContactMessageInterface } from '@/Types/Admin/Interfaces/ShowContactMessageInterface';
@@ -142,17 +155,4 @@ const { contactMessage }: { contactMessage: ShowContactMessageInterface } =
     defineProps<{
         contactMessage: ShowContactMessageInterface;
     }>();
-
-const getInquiryTypeClass = (): string => {
-    const color: string =
-        ContactMessageInquiryTypeColors[contactMessage.inquiryType];
-
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
-};
-
-const getSourceClass = (): string => {
-    const color: string = ContactMessageSourceColors[contactMessage.source];
-
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
-};
 </script>

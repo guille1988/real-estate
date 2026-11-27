@@ -10,19 +10,11 @@
 <script setup lang="ts">
 import Edit from '@/Components/Admin/Amenities/Edit.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Lib/errorHandling';
 import { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     amenity: EditAmenityInterface;
-    properties: SelectFilterOptionType[];
-    errors: ErrorInterface;
+    properties: OptionInterface<number | string>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

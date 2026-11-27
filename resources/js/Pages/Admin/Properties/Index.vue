@@ -16,25 +16,17 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/Properties/Index.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { IndexPropertyPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyPaginatedInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { PropertyBathroomInterface } from '@/Types/App/Interfaces/PropertyBathroomInterface';
-import { PropertyBedroomInterface } from '@/Types/App/Interfaces/PropertyBedroomInterface';
-import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { onMounted } from 'vue';
+import { IndexPropertyInterface } from '@/Types/Admin/Interfaces/IndexPropertyInterface';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    properties: IndexPropertyPaginatedInterface;
-    types: PropertyTypeInterface[];
-    bathrooms: PropertyBathroomInterface[];
-    bedrooms: PropertyBedroomInterface[];
-    locations: PropertyLocationInterface[];
-    errors: ErrorInterface;
+defineProps<{
+    properties: PaginatedInterface<IndexPropertyInterface>;
+    types: OptionInterface<PropertyTypeEnum>[];
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

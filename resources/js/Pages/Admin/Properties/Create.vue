@@ -6,19 +6,12 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Create from '@/Components/Admin/Properties/Create.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { onMounted } from 'vue';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    locations: PropertyLocationInterface[];
-    types: PropertyTypeInterface[];
-    errors: ErrorInterface;
+defineProps<{
+    locations: OptionInterface<PropertyLocationEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

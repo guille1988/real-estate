@@ -10,17 +10,9 @@
 <script setup lang="ts">
 import Show from '@/Components/Admin/ContactMessages/Show.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Lib/errorHandling';
 import { ShowContactMessageInterface } from '@/Types/Admin/Interfaces/ShowContactMessageInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     contactMessage: ShowContactMessageInterface;
-    errors: ErrorInterface;
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

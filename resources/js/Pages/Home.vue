@@ -13,24 +13,16 @@ import FeaturedProperties from '@/Components/Home/FeaturedProperties/FeaturedPro
 import HeroSection from '@/Components/Home/HeroSection/HeroSection.vue';
 import Layout from '@/Components/Layout/Layout.vue';
 import Faq from '@/Components/Shared/Faq/Faq.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
 import { HomeAssetsInterface } from '@/Types/App/Interfaces/HomeAssetsInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
 import { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterface';
-import { onMounted } from 'vue';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     assets: HomeAssetsInterface;
     properties: IndexPropertyPaginatedInterface;
     page: number | null;
     testimonials: TestimonialInterface[];
     faq: FaqInterface[];
-    errors: ErrorInterface;
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

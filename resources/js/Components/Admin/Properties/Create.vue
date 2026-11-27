@@ -223,16 +223,17 @@ import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 defineProps<{
-    locations: PropertyLocationInterface[];
-    types: PropertyTypeInterface[];
+    locations: OptionInterface<PropertyLocationEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
 }>();
 
 const disabled: Ref<boolean> = ref<boolean>(false);

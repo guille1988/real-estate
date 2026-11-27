@@ -10,19 +10,13 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/PricingDetails/Index.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { IndexPricingDetailsPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailsPaginatedInterface';
-import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import { IndexPricingDetailInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailInterface';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    pricingDetails: IndexPricingDetailsPaginatedInterface;
-    categories: PricingDetailCategoryInterface[];
-    errors: ErrorInterface;
+defineProps<{
+    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

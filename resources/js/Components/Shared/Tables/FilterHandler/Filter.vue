@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { EmitSelectFilterType } from '@/Types/Admin/Types/EmitSelectFilterType';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     modelValue,
@@ -29,11 +29,11 @@ const {
 }: {
     modelValue: boolean | number | string;
     label: string;
-    options: SelectFilterOptionType[];
+    options: OptionInterface<number | string>[];
 } = defineProps<{
     modelValue: boolean | number | string;
     label: string;
-    options: SelectFilterOptionType[];
+    options: OptionInterface<number | string>[];
 }>();
 
 const emit: EmitSelectFilterType = defineEmits<EmitSelectFilterType>();
@@ -43,7 +43,7 @@ const onChange = (event: Event): void => {
     const value = target.value;
 
     const match = options.find(
-        (option: SelectFilterOptionType): boolean =>
+        (option: OptionInterface<number | string>): boolean =>
             String(option.value) === value,
     );
 

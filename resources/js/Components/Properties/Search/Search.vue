@@ -93,16 +93,16 @@ import TrashIcon from '@/Components/Icons/TrashIcon.vue';
 import Properties from '@/Components/Properties/Search/Properties/Properties.vue';
 import SearchFilterCard from '@/Components/Properties/Search/SearchFilterCard.vue';
 import { index } from '@/Routes/actions/App/Http/Controllers/PropertyController';
+import { PropertyAreaRangeEnum } from '@/Types/App/Enums/PropertyAreaRangeEnum';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import { PropertyPriceRangeEnum } from '@/Types/App/Enums/PropertyPriceRangeEnum';
+import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import { PropertyAreaRangeInterface } from '@/Types/App/Interfaces/PropertyAreaRangeInterface';
-import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
-import { PropertyPriceRangeInterface } from '@/Types/App/Interfaces/PropertyPriceRangeInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
-import { SearchFilterOptionInterface } from '@/Types/App/Interfaces/SearchFilterOptionInterface';
 import { router } from '@inertiajs/vue3';
 import { computed, onMounted, onUnmounted, Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -114,17 +114,17 @@ const {
     types,
     filters,
 }: {
-    areas: PropertyAreaRangeInterface[];
-    locations: PropertyLocationInterface[];
-    prices: PropertyPriceRangeInterface[];
-    types: PropertyTypeInterface[];
+    areas: OptionInterface<PropertyAreaRangeEnum>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
+    prices: OptionInterface<PropertyPriceRangeEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
     filters: FilterInterface;
 } = defineProps<{
     properties: IndexPropertyPaginatedInterface;
-    areas: PropertyAreaRangeInterface[];
-    locations: PropertyLocationInterface[];
-    prices: PropertyPriceRangeInterface[];
-    types: PropertyTypeInterface[];
+    areas: OptionInterface<PropertyAreaRangeEnum>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
+    prices: OptionInterface<PropertyPriceRangeEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
     filters: FilterInterface;
 }>();
 
@@ -193,7 +193,9 @@ const isFeatured: Ref<boolean | undefined> = ref<boolean | undefined>(
 const isSearching: Ref<boolean> = ref<boolean>(false);
 const screenSize = ref<ScreenSizeEnum>(ScreenSizeEnum.Desktop);
 const resizeTimeout = ref<number | null>(null);
-const selectedFilters = ref<Record<number, SearchFilterOptionInterface>>({});
+const selectedFilters = ref<
+    Record<number, OptionInterface<number[] | string | boolean>>
+>({});
 
 const applyFilters = (fromClearingFilters: boolean = false): void => {
     if (isSearching.value) {
@@ -236,25 +238,25 @@ const applyFilters = (fromClearingFilters: boolean = false): void => {
 
 const handleOptionSelected = (
     cardId: number,
-    option: SearchFilterOptionInterface | null,
+    option: OptionInterface<number[] | string | boolean> | null,
 ): void => {
     const updateWith: Record<
         number,
-        (option: SearchFilterOptionInterface | null) => void
+        (option: OptionInterface<number[] | string | boolean> | null) => void
     > = {
-        1: (option: SearchFilterOptionInterface | null) => {
+        1: (option: OptionInterface<number[] | string | boolean> | null) => {
             location.value = option ? String(option.value) : undefined;
         },
-        2: (option: SearchFilterOptionInterface | null) => {
+        2: (option: OptionInterface<number[] | string | boolean> | null) => {
             type.value = option ? String(option.value) : undefined;
         },
-        3: (option: SearchFilterOptionInterface | null) => {
+        3: (option: OptionInterface<number[] | string | boolean> | null) => {
             price.value = option ? String(option.value) : undefined;
         },
-        4: (option: SearchFilterOptionInterface | null) => {
+        4: (option: OptionInterface<number[] | string | boolean> | null) => {
             area.value = option ? String(option.value) : undefined;
         },
-        5: (option: SearchFilterOptionInterface | null) => {
+        5: (option: OptionInterface<number[] | string | boolean> | null) => {
             isFeatured.value = option ? Boolean(option.value) : undefined;
         },
     };

@@ -54,9 +54,12 @@
                                     <label class="mb-2 block text-sm"
                                         >Type</label
                                     >
-                                    <span :class="getTypeClass()">{{
-                                        property.type
-                                    }}</span>
+                                    <ColorBadge
+                                        :color="
+                                            PropertyTypeColors[property.type]
+                                        "
+                                        >{{ property.type }}</ColorBadge
+                                    >
                                 </div>
                             </div>
                         </div>
@@ -176,6 +179,7 @@
 </template>
 
 <script setup lang="ts">
+import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import { ShowPropertyInterface } from '@/Types/Admin/Interfaces/ShowPropertyInterface';
@@ -184,10 +188,4 @@ import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
 const { property }: { property: ShowPropertyInterface } = defineProps<{
     property: ShowPropertyInterface;
 }>();
-
-const getTypeClass = (): string => {
-    const color: string = PropertyTypeColors[property.type];
-
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
-};
 </script>

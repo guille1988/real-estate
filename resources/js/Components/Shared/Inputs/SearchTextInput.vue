@@ -58,7 +58,7 @@
 <script setup lang="ts">
 import CancelSearchIcon from '@/Components/Icons/CancelSearchIcon.vue';
 import { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
-import { DropdownInputOptionsInterface } from '@/Types/App/Interfaces/DropdownInputOptionsInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import {
     computed,
     ComputedRef,
@@ -78,7 +78,7 @@ const {
     label: string;
     modelValue: null | number | string;
     placeholder: string;
-    options: DropdownInputOptionsInterface[];
+    options: OptionInterface<number | string>[];
 } = defineProps<DropdownInputInterface>();
 
 type Emits = {
@@ -114,29 +114,27 @@ const findLabelByValue = (value: null | number | string): string => {
         return '';
     }
     const found = options.find(
-        (option: DropdownInputOptionsInterface) => option.value === value,
+        (option: OptionInterface<number | string>) => option.value === value,
     );
     return found ? found.label : '';
 };
 
-const filteredOptions: ComputedRef<
-    DropdownInputOptionsInterface<string | number>[]
-> = computed<DropdownInputOptionsInterface[]>(
-    (): DropdownInputOptionsInterface[] => {
-        const term = searchText.value.trim().toLowerCase();
+const filteredOptions: ComputedRef<OptionInterface<string | number>[]> =
+    computed<OptionInterface<number | string>[]>(
+        (): OptionInterface<number | string>[] => {
+            const term = searchText.value.trim().toLowerCase();
 
-        if (term.length === 0) {
-            return options;
-        }
+            if (term.length === 0) {
+                return options;
+            }
 
-        return options.filter(
-            (option: DropdownInputOptionsInterface<string | number>) =>
+            return options.filter((option: OptionInterface<string | number>) =>
                 option.label.toLowerCase().includes(term),
-        );
-    },
-);
+            );
+        },
+    );
 
-const selectOption = (option: DropdownInputOptionsInterface): void => {
+const selectOption = (option: OptionInterface<number | string>): void => {
     suppressSearchWatch.value = true;
 
     emit('update:modelValue', option.value);

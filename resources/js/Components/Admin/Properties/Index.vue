@@ -160,18 +160,18 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import { IndexPropertyInterface } from '@/Types/Admin/Interfaces/IndexPropertyInterface';
-import { IndexPropertyPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyPaginatedInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
-import { PropertyBathroomInterface } from '@/Types/App/Interfaces/PropertyBathroomInterface';
-import { PropertyBedroomInterface } from '@/Types/App/Interfaces/PropertyBedroomInterface';
-import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { Link, router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import {
+    PropertyTypeColors,
+    PropertyTypeEnum,
+} from '@/Types/App/Enums/PropertyTypeEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import { Link } from '@inertiajs/vue3';
 
 const {
     properties,
@@ -180,28 +180,28 @@ const {
     bedrooms,
     locations,
 }: {
-    properties: IndexPropertyPaginatedInterface;
-    bathrooms: PropertyBathroomInterface[];
-    bedrooms: PropertyBedroomInterface[];
-    types: PropertyTypeInterface[];
-    locations: PropertyLocationInterface[];
+    properties: PaginatedInterface<IndexPropertyInterface>;
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
+    types: OptionInterface<PropertyTypeEnum>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
 } = defineProps<{
-    properties: IndexPropertyPaginatedInterface;
-    types: PropertyTypeInterface[];
-    bathrooms: PropertyBathroomInterface[];
-    bedrooms: PropertyBedroomInterface[];
-    locations: PropertyLocationInterface[];
+    properties: PaginatedInterface<IndexPropertyInterface>;
+    types: OptionInterface<PropertyTypeEnum>[];
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
 }>();
 
 const deleteConfirmationMessage: string =
     'If you continue, you will delete all images, amenities, pricing details and inquiries related to this property. This action cannot be undone. Are you sure you want to continue?.';
 
-const isFeatured: SelectFilterOptionType[] = [
+const isFeatured: OptionInterface<number | string>[] = [
     { label: 'Yes', value: '1' },
     { label: 'No', value: '0' },
 ];
 
-const filters: Record<string, SelectFilterOptionType[]> = {
+const filters: Record<string, OptionInterface<number | string>[]> = {
     bathrooms: bathrooms,
     bedrooms: bedrooms,
     type: types,
@@ -211,66 +211,20 @@ const filters: Record<string, SelectFilterOptionType[]> = {
 
 const showPagination = (): boolean => properties.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!properties?.data?.length) {
-        return false;
-    }
-    return properties.data.every((property: IndexPropertyInterface): boolean =>
-        selected.value.has(property.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = properties.data.map(
-        (property: IndexPropertyInterface): string => property.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected properties? This will also remove all images, amenities, pricing details and inquiries for each property. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        PropertyController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Properties has been deleted successfully');
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => properties.data,
+    {
+        bulkDestroyUrl: PropertyController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected properties? This will also remove all images, amenities, pricing details and inquiries for each property. This action cannot be undone.',
+        success: 'Properties has been deleted successfully',
+    },
+);
 </script>

@@ -99,17 +99,29 @@
                         <div class="grid grid-cols-2 gap-6">
                             <div>
                                 <label class="mb-2 block text-sm">Budget</label>
-                                <span :class="getBudgetClass()">
+                                <ColorBadge
+                                    :color="
+                                        PropertyMessageBudgetColors[
+                                            propertyMessage.budget
+                                        ]
+                                    "
+                                >
                                     {{ getBudgetLabel() }}
-                                </span>
+                                </ColorBadge>
                             </div>
                             <div>
                                 <label class="mb-2 block text-sm"
                                     >Property Type</label
                                 >
-                                <span :class="getPropertyTypeClass()">
+                                <ColorBadge
+                                    :color="
+                                        PropertyTypeColors[
+                                            propertyMessage.propertyType
+                                        ]
+                                    "
+                                >
                                     {{ propertyMessage.propertyType }}
-                                </span>
+                                </ColorBadge>
                             </div>
                         </div>
                     </div>
@@ -168,6 +180,7 @@
 </template>
 
 <script setup lang="ts">
+import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
 import { ShowPropertyMessageInterface } from '@/Types/Admin/Interfaces/ShowPropertyMessageInterface';
@@ -181,18 +194,6 @@ const { propertyMessage }: { propertyMessage: ShowPropertyMessageInterface } =
     defineProps<{
         propertyMessage: ShowPropertyMessageInterface;
     }>();
-
-const getPropertyTypeClass = (): string => {
-    const color: string = PropertyTypeColors[propertyMessage.propertyType];
-
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
-};
-
-const getBudgetClass = (): string => {
-    const color: string = PropertyMessageBudgetColors[propertyMessage.budget];
-
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
-};
 
 const getBudgetLabel = (): string =>
     PropertyMessageBudgetLabels[propertyMessage.budget];

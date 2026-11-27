@@ -10,17 +10,9 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Show from '@/Components/Admin/PricingDetails/Show.vue';
-import { displayErrors } from '@/Lib/errorHandling';
 import { ShowPricingDetailInterface } from '@/Types/Admin/Interfaces/ShowPricingDetailInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     pricingDetail: ShowPricingDetailInterface;
-    errors: ErrorInterface;
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

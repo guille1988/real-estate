@@ -39,7 +39,7 @@
                                 'hover:bg-gray-800': canGoBack,
                                 'cursor-not-allowed opacity-50': !canGoBack,
                             }"
-                            @click="prevSlide"
+                            @click="previousSlide"
                             :disabled="!canGoBack"
                             aria-label="Previous slide"
                         >
@@ -71,20 +71,20 @@
 <script setup lang="ts">
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import PropertyCard from '@/Components/Shared/Properties/PropertyCard.vue';
+import { useCarousel } from '@/Composables/useCarousel';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
+import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import { router } from '@inertiajs/vue3';
 import {
     computed,
     ComputedRef,
     nextTick,
     onMounted,
-    onUnmounted,
     ref,
     Ref,
     watch,
@@ -99,9 +99,6 @@ const {
         filters?: FilterInterface;
     }>();
 
-const sliderTrack: Ref<HTMLElement | null> = ref<HTMLElement | null>(null);
-const slideItems: Ref<HTMLElement[]> = ref<HTMLElement[]>([]);
-
 const allProperties: Ref<IndexPropertyInterface[]> = ref<
     IndexPropertyInterface[]
 >([...properties.data]);
@@ -112,12 +109,27 @@ const loadedPages: Ref<Set<number>> = ref<Set<number>>(
     new Set([properties.currentPage]),
 );
 
-const currentIndex: Ref<number> = ref<number>(0);
-const translateX: Ref<number> = ref<number>(0);
-const screenSize: Ref<ScreenSizeEnum> = ref<ScreenSizeEnum>(
-    ScreenSizeEnum.Desktop,
-);
-const resizeTimeout: Ref<number | null> = ref<number | null>(null);
+const {
+    sliderTrack,
+    slideItems,
+    currentIndex,
+    translateX,
+    screenSize,
+    visibleCards,
+    canGoBack,
+    canGoForward,
+    nextSlide,
+    previousSlide,
+    updateTranslateX,
+}: CarouselInterface = useCarousel({
+    itemCount: (): number => total.value,
+    cardsPerScreen: {
+        [ScreenSizeEnum.Mobile]: 1,
+        [ScreenSizeEnum.Tablet]: 2,
+        [ScreenSizeEnum.Desktop]: 3,
+    },
+    onForward: (): void => maybeLoadNextPage(),
+});
 
 const currentVisibleEnd: ComputedRef<number> = computed(
     (): number => currentIndex.value + visibleCards.value,
@@ -129,27 +141,6 @@ const currentSlides: ComputedRef<string> = computed((): string =>
 
 const slidesTotal: ComputedRef<string> = computed((): string =>
     total.value.toString().padStart(2, '0'),
-);
-
-const visibleCards: ComputedRef<number> = computed((): number => {
-    const cards: Record<ScreenSizeEnum, number> = {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 3,
-    };
-
-    return cards[screenSize.value] ?? 3;
-});
-
-const maxIndex: ComputedRef<number> = computed((): number =>
-    Math.max(0, total.value - visibleCards.value),
-);
-
-const canGoBack: ComputedRef<boolean> = computed(
-    (): boolean => currentIndex.value > 0,
-);
-const canGoForward: ComputedRef<boolean> = computed(
-    (): boolean => currentIndex.value < maxIndex.value,
 );
 
 const mustLoadNextPage = (): boolean => {
@@ -217,66 +208,6 @@ const maybeLoadNextPage = (): void => {
     }
 };
 
-const nextSlide = (): void => {
-    if (!canGoForward.value) return;
-    currentIndex.value = Math.min(currentIndex.value + 1, maxIndex.value);
-    updateTranslateX();
-    maybeLoadNextPage();
-};
-
-const prevSlide = (): void => {
-    if (!canGoBack.value) return;
-    currentIndex.value = Math.max(currentIndex.value - 1, 0);
-    updateTranslateX();
-};
-
-const updateTranslateX = (): void => {
-    if (!sliderTrack.value || !slideItems.value.length) return;
-
-    if (currentIndex.value === 0) {
-        translateX.value = 0;
-        return;
-    }
-
-    const containerWidth: number =
-        sliderTrack.value.parentElement?.clientWidth || 0;
-    const cardWidth: number = containerWidth / visibleCards.value;
-
-    translateX.value = cardWidth * currentIndex.value;
-};
-
-const updateScreenSize = (): void => {
-    const screenSizes: ScreenSizeConfigInterface[] = [
-        { max: 768, type: ScreenSizeEnum.Mobile },
-        { max: 1024, type: ScreenSizeEnum.Tablet },
-    ];
-
-    const width: number = window.innerWidth;
-    const match: ScreenSizeConfigInterface | undefined = screenSizes.find(
-        (screenSizeConfig: ScreenSizeConfigInterface) =>
-            width < screenSizeConfig.max,
-    );
-
-    screenSize.value =
-        match === undefined ? ScreenSizeEnum.Desktop : match.type;
-
-    currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
-
-    nextTick((): void => {
-        updateTranslateX();
-    });
-};
-
-const handleResize = (): void => {
-    if (resizeTimeout.value !== null) {
-        window.clearTimeout(resizeTimeout.value);
-    }
-
-    resizeTimeout.value = window.setTimeout((): void => {
-        updateScreenSize();
-    }, 200);
-};
-
 const resetStateFromProps = (
     newProps: IndexPropertyPaginatedInterface,
 ): void => {
@@ -288,10 +219,6 @@ const resetStateFromProps = (
 
     nextTick((): void => updateTranslateX());
 };
-
-watch(screenSize, (): void => {
-    updateTranslateX();
-});
 
 watch(
     () => properties,
@@ -346,15 +273,5 @@ onMounted((): void => {
     if (page.value !== 1) {
         resetPage();
     }
-
-    updateScreenSize();
-    window.addEventListener('resize', handleResize);
-});
-
-onUnmounted((): void => {
-    if (resizeTimeout.value !== null) {
-        window.clearTimeout(resizeTimeout.value);
-    }
-    window.removeEventListener('resize', handleResize);
 });
 </script>

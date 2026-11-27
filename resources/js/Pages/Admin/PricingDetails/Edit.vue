@@ -14,21 +14,13 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Edit from '@/Components/Admin/PricingDetails/Edit.vue';
-import { displayErrors } from '@/Lib/errorHandling';
+import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
 import { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
-import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     pricingDetail: EditPricingDetailInterface;
-    categories: PricingDetailCategoryInterface[];
-    properties: SelectFilterOptionType[];
-    errors: ErrorInterface;
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
+    properties: OptionInterface<number | string>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

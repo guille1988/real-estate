@@ -10,17 +10,10 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/Amenities/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { IndexAmenitiesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexAmenitiesPaginatedInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenityInterface';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    amenities: IndexAmenitiesPaginatedInterface;
-    errors: ErrorInterface;
+defineProps<{
+    amenities: PaginatedInterface<IndexAmenityInterface>;
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

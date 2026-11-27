@@ -1,8 +1,8 @@
-import { SearchFilterOptionInterface } from '@/Types/App/Interfaces/SearchFilterOptionInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 export type EmitSearchFilterEventsType = {
     optionSelected: [
         cardId: number,
-        option: SearchFilterOptionInterface | null,
+        option: OptionInterface<number[] | string | boolean> | null,
     ];
 };

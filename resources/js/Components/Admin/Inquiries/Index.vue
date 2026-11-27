@@ -147,28 +147,27 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
-import { IndexInquiriesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexInquiriesPaginatedInterface';
 import { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     inquiries,
 }: {
-    inquiries: IndexInquiriesPaginatedInterface;
+    inquiries: PaginatedInterface<IndexInquiryInterface>;
 } = defineProps<{
-    inquiries: IndexInquiriesPaginatedInterface;
+    inquiries: PaginatedInterface<IndexInquiryInterface>;
 }>();
 
-const read: SelectFilterOptionType[] = [
+const read: OptionInterface<number | string>[] = [
     { label: 'Yes', value: '1' },
     { label: 'No', value: '0' },
 ];
 
-const filters: Record<string, SelectFilterOptionType[]> = {
+const filters: Record<string, OptionInterface<number | string>[]> = {
     read: read,
 };
 
@@ -182,66 +181,20 @@ const getReadBadge = (read: undefined | null | string): string =>
 
 const showPagination = (): boolean => inquiries.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!inquiries?.data?.length) {
-        return false;
-    }
-    return inquiries.data.every((inquiry: IndexInquiryInterface): boolean =>
-        selected.value.has(inquiry.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = inquiries.data.map(
-        (inquiry: IndexInquiryInterface): string => inquiry.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected inquiries?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        InquiryController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Inquiries has been deleted successfully');
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => inquiries.data,
+    {
+        bulkDestroyUrl: InquiryController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected inquiries?. This action cannot be undone.',
+        success: 'Inquiries has been deleted successfully',
+    },
+);
 </script>

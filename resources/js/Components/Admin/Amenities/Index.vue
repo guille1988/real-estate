@@ -145,86 +145,40 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
-import { IndexAmenitiesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexAmenitiesPaginatedInterface';
 import { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenityInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { Link, router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import { Link } from '@inertiajs/vue3';
 
 const {
     amenities,
 }: {
-    amenities: IndexAmenitiesPaginatedInterface;
+    amenities: PaginatedInterface<IndexAmenityInterface>;
 } = defineProps<{
-    amenities: IndexAmenitiesPaginatedInterface;
+    amenities: PaginatedInterface<IndexAmenityInterface>;
 }>();
 
-const filters: Record<string, SelectFilterOptionType[]> = {};
+const filters: Record<string, OptionInterface<number | string>[]> = {};
 
 const showPagination = (): boolean => amenities.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!amenities?.data?.length) {
-        return false;
-    }
-    return amenities.data.every((amenity: IndexAmenityInterface): boolean =>
-        selected.value.has(amenity.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = amenities.data.map(
-        (amenity: IndexAmenityInterface): string => amenity.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected amenities?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        AmenityController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Amenities has been deleted successfully');
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => amenities.data,
+    {
+        bulkDestroyUrl: AmenityController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected amenities?. This action cannot be undone.',
+        success: 'Amenities has been deleted successfully',
+    },
+);
 </script>

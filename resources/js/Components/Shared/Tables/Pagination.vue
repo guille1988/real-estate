@@ -95,15 +95,15 @@ const {
     nextPageUrl,
 }: {
     total: number;
-    from: number;
-    to: number;
+    from: number | null;
+    to: number | null;
     links: PaginationLinksInterface[];
     prevPageUrl: string | null;
     nextPageUrl: string | null;
 } = defineProps<{
     total: number;
-    from: number;
-    to: number;
+    from: number | null;
+    to: number | null;
     links: PaginationLinksInterface[];
     prevPageUrl: string | null;
     nextPageUrl: string | null;

@@ -118,84 +118,36 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
 import { IndexSubscriberInterface } from '@/Types/Admin/Interfaces/IndexSubscriberInterface';
-import { IndexSubscriberPaginatedInterface } from '@/Types/Admin/Interfaces/IndexSubscriberPaginatedInterface';
-import { router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
 
 const {
     subscribers,
 }: {
-    subscribers: IndexSubscriberPaginatedInterface;
+    subscribers: PaginatedInterface<IndexSubscriberInterface>;
 } = defineProps<{
-    subscribers: IndexSubscriberPaginatedInterface;
+    subscribers: PaginatedInterface<IndexSubscriberInterface>;
 }>();
 
 const showPagination = (): boolean => subscribers.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!subscribers?.data?.length) {
-        return false;
-    }
-    return subscribers.data.every(
-        (subscriber: IndexSubscriberInterface): boolean =>
-            selected.value.has(subscriber.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = subscribers.data.map(
-        (subscriber: IndexSubscriberInterface): string => subscriber.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected subscribers?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        SubscriberController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Subscribers has been deleted successfully');
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => subscribers.data,
+    {
+        bulkDestroyUrl: SubscriberController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected subscribers?. This action cannot be undone.',
+        success: 'Subscribers has been deleted successfully',
+    },
+);
 </script>

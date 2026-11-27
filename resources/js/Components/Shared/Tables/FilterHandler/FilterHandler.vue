@@ -74,7 +74,7 @@
 <script setup lang="ts">
 import Filter from '@/Components/Shared/Tables/FilterHandler/Filter.vue';
 import { FiltersInterface } from '@/Types/Admin/Interfaces/FiltersInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { PageProps } from '@/Types/Core';
 import { FunnelIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import { Page } from '@inertiajs/core';
@@ -106,7 +106,10 @@ const initializeSelectedFromQuery = (): void => {
     const params: URLSearchParams = new URLSearchParams(window.location.search);
 
     Object.entries(filters).forEach(
-        ([name, options]: [string, SelectFilterOptionType[]]): void => {
+        ([name, options]: [
+            string,
+            OptionInterface<number | string>[],
+        ]): void => {
             const raw = params.get(name);
 
             if (raw === null) {
@@ -114,7 +117,7 @@ const initializeSelectedFromQuery = (): void => {
             }
 
             const match = options.find(
-                (option: SelectFilterOptionType) =>
+                (option: OptionInterface<number | string>) =>
                     String(option.value) === String(raw),
             );
 

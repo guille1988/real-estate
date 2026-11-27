@@ -16,9 +16,9 @@
 </template>
 
 <script setup lang="ts">
-import { TermsOfUseItemInterface } from '@/Types/App/Interfaces/TermsOfUseItemInterface';
+import { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalItemInterface';
 
-const { item }: { item: TermsOfUseItemInterface } = defineProps<{
-    item: TermsOfUseItemInterface;
+const { item }: { item: ContentModalItemInterface } = defineProps<{
+    item: ContentModalItemInterface;
 }>();
 </script>

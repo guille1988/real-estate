@@ -10,19 +10,11 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Create from '@/Components/Admin/PricingDetails/Create.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    properties: SelectFilterOptionType[];
-    categories: PricingDetailCategoryInterface[];
-    errors: ErrorInterface;
+defineProps<{
+    properties: OptionInterface<number | string>[];
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

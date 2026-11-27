@@ -170,14 +170,14 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
 import { StoreAmenityInterface } from '@/Types/Admin/Interfaces/StoreAmenityInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 defineProps<{
-    properties: SelectFilterOptionType[];
+    properties: OptionInterface<number | string>[];
 }>();
 
 const disabled: Ref<boolean> = ref<boolean>(false);

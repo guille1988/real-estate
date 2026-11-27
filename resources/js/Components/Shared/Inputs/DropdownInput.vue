@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
-import { DropdownInputOptionsInterface } from '@/Types/App/Interfaces/DropdownInputOptionsInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { EmitDropdownInputType } from '@/Types/App/Types/EmitDropdownInputType';
 
 const dropdown: DropdownInputInterface = defineProps<DropdownInputInterface>();
@@ -43,9 +43,9 @@ const getDisplayValue = (): string => {
 const handleInput = (event: Event): void => {
     const value: string = (event.target as HTMLSelectElement).value;
 
-    const option: DropdownInputOptionsInterface | undefined =
+    const option: OptionInterface<number | string> | undefined =
         dropdown.options.find(
-            (option: DropdownInputOptionsInterface): boolean =>
+            (option: OptionInterface<number | string>): boolean =>
                 String(option.value) === value,
         );
 

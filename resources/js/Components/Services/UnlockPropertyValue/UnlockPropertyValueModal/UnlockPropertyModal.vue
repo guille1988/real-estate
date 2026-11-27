@@ -1,25 +1,16 @@
 <template>
-    <Modal v-model="isOpen">
-        <div class="space-y-4 text-gray-300">
-            <h2 class="mb-8 text-3xl font-bold text-purple-500">
-                Unlock Property Value
-            </h2>
-
-            <UnlockPropertyModalItem
-                v-for="item in unlockPropertyItems"
-                :key="item.id"
-                :item="item"
-            />
-        </div>
-    </Modal>
+    <ContentModal
+        v-model="isOpen"
+        title="Unlock Property Value"
+        :items="unlockPropertyItems"
+    />
 </template>
 
 <script setup lang="ts">
-import Modal from '@/Components/Shared/Modals/Modal.vue';
-import { UnlockPropertyItemInterface } from '@/Types/App/Interfaces/UnlockPropertyItemInterface';
+import ContentModal from '@/Components/Shared/Modals/ContentModal/ContentModal.vue';
+import { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalItemInterface';
 import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 import { computed, ComputedRef, EmitFn } from 'vue';
-import UnlockPropertyModalItem from './UnlockPropertyModalItem.vue';
 
 const { modelValue }: { modelValue: boolean } = defineProps({
     modelValue: {
@@ -28,30 +19,26 @@ const { modelValue }: { modelValue: boolean } = defineProps({
     },
 });
 
-const unlockPropertyItems: UnlockPropertyItemInterface[] = [
+const unlockPropertyItems: ContentModalItemInterface[] = [
     {
-        id: 1,
         subtitle: 'Lorem ipsum dolor sit amet',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor.',
         ],
     },
     {
-        id: 2,
         subtitle: 'Consectetur adipiscing elit',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.',
         ],
     },
     {
-        id: 3,
         subtitle: 'Pellentesque ornare sem',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis. Cras mattis consectetur purus sit amet fermentum. Curabitur blandit tempus porttitor. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
         ],
     },
     {
-        id: 4,
         subtitle: 'Tellus ac cursus commodo',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor.',
@@ -59,14 +46,12 @@ const unlockPropertyItems: UnlockPropertyItemInterface[] = [
         ],
     },
     {
-        id: 5,
         subtitle: 'Integer posuere erat',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Sed posuere consectetur est at lobortis. Cras mattis consectetur purus sit amet fermentum. Curabitur blandit tempus porttitor. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
         ],
     },
     {
-        id: 6,
         subtitle: 'Vestibulum id ligula porta',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sed diam eget risus varius blandit sit amet non magna. Nullam quis risus eget urna mollis ornare vel eu leo. Cras mattis consectetur purus sit amet fermentum. Donec id elit non mi porta gravida at eget metus. Donec ullamcorper nulla non metus auctor fringilla.',
@@ -74,7 +59,6 @@ const unlockPropertyItems: UnlockPropertyItemInterface[] = [
         ],
     },
     {
-        id: 7,
         subtitle: 'Etiam porta sem malesuada',
         paragraphs: [
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Nullam quis risus eget urna mollis ornare vel eu leo. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.',
@@ -82,7 +66,6 @@ const unlockPropertyItems: UnlockPropertyItemInterface[] = [
         ],
     },
     {
-        id: 8,
         subtitle: 'Metus auctor fringilla',
         paragraphs: [
             '"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nullam id dolor id nibh ultricies vehicula ut id elit."',

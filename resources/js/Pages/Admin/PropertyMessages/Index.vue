@@ -14,21 +14,15 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/PropertyMessages/Index.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { IndexPropertyMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessagePaginatedInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { PropertyBudgetInterface } from '@/Types/App/Interfaces/PropertyBudgetInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { onMounted } from 'vue';
+import { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
+import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    propertyMessages: IndexPropertyMessagePaginatedInterface;
-    propertyTypes: PropertyTypeInterface[];
-    budget: PropertyBudgetInterface[];
-    errors: ErrorInterface;
+defineProps<{
+    propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;
+    propertyTypes: OptionInterface<PropertyTypeEnum>[];
+    budget: OptionInterface<PropertyMessageBudgetEnum>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

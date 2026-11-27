@@ -235,17 +235,17 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
-import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
+import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
 import { StorePricingDetailInterface } from '@/Types/Admin/Interfaces/StorePricingDetailInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 defineProps<{
-    properties: SelectFilterOptionType[];
-    categories: PricingDetailCategoryInterface[];
+    properties: OptionInterface<number | string>[];
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
 }>();
 
 const disabled: Ref<boolean> = ref<boolean>(false);

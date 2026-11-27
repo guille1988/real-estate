@@ -39,9 +39,14 @@
                                 <label class="mb-2 block text-sm"
                                     >Category</label
                                 >
-                                <span :class="getCategoryClass()">{{
-                                    pricingDetail.category
-                                }}</span>
+                                <ColorBadge
+                                    :color="
+                                        PricingDetailCategoryColors[
+                                            pricingDetail.category
+                                        ]
+                                    "
+                                    >{{ pricingDetail.category }}</ColorBadge
+                                >
                             </div>
                             <div>
                                 <label class="mb-2 block text-sm">Price</label>
@@ -99,6 +104,7 @@
 </template>
 
 <script setup lang="ts">
+import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { PricingDetailCategoryColors } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
@@ -108,10 +114,4 @@ const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
     defineProps<{
         pricingDetail: ShowPricingDetailInterface;
     }>();
-
-const getCategoryClass = (): string => {
-    const color: string = PricingDetailCategoryColors[pricingDetail.category];
-
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
-};
 </script>

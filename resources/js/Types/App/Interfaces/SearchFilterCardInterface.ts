@@ -1,8 +1,8 @@
-import { SearchFilterOptionInterface } from './SearchFilterOptionInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 export interface SearchFilterCardInterface {
     id: number;
     icon: string;
     label: string;
-    options: SearchFilterOptionInterface[];
+    options: OptionInterface<number[] | string | boolean>[];
 }

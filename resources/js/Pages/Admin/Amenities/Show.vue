@@ -10,17 +10,9 @@
 <script setup lang="ts">
 import Show from '@/Components/Admin/Amenities/Show.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Lib/errorHandling';
 import { ShowAmenityInterface } from '@/Types/Admin/Interfaces/ShowAmenityInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
+defineProps<{
     amenity: ShowAmenityInterface;
-    errors: ErrorInterface;
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

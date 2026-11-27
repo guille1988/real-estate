@@ -1,5 +1,5 @@
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 export interface FiltersInterface {
-    filters: Record<string, SelectFilterOptionType[]>;
+    filters: Record<string, OptionInterface<number | string>[]>;
 }

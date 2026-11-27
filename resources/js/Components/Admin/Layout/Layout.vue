@@ -17,7 +17,21 @@
 <script setup lang="ts">
 import Sidebar from '@/Components/Admin/Layout/Sidebar/Sidebar.vue';
 import Topbar from '@/Components/Admin/Layout/Topbar/Topbar.vue';
-import { ref, Ref } from 'vue';
+import { displayErrors } from '@/Lib/errorHandling';
+import { PageProps } from '@/Types/Core';
+import { Page } from '@inertiajs/core';
+import { usePage } from '@inertiajs/vue3';
+import { onMounted, ref, Ref } from 'vue';
 
 const open: Ref<boolean> = ref<boolean>(false);
+
+const page: Page<PageProps> = usePage();
+
+/*
+ * Errors that arrive with the page, such as the ones a form left in the
+ * session before a full page load, are shown as soon as the page mounts.
+ */
+onMounted((): void => {
+    displayErrors(page.props.errors);
+});
 </script>

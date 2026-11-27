@@ -56,8 +56,8 @@
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import { iconComponent } from '@/Lib/icon';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
-import { SearchFilterOptionInterface } from '@/Types/App/Interfaces/SearchFilterOptionInterface';
 import { EmitSearchFilterEventsType } from '@/Types/App/Types/EmitSearchFilterEventsType';
 import { EmitSearchFilterFunctionType } from '@/Types/App/Types/EmitSearchFilterFunctionType';
 import {
@@ -81,8 +81,8 @@ const {
 }>();
 
 const isOpen: Ref<boolean> = ref<boolean>(false);
-const selectedOption: Ref<SearchFilterOptionInterface | null> =
-    ref<SearchFilterOptionInterface | null>(null);
+const selectedOption: Ref<OptionInterface<number[] | string | boolean> | null> =
+    ref<OptionInterface<number[] | string | boolean> | null>(null);
 
 const emit: EmitSearchFilterFunctionType =
     defineEmits<EmitSearchFilterEventsType>();
@@ -95,7 +95,7 @@ const syncSelectedFromValue = (
     if (value === undefined) return;
     selectedOption.value =
         card.options?.find(
-            (option: SearchFilterOptionInterface): boolean =>
+            (option: OptionInterface<number[] | string | boolean>): boolean =>
                 option.value === value,
         ) || null;
 };
@@ -104,7 +104,9 @@ const toggleDropdown = (): void => {
     isOpen.value = !isOpen.value;
 };
 
-const selectOption = (option: SearchFilterOptionInterface): void => {
+const selectOption = (
+    option: OptionInterface<number[] | string | boolean>,
+): void => {
     const alreadySelected = !!isOptionSelected(option);
     selectedOption.value = alreadySelected ? null : option;
     isOpen.value = false;
@@ -132,7 +134,7 @@ const isOpenDropdown = (): boolean => {
 };
 
 const isOptionSelected = (
-    option: SearchFilterOptionInterface,
+    option: OptionInterface<number[] | string | boolean>,
 ): boolean | null => {
     return selectedOption.value && selectedOption.value.value === option.value;
 };

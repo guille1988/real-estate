@@ -219,14 +219,14 @@ import Modal from '@/Components/Shared/Modals/Modal.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { onBeforeUnmount, ref, Ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 
 defineProps<{
-    properties: SelectFilterOptionType[];
+    properties: OptionInterface<number | string>[];
 }>();
 
 const disabled: Ref<boolean> = ref<boolean>(false);

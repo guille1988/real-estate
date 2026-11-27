@@ -171,41 +171,42 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
 import { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
-import { IndexPropertyMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessagePaginatedInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
 import {
     PropertyMessageBudgetColors,
+    PropertyMessageBudgetEnum,
     PropertyMessageBudgetLabels,
 } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
-import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
-import { PropertyBudgetInterface } from '@/Types/App/Interfaces/PropertyBudgetInterface';
-import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import {
+    PropertyTypeColors,
+    PropertyTypeEnum,
+} from '@/Types/App/Enums/PropertyTypeEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     propertyMessages,
     propertyTypes,
     budget,
 }: {
-    propertyMessages: IndexPropertyMessagePaginatedInterface;
-    propertyTypes: PropertyTypeInterface[];
-    budget: PropertyBudgetInterface[];
+    propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;
+    propertyTypes: OptionInterface<PropertyTypeEnum>[];
+    budget: OptionInterface<PropertyMessageBudgetEnum>[];
 } = defineProps<{
-    propertyMessages: IndexPropertyMessagePaginatedInterface;
-    propertyTypes: PropertyTypeInterface[];
-    budget: PropertyBudgetInterface[];
+    propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;
+    propertyTypes: OptionInterface<PropertyTypeEnum>[];
+    budget: OptionInterface<PropertyMessageBudgetEnum>[];
 }>();
 
-const read: SelectFilterOptionType[] = [
+const read: OptionInterface<number | string>[] = [
     { label: 'Yes', value: '1' },
     { label: 'No', value: '0' },
 ];
 
-const filters: Record<string, SelectFilterOptionType[]> = {
+const filters: Record<string, OptionInterface<number | string>[]> = {
     propertyType: propertyTypes,
     read: read,
     budget: budget,
@@ -221,70 +222,20 @@ const getReadBadge = (read: undefined | null | string): string =>
 
 const showPagination = (): boolean => propertyMessages.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!propertyMessages?.data?.length) {
-        return false;
-    }
-    return propertyMessages.data.every(
-        (propertyMessage: IndexPropertyMessageInterface): boolean =>
-            selected.value.has(propertyMessage.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = propertyMessages.data.map(
-        (propertyMessage: IndexPropertyMessageInterface): string =>
-            propertyMessage.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected property messages?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        PropertyMessageController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success(
-                    'Property Messages has been deleted successfully',
-                );
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => propertyMessages.data,
+    {
+        bulkDestroyUrl: PropertyMessageController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected property messages?. This action cannot be undone.',
+        success: 'Property Messages has been deleted successfully',
+    },
+);
 </script>

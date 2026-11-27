@@ -192,9 +192,10 @@ import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/Pr
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/Lib/errorHandling';
 import ContactController from '@/Routes/actions/App/Http/Controllers/ContactController';
-import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
-import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';
+import { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
 import { LetsConnectFormInterface } from '@/Types/App/Interfaces/LetsConnectFormInterface';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -203,11 +204,11 @@ const {
     inquiryTypes,
     sources,
 }: {
-    inquiryTypes: ContactInquiryTypeInterface[];
-    sources: ContactSourceInterface[];
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
 } = defineProps<{
-    inquiryTypes: ContactInquiryTypeInterface[];
-    sources: ContactSourceInterface[];
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
 
 const successMessage: string =

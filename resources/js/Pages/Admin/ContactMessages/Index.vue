@@ -14,21 +14,15 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/ContactMessages/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import { IndexContactMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexContactMessagePaginatedInterface';
-import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
-import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { onMounted } from 'vue';
+import { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
-const { errors }: { errors: ErrorInterface } = defineProps<{
-    contactMessages: IndexContactMessagePaginatedInterface;
-    inquiryTypes: ContactInquiryTypeInterface[];
-    sources: ContactSourceInterface[];
-    errors: ErrorInterface;
+defineProps<{
+    contactMessages: PaginatedInterface<IndexContactMessageInterface>;
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
-
-onMounted((): void => {
-    displayErrors(errors);
-});
 </script>

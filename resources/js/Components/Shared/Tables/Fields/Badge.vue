@@ -1,10 +1,11 @@
 <template>
     <td class="whitespace-nowrap px-4 py-5 text-sm text-gray-400">
-        <span :class="getClass()">{{ getBadge() }}</span>
+        <ColorBadge :color="getColor()">{{ getBadge() }}</ColorBadge>
     </td>
 </template>
 
 <script setup lang="ts">
+import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 const {
     badge,
     mapping,
@@ -19,14 +20,12 @@ const {
     label?: string;
 }>();
 
-const getClass = (): string => {
-    let color: string = 'green';
-
+const getColor = (): string => {
     if (mapping && mapping[badge]) {
-        color = mapping[badge];
+        return mapping[badge];
     }
 
-    return `inline-flex items-center rounded-md bg-${color}-900/30 px-2 py-1 text-xs font-medium uppercase text-${color}-400 ring-1 ring-inset ring-${color}-500/50`;
+    return 'green';
 };
 
 const getBadge = (): string => (label ?? badge).replace(/_/g, ' ');

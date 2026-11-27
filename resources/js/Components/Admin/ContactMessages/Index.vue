@@ -158,38 +158,41 @@ import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
+import { useTableSelection } from '@/Composables/useTableSelection';
 import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
 import { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
-import { IndexContactMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexContactMessagePaginatedInterface';
-import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { ContactMessageInquiryTypeColors } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
-import { ContactMessageSourceColors } from '@/Types/App/Enums/ContactMessageSourceEnum';
-import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
-import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';
-import { router } from '@inertiajs/vue3';
-import { Ref, computed, ref } from 'vue';
-import { toast } from 'vue3-toastify';
+import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import {
+    ContactMessageInquiryTypeColors,
+    ContactMessageInquiryTypeEnum,
+} from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import {
+    ContactMessageSourceColors,
+    ContactMessageSourceEnum,
+} from '@/Types/App/Enums/ContactMessageSourceEnum';
+import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     contactMessages,
     inquiryTypes,
     sources,
 }: {
-    contactMessages: IndexContactMessagePaginatedInterface;
-    inquiryTypes: ContactInquiryTypeInterface[];
-    sources: ContactSourceInterface[];
+    contactMessages: PaginatedInterface<IndexContactMessageInterface>;
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
 } = defineProps<{
-    contactMessages: IndexContactMessagePaginatedInterface;
-    inquiryTypes: ContactInquiryTypeInterface[];
-    sources: ContactSourceInterface[];
+    contactMessages: PaginatedInterface<IndexContactMessageInterface>;
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
 
-const read: SelectFilterOptionType[] = [
+const read: OptionInterface<number | string>[] = [
     { label: 'Yes', value: '1' },
     { label: 'No', value: '0' },
 ];
 
-const filters: Record<string, SelectFilterOptionType[]> = {
+const filters: Record<string, OptionInterface<number | string>[]> = {
     read: read,
     inquiryType: inquiryTypes,
     source: sources,
@@ -205,68 +208,20 @@ const getReadBadge = (read: undefined | null | string): string =>
 
 const showPagination = (): boolean => contactMessages.lastPage > 1;
 
-const selected: Ref<Set<string>> = ref<Set<string>>(new Set());
-
-const isSelected = (uuid: string): boolean => selected.value.has(uuid);
-
-const toggleSelection = (uuid: string): void => {
-    if (selected.value.has(uuid)) {
-        selected.value.delete(uuid);
-    } else {
-        selected.value.add(uuid);
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const allOnPageSelected = computed<boolean>((): boolean => {
-    if (!contactMessages?.data?.length) {
-        return false;
-    }
-    return contactMessages.data.every(
-        (contactMessage: IndexContactMessageInterface): boolean =>
-            selected.value.has(contactMessage.uuid),
-    );
-});
-
-const toggleSelectAll = (): void => {
-    const uuids: string[] = contactMessages.data.map(
-        (contactMessage: IndexContactMessageInterface): string =>
-            contactMessage.uuid,
-    );
-
-    if (uuids.every((uuid: string): boolean => selected.value.has(uuid))) {
-        uuids.forEach((uuid: string): boolean => selected.value.delete(uuid));
-    } else {
-        uuids.forEach((uuid: string): Set<string> => selected.value.add(uuid));
-    }
-
-    selected.value = new Set(selected.value);
-};
-
-const bulkDeleteConfirmationMessage: string =
-    'Are you sure you want to delete the selected contact messages?. This action cannot be undone.';
-
-const bulkDelete = (): void => {
-    if (selected.value.size === 0) {
-        return;
-    }
-
-    if (!confirm(bulkDeleteConfirmationMessage)) {
-        return;
-    }
-
-    router.post(
-        ContactMessageController.bulkDestroy.url(),
-        { uuids: Array.from(selected.value) },
-        {
-            onSuccess: (): void => {
-                selected.value.clear();
-                selected.value = new Set();
-
-                toast.success('Contact Messages has been deleted successfully');
-            },
-        },
-    );
-};
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => contactMessages.data,
+    {
+        bulkDestroyUrl: ContactMessageController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected contact messages?. This action cannot be undone.',
+        success: 'Contact Messages has been deleted successfully',
+    },
+);
 </script>
