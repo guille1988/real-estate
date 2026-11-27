@@ -6,16 +6,23 @@ use App\Data\AbstractData;
 use App\Data\Admin\ChartData;
 use App\Models\Property;
 
-final readonly class ExampleData extends AbstractData
+/**
+ * A data object that only exists for these tests, so they do not depend on the
+ * fields of a real one. It is anonymous because a class with a name needs its
+ * own file to be autoloaded.
+ *
+ * @var class-string<AbstractData> $exampleData
+ */
+$exampleData = new readonly class('a-uuid', false) extends AbstractData
 {
     public function __construct(
         public string $property,
         public bool $isDefault,
     ) {}
-}
+}::class;
 
-it('reads snake_case keys into the camelCase properties.', function (): void {
-    $data = ExampleData::from([
+it('reads snake_case keys into the camelCase properties.', function () use ($exampleData): void {
+    $data = $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
     ]);
@@ -24,8 +31,8 @@ it('reads snake_case keys into the camelCase properties.', function (): void {
         ->and($data->isDefault)->toBeTrue();
 });
 
-it('gives the properties back with snake_case keys.', function (): void {
-    $data = ExampleData::from([
+it('gives the properties back with snake_case keys.', function () use ($exampleData): void {
+    $data = $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
     ]);
@@ -36,20 +43,20 @@ it('gives the properties back with snake_case keys.', function (): void {
     ]);
 });
 
-it('refuses a key that is not one of its properties.', function (): void {
-    ExampleData::from([
+it('refuses a key that is not one of its properties.', function () use ($exampleData): void {
+    $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
         'is_admin' => true,
     ]);
 })->throws(Error::class, 'Unknown named parameter $isAdmin');
 
-it('refuses input that is missing a property.', function (): void {
-    ExampleData::from(['property' => 'a-uuid']);
+it('refuses input that is missing a property.', function () use ($exampleData): void {
+    $exampleData::from(['property' => 'a-uuid']);
 })->throws(ArgumentCountError::class);
 
-it('refuses a value of the wrong type.', function (): void {
-    ExampleData::from([
+it('refuses a value of the wrong type.', function () use ($exampleData): void {
+    $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => 'yes',
     ]);
