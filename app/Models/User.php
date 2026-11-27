@@ -37,8 +37,6 @@ final class User extends Authenticatable
     use HasFactory, HasUuids;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array // @pest-arch-ignore-line
@@ -59,8 +57,6 @@ final class User extends Authenticatable
     }
 
     /**
-     * Get the fields from which will be unique.
-     *
      * @return list<string>
      */
     public function uniqueIds(): array

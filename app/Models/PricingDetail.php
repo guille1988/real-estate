@@ -47,8 +47,6 @@ final class PricingDetail extends Model
     use HasFactory, HasUuids;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array // @pest-arch-ignore-line
@@ -59,8 +57,6 @@ final class PricingDetail extends Model
     }
 
     /**
-     * Get the fields from which will be unique.
-     *
      * @return list<string>
      */
     public function uniqueIds(): array
@@ -116,7 +112,7 @@ final class PricingDetail extends Model
     }
 
     /**
-     * Get the property that owns the image.
+     * Get the property that owns the pricing detail.
      *
      * @return BelongsTo<Property, $this>
      */

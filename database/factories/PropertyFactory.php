@@ -16,8 +16,6 @@ use Random\RandomException;
 final class PropertyFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      *
      * @throws RandomException

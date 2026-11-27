@@ -13,8 +13,6 @@ use Throwable;
 final class FaqResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
-     *
      * @return array<string, mixed>
      *
      * @throws Throwable

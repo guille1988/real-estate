@@ -39,9 +39,6 @@ final class FaqSeeder extends Seeder
         ],
     ];
 
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         // Production keeps the content it already has.

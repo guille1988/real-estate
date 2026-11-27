@@ -79,9 +79,6 @@ final class TestimonialSeeder extends Seeder
             ->fillAndInsert($this->testimonials);
     }
 
-    /*
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $isProduction = app()->isProduction();

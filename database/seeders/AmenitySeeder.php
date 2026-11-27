@@ -21,9 +21,6 @@ final class AmenitySeeder extends Seeder
         'Private garage and ample storage space',
     ];
 
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         // Made-up records to develop with: production has nothing to seed here.

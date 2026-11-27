@@ -74,9 +74,6 @@ final class TeamSeeder extends Seeder
             ->fillAndInsert($this->team);
     }
 
-    /*
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $isProduction = app()->isProduction();

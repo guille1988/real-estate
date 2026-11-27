@@ -39,8 +39,6 @@ final class Amenity extends Model
     use HasFactory, HasUuids;
 
     /**
-     * Get the fields from which will be unique.
-     *
      * @return list<string>
      */
     public function uniqueIds(): array
@@ -49,7 +47,7 @@ final class Amenity extends Model
     }
 
     /**
-     * Get the property that owns the image.
+     * Get the property that owns the amenity.
      *
      * @return BelongsTo<Property, $this>
      */

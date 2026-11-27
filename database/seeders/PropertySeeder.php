@@ -132,8 +132,6 @@ final class PropertySeeder extends Seeder
     }
 
     /**
-     * Run the database seeds.
-     *
      * @throws Throwable
      */
     public function run(): void

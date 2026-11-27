@@ -34,8 +34,6 @@ final class Team extends Model
     use HasFactory, HasUuids;
 
     /**
-     * Get the fields from which will be unique.
-     *
      * @return list<string>
      */
     public function uniqueIds(): array

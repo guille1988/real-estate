@@ -50,8 +50,6 @@ final class PropertyMessage extends Model
     use HasFactory, HasUuids;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array // @pest-arch-ignore-line
@@ -65,8 +63,6 @@ final class PropertyMessage extends Model
     }
 
     /**
-     * Get the fields from which will be unique.
-     *
      * @return list<string>
      */
     public function uniqueIds(): array

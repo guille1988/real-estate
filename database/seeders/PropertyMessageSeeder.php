@@ -76,9 +76,6 @@ final class PropertyMessageSeeder extends Seeder
         }
     }
 
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         // Made-up records to develop with: production has nothing to seed here.
