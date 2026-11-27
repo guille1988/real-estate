@@ -507,8 +507,12 @@ it('sends the location and the type of the property to edit as the frontend writ
 
     $this->actingAs($user)
         ->get(route('admin.properties.edit', compact('property')))
-        ->assertInertia(function (Assert $page): void {
+        ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::AdminPropertiesEdit->value)
+                ->where('property.uuid', $property->uuid)
+                ->where('property.title', $property->title)
+                ->where('property.isFeatured', $property->is_featured)
+                ->missing('property.id')
                 ->where('property.type', 'house')
                 ->where('property.location', 'newYork')
                 ->where('locations.12.value', 'newYork');

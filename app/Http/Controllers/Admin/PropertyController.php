@@ -15,6 +15,7 @@ use App\Http\Requests\Admin\PropertyBulkDestroyRequest;
 use App\Http\Requests\Admin\PropertyIndexRequest;
 use App\Http\Requests\Admin\PropertyStoreRequest;
 use App\Http\Requests\Admin\PropertyUpdateRequest;
+use App\Http\Resources\Admin\EditPropertyResource;
 use App\Http\Resources\Admin\IndexPropertyResource;
 use App\Http\Resources\Admin\ShowPropertyResource;
 use App\Models\Property;
@@ -75,11 +76,7 @@ final class PropertyController
         return inertia()->render(PageEnum::AdminPropertiesEdit->value, [
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
-            'property' => fn (): array => [
-                ...$property->except(['id', 'created_at', 'updated_at']),
-                'type' => $property->type->toFrontend(),
-                'location' => $property->location->toFrontend(),
-            ],
+            'property' => fn (): JsonResource => $property->toResource(EditPropertyResource::class),
         ]);
     }
 

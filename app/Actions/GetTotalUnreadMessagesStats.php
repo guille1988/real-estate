@@ -13,28 +13,18 @@ final readonly class GetTotalUnreadMessagesStats
 {
     public function execute(): StatsData
     {
-        $contactMessages = ContactMessage::query()
-            ->get(['id', 'read_at']);
-        $propertyMessages = PropertyMessage::query()
-            ->get(['id', 'read_at']);
-        $inquiries = Inquiry::query()
-            ->get(['id', 'read_at']);
+        $total = ContactMessage::query()->count()
+            + PropertyMessage::query()->count()
+            + Inquiry::query()->count();
 
-        $contactMessagesCount = $contactMessages->count();
-        $propertyMessagesCount = $propertyMessages->count();
-        $inquiriesCount = $inquiries->count();
-
-        $unreadContactMessagesCount = $contactMessages->filter->unread()->count();
-        $unreadPropertyMessagesCount = $propertyMessages->filter->unread()->count();
-        $unreadInquiriesCount = $inquiries->filter->unread()->count();
-
-        $stat = $unreadContactMessagesCount + $unreadPropertyMessagesCount + $unreadInquiriesCount;
-        $previousStat = $contactMessagesCount + $propertyMessagesCount + $inquiriesCount;
+        $unread = ContactMessage::query()->whereNull('read_at')->count()
+            + PropertyMessage::query()->whereNull('read_at')->count()
+            + Inquiry::query()->whereNull('read_at')->count();
 
         return StatsData::from([
             'name' => 'Total Unread Messages (Contact + Property + Inquiry)',
-            'stat' => (string) $stat,
-            'previous_stat' => (string) $previousStat,
+            'stat' => (string) $unread,
+            'previous_stat' => (string) $total,
             'change' => null,
             'change_type' => null,
         ]);
