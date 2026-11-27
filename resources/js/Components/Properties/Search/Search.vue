@@ -58,94 +58,31 @@
                 </div>
             </div>
 
-            <WhenVisible
-                :data="['properties', 'locations', 'types', 'filters']"
+            <Transition
+                appear
+                enter-active-class="transition-opacity duration-200 ease-out"
+                enter-from-class="opacity-0"
+                enter-to-class="opacity-100"
+                leave-active-class="transition-opacity duration-200 ease-in"
+                leave-from-class="opacity-100"
+                leave-to-class="opacity-0"
             >
-                <template #fallback>
-                    <Transition
-                        appear
-                        enter-active-class="transition-all duration-200 ease-out"
-                        enter-from-class="opacity-0 scale-95"
-                        enter-to-class="opacity-100 scale-100"
-                        leave-active-class="transition-all duration-200 ease-in"
-                        leave-from-class="opacity-100 scale-100"
-                        leave-to-class="opacity-0 scale-95"
+                <div>
+                    <div
+                        class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
                     >
-                        <div class="animate-pulse py-8" aria-hidden="true">
-                            <div
-                                class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-                            >
-                                <div
-                                    v-for="skeletonFilterCard in 5"
-                                    :key="skeletonFilterCard"
-                                    class="rounded-lg bg-[#0f0f0f] p-4 ring-1 ring-gray-800"
-                                >
-                                    <div
-                                        class="mb-3 h-5 w-24 rounded bg-gray-700/50"
-                                    ></div>
-                                    <div
-                                        class="h-8 w-full rounded bg-gray-700/30"
-                                    ></div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3"
-                            >
-                                <div
-                                    v-for="visibleSkeletonCard in visibleSkeletonCards"
-                                    :key="visibleSkeletonCard"
-                                    class="overflow-hidden rounded-xl bg-[#0f0f0f] ring-1 ring-gray-800"
-                                >
-                                    <div
-                                        class="h-40 w-full bg-gray-700/30"
-                                    ></div>
-                                    <div class="space-y-2 p-4">
-                                        <div
-                                            class="h-4 w-3/4 rounded bg-gray-700/50"
-                                        ></div>
-                                        <div
-                                            class="h-4 w-1/2 rounded bg-gray-700/40"
-                                        ></div>
-                                        <div
-                                            class="mt-4 h-8 w-24 rounded bg-gray-700/30"
-                                        ></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </Transition>
-                </template>
-
-                <Transition
-                    appear
-                    enter-active-class="transition-opacity duration-200 ease-out"
-                    enter-from-class="opacity-0"
-                    enter-to-class="opacity-100"
-                    leave-active-class="transition-opacity duration-200 ease-in"
-                    leave-from-class="opacity-100"
-                    leave-to-class="opacity-0"
-                >
-                    <div>
-                        <div
-                            class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-                        >
-                            <SearchFilterCard
-                                v-for="filterCard in filterCards"
-                                :key="filterCard.id"
-                                :card="filterCard"
-                                :selected-value="getSelectedValue(filterCard)"
-                                @option-selected="handleOptionSelected"
-                            />
-                        </div>
-
-                        <Properties
-                            :properties="properties"
-                            :filters="filters"
+                        <SearchFilterCard
+                            v-for="filterCard in filterCards"
+                            :key="filterCard.id"
+                            :card="filterCard"
+                            :selected-value="getSelectedValue(filterCard)"
+                            @option-selected="handleOptionSelected"
                         />
                     </div>
-                </Transition>
-            </WhenVisible>
+
+                    <Properties :properties="properties" :filters="filters" />
+                </div>
+            </Transition>
         </div>
     </section>
 </template>
@@ -166,15 +103,8 @@ import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterf
 import { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
 import { SearchFilterOptionInterface } from '@/Types/App/Interfaces/SearchFilterOptionInterface';
-import { router, WhenVisible } from '@inertiajs/vue3';
-import {
-    computed,
-    onMounted,
-    onUnmounted,
-    Ref,
-    ref,
-    type ComputedRef,
-} from 'vue';
+import { router } from '@inertiajs/vue3';
+import { computed, onMounted, onUnmounted, Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const {
@@ -413,15 +343,6 @@ const handleResize = (): void => {
         updateScreenSize();
     }, 200);
 };
-
-const visibleSkeletonCards: ComputedRef<number> = computed((): number => {
-    const map: Record<ScreenSizeEnum, number> = {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 3,
-    };
-    return map[screenSize.value] ?? 3;
-});
 
 onMounted((): void => {
     updateScreenSize();

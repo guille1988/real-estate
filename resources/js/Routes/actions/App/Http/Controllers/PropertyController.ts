@@ -113,7 +113,7 @@ show.head = (args: { property: string | { uuid: string } } | [property: string |
 
 /**
 * @see \App\Http\Controllers\PropertyController::inquire
-* @see app/Http/Controllers/PropertyController.php:106
+* @see app/Http/Controllers/PropertyController.php:104
 * @route '/properties/{property}/inquiries'
 */
 export const inquire = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -128,7 +128,7 @@ inquire.definition = {
 
 /**
 * @see \App\Http\Controllers\PropertyController::inquire
-* @see app/Http/Controllers/PropertyController.php:106
+* @see app/Http/Controllers/PropertyController.php:104
 * @route '/properties/{property}/inquiries'
 */
 inquire.url = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -161,7 +161,7 @@ inquire.url = (args: { property: string | { uuid: string } } | [property: string
 
 /**
 * @see \App\Http\Controllers\PropertyController::inquire
-* @see app/Http/Controllers/PropertyController.php:106
+* @see app/Http/Controllers/PropertyController.php:104
 * @route '/properties/{property}/inquiries'
 */
 inquire.post = (args: { property: string | { uuid: string } } | [property: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({

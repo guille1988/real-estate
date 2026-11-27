@@ -79,55 +79,46 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['inquiries']">
-                            <template #fallback>
-                                <Skeleton resource="inquiries" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="inquiry in inquiries.data"
-                                    :key="inquiry.uuid"
-                                >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="inquiry.uuid"
-                                            :checked="isSelected(inquiry.uuid)"
-                                            @change="
-                                                toggleSelection(inquiry.uuid)
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${inquiry.email}`"
-                                        />
-                                    </td>
-                                    <ImageWithText
-                                        :image="inquiry.propertyDefaultImage"
-                                        :text="inquiry.propertyTitle"
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr
+                                v-for="inquiry in inquiries.data"
+                                :key="inquiry.uuid"
+                            >
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="inquiry.uuid"
+                                        :checked="isSelected(inquiry.uuid)"
+                                        @change="toggleSelection(inquiry.uuid)"
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${inquiry.email}`"
                                     />
-                                    <Text :text="inquiry.firstName" />
-                                    <Text :text="inquiry.lastName" />
-                                    <Text :text="inquiry.email" />
-                                    <Text :text="inquiry.phone" />
-                                    <Badge
-                                        :badge="getReadBadge(inquiry.readAt)"
-                                        :mapping="badgeColorMapping"
-                                    />
-                                    <Actions
-                                        :show-url="
-                                            InquiryController.show(inquiry.uuid)
-                                                .url
-                                        "
-                                        :delete-url="
-                                            InquiryController.destroy(
-                                                inquiry.uuid,
-                                            ).url
-                                        "
-                                        resource="inquiry"
-                                    />
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                </td>
+                                <ImageWithText
+                                    :image="inquiry.propertyDefaultImage"
+                                    :text="inquiry.propertyTitle"
+                                />
+                                <Text :text="inquiry.firstName" />
+                                <Text :text="inquiry.lastName" />
+                                <Text :text="inquiry.email" />
+                                <Text :text="inquiry.phone" />
+                                <Badge
+                                    :badge="getReadBadge(inquiry.readAt)"
+                                    :mapping="badgeColorMapping"
+                                />
+                                <Actions
+                                    :show-url="
+                                        InquiryController.show(inquiry.uuid).url
+                                    "
+                                    :delete-url="
+                                        InquiryController.destroy(inquiry.uuid)
+                                            .url
+                                    "
+                                    resource="inquiry"
+                                />
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -154,14 +145,13 @@ import FilterHandler from '@/Components/Shared/Tables/FilterHandler/FilterHandle
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexInquiriesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexInquiriesPaginatedInterface';
 import { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { WhenVisible, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

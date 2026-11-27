@@ -84,21 +84,19 @@ final class PropertyController
             CacheTagEnum::Properties,
         );
 
-        $faq = cache()
-            ->rememberWithTtl('faq', function (): ResourceCollection {
-                return Faq::query()
-                    ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
-                    ->get([
-                        'id',
-                        'uuid',
-                        'title',
-                        'description',
-                    ])->toResourceCollection();
-            });
-
         return inertia()->render(PageEnum::PropertyDetails->value, [
             'property' => fn (): JsonResource => $cachedProperty,
-            'faq' => fn (): ResourceCollection => $faq,
+            'faq' => fn (): ResourceCollection => cache()
+                ->rememberWithTtl('faq', function (): ResourceCollection {
+                    return Faq::query()
+                        ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
+                        ->get([
+                            'id',
+                            'uuid',
+                            'title',
+                            'description',
+                        ])->toResourceCollection();
+                }),
         ]);
     }
 

@@ -84,72 +84,67 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['propertyMessages']">
-                            <template #fallback>
-                                <Skeleton resource="property-messages" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="propertyMessage in propertyMessages.data"
-                                    :key="propertyMessage.uuid"
-                                >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="propertyMessage.uuid"
-                                            :checked="
-                                                isSelected(propertyMessage.uuid)
-                                            "
-                                            @change="
-                                                toggleSelection(
-                                                    propertyMessage.uuid,
-                                                )
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${propertyMessage.email}`"
-                                        />
-                                    </td>
-                                    <Text :text="propertyMessage.firstName" />
-                                    <Text :text="propertyMessage.lastName" />
-                                    <Text :text="propertyMessage.email" />
-                                    <Badge
-                                        :badge="
-                                            getReadBadge(propertyMessage.readAt)
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr
+                                v-for="propertyMessage in propertyMessages.data"
+                                :key="propertyMessage.uuid"
+                            >
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="propertyMessage.uuid"
+                                        :checked="
+                                            isSelected(propertyMessage.uuid)
                                         "
-                                        :mapping="badgeColorMapping"
-                                    />
-                                    <Text :text="propertyMessage.bathrooms" />
-                                    <Text :text="propertyMessage.bedrooms" />
-                                    <Badge
-                                        :badge="propertyMessage.propertyType"
-                                        :mapping="PropertyTypeColors"
-                                    />
-                                    <Badge
-                                        :badge="propertyMessage.budget"
-                                        :label="
-                                            PropertyMessageBudgetLabels[
-                                                propertyMessage.budget
-                                            ]
-                                        "
-                                        :mapping="PropertyMessageBudgetColors"
-                                    />
-                                    <Actions
-                                        :show-url="
-                                            PropertyMessageController.show(
+                                        @change="
+                                            toggleSelection(
                                                 propertyMessage.uuid,
-                                            ).url
+                                            )
                                         "
-                                        :delete-url="
-                                            PropertyMessageController.destroy(
-                                                propertyMessage.uuid,
-                                            ).url
-                                        "
-                                        resource="propertyMessage"
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${propertyMessage.email}`"
                                     />
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                </td>
+                                <Text :text="propertyMessage.firstName" />
+                                <Text :text="propertyMessage.lastName" />
+                                <Text :text="propertyMessage.email" />
+                                <Badge
+                                    :badge="
+                                        getReadBadge(propertyMessage.readAt)
+                                    "
+                                    :mapping="badgeColorMapping"
+                                />
+                                <Text :text="propertyMessage.bathrooms" />
+                                <Text :text="propertyMessage.bedrooms" />
+                                <Badge
+                                    :badge="propertyMessage.propertyType"
+                                    :mapping="PropertyTypeColors"
+                                />
+                                <Badge
+                                    :badge="propertyMessage.budget"
+                                    :label="
+                                        PropertyMessageBudgetLabels[
+                                            propertyMessage.budget
+                                        ]
+                                    "
+                                    :mapping="PropertyMessageBudgetColors"
+                                />
+                                <Actions
+                                    :show-url="
+                                        PropertyMessageController.show(
+                                            propertyMessage.uuid,
+                                        ).url
+                                    "
+                                    :delete-url="
+                                        PropertyMessageController.destroy(
+                                            propertyMessage.uuid,
+                                        ).url
+                                    "
+                                    resource="propertyMessage"
+                                />
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -175,7 +170,6 @@ import FilterHandler from '@/Components/Shared/Tables/FilterHandler/FilterHandle
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
@@ -189,7 +183,7 @@ import {
 import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
 import { PropertyBudgetInterface } from '@/Types/App/Interfaces/PropertyBudgetInterface';
 import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { WhenVisible, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

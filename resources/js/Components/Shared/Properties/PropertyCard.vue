@@ -5,6 +5,8 @@
         <div class="relative overflow-hidden">
             <img
                 :src="card.image"
+                loading="lazy"
+                decoding="async"
                 :alt="card.title"
                 class="h-48 w-full object-cover transition-transform duration-700 ease-in-out hover:scale-110 sm:h-56 md:h-64"
             />

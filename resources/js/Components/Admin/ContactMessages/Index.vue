@@ -81,68 +81,57 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['contactMessages']">
-                            <template #fallback>
-                                <Skeleton resource="contact-messages" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="contactMessage in contactMessages.data"
-                                    :key="contactMessage.uuid"
-                                >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="contactMessage.uuid"
-                                            :checked="
-                                                isSelected(contactMessage.uuid)
-                                            "
-                                            @change="
-                                                toggleSelection(
-                                                    contactMessage.uuid,
-                                                )
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${contactMessage.email}`"
-                                        />
-                                    </td>
-                                    <Text :text="contactMessage.firstName" />
-                                    <Text :text="contactMessage.lastName" />
-                                    <Text :text="contactMessage.email" />
-                                    <Text :text="contactMessage.phone" />
-                                    <Badge
-                                        :badge="
-                                            getReadBadge(contactMessage.readAt)
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr
+                                v-for="contactMessage in contactMessages.data"
+                                :key="contactMessage.uuid"
+                            >
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="contactMessage.uuid"
+                                        :checked="
+                                            isSelected(contactMessage.uuid)
                                         "
-                                        :mapping="badgeColorMapping"
-                                    />
-                                    <Badge
-                                        :badge="contactMessage.inquiryType"
-                                        :mapping="
-                                            ContactMessageInquiryTypeColors
+                                        @change="
+                                            toggleSelection(contactMessage.uuid)
                                         "
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${contactMessage.email}`"
                                     />
-                                    <Badge
-                                        :badge="contactMessage.source"
-                                        :mapping="ContactMessageSourceColors"
-                                    />
-                                    <Actions
-                                        :show-url="
-                                            ContactMessageController.show(
-                                                contactMessage.uuid,
-                                            ).url
-                                        "
-                                        :delete-url="
-                                            ContactMessageController.destroy(
-                                                contactMessage.uuid,
-                                            ).url
-                                        "
-                                        resource="contactMessage"
-                                    />
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                </td>
+                                <Text :text="contactMessage.firstName" />
+                                <Text :text="contactMessage.lastName" />
+                                <Text :text="contactMessage.email" />
+                                <Text :text="contactMessage.phone" />
+                                <Badge
+                                    :badge="getReadBadge(contactMessage.readAt)"
+                                    :mapping="badgeColorMapping"
+                                />
+                                <Badge
+                                    :badge="contactMessage.inquiryType"
+                                    :mapping="ContactMessageInquiryTypeColors"
+                                />
+                                <Badge
+                                    :badge="contactMessage.source"
+                                    :mapping="ContactMessageSourceColors"
+                                />
+                                <Actions
+                                    :show-url="
+                                        ContactMessageController.show(
+                                            contactMessage.uuid,
+                                        ).url
+                                    "
+                                    :delete-url="
+                                        ContactMessageController.destroy(
+                                            contactMessage.uuid,
+                                        ).url
+                                    "
+                                    resource="contactMessage"
+                                />
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -168,7 +157,6 @@ import FilterHandler from '@/Components/Shared/Tables/FilterHandler/FilterHandle
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
@@ -179,7 +167,7 @@ import { ContactMessageInquiryTypeColors } from '@/Types/App/Enums/ContactMessag
 import { ContactMessageSourceColors } from '@/Types/App/Enums/ContactMessageSourceEnum';
 import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
 import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';
-import { WhenVisible, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

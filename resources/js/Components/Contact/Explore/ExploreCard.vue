@@ -2,6 +2,8 @@
     <div :class="getClass()">
         <img
             :src="card.image"
+            loading="lazy"
+            decoding="async"
             :alt="card.alt"
             class="h-full w-full object-cover"
         />

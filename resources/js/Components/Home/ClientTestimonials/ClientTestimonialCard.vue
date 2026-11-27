@@ -18,6 +18,8 @@
         <div class="flex items-center gap-3">
             <img
                 :src="card.thumbnail"
+                loading="lazy"
+                decoding="async"
                 :alt="card.name"
                 class="h-10 w-10 rounded-full object-cover"
             />

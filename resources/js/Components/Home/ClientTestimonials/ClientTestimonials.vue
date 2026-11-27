@@ -26,118 +26,37 @@
             </div>
 
             <div class="mb-8 overflow-hidden">
-                <WhenVisible :data="['testimonials']">
-                    <template #fallback>
-                        <div aria-hidden="true">
-                            <div
-                                class="flex transition-transform duration-500 ease-in-out"
-                            >
-                                <div
-                                    v-for="i in visibleSkeletonCards"
-                                    :key="i"
-                                    class="flex-shrink-0 pr-4 md:pr-6"
-                                    :class="{
-                                        'w-full':
-                                            screenSize ===
-                                            ScreenSizeEnum.Mobile,
-                                        'w-1/2':
-                                            screenSize ===
-                                            ScreenSizeEnum.Tablet,
-                                        'w-1/3':
-                                            screenSize ===
-                                            ScreenSizeEnum.Desktop,
-                                    }"
-                                >
-                                    <div
-                                        class="rounded-xl border border-gray-800 bg-gray-900/50 p-6"
-                                    >
-                                        <div class="mb-4 flex gap-1">
-                                            <div
-                                                class="h-5 w-5 rounded bg-gray-700/40"
-                                            ></div>
-                                            <div
-                                                class="h-5 w-5 rounded bg-gray-700/40"
-                                            ></div>
-                                            <div
-                                                class="h-5 w-5 rounded bg-gray-700/40"
-                                            ></div>
-                                            <div
-                                                class="h-5 w-5 rounded bg-gray-700/40"
-                                            ></div>
-                                            <div
-                                                class="h-5 w-5 rounded bg-gray-700/40"
-                                            ></div>
-                                        </div>
-
-                                        <div
-                                            class="mb-4 h-6 w-2/3 rounded bg-gray-700/50"
-                                        ></div>
-                                        <div class="mb-6 space-y-2">
-                                            <div
-                                                class="h-4 w-full rounded bg-gray-700/30"
-                                            ></div>
-                                            <div
-                                                class="h-4 w-5/6 rounded bg-gray-700/30"
-                                            ></div>
-                                            <div
-                                                class="h-4 w-4/5 rounded bg-gray-700/30"
-                                            ></div>
-                                        </div>
-
-                                        <div class="flex items-center gap-3">
-                                            <div
-                                                class="h-10 w-10 rounded-full bg-gray-700/50"
-                                            ></div>
-                                            <div>
-                                                <div
-                                                    class="mb-1 h-4 w-32 rounded bg-gray-700/40"
-                                                ></div>
-                                                <div
-                                                    class="h-3 w-24 rounded bg-gray-700/30"
-                                                ></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </template>
-
-                    <Transition
-                        appear
-                        enter-active-class="transition-opacity duration-200 ease-out"
-                        enter-from-class="opacity-0"
-                        enter-to-class="opacity-100"
-                        leave-active-class="transition-opacity duration-200 ease-in"
-                        leave-from-class="opacity-100"
-                        leave-to-class="opacity-0"
+                <Transition
+                    appear
+                    enter-active-class="transition-opacity duration-200 ease-out"
+                    enter-from-class="opacity-0"
+                    enter-to-class="opacity-100"
+                    leave-active-class="transition-opacity duration-200 ease-in"
+                    leave-from-class="opacity-100"
+                    leave-to-class="opacity-0"
+                >
+                    <div
+                        ref="sliderTrack"
+                        class="flex transition-transform duration-500 ease-in-out"
+                        :style="{
+                            transform: `translateX(-${translateX}px)`,
+                        }"
                     >
                         <div
-                            ref="sliderTrack"
-                            class="flex transition-transform duration-500 ease-in-out"
-                            :style="{
-                                transform: `translateX(-${translateX}px)`,
+                            v-for="testimonial in testimonials"
+                            :key="testimonial.uuid"
+                            class="flex-shrink-0 pr-4 md:pr-6"
+                            :class="{
+                                'w-full': screenSize === ScreenSizeEnum.Mobile,
+                                'w-1/2': screenSize === ScreenSizeEnum.Tablet,
+                                'w-1/3': screenSize === ScreenSizeEnum.Desktop,
                             }"
+                            ref="slideItems"
                         >
-                            <div
-                                v-for="testimonial in testimonials"
-                                :key="testimonial.uuid"
-                                class="flex-shrink-0 pr-4 md:pr-6"
-                                :class="{
-                                    'w-full':
-                                        screenSize === ScreenSizeEnum.Mobile,
-                                    'w-1/2':
-                                        screenSize === ScreenSizeEnum.Tablet,
-                                    'w-1/3':
-                                        screenSize === ScreenSizeEnum.Desktop,
-                                }"
-                                ref="slideItems"
-                            >
-                                <ClientTestimonialCard :card="testimonial" />
-                            </div>
+                            <ClientTestimonialCard :card="testimonial" />
                         </div>
-                    </Transition>
-                </WhenVisible>
+                    </div>
+                </Transition>
             </div>
 
             <div class="flex justify-end">
@@ -180,7 +99,6 @@ import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterface';
-import { WhenVisible } from '@inertiajs/vue3';
 import {
     computed,
     ComputedRef,
@@ -285,10 +203,6 @@ const handleResize = () => {
         updateScreenSize();
     }, 200);
 };
-
-const visibleSkeletonCards: ComputedRef<number> = computed((): number => {
-    return visibleCards.value;
-});
 
 watch(screenSize, (): void => {
     updateTranslateX();

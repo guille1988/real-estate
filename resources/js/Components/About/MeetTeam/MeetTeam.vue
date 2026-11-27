@@ -17,80 +17,37 @@
             </div>
 
             <div class="mb-8 overflow-hidden">
-                <WhenVisible :data="['team']">
-                    <template #fallback>
-                        <div
-                            class="flex transition-transform duration-500 ease-in-out"
-                        >
-                            <div
-                                v-for="skeleton in visibleCards"
-                                :key="`team-skeleton-${skeleton}`"
-                                class="flex-shrink-0 pr-6"
-                                :class="{
-                                    'w-full':
-                                        screenSize === ScreenSizeEnum.Mobile,
-                                    'w-1/2':
-                                        screenSize === ScreenSizeEnum.Tablet,
-                                    'w-1/4':
-                                        screenSize === ScreenSizeEnum.Desktop,
-                                }"
-                            >
-                                <div
-                                    class="overflow-hidden rounded-lg border border-gray-800 bg-gray-900/50 p-0"
-                                >
-                                    <div
-                                        class="h-64 w-full bg-gray-700/30"
-                                    ></div>
-                                    <div
-                                        class="flex h-[120px] flex-col items-center justify-center px-0"
-                                    >
-                                        <div
-                                            class="h-5 w-3/4 rounded bg-gray-700/50"
-                                        ></div>
-                                        <div
-                                            class="mt-2 h-4 w-1/2 rounded bg-gray-700/40"
-                                        ></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </template>
-
-                    <Transition
-                        appear
-                        enter-active-class="transition-opacity duration-200 ease-out"
-                        enter-from-class="opacity-0"
-                        enter-to-class="opacity-100"
-                        leave-active-class="transition-opacity duration-200 ease-in"
-                        leave-from-class="opacity-100"
-                        leave-to-class="opacity-0"
+                <Transition
+                    appear
+                    enter-active-class="transition-opacity duration-200 ease-out"
+                    enter-from-class="opacity-0"
+                    enter-to-class="opacity-100"
+                    leave-active-class="transition-opacity duration-200 ease-in"
+                    leave-from-class="opacity-100"
+                    leave-to-class="opacity-0"
+                >
+                    <div
+                        ref="sliderTrack"
+                        class="flex transition-transform duration-500 ease-in-out"
+                        :style="{
+                            transform: `translateX(-${translateX}px)`,
+                        }"
                     >
                         <div
-                            ref="sliderTrack"
-                            class="flex transition-transform duration-500 ease-in-out"
-                            :style="{
-                                transform: `translateX(-${translateX}px)`,
+                            v-for="card in team"
+                            :key="card.uuid"
+                            class="flex-shrink-0 pr-6"
+                            :class="{
+                                'w-full': screenSize === ScreenSizeEnum.Mobile,
+                                'w-1/2': screenSize === ScreenSizeEnum.Tablet,
+                                'w-1/4': screenSize === ScreenSizeEnum.Desktop,
                             }"
+                            ref="slideItems"
                         >
-                            <div
-                                v-for="card in team"
-                                :key="card.uuid"
-                                class="flex-shrink-0 pr-6"
-                                :class="{
-                                    'w-full':
-                                        screenSize === ScreenSizeEnum.Mobile,
-                                    'w-1/2':
-                                        screenSize === ScreenSizeEnum.Tablet,
-                                    'w-1/4':
-                                        screenSize === ScreenSizeEnum.Desktop,
-                                }"
-                                ref="slideItems"
-                            >
-                                <MemberCard :card="card" />
-                            </div>
+                            <MemberCard :card="card" />
                         </div>
-                    </Transition>
-                </WhenVisible>
+                    </div>
+                </Transition>
             </div>
 
             <div class="flex justify-end">
@@ -132,7 +89,6 @@ import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
-import { WhenVisible } from '@inertiajs/vue3';
 import {
     computed,
     ComputedRef,

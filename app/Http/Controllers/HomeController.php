@@ -53,18 +53,6 @@ final class HomeController
                     ])->toResourceCollection();
             });
 
-        $faq = cache()
-            ->rememberWithTtl('faq', function (): ResourceCollection {
-                return Faq::query()
-                    ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
-                    ->get([
-                        'id',
-                        'uuid',
-                        'title',
-                        'description',
-                    ])->toResourceCollection();
-            });
-
         return inertia()->render(PageEnum::Home->value, [
             'assets' => fn (): array => $assets,
             'properties' => fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
@@ -79,7 +67,17 @@ final class HomeController
             ),
             'page' => fn (): ?int => $data->page,
             'testimonials' => fn (): ResourceCollection => $testimonials,
-            'faq' => fn (): ResourceCollection => $faq,
+            'faq' => fn (): ResourceCollection => cache()
+                ->rememberWithTtl('faq', function (): ResourceCollection {
+                    return Faq::query()
+                        ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
+                        ->get([
+                            'id',
+                            'uuid',
+                            'title',
+                            'description',
+                        ])->toResourceCollection();
+                }),
         ]);
     }
 }

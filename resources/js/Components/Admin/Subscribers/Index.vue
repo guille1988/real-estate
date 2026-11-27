@@ -63,48 +63,37 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['subscribers']">
-                            <template #fallback>
-                                <Skeleton resource="subscribers" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="subscriber in subscribers.data"
-                                    :key="subscriber.uuid"
-                                >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="subscriber.uuid"
-                                            :checked="
-                                                isSelected(subscriber.uuid)
-                                            "
-                                            @change="
-                                                toggleSelection(subscriber.uuid)
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${subscriber.uuid}`"
-                                        />
-                                    </td>
-                                    <Text :text="subscriber.email" />
-                                    <Text
-                                        :text="subscriber.createdAt ?? 'N/A'"
-                                    />
-                                    <Text
-                                        :text="subscriber.updatedAt ?? 'N/A'"
-                                    />
-                                    <Actions
-                                        :delete-url="
-                                            SubscriberController.destroy(
-                                                subscriber.uuid,
-                                            ).url
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr
+                                v-for="subscriber in subscribers.data"
+                                :key="subscriber.uuid"
+                            >
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="subscriber.uuid"
+                                        :checked="isSelected(subscriber.uuid)"
+                                        @change="
+                                            toggleSelection(subscriber.uuid)
                                         "
-                                        resource="subscriber"
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${subscriber.uuid}`"
                                     />
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                </td>
+                                <Text :text="subscriber.email" />
+                                <Text :text="subscriber.createdAt ?? 'N/A'" />
+                                <Text :text="subscriber.updatedAt ?? 'N/A'" />
+                                <Actions
+                                    :delete-url="
+                                        SubscriberController.destroy(
+                                            subscriber.uuid,
+                                        ).url
+                                    "
+                                    resource="subscriber"
+                                />
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -128,13 +117,12 @@ import Text from '@/Components/Shared/Tables/Fields/Text.vue';
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexSubscriberInterface } from '@/Types/Admin/Interfaces/IndexSubscriberInterface';
 import { IndexSubscriberPaginatedInterface } from '@/Types/Admin/Interfaces/IndexSubscriberPaginatedInterface';
-import { WhenVisible, router } from '@inertiajs/vue3';
+import { router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

@@ -76,65 +76,56 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['pricingDetails']">
-                            <template #fallback>
-                                <Skeleton resource="pricing-details" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="pricingDetail in pricingDetails.data"
-                                    :key="pricingDetail.uuid"
-                                >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="pricingDetail.uuid"
-                                            :checked="
-                                                isSelected(pricingDetail.uuid)
-                                            "
-                                            @change="
-                                                toggleSelection(
-                                                    pricingDetail.uuid,
-                                                )
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${pricingDetail.name}`"
-                                        />
-                                    </td>
-                                    <ImageWithText
-                                        :image="
-                                            pricingDetail.propertyDefaultImage
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr
+                                v-for="pricingDetail in pricingDetails.data"
+                                :key="pricingDetail.uuid"
+                            >
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="pricingDetail.uuid"
+                                        :checked="
+                                            isSelected(pricingDetail.uuid)
                                         "
-                                        :text="pricingDetail.propertyTitle"
+                                        @change="
+                                            toggleSelection(pricingDetail.uuid)
+                                        "
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${pricingDetail.name}`"
                                     />
-                                    <Text :text="pricingDetail.name" />
-                                    <Text :text="pricingDetail.price" />
-                                    <Badge
-                                        :badge="pricingDetail.category"
-                                        :mapping="PricingDetailCategoryColors"
-                                    />
-                                    <Actions
-                                        :show-url="
-                                            PricingDetailController.show(
-                                                pricingDetail.uuid,
-                                            ).url
-                                        "
-                                        :edit-url="
-                                            PricingDetailController.edit(
-                                                pricingDetail.uuid,
-                                            ).url
-                                        "
-                                        :delete-url="
-                                            PricingDetailController.destroy(
-                                                pricingDetail.uuid,
-                                            ).url
-                                        "
-                                        resource="pricingDetail"
-                                    />
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                </td>
+                                <ImageWithText
+                                    :image="pricingDetail.propertyDefaultImage"
+                                    :text="pricingDetail.propertyTitle"
+                                />
+                                <Text :text="pricingDetail.name" />
+                                <Text :text="pricingDetail.price" />
+                                <Badge
+                                    :badge="pricingDetail.category"
+                                    :mapping="PricingDetailCategoryColors"
+                                />
+                                <Actions
+                                    :show-url="
+                                        PricingDetailController.show(
+                                            pricingDetail.uuid,
+                                        ).url
+                                    "
+                                    :edit-url="
+                                        PricingDetailController.edit(
+                                            pricingDetail.uuid,
+                                        ).url
+                                    "
+                                    :delete-url="
+                                        PricingDetailController.destroy(
+                                            pricingDetail.uuid,
+                                        ).url
+                                    "
+                                    resource="pricingDetail"
+                                />
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -161,7 +152,6 @@ import FilterHandler from '@/Components/Shared/Tables/FilterHandler/FilterHandle
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
@@ -170,7 +160,7 @@ import { IndexPricingDetailInterface } from '@/Types/Admin/Interfaces/IndexPrici
 import { IndexPricingDetailsPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailsPaginatedInterface';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
-import { Link, WhenVisible, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

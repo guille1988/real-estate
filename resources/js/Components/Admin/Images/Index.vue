@@ -76,76 +76,65 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['images']">
-                            <template #fallback>
-                                <Skeleton resource="images" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="image in images.data"
-                                    :key="image.uuid"
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr v-for="image in images.data" :key="image.uuid">
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="image.uuid"
+                                        :checked="isSelected(image.uuid)"
+                                        @change="toggleSelection(image.uuid)"
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${image.property}`"
+                                    />
+                                </td>
+                                <ImageWithText
+                                    :image="image.url"
+                                    :text="image.property"
                                 >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="image.uuid"
-                                            :checked="isSelected(image.uuid)"
-                                            @change="
-                                                toggleSelection(image.uuid)
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${image.property}`"
-                                        />
-                                    </td>
-                                    <ImageWithText
-                                        :image="image.url"
-                                        :text="image.property"
-                                    >
-                                        <template #badge>
-                                            <span
-                                                v-if="image.isDefault"
-                                                class="inline-flex items-center rounded-md bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-400 ring-1 ring-inset ring-red-500/50"
-                                            >
-                                                Default
-                                            </span>
-                                        </template>
-                                    </ImageWithText>
-                                    <Text :text="image.createdAt ?? 'N/A'" />
-                                    <Text :text="image.updatedAt ?? 'N/A'" />
-                                    <Actions
-                                        :delete-url="
-                                            ImageController.destroy(image.uuid)
-                                                .url
-                                        "
-                                        resource="image"
-                                    >
+                                    <template #badge>
                                         <span
                                             v-if="image.isDefault"
-                                            title="Default Image"
-                                            class="text-yellow-400"
+                                            class="inline-flex items-center rounded-md bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-400 ring-1 ring-inset ring-red-500/50"
                                         >
-                                            <StarIconSolid
-                                                class="size-6"
-                                                aria-hidden="true"
-                                            />
+                                            Default
                                         </span>
-                                        <button
-                                            v-else
-                                            type="button"
-                                            title="Mark Image As Default"
-                                            class="text-purple-400 hover:text-yellow-300"
-                                            @click="markAsDefault(image.uuid)"
-                                        >
-                                            <StarIcon
-                                                class="size-6"
-                                                aria-hidden="true"
-                                            />
-                                        </button>
-                                    </Actions>
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                    </template>
+                                </ImageWithText>
+                                <Text :text="image.createdAt ?? 'N/A'" />
+                                <Text :text="image.updatedAt ?? 'N/A'" />
+                                <Actions
+                                    :delete-url="
+                                        ImageController.destroy(image.uuid).url
+                                    "
+                                    resource="image"
+                                >
+                                    <span
+                                        v-if="image.isDefault"
+                                        title="Default Image"
+                                        class="text-yellow-400"
+                                    >
+                                        <StarIconSolid
+                                            class="size-6"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                    <button
+                                        v-else
+                                        type="button"
+                                        title="Mark Image As Default"
+                                        class="text-purple-400 hover:text-yellow-300"
+                                        @click="markAsDefault(image.uuid)"
+                                    >
+                                        <StarIcon
+                                            class="size-6"
+                                            aria-hidden="true"
+                                        />
+                                    </button>
+                                </Actions>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -171,7 +160,6 @@ import FilterHandler from '@/Components/Shared/Tables/FilterHandler/FilterHandle
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
@@ -180,7 +168,7 @@ import { IndexImagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexImag
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { StarIcon } from '@heroicons/vue/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
-import { Link, WhenVisible, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

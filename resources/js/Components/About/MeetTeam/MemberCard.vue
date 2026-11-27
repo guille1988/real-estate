@@ -4,6 +4,8 @@
     >
         <img
             :src="card.thumbnail"
+            loading="lazy"
+            decoding="async"
             :alt="card.name"
             class="h-64 w-full object-cover"
         />

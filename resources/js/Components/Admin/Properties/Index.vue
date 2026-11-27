@@ -74,72 +74,63 @@
                                 />
                             </tr>
                         </thead>
-                        <WhenVisible :data="['properties']">
-                            <template #fallback>
-                                <Skeleton resource="properties" />
-                            </template>
 
-                            <tbody class="divide-y divide-white/10 bg-gray-900">
-                                <tr
-                                    v-for="property in properties.data"
-                                    :key="property.uuid"
+                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                            <tr
+                                v-for="property in properties.data"
+                                :key="property.uuid"
+                            >
+                                <td class="relative w-10 px-4">
+                                    <input
+                                        type="checkbox"
+                                        :value="property.uuid"
+                                        :checked="isSelected(property.uuid)"
+                                        @change="toggleSelection(property.uuid)"
+                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
+                                        :aria-label="`Select ${property.title}`"
+                                    />
+                                </td>
+                                <ImageWithText
+                                    :image="property.image"
+                                    :text="property.title"
                                 >
-                                    <td class="relative w-10 px-4">
-                                        <input
-                                            type="checkbox"
-                                            :value="property.uuid"
-                                            :checked="isSelected(property.uuid)"
-                                            @change="
-                                                toggleSelection(property.uuid)
-                                            "
-                                            class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                            :aria-label="`Select ${property.title}`"
-                                        />
-                                    </td>
-                                    <ImageWithText
-                                        :image="property.image"
-                                        :text="property.title"
-                                    >
-                                        <template #badge>
-                                            <span
-                                                v-if="property.isFeatured"
-                                                class="inline-flex items-center rounded-md bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-400 ring-1 ring-inset ring-red-500/50"
-                                            >
-                                                Featured
-                                            </span>
-                                        </template>
-                                    </ImageWithText>
-                                    <Text :text="property.bathrooms" />
-                                    <Text :text="property.bedrooms" />
-                                    <Badge
-                                        :badge="property.type"
-                                        :mapping="PropertyTypeColors"
-                                    />
-                                    <Text :text="property.price" />
-                                    <Actions
-                                        :show-url="
-                                            PropertyController.show(
-                                                property.uuid,
-                                            ).url
-                                        "
-                                        :edit-url="
-                                            PropertyController.edit(
-                                                property.uuid,
-                                            ).url
-                                        "
-                                        :delete-url="
-                                            PropertyController.destroy(
-                                                property.uuid,
-                                            ).url
-                                        "
-                                        resource="property"
-                                        :delete-confirmation-message="
-                                            deleteConfirmationMessage
-                                        "
-                                    />
-                                </tr>
-                            </tbody>
-                        </WhenVisible>
+                                    <template #badge>
+                                        <span
+                                            v-if="property.isFeatured"
+                                            class="inline-flex items-center rounded-md bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-400 ring-1 ring-inset ring-red-500/50"
+                                        >
+                                            Featured
+                                        </span>
+                                    </template>
+                                </ImageWithText>
+                                <Text :text="property.bathrooms" />
+                                <Text :text="property.bedrooms" />
+                                <Badge
+                                    :badge="property.type"
+                                    :mapping="PropertyTypeColors"
+                                />
+                                <Text :text="property.price" />
+                                <Actions
+                                    :show-url="
+                                        PropertyController.show(property.uuid)
+                                            .url
+                                    "
+                                    :edit-url="
+                                        PropertyController.edit(property.uuid)
+                                            .url
+                                    "
+                                    :delete-url="
+                                        PropertyController.destroy(
+                                            property.uuid,
+                                        ).url
+                                    "
+                                    resource="property"
+                                    :delete-confirmation-message="
+                                        deleteConfirmationMessage
+                                    "
+                                />
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -166,7 +157,6 @@ import FilterHandler from '@/Components/Shared/Tables/FilterHandler/FilterHandle
 import Pagination from '@/Components/Shared/Tables/Pagination.vue';
 import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
-import Skeleton from '@/Components/Shared/Tables/Skeleton.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
@@ -178,7 +168,7 @@ import { PropertyBathroomInterface } from '@/Types/App/Interfaces/PropertyBathro
 import { PropertyBedroomInterface } from '@/Types/App/Interfaces/PropertyBedroomInterface';
 import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
 import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { Link, WhenVisible, router } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { Ref, computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
