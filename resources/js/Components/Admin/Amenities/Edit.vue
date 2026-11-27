@@ -5,7 +5,7 @@
                 <h1 class="text-base font-semibold text-white">Edit Amenity</h1>
                 <p class="mt-2 text-sm text-gray-300">Edit an amenity</p>
             </div>
-            <BackToIndexButton :url="AmenityController.index().url" />
+            <BackToIndexButton :url="AmenityController.index.url()" />
         </div>
 
         <form
@@ -74,10 +74,7 @@
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
 import { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
 import { UpdateAmenityInterface } from '@/Types/Admin/Interfaces/UpdateAmenityInterface';
@@ -107,7 +104,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.put(AmenityController.update(amenity.uuid).url, {
+    form.patch(AmenityController.update.url(amenity.uuid), {
         preserveScroll: true,
         onSuccess: (): void => {
             toast.success('Amenity updated successfully.');

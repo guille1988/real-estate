@@ -7,7 +7,7 @@
                 </h1>
                 <p class="mt-2 text-sm text-gray-300">Edit a pricing detail</p>
             </div>
-            <BackToIndexButton :url="PricingDetailController.index().url" />
+            <BackToIndexButton :url="PricingDetailController.index.url()" />
         </div>
 
         <form
@@ -126,10 +126,7 @@ import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
@@ -165,7 +162,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.put(PricingDetailController.update(pricingDetail.uuid).url, {
+    form.patch(PricingDetailController.update.url(pricingDetail.uuid), {
         preserveScroll: true,
         onSuccess: (): void => {
             toast.success('Pricing detail updated successfully.');

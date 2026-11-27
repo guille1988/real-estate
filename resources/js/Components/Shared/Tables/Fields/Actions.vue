@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { title } from '@/Composables/useTitleCase';
+import { title } from '@/Lib/titleCase';
 import { ActionEnum } from '@/Types/Admin/Enums/ActionEnum';
 import {
     EyeIcon,

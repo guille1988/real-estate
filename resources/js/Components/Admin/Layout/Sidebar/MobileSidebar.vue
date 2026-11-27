@@ -55,7 +55,7 @@
                         <div
                             class="relative flex grow flex-col gap-y-5 overflow-y-auto bg-purple-800 px-6 pb-4 ring-1 ring-white/10"
                         >
-                            <RealStateSidebarTitle />
+                            <RealEstateSidebarTitle />
                             <SidebarNav :items="items" />
                         </div>
                     </DialogPanel>
@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import RealStateSidebarTitle from '@/Components/Admin/Layout/Sidebar/RealStateSidebarTitle.vue';
+import RealEstateSidebarTitle from '@/Components/Admin/Layout/Sidebar/RealEstateSidebarTitle.vue';
 import SidebarNav from '@/Components/Admin/Layout/Sidebar/SidebarNav.vue';
 import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
 import {

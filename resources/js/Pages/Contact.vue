@@ -13,7 +13,7 @@ import GetInTouch from '@/Components/Contact/GetInTouch/GetInTouch.vue';
 import LetsConnect from '@/Components/Contact/LetsConnect/LetsConnect.vue';
 import OfficeLocations from '@/Components/Contact/OfficeLocations/OfficeLocations.vue';
 import Layout from '@/Components/Layout/Layout.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { ContactAssetsInterface } from '@/Types/App/Interfaces/ContactAssetsInterface';
 import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
 import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';

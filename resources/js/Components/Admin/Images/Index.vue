@@ -31,7 +31,7 @@
 
                     <Link
                         prefetch
-                        :href="ImageController.create().url"
+                        :href="ImageController.create.url()"
                         class="block rounded-md bg-purple-500 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
                     >
                         Add Images
@@ -106,7 +106,7 @@
                                 <Text :text="image.updatedAt ?? 'N/A'" />
                                 <Actions
                                     :delete-url="
-                                        ImageController.destroy(image.uuid).url
+                                        ImageController.destroy.url(image.uuid)
                                     "
                                     resource="image"
                                 >
@@ -162,7 +162,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexImageInterface } from '@/Types/Admin/Interfaces/IndexImageInterface';
 import { IndexImagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexImagePaginatedInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -230,7 +229,7 @@ const toggleSelectAll = (): void => {
 
 const markAsDefault = (uuid: string): void => {
     router.patch(
-        ImageController.markAsDefault(uuid).url,
+        ImageController.markAsDefault.url(uuid),
         {},
         {
             preserveScroll: true,
@@ -253,15 +252,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(ImageController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        ImageController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Images has been deleted successfully');
+                toast.success('Images has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

@@ -38,7 +38,7 @@ import BarChart from '@/Components/Admin/Dashboard/BarChart.vue';
 import LineChart from '@/Components/Admin/Dashboard/LineChart.vue';
 import Stats from '@/Components/Admin/Dashboard/Stats.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { StatsInterface } from '@/Types/Admin/Interfaces/StatsInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { LastSevenDaysMessagesInterface } from '@/Types/App/Interfaces/LastSevenDaysMessagesInterface';

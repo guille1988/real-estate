@@ -26,7 +26,7 @@
                                 <TextInput
                                     id="firstName"
                                     label="First Name"
-                                    v-model:modelValue="form.firstName"
+                                    v-model="form.firstName"
                                     type="text"
                                     placeholder="Enter First Name"
                                 />
@@ -41,7 +41,7 @@
                                 <TextInput
                                     id="lastName"
                                     label="Last Name"
-                                    v-model:modelValue="form.lastName"
+                                    v-model="form.lastName"
                                     type="text"
                                     placeholder="Enter Last Name"
                                 />
@@ -59,7 +59,7 @@
                                 <TextInput
                                     id="email"
                                     label="Email"
-                                    v-model:modelValue="form.email"
+                                    v-model="form.email"
                                     type="email"
                                     placeholder="Enter your Email"
                                 />
@@ -74,7 +74,7 @@
                                 <TextInput
                                     id="phone"
                                     label="Phone"
-                                    v-model:modelValue="form.phone"
+                                    v-model="form.phone"
                                     type="tel"
                                     placeholder="Enter Phone Number"
                                 />
@@ -91,7 +91,7 @@
                                 <TextAreaInput
                                     id="message"
                                     label="Message"
-                                    v-model:modelValue="form.message"
+                                    v-model="form.message"
                                     :rows="4"
                                     placeholder="Enter your Message here"
                                 />
@@ -109,7 +109,7 @@
                                 <CheckboxInput
                                     id="termsAgreed"
                                     label="I agree with "
-                                    v-model:modelValue="form.termsAgreed"
+                                    v-model="form.termsAgreed"
                                     text-class="text-gray-400"
                                 />
                                 <button
@@ -163,7 +163,7 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
-import { clearErrorsLater } from '@/Composables/useErrorHandling';
+import { clearErrorsLater } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import { InquireFormInterface } from '@/Types/App/Interfaces/InquireFormInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
@@ -202,7 +202,7 @@ const submit = (): void => {
         return;
     }
 
-    form.post(PropertyController.inquire(propertyUuid).url, {
+    form.post(PropertyController.inquire.url(propertyUuid), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

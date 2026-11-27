@@ -31,7 +31,7 @@
 
                     <Link
                         prefetch
-                        :href="PropertyController.create().url"
+                        :href="PropertyController.create.url()"
                         class="block rounded-md bg-purple-500 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
                     >
                         Add Property
@@ -112,17 +112,19 @@
                                 <Text :text="property.price" />
                                 <Actions
                                     :show-url="
-                                        PropertyController.show(property.uuid)
-                                            .url
+                                        PropertyController.show.url(
+                                            property.uuid,
+                                        )
                                     "
                                     :edit-url="
-                                        PropertyController.edit(property.uuid)
-                                            .url
+                                        PropertyController.edit.url(
+                                            property.uuid,
+                                        )
                                     "
                                     :delete-url="
-                                        PropertyController.destroy(
+                                        PropertyController.destroy.url(
                                             property.uuid,
-                                        ).url
+                                        )
                                     "
                                     resource="property"
                                     :delete-confirmation-message="
@@ -159,7 +161,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexPropertyInterface } from '@/Types/Admin/Interfaces/IndexPropertyInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyPaginatedInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -259,15 +260,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(PropertyController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        PropertyController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Properties has been deleted successfully');
+                toast.success('Properties has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

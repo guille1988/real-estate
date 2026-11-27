@@ -6,7 +6,7 @@
                     type="button"
                     class="block"
                     @click="openPreview"
-                    aria-label="Ver imagen grande"
+                    aria-label="View larger image"
                 >
                     <img
                         class="size-11 cursor-zoom-in rounded-full outline outline-white/10"

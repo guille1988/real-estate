@@ -32,12 +32,12 @@ import ServiceController from '@/Routes/actions/App/Http/Controllers/ServiceCont
 import { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
 
 const getServiceSection = (section: string) =>
-    ServiceController().url + section;
+    ServiceController.url() + section;
 
 const cards: HeroSectionCardInterface[] = [
     {
         id: 1,
-        url: PropertyController.index().url,
+        url: PropertyController.index.url(),
         icon: 'HouseIcon',
         description: 'Find Your Dream Home',
     },

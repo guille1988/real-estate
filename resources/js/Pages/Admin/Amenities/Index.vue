@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/Amenities/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { IndexAmenitiesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexAmenitiesPaginatedInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { onMounted } from 'vue';

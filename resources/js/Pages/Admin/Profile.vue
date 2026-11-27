@@ -56,7 +56,7 @@
                                         <TextInput
                                             id="name"
                                             label=""
-                                            v-model:modelValue="name"
+                                            v-model="name"
                                             type="text"
                                             placeholder="Enter your name"
                                             class="w-full"
@@ -88,9 +88,7 @@
                                         <TextInput
                                             id="currentPassword"
                                             label=""
-                                            v-model:modelValue="
-                                                form.currentPassword
-                                            "
+                                            v-model="form.currentPassword"
                                             type="password"
                                             placeholder="Enter your current password to change it"
                                             class="w-full"
@@ -122,7 +120,7 @@
                                         <TextInput
                                             id="password"
                                             label=""
-                                            v-model:modelValue="form.password"
+                                            v-model="form.password"
                                             type="password"
                                             placeholder="Enter a new password"
                                             class="w-full"
@@ -154,9 +152,7 @@
                                         <TextInput
                                             id="passwordConfirmation"
                                             label=""
-                                            v-model:modelValue="
-                                                form.passwordConfirmation
-                                            "
+                                            v-model="form.passwordConfirmation"
                                             type="password"
                                             placeholder="Confirm your new password"
                                             class="w-full"
@@ -185,7 +181,7 @@
                                         label=""
                                         alt="Thumbnail"
                                         button-text="Change"
-                                        v-model:modelValue="form.thumbnail"
+                                        v-model="form.thumbnail"
                                         :default-image="thumbnail"
                                     />
                                 </div>
@@ -197,14 +193,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="flex justify-end">
-                            <p
-                                v-if="showSuccessMessage"
-                                class="mt-1 text-sm text-green-400"
-                            >
-                                {{ successMessage }}
-                            </p>
-                        </div>
                     </div>
                 </div>
             </form>
@@ -215,10 +203,7 @@
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import ProfileController from '@/Routes/actions/App/Http/Controllers/Admin/ProfileController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { ProfileFormInterface } from '@/Types/Admin/Interfaces/ProfileFormInterface';
@@ -226,13 +211,13 @@ import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { UserInterface } from '@/Types/App/Interfaces/UserInterface';
 import { InertiaForm, useForm, usePage } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
+import { toast } from 'vue3-toastify';
 
 const user: UserInterface = usePage().props.auth.user;
 
 const successMessage: string = 'Profile saved successfully.';
 const name: Ref<string> = ref<string>(user.name || '');
 const thumbnail: Ref<string> = ref<string>(user.thumbnail || '');
-const showSuccessMessage: Ref<boolean> = ref<boolean>(false);
 
 const form: InertiaForm<ProfileFormInterface> = useForm<ProfileFormInterface>({
     name: '',
@@ -243,8 +228,6 @@ const form: InertiaForm<ProfileFormInterface> = useForm<ProfileFormInterface>({
 });
 
 const submit = (): void => {
-    showSuccessMessage.value = false;
-
     form.transform((data: ProfileFormInterface): ProfileFormInterface => {
         return {
             ...data,
@@ -257,17 +240,13 @@ const submit = (): void => {
         "forceFormData" attribute to upload the file,
         makes me put post-method and spoof to patch later.
      */
-    form.post(ProfileController.update().url, {
+    form.post(ProfileController.update.url(), {
         forceFormData: true,
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset('currentPassword', 'password', 'passwordConfirmation');
 
-            showSuccessMessage.value = true;
-
-            setTimeout((): void => {
-                showSuccessMessage.value = false;
-            }, 4000);
+            toast.success(successMessage);
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);

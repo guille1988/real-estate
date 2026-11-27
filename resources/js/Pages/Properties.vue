@@ -22,7 +22,7 @@
 import Layout from '@/Components/Layout/Layout.vue';
 import MakeItHappen from '@/Components/Properties/MakeItHappen/MakeItHappen.vue';
 import Search from '@/Components/Properties/Search/Search.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';

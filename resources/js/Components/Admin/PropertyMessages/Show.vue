@@ -7,7 +7,7 @@
                 </h1>
                 <p class="mt-2 text-sm text-gray-300">Detailed information</p>
             </div>
-            <BackToIndexButton :url="PropertyMessageController.index().url" />
+            <BackToIndexButton :url="PropertyMessageController.index.url()" />
         </div>
 
         <div class="mt-8 flex min-h-0 flex-1 flex-col">

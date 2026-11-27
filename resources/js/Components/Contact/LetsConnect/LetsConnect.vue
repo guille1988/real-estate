@@ -22,7 +22,7 @@
                         <TextInput
                             id="firstName"
                             label="First Name:"
-                            v-model:modelValue="form.firstName"
+                            v-model="form.firstName"
                             type="text"
                             placeholder="Enter First Name"
                         />
@@ -38,7 +38,7 @@
                         <TextInput
                             id="lastName"
                             label="Last Name:"
-                            v-model:modelValue="form.lastName"
+                            v-model="form.lastName"
                             type="text"
                             placeholder="Enter Last Name"
                         />
@@ -54,7 +54,7 @@
                         <TextInput
                             id="email"
                             label="Email:"
-                            v-model:modelValue="form.email"
+                            v-model="form.email"
                             type="email"
                             placeholder="Enter Your E-mail"
                         />
@@ -70,7 +70,7 @@
                         <TextInput
                             id="phone"
                             label="Phone:"
-                            v-model:modelValue="form.phone"
+                            v-model="form.phone"
                             type="tel"
                             placeholder="Enter Phone Number"
                         />
@@ -86,7 +86,7 @@
                         <DropdownInput
                             id="inquiryType"
                             label="Inquiry Type:"
-                            v-model:modelValue="form.inquiryType"
+                            v-model="form.inquiryType"
                             placeholder="Select Inquiry Type"
                             :options="inquiryTypes"
                         />
@@ -102,7 +102,7 @@
                         <DropdownInput
                             id="source"
                             label="How Did You Hear About Us?:"
-                            v-model:modelValue="form.source"
+                            v-model="form.source"
                             placeholder="Select Source"
                             :options="sources"
                         />
@@ -119,7 +119,7 @@
                     <TextAreaInput
                         id="message"
                         label="Message:"
-                        v-model:modelValue="form.message"
+                        v-model="form.message"
                         :rows="6"
                         placeholder="Enter Your Message Here"
                     />
@@ -190,7 +190,7 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
-import { clearErrorsLater } from '@/Composables/useErrorHandling';
+import { clearErrorsLater } from '@/Lib/errorHandling';
 import ContactController from '@/Routes/actions/App/Http/Controllers/ContactController';
 import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
 import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';
@@ -237,7 +237,7 @@ const form: InertiaForm<LetsConnectFormInterface> =
     });
 
 const submit = (): void => {
-    form.post(ContactController.store().url, {
+    form.post(ContactController.store.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

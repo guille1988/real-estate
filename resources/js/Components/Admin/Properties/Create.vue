@@ -10,7 +10,7 @@
                     </h1>
                     <p class="mt-2 text-sm text-gray-300">Add a new property</p>
                 </div>
-                <BackToIndexButton :url="PropertyController.index().url" />
+                <BackToIndexButton :url="PropertyController.index.url()" />
             </div>
 
             <form
@@ -220,10 +220,7 @@ import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
@@ -262,7 +259,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.post(PropertyController.store().url, {
+    form.post(PropertyController.store.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

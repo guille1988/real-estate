@@ -4,7 +4,7 @@
             <div class="flex items-center">
                 <Link
                     prefetch
-                    :href="HomeController().url"
+                    :href="HomeController.url()"
                     class="flex items-center"
                 >
                     <RealEstateIcon />
@@ -44,7 +44,7 @@
             <div class="hidden lg:block">
                 <Link
                     prefetch
-                    :href="ContactController.index().url"
+                    :href="ContactController.index.url()"
                     class="rounded-md bg-purple-600 px-6 py-2 text-sm font-medium text-white transition-colors hover:text-black"
                     :class="{
                         'pointer-events-none opacity-0': isPage(
@@ -82,7 +82,7 @@
                     <li v-if="isNotPage(PageEnum.Contact)">
                         <Link
                             prefetch
-                            :href="ContactController.index().url"
+                            :href="ContactController.index.url()"
                             class="block w-full rounded-md bg-purple-600 px-6 py-2 text-center text-sm font-medium text-white transition-colors hover:text-black"
                             @click="closeMobileMenu"
                         >
@@ -111,22 +111,22 @@ import { Ref, ref } from 'vue';
 const navigationPages: NavigationPagesInterface[] = [
     {
         name: 'Home',
-        url: HomeController().url,
+        url: HomeController.url(),
         page: PageEnum.Home,
     },
     {
         name: 'About Us',
-        url: AboutController().url,
+        url: AboutController.url(),
         page: PageEnum.About,
     },
     {
         name: 'Properties',
-        url: PropertyController.index().url,
+        url: PropertyController.index.url(),
         page: PageEnum.Properties,
     },
     {
         name: 'Services',
-        url: ServiceController().url,
+        url: ServiceController.url(),
         page: PageEnum.Services,
     },
 ];

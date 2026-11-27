@@ -12,7 +12,7 @@
                         Add pricing details to a property
                     </p>
                 </div>
-                <BackToIndexButton :url="PricingDetailController.index().url" />
+                <BackToIndexButton :url="PricingDetailController.index.url()" />
             </div>
 
             <form
@@ -233,10 +233,7 @@ import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { StorePricingDetailInterface } from '@/Types/Admin/Interfaces/StorePricingDetailInterface';
@@ -301,7 +298,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.post(PricingDetailController.store().url, {
+    form.post(PricingDetailController.store.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/PricingDetails/Index.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { IndexPricingDetailsPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailsPaginatedInterface';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';

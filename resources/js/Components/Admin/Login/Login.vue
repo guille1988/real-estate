@@ -14,7 +14,7 @@
                     <TextInput
                         id="email"
                         label="E-mail address"
-                        v-model:modelValue="form.email"
+                        v-model="form.email"
                         type="email"
                         placeholder="Enter your e-mail"
                     />
@@ -30,7 +30,7 @@
                     <TextInput
                         id="password"
                         label="Password"
-                        v-model:modelValue="form.password"
+                        v-model="form.password"
                         type="password"
                         placeholder="Enter your password"
                     />
@@ -62,7 +62,7 @@
 <script setup lang="ts">
 import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import { clearErrorsLater } from '@/Composables/useErrorHandling';
+import { clearErrorsLater } from '@/Lib/errorHandling';
 import LoginController from '@/Routes/actions/App/Http/Controllers/Admin/LoginController';
 import { LoginFormInterface } from '@/Types/Admin/Interfaces/LoginFormInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';

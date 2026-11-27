@@ -94,7 +94,7 @@
 import BathroomIcon from '@/Components/Icons/BathroomIcon.vue';
 import BedroomIcon from '@/Components/Icons/BedroomIcon.vue';
 import BuildingIcon from '@/Components/Icons/BuildingIcon.vue';
-import { title } from '@/Composables/useTitleCase';
+import { title } from '@/Lib/titleCase';
 import { show } from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
 import { Link } from '@inertiajs/vue3';

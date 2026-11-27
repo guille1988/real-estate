@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { useIcon } from '@/Composables/useIcon';
+import { iconComponent } from '@/Lib/icon';
 import { ValueCardInterface } from '@/Types/App/Interfaces/ValueCardInterface';
 import { type Component } from 'vue';
 
@@ -25,5 +25,5 @@ const { card }: { card: ValueCardInterface } = defineProps<{
     card: ValueCardInterface;
 }>();
 
-const icon: Component = useIcon(card.icon);
+const icon: Component = iconComponent(card.icon);
 </script>

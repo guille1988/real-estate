@@ -27,7 +27,7 @@
             >
                 <Link
                     prefetch
-                    :href="HomeController().url"
+                    :href="HomeController.url()"
                     class="inline-flex items-center justify-center rounded-md bg-purple-600 px-8 py-3 text-base font-medium text-white transition-colors hover:bg-purple-500"
                 >
                     Go to homepage
@@ -81,6 +81,6 @@ const goBack = (): void => {
         return;
     }
 
-    router.visit(HomeController().url);
+    router.visit(HomeController.url());
 };
 </script>

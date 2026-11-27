@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Show from '@/Components/Admin/PropertyMessages/Show.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { ShowPropertyMessageInterface } from '@/Types/Admin/Interfaces/ShowPropertyMessageInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { onMounted } from 'vue';

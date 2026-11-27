@@ -12,7 +12,7 @@
                         Add amenities to a property
                     </p>
                 </div>
-                <BackToIndexButton :url="AmenityController.index().url" />
+                <BackToIndexButton :url="AmenityController.index.url()" />
             </div>
 
             <form
@@ -167,10 +167,7 @@
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
 import { StoreAmenityInterface } from '@/Types/Admin/Interfaces/StoreAmenityInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -233,7 +230,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.post(AmenityController.store().url, {
+    form.post(AmenityController.store.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

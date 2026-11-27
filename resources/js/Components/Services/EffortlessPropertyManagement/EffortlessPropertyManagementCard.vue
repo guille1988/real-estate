@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { useIcon } from '@/Composables/useIcon';
+import { iconComponent } from '@/Lib/icon';
 import { EffortlessPropertyCardInterface } from '@/Types/App/Interfaces/EffortlessPropertyCardInterface';
 import { type Component } from 'vue';
 
@@ -25,5 +25,5 @@ const { card }: { card: EffortlessPropertyCardInterface } = defineProps<{
     card: EffortlessPropertyCardInterface;
 }>();
 
-const icon: Component = useIcon(card.icon);
+const icon: Component = iconComponent(card.icon);
 </script>

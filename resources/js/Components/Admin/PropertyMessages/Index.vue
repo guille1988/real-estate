@@ -132,14 +132,14 @@
                                 />
                                 <Actions
                                     :show-url="
-                                        PropertyMessageController.show(
+                                        PropertyMessageController.show.url(
                                             propertyMessage.uuid,
-                                        ).url
+                                        )
                                     "
                                     :delete-url="
-                                        PropertyMessageController.destroy(
+                                        PropertyMessageController.destroy.url(
                                             propertyMessage.uuid,
-                                        ).url
+                                        )
                                     "
                                     resource="propertyMessage"
                                 />
@@ -172,7 +172,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
 import { IndexPropertyMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessagePaginatedInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -273,15 +272,19 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(PropertyMessageController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        PropertyMessageController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Property Messages has been deleted successfully');
+                toast.success(
+                    'Property Messages has been deleted successfully',
+                );
+            },
         },
-    });
+    );
 };
 </script>

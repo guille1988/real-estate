@@ -109,11 +109,12 @@
                                 />
                                 <Actions
                                     :show-url="
-                                        InquiryController.show(inquiry.uuid).url
+                                        InquiryController.show.url(inquiry.uuid)
                                     "
                                     :delete-url="
-                                        InquiryController.destroy(inquiry.uuid)
-                                            .url
+                                        InquiryController.destroy.url(
+                                            inquiry.uuid,
+                                        )
                                     "
                                     resource="inquiry"
                                 />
@@ -147,7 +148,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexInquiriesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexInquiriesPaginatedInterface';
 import { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -231,15 +231,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(InquiryController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        InquiryController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Inquiries has been deleted successfully');
+                toast.success('Inquiries has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

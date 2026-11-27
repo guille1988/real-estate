@@ -12,7 +12,7 @@
                         Detailed information
                     </p>
                 </div>
-                <BackToIndexButton :url="PropertyController.index().url" />
+                <BackToIndexButton :url="PropertyController.index.url()" />
             </div>
 
             <div class="mt-8 flex min-h-0 flex-1 flex-col">

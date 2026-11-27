@@ -50,7 +50,7 @@
                         type="button"
                         class="block w-full"
                         @click="openPreview"
-                        aria-label="Ver imagen grande"
+                        aria-label="View larger image"
                     >
                         <img
                             :src="getCurrentImage.url"

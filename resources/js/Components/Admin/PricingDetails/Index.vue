@@ -33,7 +33,7 @@
 
                     <Link
                         prefetch
-                        :href="PricingDetailController.create().url"
+                        :href="PricingDetailController.create.url()"
                         class="block rounded-md bg-purple-500 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
                     >
                         Add Pricing Details
@@ -108,19 +108,19 @@
                                 />
                                 <Actions
                                     :show-url="
-                                        PricingDetailController.show(
+                                        PricingDetailController.show.url(
                                             pricingDetail.uuid,
-                                        ).url
+                                        )
                                     "
                                     :edit-url="
-                                        PricingDetailController.edit(
+                                        PricingDetailController.edit.url(
                                             pricingDetail.uuid,
-                                        ).url
+                                        )
                                     "
                                     :delete-url="
-                                        PricingDetailController.destroy(
+                                        PricingDetailController.destroy.url(
                                             pricingDetail.uuid,
-                                        ).url
+                                        )
                                     "
                                     resource="pricingDetail"
                                 />
@@ -154,7 +154,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { PricingDetailCategoryColors } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
 import { IndexPricingDetailInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailInterface';
 import { IndexPricingDetailsPaginatedInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailsPaginatedInterface';
@@ -232,15 +231,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(PricingDetailController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        PricingDetailController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Pricing Details has been deleted successfully');
+                toast.success('Pricing Details has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

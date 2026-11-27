@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import ArrowIcon from '@/Components/Icons/ArrowIcon.vue';
-import { useIcon } from '@/Composables/useIcon';
+import { iconComponent } from '@/Lib/icon';
 import { ArrowDirectionEnum } from '@/Types/App/Enums/ArrowDirectionEnum';
 import { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
 import { Link } from '@inertiajs/vue3';
@@ -31,5 +31,5 @@ const { card }: { card: HeroSectionCardInterface } = defineProps<{
     card: HeroSectionCardInterface;
 }>();
 
-const icon: Component = useIcon(card.icon);
+const icon: Component = iconComponent(card.icon);
 </script>

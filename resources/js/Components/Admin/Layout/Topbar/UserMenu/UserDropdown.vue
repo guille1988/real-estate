@@ -44,11 +44,11 @@ import { Link, router } from '@inertiajs/vue3';
 const userDropdown: UserDropdownInterface[] = [
     {
         name: 'Your profile',
-        route: ProfileController.edit().url,
+        route: ProfileController.edit.url(),
     },
     {
         name: 'Sign out',
-        route: LoginController.destroy().url,
+        route: LoginController.destroy.url(),
         method: FormMethodEnum.Delete,
     },
 ];

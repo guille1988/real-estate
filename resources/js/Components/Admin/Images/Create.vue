@@ -12,7 +12,7 @@
                         Add images to a property
                     </p>
                 </div>
-                <BackToIndexButton :url="ImageController.index().url" />
+                <BackToIndexButton :url="ImageController.index.url()" />
             </div>
 
             <form
@@ -216,10 +216,7 @@ import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import Modal from '@/Components/Shared/Modals/Modal.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -345,7 +342,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.post(ImageController.store().url, {
+    form.post(ImageController.store.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

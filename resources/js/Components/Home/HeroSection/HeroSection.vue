@@ -21,7 +21,7 @@
                         >
                             Learn More
                         </button>
-                        <Link prefetch :href="useSection('search-property')">
+                        <Link prefetch :href="sectionUrl('search-property')">
                             <button
                                 class="rounded-md bg-purple-600 px-6 py-3 transition hover:bg-purple-700"
                             >
@@ -67,7 +67,7 @@
 import HeroSectionCard from '@/Components/Home/HeroSection/HeroSectionCard.vue';
 import HeroSectionModal from '@/Components/Home/HeroSection/HeroSectionModal/HeroSectionModal.vue';
 import StatsCard from '@/Components/Home/HeroSection/StatsCard.vue';
-import { useSection } from '@/Composables/useSection';
+import { sectionUrl } from '@/Lib/section';
 import { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
 import { StatCardInterface } from '@/Types/App/Interfaces/StatCardInterface';
 import { Link } from '@inertiajs/vue3';
@@ -98,25 +98,25 @@ const statCards: StatCardInterface[] = [
 const heroCards: HeroSectionCardInterface[] = [
     {
         id: 1,
-        url: useSection('search-property'),
+        url: sectionUrl('search-property'),
         icon: 'HouseIcon',
         description: 'Find Your Dream Home',
     },
     {
         id: 2,
-        url: useSection('unlock-property-value'),
+        url: sectionUrl('unlock-property-value'),
         icon: 'DollarSignIcon',
         description: 'Unlock Property Value',
     },
     {
         id: 3,
-        url: useSection('effortless-property-management'),
+        url: sectionUrl('effortless-property-management'),
         icon: 'BuildingIcon',
         description: 'Effortless Property Management',
     },
     {
         id: 4,
-        url: useSection('smart-investments'),
+        url: sectionUrl('smart-investments'),
         icon: 'LampIcon',
         description: 'Smart Investments, Informed Decisions',
     },

@@ -26,7 +26,7 @@
                                 <TextInput
                                     id="firstName"
                                     label="First Name"
-                                    v-model:modelValue="form.firstName"
+                                    v-model="form.firstName"
                                     type="text"
                                     placeholder="Enter First Name"
                                 />
@@ -41,7 +41,7 @@
                                 <TextInput
                                     id="lastName"
                                     label="Last Name"
-                                    v-model:modelValue="form.lastName"
+                                    v-model="form.lastName"
                                     type="text"
                                     placeholder="Enter Last Name"
                                 />
@@ -56,7 +56,7 @@
                                 <TextInput
                                     id="email"
                                     label="Email"
-                                    v-model:modelValue="form.email"
+                                    v-model="form.email"
                                     type="email"
                                     placeholder="Enter your Email"
                                 />
@@ -71,7 +71,7 @@
                                 <TextInput
                                     id="phone"
                                     label="Phone"
-                                    v-model:modelValue="form.phone"
+                                    v-model="form.phone"
                                     type="tel"
                                     placeholder="Enter Phone Number"
                                 />
@@ -91,7 +91,7 @@
                                 <DropdownInput
                                     id="location"
                                     label="Preferred Location"
-                                    v-model:modelValue="form.location"
+                                    v-model="form.location"
                                     placeholder="Select Location"
                                     :options="locations"
                                 />
@@ -106,7 +106,7 @@
                                 <DropdownInput
                                     id="propertyType"
                                     label="Property Type"
-                                    v-model:modelValue="form.propertyType"
+                                    v-model="form.propertyType"
                                     placeholder="Select Property Type"
                                     :options="types"
                                 />
@@ -121,7 +121,7 @@
                                 <DropdownInput
                                     id="bathroomCount"
                                     label="No. of Bathrooms"
-                                    v-model:modelValue="form.bathrooms"
+                                    v-model="form.bathrooms"
                                     placeholder="Select no. of bathrooms"
                                     :options="bathrooms"
                                 />
@@ -136,7 +136,7 @@
                                 <DropdownInput
                                     id="bedroomCount"
                                     label="No. of Bedrooms"
-                                    v-model:modelValue="form.bedrooms"
+                                    v-model="form.bedrooms"
                                     placeholder="Select no. of bedrooms"
                                     :options="bedrooms"
                                 />
@@ -154,7 +154,7 @@
                                 <DropdownInput
                                     id="budget"
                                     label="Budget"
-                                    v-model:modelValue="form.budget"
+                                    v-model="form.budget"
                                     placeholder="Select Budget"
                                     :options="budgets"
                                 />
@@ -172,7 +172,7 @@
                                 <TextAreaInput
                                     id="message"
                                     label="Message"
-                                    v-model:modelValue="form.message"
+                                    v-model="form.message"
                                     :rows="5"
                                     placeholder="Enter your Message here."
                                 />
@@ -257,7 +257,7 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
-import { clearErrorsLater } from '@/Composables/useErrorHandling';
+import { clearErrorsLater } from '@/Lib/errorHandling';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/PropertyMessageController';
 import { MakeItHappenFormInterface } from '@/Types/App/Interfaces/MakeItHappenFormInterface';
 import { PropertyBathroomInterface } from '@/Types/App/Interfaces/PropertyBathroomInterface';
@@ -318,7 +318,7 @@ const submit = (): void => {
         return;
     }
 
-    form.post(PropertyMessageController().url, {
+    form.post(PropertyMessageController.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

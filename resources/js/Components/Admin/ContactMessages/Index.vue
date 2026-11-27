@@ -119,14 +119,14 @@
                                 />
                                 <Actions
                                     :show-url="
-                                        ContactMessageController.show(
+                                        ContactMessageController.show.url(
                                             contactMessage.uuid,
-                                        ).url
+                                        )
                                     "
                                     :delete-url="
-                                        ContactMessageController.destroy(
+                                        ContactMessageController.destroy.url(
                                             contactMessage.uuid,
-                                        ).url
+                                        )
                                     "
                                     resource="contactMessage"
                                 />
@@ -159,7 +159,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
 import { IndexContactMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexContactMessagePaginatedInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -257,15 +256,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(ContactMessageController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        ContactMessageController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Contact Messages has been deleted successfully');
+                toast.success('Contact Messages has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

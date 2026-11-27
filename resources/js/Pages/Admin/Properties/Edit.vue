@@ -6,7 +6,7 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Edit from '@/Components/Admin/Properties/Edit.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { EditPropertyInterface } from '@/Types/Admin/Interfaces/EditPropertyInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';

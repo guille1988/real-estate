@@ -31,7 +31,7 @@
 
                     <Link
                         prefetch
-                        :href="AmenityController.create().url"
+                        :href="AmenityController.create.url()"
                         class="block rounded-md bg-purple-500 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
                     >
                         Add Amenities
@@ -105,14 +105,15 @@
                                 <Text :text="amenity.updatedAt ?? 'N/A'" />
                                 <Actions
                                     :show-url="
-                                        AmenityController.show(amenity.uuid).url
+                                        AmenityController.show.url(amenity.uuid)
                                     "
                                     :edit-url="
-                                        AmenityController.edit(amenity.uuid).url
+                                        AmenityController.edit.url(amenity.uuid)
                                     "
                                     :delete-url="
-                                        AmenityController.destroy(amenity.uuid)
-                                            .url
+                                        AmenityController.destroy.url(
+                                            amenity.uuid,
+                                        )
                                     "
                                     resource="amenity"
                                 />
@@ -145,7 +146,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexAmenitiesPaginatedInterface } from '@/Types/Admin/Interfaces/IndexAmenitiesPaginatedInterface';
 import { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenityInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -214,15 +214,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(AmenityController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        AmenityController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Amenities has been deleted successfully');
+                toast.success('Amenities has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

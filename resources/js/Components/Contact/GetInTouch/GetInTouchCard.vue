@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 import ArrowIcon from '@/Components/Icons/ArrowIcon.vue';
-import { useIcon } from '@/Composables/useIcon';
+import { iconComponent } from '@/Lib/icon';
 import { ArrowDirectionEnum } from '@/Types/App/Enums/ArrowDirectionEnum';
 import { GetInTouchCardInterface } from '@/Types/App/Interfaces/GetInTouchCardInterface';
 import { type Component } from 'vue';
@@ -32,5 +32,5 @@ const { card }: { card: GetInTouchCardInterface } = defineProps<{
     card: GetInTouchCardInterface;
 }>();
 
-const icon: Component = useIcon(card.icon);
+const icon: Component = iconComponent(card.icon);
 </script>

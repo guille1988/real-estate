@@ -86,9 +86,9 @@
                                 <Text :text="subscriber.updatedAt ?? 'N/A'" />
                                 <Actions
                                     :delete-url="
-                                        SubscriberController.destroy(
+                                        SubscriberController.destroy.url(
                                             subscriber.uuid,
-                                        ).url
+                                        )
                                     "
                                     resource="subscriber"
                                 />
@@ -119,7 +119,6 @@ import ResetFilters from '@/Components/Shared/Tables/ResetFilters.vue';
 import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
-import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { IndexSubscriberInterface } from '@/Types/Admin/Interfaces/IndexSubscriberInterface';
 import { IndexSubscriberPaginatedInterface } from '@/Types/Admin/Interfaces/IndexSubscriberPaginatedInterface';
 import { router } from '@inertiajs/vue3';
@@ -186,15 +185,17 @@ const bulkDelete = (): void => {
         return;
     }
 
-    router.visit(SubscriberController.bulkDestroy().url, {
-        method: FormMethodEnum.Post,
-        data: { uuids: Array.from(selected.value) },
-        onSuccess: (): void => {
-            selected.value.clear();
-            selected.value = new Set();
+    router.post(
+        SubscriberController.bulkDestroy.url(),
+        { uuids: Array.from(selected.value) },
+        {
+            onSuccess: (): void => {
+                selected.value.clear();
+                selected.value = new Set();
 
-            toast.success('Subscribers has been deleted successfully');
+                toast.success('Subscribers has been deleted successfully');
+            },
         },
-    });
+    );
 };
 </script>

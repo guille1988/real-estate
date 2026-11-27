@@ -54,7 +54,7 @@
 
 <script setup lang="ts">
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
-import { useIcon } from '@/Composables/useIcon';
+import { iconComponent } from '@/Lib/icon';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
 import { SearchFilterOptionInterface } from '@/Types/App/Interfaces/SearchFilterOptionInterface';
@@ -87,7 +87,7 @@ const selectedOption: Ref<SearchFilterOptionInterface | null> =
 const emit: EmitSearchFilterFunctionType =
     defineEmits<EmitSearchFilterEventsType>();
 
-const icon: Component = useIcon(card.icon);
+const icon: Component = iconComponent(card.icon);
 
 const syncSelectedFromValue = (
     value: string | boolean | null | undefined,

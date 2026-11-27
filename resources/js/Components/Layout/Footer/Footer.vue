@@ -19,7 +19,7 @@
                     </p>
                 </div>
                 <div class="mt-4 pr-8 lg:mt-0">
-                    <Link prefetch :href="useSection('search-property')">
+                    <Link prefetch :href="sectionUrl('search-property')">
                         <button
                             class="rounded-lg bg-purple-600 px-6 py-3 font-medium text-white hover:bg-purple-700"
                         >
@@ -37,7 +37,7 @@
                 <div class="flex flex-col space-y-8 md:col-span-3 md:pr-4">
                     <Link
                         prefetch
-                        :href="HomeController().url"
+                        :href="HomeController.url()"
                         class="flex items-center"
                     >
                         <div class="mr-2 h-8 w-8 rounded-md">
@@ -129,8 +129,8 @@ import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import SendIcon from '@/Components/Icons/SendIcon.vue';
 import FooterCategory from '@/Components/Layout/Footer/FooterCategory.vue';
 import FooterSocialLink from '@/Components/Layout/Footer/FooterSocialLink.vue';
-import { clearErrorsLater } from '@/Composables/useErrorHandling';
-import { useSection } from '@/Composables/useSection';
+import { clearErrorsLater } from '@/Lib/errorHandling';
+import { sectionUrl } from '@/Lib/section';
 import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
 import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
 import { FooterCategoryInterface } from '@/Types/App/Interfaces/FooterCategoryInterface';
@@ -145,17 +145,17 @@ const footerCategories: FooterCategoryInterface[] = [
             {
                 id: 1,
                 text: 'Featured Properties',
-                url: useSection('featured-properties'),
+                url: sectionUrl('featured-properties'),
             },
             {
                 id: 2,
                 text: 'Testimonials',
-                url: useSection('testimonials'),
+                url: sectionUrl('testimonials'),
             },
             {
                 id: 3,
                 text: "FAQ's",
-                url: useSection('faq'),
+                url: sectionUrl('faq'),
             },
         ],
     },
@@ -166,27 +166,27 @@ const footerCategories: FooterCategoryInterface[] = [
             {
                 id: 1,
                 text: 'Our Journey',
-                url: useSection('journey'),
+                url: sectionUrl('journey'),
             },
             {
                 id: 2,
                 text: 'Our Values',
-                url: useSection('values'),
+                url: sectionUrl('values'),
             },
             {
                 id: 3,
                 text: 'Our Achievements',
-                url: useSection('achievements'),
+                url: sectionUrl('achievements'),
             },
             {
                 id: 4,
                 text: 'Our Experience',
-                url: useSection('navigating-experience'),
+                url: sectionUrl('navigating-experience'),
             },
             {
                 id: 5,
                 text: 'Our Clients',
-                url: useSection('clients'),
+                url: sectionUrl('clients'),
             },
         ],
     },
@@ -197,12 +197,12 @@ const footerCategories: FooterCategoryInterface[] = [
             {
                 id: 1,
                 text: 'Find Your Dream Property',
-                url: useSection('search-property'),
+                url: sectionUrl('search-property'),
             },
             {
                 id: 2,
                 text: 'Make It Happen',
-                url: useSection('make-it-happen'),
+                url: sectionUrl('make-it-happen'),
             },
         ],
     },
@@ -213,22 +213,22 @@ const footerCategories: FooterCategoryInterface[] = [
             {
                 id: 1,
                 text: 'Elevate Experience',
-                url: useSection('elevate-experience'),
+                url: sectionUrl('elevate-experience'),
             },
             {
                 id: 2,
                 text: 'Property Value',
-                url: useSection('unlock-property-value'),
+                url: sectionUrl('unlock-property-value'),
             },
             {
                 id: 3,
                 text: 'Property Management',
-                url: useSection('effortless-property-management'),
+                url: sectionUrl('effortless-property-management'),
             },
             {
                 id: 4,
                 text: 'Smart Investments',
-                url: useSection('smart-investments'),
+                url: sectionUrl('smart-investments'),
             },
         ],
     },
@@ -239,12 +239,12 @@ const footerCategories: FooterCategoryInterface[] = [
             {
                 id: 1,
                 text: 'Contact Form',
-                url: useSection('lets-connect'),
+                url: sectionUrl('lets-connect'),
             },
             {
                 id: 2,
                 text: 'Our Offices',
-                url: useSection('office-locations'),
+                url: sectionUrl('office-locations'),
             },
         ],
     },
@@ -264,7 +264,7 @@ const form: InertiaForm<{ email: string }> = useForm<{ email: string }>({
 const submit = (): void => {
     disableButton.value = true;
 
-    form.post(SubscriberController().url, {
+    form.post(SubscriberController.url(), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

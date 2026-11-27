@@ -10,7 +10,7 @@
                     </h1>
                     <p class="mt-2 text-sm text-gray-300">Edit a property</p>
                 </div>
-                <BackToIndexButton :url="PropertyController.index().url" />
+                <BackToIndexButton :url="PropertyController.index.url()" />
             </div>
 
             <form
@@ -220,10 +220,7 @@ import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import {
-    clearErrorsLater,
-    displayFormErrors,
-} from '@/Composables/useErrorHandling';
+import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import { EditPropertyInterface } from '@/Types/Admin/Interfaces/EditPropertyInterface';
 import type { UpdatePropertyInterface } from '@/Types/Admin/Interfaces/UpdatePropertyInterface';
@@ -264,7 +261,7 @@ const submit = (): void => {
 
     disabled.value = true;
 
-    form.patch(PropertyController.update(property.uuid).url, {
+    form.patch(PropertyController.update.url(property.uuid), {
         preserveScroll: true,
         onSuccess: (): void => {
             toast.success('Property updated successfully.');

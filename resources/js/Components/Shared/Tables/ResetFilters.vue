@@ -2,7 +2,7 @@
     <button
         type="button"
         title="Reset filters"
-        aria-label="Resel filters"
+        aria-label="Reset filters"
         @click="resetFilters"
         class="block rounded-md bg-indigo-600 p-2 text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
     >

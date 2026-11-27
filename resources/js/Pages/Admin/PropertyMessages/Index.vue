@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/PropertyMessages/Index.vue';
-import { displayErrors } from '@/Composables/useErrorHandling';
+import { displayErrors } from '@/Lib/errorHandling';
 import { IndexPropertyMessagePaginatedInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessagePaginatedInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { PropertyBudgetInterface } from '@/Types/App/Interfaces/PropertyBudgetInterface';
