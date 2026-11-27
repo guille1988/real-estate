@@ -55,7 +55,7 @@ final class HomeController
 
         return inertia()->render(PageEnum::Home->value, [
             'assets' => fn (): array => $assets,
-            'properties' => fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
+            'properties' => inertia()->scroll(fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
                 $data->getCacheKey(),
                 fn (): LengthAwarePaginator => Property::query()
                     ->featured()
@@ -64,8 +64,7 @@ final class HomeController
                         return $property->toResource(IndexPropertyResource::class)->resolve();
                     }),
                 CacheTagEnum::Properties,
-            ),
-            'page' => fn (): ?int => $data->page,
+            )),
             'testimonials' => fn (): ResourceCollection => $testimonials,
             'faq' => fn (): ResourceCollection => cache()
                 ->rememberWithTtl('faq', function (): ResourceCollection {

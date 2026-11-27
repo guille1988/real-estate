@@ -1,7 +1,7 @@
 <template>
     <Layout>
         <HeroSection :blue-building="assets.blueBuilding" />
-        <FeaturedProperties :properties="properties" :filterPage="page" />
+        <FeaturedProperties :properties="properties" />
         <ClientTestimonials :testimonials="testimonials" />
         <Faq :faq="faq" />
     </Layout>
@@ -21,7 +21,6 @@ import { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterfac
 defineProps<{
     assets: HomeAssetsInterface;
     properties: IndexPropertyPaginatedInterface;
-    page: number | null;
     testimonials: TestimonialInterface[];
     faq: FaqInterface[];
 }>();

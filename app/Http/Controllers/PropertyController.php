@@ -44,9 +44,9 @@ final class PropertyController
             });
 
         return inertia()->render(PageEnum::Properties->value, [
-            'properties' => fn (): LengthAwarePaginator => $data->isCacheable()
+            'properties' => inertia()->scroll(fn (): LengthAwarePaginator => $data->isCacheable()
                 ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
-                : $listing(),
+                : $listing()),
             'filters' => fn (): array => $data->toFilters(),
             'areas' => fn (): Collection => PropertyAreaRangeEnum::toResponse(),
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),

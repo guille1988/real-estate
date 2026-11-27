@@ -528,3 +528,20 @@ it('refuses an inquiry whose terms are not accepted.', function (): void {
     expect($property->inquiries()->count())
         ->toBe(0);
 });
+
+it('sends the properties so the carousel can load them one page after another.', function (): void {
+    Property::factory(21)
+        ->has(Image::factory()->default())
+        ->create();
+
+    $page = $this->get(route('properties.index'))
+        ->viewData('page');
+
+    expect($page['scrollProps']['properties'])
+        ->toMatchArray([
+            'pageName' => 'page',
+            'previousPage' => null,
+            'currentPage' => 1,
+            'nextPage' => 2,
+        ]);
+});

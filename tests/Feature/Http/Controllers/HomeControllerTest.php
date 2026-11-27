@@ -91,3 +91,21 @@ it('rejects a page beyond the hundred thousand.', function (): void {
     $this->get(route('home', ['page' => 100001]))
         ->assertSessionHasErrors('page');
 });
+
+it('sends the featured properties so the carousel can load them one page after another.', function (): void {
+    Property::factory(21)
+        ->featured()
+        ->has(Image::factory()->default())
+        ->create();
+
+    $page = $this->get(route('home'))
+        ->viewData('page');
+
+    expect($page['scrollProps']['properties'])
+        ->toMatchArray([
+            'pageName' => 'page',
+            'previousPage' => null,
+            'currentPage' => 1,
+            'nextPage' => 2,
+        ]);
+});

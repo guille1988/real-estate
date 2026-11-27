@@ -1,32 +1,46 @@
 <template>
     <section class="bg-black py-10 text-white md:py-10" id="properties">
         <div class="container mx-auto px-4">
-            <div v-if="total === 0" class="py-16 text-center">
+            <div v-if="properties.total === 0" class="py-16 text-center">
                 <p class="text-purple-500">No results found.</p>
             </div>
 
             <template v-else>
-                <div class="mb-8 overflow-hidden">
-                    <div
-                        ref="sliderTrack"
-                        class="flex transition-transform duration-500 ease-in-out"
-                        :style="{ transform: `translateX(-${translateX}px)` }"
-                    >
+                <InfiniteScroll
+                    ref="infiniteScroll"
+                    data="properties"
+                    :items-element="sliderTrackElement"
+                    manual
+                    only-next
+                    preserve-url
+                >
+                    <div class="mb-8 overflow-hidden">
                         <div
-                            v-for="property in allProperties"
-                            :key="property.uuid"
-                            class="flex-shrink-0 pr-4 md:pr-6"
-                            :class="{
-                                'w-full': screenSize === ScreenSizeEnum.Mobile,
-                                'w-1/2': screenSize === ScreenSizeEnum.Tablet,
-                                'w-1/3': screenSize === ScreenSizeEnum.Desktop,
+                            ref="sliderTrack"
+                            class="flex transition-transform duration-500 ease-in-out"
+                            :style="{
+                                transform: `translateX(-${translateX}px)`,
                             }"
-                            ref="slideItems"
                         >
-                            <PropertyCard :card="property" />
+                            <div
+                                v-for="property in properties.data"
+                                :key="property.uuid"
+                                class="flex-shrink-0 pr-4 md:pr-6"
+                                :class="{
+                                    'w-full':
+                                        screenSize === ScreenSizeEnum.Mobile,
+                                    'w-1/2':
+                                        screenSize === ScreenSizeEnum.Tablet,
+                                    'w-1/3':
+                                        screenSize === ScreenSizeEnum.Desktop,
+                                }"
+                                ref="slideItems"
+                            >
+                                <PropertyCard :card="property" />
+                            </div>
                         </div>
                     </div>
-                </div>
+                </InfiniteScroll>
 
                 <div class="flex items-center justify-between">
                     <p class="text-xs text-gray-400 md:text-sm">
@@ -77,9 +91,9 @@ import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
-import { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
 import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import { router } from '@inertiajs/vue3';
+import type { InfiniteScrollRef } from '@inertiajs/core';
+import { InfiniteScroll, router, usePage } from '@inertiajs/vue3';
 import {
     computed,
     ComputedRef,
@@ -99,15 +113,8 @@ const {
         filters?: FilterInterface;
     }>();
 
-const allProperties: Ref<IndexPropertyInterface[]> = ref<
-    IndexPropertyInterface[]
->([...properties.data]);
-const page: Ref<number> = ref<number>(properties.currentPage);
-const total: Ref<number> = ref<number>(properties.total);
-const isLoadingNext: Ref<boolean> = ref<boolean>(false);
-const loadedPages: Ref<Set<number>> = ref<Set<number>>(
-    new Set([properties.currentPage]),
-);
+const infiniteScroll: Ref<InfiniteScrollRef | null> =
+    ref<InfiniteScrollRef | null>(null);
 
 const {
     sliderTrack,
@@ -122,156 +129,80 @@ const {
     previousSlide,
     updateTranslateX,
 }: CarouselInterface = useCarousel({
-    itemCount: (): number => total.value,
+    itemCount: (): number => properties.total,
     cardsPerScreen: {
         [ScreenSizeEnum.Mobile]: 1,
         [ScreenSizeEnum.Tablet]: 2,
         [ScreenSizeEnum.Desktop]: 3,
     },
-    onForward: (): void => maybeLoadNextPage(),
+    onForward: (): void => loadNextPageNearTheEnd(),
 });
+
+/*
+ * InfiniteScroll tags the cards of the track with the page they came from.
+ */
+const sliderTrackElement = (): HTMLElement | null => sliderTrack.value;
 
 const currentVisibleEnd: ComputedRef<number> = computed(
     (): number => currentIndex.value + visibleCards.value,
 );
 
 const currentSlides: ComputedRef<string> = computed((): string =>
-    Math.min(currentVisibleEnd.value, total.value).toString().padStart(2, '0'),
+    Math.min(currentVisibleEnd.value, properties.total)
+        .toString()
+        .padStart(2, '0'),
 );
 
 const slidesTotal: ComputedRef<string> = computed((): string =>
-    total.value.toString().padStart(2, '0'),
+    properties.total.toString().padStart(2, '0'),
 );
 
-const mustLoadNextPage = (): boolean => {
-    const threshold: number = Math.floor(properties.perPage / 2);
+/*
+ * The next page is asked for while half a page of loaded cards is still
+ * ahead, so the cards are there before the carousel reaches them.
+ */
+const loadNextPageNearTheEnd = (): void => {
+    const cardsAhead: number = properties.data.length - currentVisibleEnd.value;
 
-    return (
-        page.value * threshold >= currentVisibleEnd.value &&
-        currentVisibleEnd.value % threshold === 0
-    );
-};
-
-const resetPage = (): void => {
-    const query = { ...filters, page: undefined } as const;
-
-    router.get(
-        PropertyController.index.url({ query }),
-        {},
-        {
-            preserveState: true,
-            preserveScroll: true,
-            only: ['properties'],
-            replace: true,
-        },
-    );
-};
-
-const getNextPage = (page: number): void => {
-    const query = { ...filters, page: page } as const;
-
-    router.get(
-        PropertyController.index.url({ query }),
-        {},
-        {
-            preserveState: true,
-            preserveScroll: true,
-            only: ['properties'],
-            replace: true,
-            onStart: (): void => {
-                isLoadingNext.value = true;
-            },
-            onFinish: (): void => {
-                isLoadingNext.value = false;
-            },
-        },
-    );
-};
-
-const maybeLoadNextPage = (): void => {
-    if (isLoadingNext.value) {
-        return;
-    }
-
-    if (mustLoadNextPage()) {
-        const next: number = page.value + 1;
-
-        if (loadedPages.value.has(next)) {
-            return;
-        }
-
-        if (allProperties.value.length >= total.value) {
-            return;
-        }
-
-        getNextPage(next);
+    if (cardsAhead <= properties.perPage / 2) {
+        infiniteScroll.value?.fetchNext();
     }
 };
 
-const resetStateFromProps = (
-    newProps: IndexPropertyPaginatedInterface,
-): void => {
-    allProperties.value = [...newProps.data];
-    page.value = newProps.currentPage;
-    total.value = newProps.total;
-    loadedPages.value = new Set([1]);
-    currentIndex.value = 0;
-
-    nextTick((): void => updateTranslateX());
-};
-
-watch(
-    () => properties,
-    (newProps: IndexPropertyPaginatedInterface): void => {
-        if (!newProps) {
-            return;
-        }
-        if (newProps.currentPage === 1) {
-            resetStateFromProps(newProps);
-            return;
-        }
-
-        if (newProps.currentPage > page.value) {
-            const existing: Set<string> = new Set(
-                allProperties.value.map(
-                    (property: IndexPropertyInterface): string => property.uuid,
-                ),
-            );
-
-            const toAppend: IndexPropertyInterface[] = newProps.data.filter(
-                (property: IndexPropertyInterface): boolean =>
-                    !existing.has(property.uuid),
-            );
-
-            if (toAppend.length > 0) {
-                allProperties.value.push(...toAppend);
-            }
-
-            page.value = newProps.currentPage;
-            total.value = newProps.total;
-            loadedPages.value.add(newProps.currentPage);
-
-            nextTick((): void => {
-                updateTranslateX();
-            });
-        }
-    },
-    { deep: false },
-);
-
+/*
+ * A new search shows its results from the first card.
+ */
 watch(
     (): FilterInterface | undefined => filters,
     (): void => {
-        if (properties) {
-            resetStateFromProps(properties);
-        }
+        currentIndex.value = 0;
+
+        nextTick((): void => updateTranslateX());
     },
     { deep: true },
 );
 
+/*
+ * The carousel always starts at the first page: an address that still
+ * carries a page, from a link or a bookmark, is taken back to it.
+ */
 onMounted((): void => {
-    if (page.value !== 1) {
-        resetPage();
+    if (
+        new URL(usePage().url, window.location.origin).searchParams.has('page')
+    ) {
+        router.get(
+            PropertyController.index.url({
+                query: { ...filters, page: undefined },
+            }),
+            {},
+            {
+                preserveState: true,
+                preserveScroll: true,
+                only: ['properties'],
+                reset: ['properties'],
+                replace: true,
+            },
+        );
     }
 });
 </script>

@@ -218,6 +218,8 @@ const applyFilters = (fromClearingFilters: boolean = false): void => {
         {
             preserveState: true,
             preserveScroll: true,
+            only: ['properties', 'filters'],
+            reset: ['properties'],
             replace: true,
             onStart: (): void => {
                 isSearching.value = true;
