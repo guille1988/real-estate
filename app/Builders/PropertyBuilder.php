@@ -68,19 +68,19 @@ final class PropertyBuilder extends Builder
         return $this->select($columns)
             ->with('defaultImage:id,path,property_id')
             ->withCount(['amenities', 'images', 'pricingDetails'])
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $search = "%$data->search%";
 
                 $query->where(function (self $subQuery) use ($search): void {
                     $subQuery->whereLike('title', $search)
                         ->orWhereLike('caption', $search);
                 });
-            })->when($data->isNotNull('location'), function (self $query) use ($data): void {
+            })->when(isset($data->location), function (self $query) use ($data): void {
                 $query->where('location', $data->location);
-            })->when($data->isNotNull('type'), function (self $query) use ($data): void {
+            })->when(isset($data->type), function (self $query) use ($data): void {
                 $query->where('type', $data->type);
             })->when(
-                $data->isNotNull('price'),
+                isset($data->price),
                 function (self $query) use ($data): void {
                     /**
                      * @var Collection<int, int<min, -1>|int<1, max>> $price
@@ -93,7 +93,7 @@ final class PropertyBuilder extends Builder
                         });
                 },
             )->when(
-                $data->isNotNull('area'),
+                isset($data->area),
                 function (self $query) use ($data): void {
                     /**
                      * @var Collection<int, int<min, -1>|int<1, max>> $area
@@ -106,7 +106,7 @@ final class PropertyBuilder extends Builder
                         }
                         );
                 },
-            )->when($data->isNotNull('isFeatured'), function (self $query) use ($data): void {
+            )->when(isset($data->isFeatured), function (self $query) use ($data): void {
                 $query->where('is_featured', $data->isFeatured);
             });
     }
@@ -129,17 +129,17 @@ final class PropertyBuilder extends Builder
 
         return $this->with('defaultImage:id,path,property_id')
             ->select($columns)
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $query->whereLike('title', "%$data->search%");
-            })->when($data->isNotNull('bathrooms'), function (self $query) use ($data): void {
+            })->when(isset($data->bathrooms), function (self $query) use ($data): void {
                 $query->where('bathrooms', $data->bathrooms);
-            })->when($data->isNotNull('bedrooms'), function (self $query) use ($data): void {
+            })->when(isset($data->bedrooms), function (self $query) use ($data): void {
                 $query->where('bedrooms', $data->bedrooms);
-            })->when($data->isNotNull('type'), function (self $query) use ($data): void {
+            })->when(isset($data->type), function (self $query) use ($data): void {
                 $query->where('type', $data->type);
-            })->when($data->isNotNull('location'), function (self $query) use ($data): void {
+            })->when(isset($data->location), function (self $query) use ($data): void {
                 $query->where('location', $data->location);
-            })->when($data->isNotNull('isFeatured'), function (self $query) use ($data): void {
+            })->when(isset($data->isFeatured), function (self $query) use ($data): void {
                 $query->where('is_featured', $data->isFeatured);
             })->orderBy($data->getSort(), $data->getDirection());
     }

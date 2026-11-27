@@ -24,7 +24,7 @@ it('toResponse contains correct label and value for each case.', function (Prope
         ->firstWhere('value', $case->value);
 
     expect($item)->toEqual([
-        'label' => $case->getLabel(),
+        'label' => $case->title(),
         'value' => $case->value,
     ]);
 })->with(PropertyAreaRangeEnum::cases());

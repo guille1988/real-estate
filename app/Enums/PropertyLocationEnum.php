@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Enums;
 
 use App\Enums\Traits\TravelsToFrontend;
-use Illuminate\Support\Collection;
 
 enum PropertyLocationEnum: string
 {
@@ -31,29 +30,4 @@ enum PropertyLocationEnum: string
     case SanJose = 'san_jose';
     case Seattle = 'seattle';
     case Washington = 'washington';
-
-    /**
-     * @return Collection<int, array{label: string, value: string}>
-     *
-     * Returns the label and value response version of all locations.
-     */
-    public static function toResponse(): Collection
-    {
-        return collect(self::cases())
-            ->map(fn (self $case): array => [
-                'label' => $case->title(),
-                'value' => $case->toFrontend(),
-            ]);
-    }
-
-    /*
-     * Returns the title version of the location value.
-     */
-    public function title(): string
-    {
-        return str($this->value)
-            ->replace('_', ' ')
-            ->title()
-            ->toString();
-    }
 }

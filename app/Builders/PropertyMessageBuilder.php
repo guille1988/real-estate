@@ -36,7 +36,7 @@ final class PropertyMessageBuilder extends Builder
         ];
 
         return $this->select($columns)
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $search = "%$data->search%";
 
                 $query->where(function (Builder $subQuery) use ($search): void {
@@ -44,11 +44,11 @@ final class PropertyMessageBuilder extends Builder
                         ->orWhereLike('last_name', $search)
                         ->orWhereLike('email', $search);
                 });
-            })->when($data->isNotNull('propertyType'), function (self $query) use ($data): void {
+            })->when(isset($data->propertyType), function (self $query) use ($data): void {
                 $query->where('property_type', $data->propertyType);
-            })->when($data->isNotNull('budget'), function (self $query) use ($data): void {
+            })->when(isset($data->budget), function (self $query) use ($data): void {
                 $query->where('budget', $data->budget);
-            })->when($data->isNotNull('read'), function (self $query) use ($data): void {
+            })->when(isset($data->read), function (self $query) use ($data): void {
                 $stringQuery = str('where')
                     ->when($data->read, fn (Stringable $stringable): Stringable => $stringable->append('Not'))
                     ->append('Null')

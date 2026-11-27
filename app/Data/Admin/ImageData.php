@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Data\Admin;
 
 use App\Data\AbstractData;
+use App\Data\Traits\SortsListing;
 use App\Enums\ImageSortEnum;
 use App\Enums\SortDirectionEnum;
 
 final readonly class ImageData extends AbstractData
 {
+    use SortsListing;
+
     public function __construct(
         public ?int $page = null,
         public ?string $search = null,
@@ -17,39 +20,6 @@ final readonly class ImageData extends AbstractData
         public ?SortDirectionEnum $direction = null,
         public ?bool $isDefault = null,
     ) {}
-
-    /*
-     * Check if the field is not null.
-     */
-    public function isNotNull(string $field): bool
-    {
-        return ! is_null($this->$field);
-    }
-
-    /*
-     * Get the sort field.
-     */
-    public function getSort(): string
-    {
-        return $this->sort->value ?? 'id';
-    }
-
-    /**
-     * Get the direction field.
-     *
-     * @return 'asc'|'desc'
-     */
-    public function getDirection(): string
-    {
-        /**
-         * @var SortDirectionEnum $direction
-         */
-        $direction = $this->isNotNull('direction')
-            ? $this->direction
-            : SortDirectionEnum::Asc;
-
-        return $direction->value;
-    }
 
     /**
      * The filters go back to the browser in the links of the pages, so they are written as the frontend reads them.

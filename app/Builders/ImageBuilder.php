@@ -29,9 +29,9 @@ final class ImageBuilder extends Builder
     public function forIndexing(ImageData $data): self
     {
         return $this->with('property:id,title')
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $query->whereRelation('property', 'title', 'like', "%$data->search%");
-            })->when($data->isNotNull('isDefault'), function (self $query) use ($data): void {
+            })->when(isset($data->isDefault), function (self $query) use ($data): void {
                 $query->where('is_default', $data->isDefault);
             })->orderBy($data->getSort(), $data->getDirection());
     }

@@ -23,7 +23,7 @@ final class InquiryBuilder extends Builder
     public function forIndexing(InquiryIndexData $data): self
     {
         return $this->with('property:id,title')
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $search = "%$data->search%";
 
                 $query->where(function (Builder $subQuery) use ($search): void {
@@ -32,7 +32,7 @@ final class InquiryBuilder extends Builder
                         ->orWhereLike('email', $search)
                         ->orWhereLike('phone', $search);
                 });
-            })->when($data->isNotNull('read'), function (self $query) use ($data): void {
+            })->when(isset($data->read), function (self $query) use ($data): void {
                 $stringQuery = str('where')
                     ->when($data->read, fn (Stringable $stringable): Stringable => $stringable->append('Not'))
                     ->append('Null')

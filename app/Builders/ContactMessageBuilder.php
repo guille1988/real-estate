@@ -34,7 +34,7 @@ final class ContactMessageBuilder extends Builder
         ];
 
         return $this->select($columns)
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $search = "%$data->search%";
 
                 $query->where(function (Builder $subQuery) use ($search): void {
@@ -43,16 +43,16 @@ final class ContactMessageBuilder extends Builder
                         ->orWhereLike('email', $search)
                         ->orWhereLike('phone', $search);
                 });
-            })->when($data->isNotNull('read'), function (self $query) use ($data): void {
+            })->when(isset($data->read), function (self $query) use ($data): void {
                 $stringQuery = str('where')
                     ->when($data->read, fn (Stringable $stringable): Stringable => $stringable->append('Not'))
                     ->append('Null')
                     ->toString();
 
                 $query->$stringQuery('read_at');
-            })->when($data->isNotNull('inquiryType'), function (self $query) use ($data): void {
+            })->when(isset($data->inquiryType), function (self $query) use ($data): void {
                 $query->where('inquiry_type', $data->inquiryType);
-            })->when($data->isNotNull('source'), function (self $query) use ($data): void {
+            })->when(isset($data->source), function (self $query) use ($data): void {
                 $query->where('source', $data->source);
             })->orderBy($data->getSort(), $data->getDirection());
     }

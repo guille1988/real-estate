@@ -24,7 +24,7 @@ final class AmenityBuilder extends Builder
         return $this->with('property', function (Relation $query): void {
             $query->select(['id', 'uuid', 'title'])
                 ->with(['defaultImage:id,path,property_id']);
-        })->when($data->isNotNull('search'), function (self $query) use ($data): void {
+        })->when(isset($data->search), function (self $query) use ($data): void {
             $search = "%$data->search%";
 
             $query->where(function (Builder $subQuery) use ($search): void {

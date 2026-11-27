@@ -24,20 +24,6 @@ enum PropertyAreaRangeEnum: string
         return $value;
     }
 
-    /**
-     * @return Collection<int, array{label: string, value: string}>
-     *
-     * Returns the label and value response version of all area ranges.
-     */
-    public static function toResponse(): Collection
-    {
-        return collect(self::cases())
-            ->map(fn (self $case): array => [
-                'label' => $case->getLabel(),
-                'value' => $case->toFrontend(),
-            ]);
-    }
-
     /*
      * A range is written the same on both sides: turning it
      * to camelCase would break it, so it travels as it is.
@@ -50,7 +36,7 @@ enum PropertyAreaRangeEnum: string
     /*
      * Returns the label version of the area range value.
      */
-    public function getLabel(): string
+    public function title(): string
     {
         $label = str($this->value)
             ->explode('-')

@@ -49,14 +49,6 @@ final readonly class PropertyData extends AbstractData
         return is_null($this->search);
     }
 
-    /*
-     * Check if the field is not null.
-     */
-    public function isNotNull(string $field): bool
-    {
-        return ! is_null($this->$field);
-    }
-
     /**
      * Get the price of the data.
      *

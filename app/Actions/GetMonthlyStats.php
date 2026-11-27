@@ -6,14 +6,17 @@ namespace App\Actions;
 
 use App\Data\Admin\StatsData;
 use App\Enums\ChangeTypeEnum;
-use App\Models\ContactMessage;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Number;
 
-final readonly class GetContactMessagesStats
+final readonly class GetMonthlyStats
 {
-    public function __construct(private GetCountChangeBetweenMonths $getCountChangeBetweenMonths) {}
+    public function __construct(private GetCountChangeBetweenMonths $action) {}
 
-    public function execute(): StatsData
+    /**
+     * @param  class-string<Model>  $model
+     */
+    public function execute(string $model, string $name): StatsData
     {
         $now = now()->toImmutable();
 
@@ -25,35 +28,35 @@ final readonly class GetContactMessagesStats
         $endOfLastMonth = $now->subMonth()
             ->endOfMonth();
 
-        $contactMessagesCountOfLastMonth = ContactMessage::query()
+        $countOfLastMonth = $model::query()
             ->whereBetween('created_at', [$startOfLastMonth, $endOfLastMonth])
             ->count();
 
-        $contactMessagesCountOfThisMonth = ContactMessage::query()
+        $countOfThisMonth = $model::query()
             ->whereBetween('created_at', [$startOfMonth, $now])
             ->count();
 
-        $change = $this->getCountChangeBetweenMonths->execute(
-            $contactMessagesCountOfThisMonth,
-            $contactMessagesCountOfLastMonth,
+        $change = $this->action->execute(
+            $countOfThisMonth,
+            $countOfLastMonth,
         );
 
-        $changeType = $contactMessagesCountOfThisMonth > $contactMessagesCountOfLastMonth
+        $changeType = $countOfThisMonth > $countOfLastMonth
             ? ChangeTypeEnum::Increase
             : ChangeTypeEnum::Decrease;
 
         /**
          * @var string $stat
          */
-        $stat = Number::format($contactMessagesCountOfThisMonth);
+        $stat = Number::format($countOfThisMonth);
 
         /**
          * @var string $previousStat
          */
-        $previousStat = Number::format($contactMessagesCountOfLastMonth);
+        $previousStat = Number::format($countOfLastMonth);
 
         return StatsData::from([
-            'name' => 'Total Contact Messages From Last Month',
+            'name' => $name,
             'stat' => $stat,
             'previous_stat' => $previousStat,
             'change' => $change,

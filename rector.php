@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Pest\Rector\Set\PestSetList;
 use Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector;
+use Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector;
 use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
@@ -28,6 +29,7 @@ return RectorConfig::configure()
         __DIR__.'/bootstrap/cache',
         ClosureToArrowFunctionRector::class,
         CompactToVariablesRector::class,
+        IssetOnPropertyObjectToPropertyExistsRector::class,
         PrivatizeFinalClassMethodRector::class,
         SeparateMultiUseImportsRector::class,
         CatchExceptionNameMatchingTypeRector::class,

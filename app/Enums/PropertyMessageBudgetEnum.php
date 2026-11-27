@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Enums;
 
 use App\Enums\Traits\TravelsToFrontend;
-use Illuminate\Support\Collection;
 
 enum PropertyMessageBudgetEnum: string
 {
@@ -23,20 +22,6 @@ enum PropertyMessageBudgetEnum: string
         return $value;
     }
 
-    /**
-     * @return Collection<int, array{label: string, value: string}>
-     *
-     * Returns the label and value response version of all property budgets.
-     */
-    public static function toResponse(): Collection
-    {
-        return collect(self::cases())
-            ->map(fn (self $propertyBudget): array => [
-                'label' => $propertyBudget->getLabel(),
-                'value' => $propertyBudget->toFrontend(),
-            ]);
-    }
-
     /*
      * A range is written the same on both sides: turning it
      * to camelCase would break it, so it travels as it is.
@@ -49,7 +34,7 @@ enum PropertyMessageBudgetEnum: string
     /*
      * Returns the label version of the budget value.
      */
-    public function getLabel(): string
+    public function title(): string
     {
         return match ($this) {
             self::Under100000 => 'Under $100,000',

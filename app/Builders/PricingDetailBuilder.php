@@ -34,14 +34,14 @@ final class PricingDetailBuilder extends Builder
             $query->select(['id', 'uuid', 'title'])
                 ->with(['defaultImage:id,path,property_id']);
         })->select($columns)
-            ->when($data->isNotNull('search'), function (self $query) use ($data): void {
+            ->when(isset($data->search), function (self $query) use ($data): void {
                 $search = "%$data->search%";
 
                 $query->where(function (Builder $subQuery) use ($search): void {
                     $subQuery->whereLike('name', $search)
                         ->orWhereRelation('property', 'title', 'like', $search);
                 });
-            })->when($data->isNotNull('category'), function (self $query) use ($data): void {
+            })->when(isset($data->category), function (self $query) use ($data): void {
                 $query->where('category', $data->category);
             })->orderBy($data->getSort(), $data->getDirection());
     }

@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\GetSubscribersStats;
+use App\Actions\GetMonthlyStats;
 use App\Enums\ChangeTypeEnum;
+use App\Models\ContactMessage;
 use App\Models\Subscriber;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -12,7 +13,7 @@ use Illuminate\Support\Number;
 
 pest()->use(RefreshDatabase::class);
 
-it('returns increase when this month exceeds the previous one.', function (): void {
+it('returns increase when this month exceeds the previous one.', function (string $model): void {
     $now = CarbonImmutable::create(2025, 1, 15, 12);
 
     Carbon::setTestNow($now);
@@ -21,24 +22,24 @@ it('returns increase when this month exceeds the previous one.', function (): vo
         ->startOfMonth()
         ->addDays(10);
 
-    Subscriber::factory()
+    $model::factory()
         ->count($firstCount = 3)
         ->create([
             'created_at' => $decDay,
             'updated_at' => $decDay,
         ]);
 
-    Subscriber::factory()
+    $model::factory()
         ->count($secondCount = 5)
         ->create([
             'created_at' => $now->startOfMonth()->addDays(2),
             'updated_at' => $now->startOfMonth()->addDays(2),
         ]);
 
-    $data = $this->app->make(GetSubscribersStats::class)->execute();
+    $data = $this->app->make(GetMonthlyStats::class)->execute($model, 'The name of the card');
 
     expect($data->name)
-        ->toBe('Total Subscribers From Last Month')
+        ->toBe('The name of the card')
         ->and($data->stat)
         ->toBe(Number::format($secondCount))
         ->and($data->previousStat)
@@ -47,9 +48,9 @@ it('returns increase when this month exceeds the previous one.', function (): vo
         ->toBe(ChangeTypeEnum::Increase)
         ->and($data->change)
         ->toBe(Number::percentage((($secondCount - $firstCount) / $firstCount) * 100));
-});
+})->with([Subscriber::class, ContactMessage::class]);
 
-it('returns decrease when this month is less than the previous one.', function (): void {
+it('returns decrease when this month is less than the previous one.', function (string $model): void {
     $now = CarbonImmutable::create(2025, 2, 15, 12);
 
     Carbon::setTestNow($now);
@@ -58,24 +59,24 @@ it('returns decrease when this month is less than the previous one.', function (
         ->startOfMonth()
         ->addDays(3);
 
-    Subscriber::factory()
+    $model::factory()
         ->count($firstCount = 6)
         ->create([
             'created_at' => $janDay,
             'updated_at' => $janDay,
         ]);
 
-    Subscriber::factory()
+    $model::factory()
         ->count($secondCount = 2)
         ->create([
             'created_at' => $now->startOfMonth()->addDays(7),
             'updated_at' => $now->startOfMonth()->addDays(7),
         ]);
 
-    $data = $this->app->make(GetSubscribersStats::class)->execute();
+    $data = $this->app->make(GetMonthlyStats::class)->execute($model, 'The name of the card');
 
     expect($data->name)
-        ->toBe('Total Subscribers From Last Month')
+        ->toBe('The name of the card')
         ->and($data->stat)
         ->toBe(Number::format($secondCount))
         ->and($data->previousStat)
@@ -84,4 +85,4 @@ it('returns decrease when this month is less than the previous one.', function (
         ->toBe(ChangeTypeEnum::Decrease)
         ->and($data->change)
         ->toBe(Number::percentage((($secondCount - $firstCount) / $firstCount) * 100));
-});
+})->with([Subscriber::class, ContactMessage::class]);
