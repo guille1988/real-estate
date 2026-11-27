@@ -163,6 +163,7 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
+import { clearErrorsLater } from '@/Composables/useErrorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import { InquireFormInterface } from '@/Types/App/Interfaces/InquireFormInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
@@ -208,9 +209,7 @@ const submit = (): void => {
             toast.success(successMessage);
         },
         onError: (): void => {
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
     });
 };

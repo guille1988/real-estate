@@ -129,6 +129,7 @@ import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import SendIcon from '@/Components/Icons/SendIcon.vue';
 import FooterCategory from '@/Components/Layout/Footer/FooterCategory.vue';
 import FooterSocialLink from '@/Components/Layout/Footer/FooterSocialLink.vue';
+import { clearErrorsLater } from '@/Composables/useErrorHandling';
 import { useSection } from '@/Composables/useSection';
 import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
 import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
@@ -270,9 +271,7 @@ const submit = (): void => {
             toast.success(successMessage);
         },
         onError: (): void => {
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout((): void => {

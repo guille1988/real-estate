@@ -62,6 +62,7 @@
 <script setup lang="ts">
 import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
+import { clearErrorsLater } from '@/Composables/useErrorHandling';
 import LoginController from '@/Routes/actions/App/Http/Controllers/Admin/LoginController';
 import { LoginFormInterface } from '@/Types/Admin/Interfaces/LoginFormInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
@@ -75,9 +76,7 @@ const submit = (): void => {
     form.post(LoginController.store.url(), {
         preserveScroll: true,
         onError: (): void => {
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
     });
 };

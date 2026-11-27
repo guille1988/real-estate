@@ -263,7 +263,6 @@ const bulkDelete = (): void => {
         onSuccess: (): void => {
             selected.value.clear();
             selected.value = new Set();
-            router.reload({ only: ['contactMessages'] });
 
             toast.success('Contact Messages has been deleted successfully');
         },

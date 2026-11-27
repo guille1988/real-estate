@@ -233,7 +233,10 @@ import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { StorePricingDetailInterface } from '@/Types/Admin/Interfaces/StorePricingDetailInterface';
@@ -307,9 +310,7 @@ const submit = (): void => {
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
 
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout(() => {

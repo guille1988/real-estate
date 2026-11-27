@@ -215,13 +215,16 @@
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import ProfileController from '@/Routes/actions/App/Http/Controllers/Admin/ProfileController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import { ProfileFormInterface } from '@/Types/Admin/Interfaces/ProfileFormInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { UserInterface } from '@/Types/App/Interfaces/UserInterface';
-import { InertiaForm, router, useForm, usePage } from '@inertiajs/vue3';
+import { InertiaForm, useForm, usePage } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
 
 const user: UserInterface = usePage().props.auth.user;
@@ -258,10 +261,6 @@ const submit = (): void => {
         forceFormData: true,
         preserveScroll: true,
         onSuccess: (): void => {
-            router.reload({
-                only: ['auth.user'],
-            });
-
             form.reset('currentPassword', 'password', 'passwordConfirmation');
 
             showSuccessMessage.value = true;
@@ -273,9 +272,7 @@ const submit = (): void => {
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
 
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
     });
 };

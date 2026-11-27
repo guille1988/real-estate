@@ -35,3 +35,25 @@ export function displayErrors(errors: ErrorInterface): void {
 
     toast.error(message);
 }
+
+const pendingClears: WeakMap<object, number> = new WeakMap<object, number>();
+
+/*
+ * The errors of a form go away after four seconds. A form sent again before
+ * then starts the count again, so its new errors keep their full four seconds.
+ */
+export function clearErrorsLater(form: { clearErrors: () => unknown }): void {
+    const pending: number | undefined = pendingClears.get(form);
+
+    if (pending !== undefined) {
+        window.clearTimeout(pending);
+    }
+
+    pendingClears.set(
+        form,
+        window.setTimeout((): void => {
+            pendingClears.delete(form);
+            form.clearErrors();
+        }, 4000),
+    );
+}

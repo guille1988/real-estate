@@ -279,7 +279,6 @@ const bulkDelete = (): void => {
         onSuccess: (): void => {
             selected.value.clear();
             selected.value = new Set();
-            router.reload({ only: ['propertyMessages'] });
 
             toast.success('Property Messages has been deleted successfully');
         },

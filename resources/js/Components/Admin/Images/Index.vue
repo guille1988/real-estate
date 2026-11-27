@@ -259,7 +259,6 @@ const bulkDelete = (): void => {
         onSuccess: (): void => {
             selected.value.clear();
             selected.value = new Set();
-            router.reload({ only: ['images'] });
 
             toast.success('Images has been deleted successfully');
         },

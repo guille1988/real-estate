@@ -216,7 +216,10 @@ import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import Modal from '@/Components/Shared/Modals/Modal.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
 import { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
@@ -351,9 +354,7 @@ const submit = (): void => {
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
 
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout(() => {

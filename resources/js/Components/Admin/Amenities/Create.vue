@@ -167,7 +167,10 @@
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
@@ -236,9 +239,7 @@ const submit = (): void => {
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
 
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout(() => {

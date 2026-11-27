@@ -220,7 +220,10 @@ import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
@@ -268,9 +271,7 @@ const submit = (): void => {
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
 
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout(() => {

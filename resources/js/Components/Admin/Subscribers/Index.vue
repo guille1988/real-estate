@@ -192,7 +192,6 @@ const bulkDelete = (): void => {
         onSuccess: (): void => {
             selected.value.clear();
             selected.value = new Set();
-            router.reload({ only: ['subscribers'] });
 
             toast.success('Subscribers has been deleted successfully');
         },

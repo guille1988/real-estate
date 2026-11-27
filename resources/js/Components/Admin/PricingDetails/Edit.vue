@@ -126,14 +126,17 @@ import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
 import { PricingDetailCategoryInterface } from '@/Types/Admin/Interfaces/PricingDetailCategoryInterface';
 import { UpdatePricingDetailInterface } from '@/Types/Admin/Interfaces/UpdatePricingDetailInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { InertiaForm, router, useForm } from '@inertiajs/vue3';
+import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { ref, Ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
@@ -165,14 +168,11 @@ const submit = (): void => {
     form.put(PricingDetailController.update(pricingDetail.uuid).url, {
         preserveScroll: true,
         onSuccess: (): void => {
-            router.reload();
             toast.success('Pricing detail updated successfully.');
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout(() => {

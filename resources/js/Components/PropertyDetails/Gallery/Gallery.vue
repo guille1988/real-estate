@@ -250,7 +250,7 @@ const isNotVisible = (
 ): boolean => {
     return (
         thumbnailRect.left < containerRect.left ||
-        thumbnailRect.right < containerRect.right
+        thumbnailRect.right > containerRect.right
     );
 };
 

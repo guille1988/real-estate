@@ -38,6 +38,13 @@ const placeholderText: string = 'Search...';
 const searchValue: Ref<string> = ref<string>('');
 const debounceId: Ref<number | null> = ref<number | null>(null);
 
+/*
+ * The search the table is showing. Typing only asks for the table again when
+ * the text is different from it, so loading the page or clearing the field
+ * does not send a second, identical request.
+ */
+const searchedValue: Ref<string> = ref<string>('');
+
 const isTyping: ComputedRef<boolean> = computed(
     (): boolean => Boolean(searchValue.value) && searchValue.value.length > 0,
 );
@@ -47,10 +54,13 @@ const readFromQuery = (): void => {
     const query: string = url.includes('?') ? url.split('?')[1] : '';
     const params: URLSearchParams = new URLSearchParams(query);
     const raw: string | null = params.get('search');
+    searchedValue.value = (raw ?? '').trim();
     searchValue.value = raw ?? '';
 };
 
 const visit = (search: string): void => {
+    searchedValue.value = search.trim();
+
     const urlParams: URLSearchParams = new URLSearchParams(
         window.location.search,
     );
@@ -98,6 +108,10 @@ watch(
             clearTimeout(debounceId.value);
         }
         debounceId.value = window.setTimeout((): void => {
+            if (String(value ?? '').trim() === searchedValue.value) {
+                return;
+            }
+
             visit(String(value ?? ''));
         }, 300);
     },

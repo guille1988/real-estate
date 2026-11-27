@@ -220,14 +220,17 @@ import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
-import { displayFormErrors } from '@/Composables/useErrorHandling';
+import {
+    clearErrorsLater,
+    displayFormErrors,
+} from '@/Composables/useErrorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
 import { UpdatePropertyInterface } from '@/Types/Admin/Interfaces/UpdatePropertyInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
 import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
-import { InertiaForm, router, useForm } from '@inertiajs/vue3';
+import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
@@ -264,15 +267,12 @@ const submit = (): void => {
     form.patch(PropertyController.update(property.uuid).url, {
         preserveScroll: true,
         onSuccess: (): void => {
-            router.reload();
             toast.success('Property updated successfully.');
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
 
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
         onFinish: (): void => {
             setTimeout(() => {

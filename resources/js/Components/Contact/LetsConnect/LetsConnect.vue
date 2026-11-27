@@ -190,6 +190,7 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
+import { clearErrorsLater } from '@/Composables/useErrorHandling';
 import ContactController from '@/Routes/actions/App/Http/Controllers/ContactController';
 import { ContactInquiryTypeInterface } from '@/Types/App/Interfaces/ContactInquiryTypeInterface';
 import { ContactSourceInterface } from '@/Types/App/Interfaces/ContactSourceInterface';
@@ -243,9 +244,7 @@ const submit = (): void => {
             toast.success(successMessage);
         },
         onError: (): void => {
-            setTimeout((): void => {
-                form.clearErrors();
-            }, 4000);
+            clearErrorsLater(form);
         },
     });
 };
