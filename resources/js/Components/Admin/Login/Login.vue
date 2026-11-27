@@ -45,7 +45,7 @@
                 <div>
                     <button
                         type="submit"
-                        class="shadow-xs flex w-full justify-center rounded-md bg-purple-700 px-3 py-2 text-sm font-semibold text-white hover:bg-purple-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                        class="flex w-full justify-center rounded-md bg-purple-700 px-3 py-2 text-sm font-semibold text-white hover:bg-purple-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                         :disabled="form.processing"
                         :class="{
                             'cursor-not-allowed opacity-50': form.processing,

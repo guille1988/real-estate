@@ -33,7 +33,7 @@
                     <button
                         type="button"
                         @click="openFilePicker"
-                        class="inset-ring inset-ring-white/5 rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20"
+                        class="rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20"
                     >
                         {{ buttonText }}
                     </button>

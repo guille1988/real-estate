@@ -1,6 +1,6 @@
 <template>
     <div
-        class="inset-ring inset-ring-white/10 flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
     >
         <div class="flex min-h-0 flex-1 flex-col">
             <div class="sm:flex sm:items-center">
@@ -197,7 +197,7 @@
                         type="submit"
                         :disabled="form.processing || disabled"
                         :class="[
-                            'shadow-xs rounded-md px-4 py-2 text-sm font-semibold',
+                            'rounded-md px-4 py-2 text-sm font-semibold',
                             form.processing || disabled
                                 ? 'cursor-not-allowed bg-purple-500 text-white opacity-50'
                                 : 'bg-purple-500 text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',

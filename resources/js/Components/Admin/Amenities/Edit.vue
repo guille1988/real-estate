@@ -55,7 +55,7 @@
                     type="submit"
                     :disabled="form.processing || disabled"
                     :class="[
-                        'shadow-xs rounded-md px-4 py-2 text-sm font-semibold',
+                        'rounded-md px-4 py-2 text-sm font-semibold',
                         form.processing || disabled
                             ? 'cursor-not-allowed bg-purple-500 text-white opacity-50'
                             : 'bg-purple-500 text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
