@@ -6,7 +6,7 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
 it('converts between camelCase and snake_case only through KeyCaseSupport, the one level of a Data object, or the values of an enum.', function (): void {
-    $root = dirname(__DIR__, 3);
+    $root = dirname(__DIR__, 2);
 
     $files = Finder::create()
         ->files()

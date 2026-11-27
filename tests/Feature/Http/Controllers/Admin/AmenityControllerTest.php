@@ -9,7 +9,7 @@ use App\Models\Property;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('works on index page.', function (): void {
+it('shows the amenities.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -21,7 +21,7 @@ it('works on index page.', function (): void {
         });
 });
 
-it('works with page query string.', function (): void {
+it('shows the requested page of amenities.', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -48,7 +48,7 @@ it('validates page query string.', function (): void {
         ->assertSessionHasErrors('page');
 });
 
-it('works with search query string.', function (): void {
+it('shows only the amenities whose description has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -137,11 +137,11 @@ it('orders by description asc when sort is provided.', function (): void {
         ->admin()
         ->create();
 
-    $alpha = Amenity::factory()
-        ->create(['description' => 'Alpha']);
-
     $zeta = Amenity::factory()
         ->create(['description' => 'Zeta']);
+
+    $alpha = Amenity::factory()
+        ->create(['description' => 'Alpha']);
 
     $this->actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'description']))
@@ -158,11 +158,11 @@ it('orders by description desc when sort and direction are provided.', function 
         ->admin()
         ->create();
 
-    $alpha = Amenity::factory()
-        ->create(['description' => 'Alpha']);
-
     $zeta = Amenity::factory()
         ->create(['description' => 'Zeta']);
+
+    $alpha = Amenity::factory()
+        ->create(['description' => 'Alpha']);
 
     $this->actingAs($user)
         ->get(route('admin.amenities.index', [
@@ -177,7 +177,7 @@ it('orders by description desc when sort and direction are provided.', function 
         });
 });
 
-it('works combining search, direction and page.', function (): void {
+it('searches, orders and pages the amenities at the same time.', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -209,18 +209,18 @@ it('orders by createdAt asc when sort is provided.', function (): void {
         ->admin()
         ->create();
 
-    $older = Amenity::factory()
-        ->create([
-            'description' => 'Older',
-            'created_at' => now()->subDays(2),
-            'updated_at' => now()->subDays(2),
-        ]);
-
     $newer = Amenity::factory()
         ->create([
             'description' => 'Newer',
             'created_at' => now(),
             'updated_at' => now(),
+        ]);
+
+    $older = Amenity::factory()
+        ->create([
+            'description' => 'Older',
+            'created_at' => now()->subDays(2),
+            'updated_at' => now()->subDays(2),
         ]);
 
     $this->actingAs($user)
@@ -238,18 +238,18 @@ it('orders by createdAt desc when sort and direction are provided.', function ()
         ->admin()
         ->create();
 
-    $older = Amenity::factory()
-        ->create([
-            'description' => 'Older',
-            'created_at' => now()->subDays(2),
-            'updated_at' => now()->subDays(2),
-        ]);
-
     $newer = Amenity::factory()
         ->create([
             'description' => 'Newer',
             'created_at' => now(),
             'updated_at' => now(),
+        ]);
+
+    $older = Amenity::factory()
+        ->create([
+            'description' => 'Older',
+            'created_at' => now()->subDays(2),
+            'updated_at' => now()->subDays(2),
         ]);
 
     $this->actingAs($user)
@@ -270,18 +270,18 @@ it('orders by updatedAt asc when sort is provided.', function (): void {
         ->admin()
         ->create();
 
-    $lessRecentUpdate = Amenity::factory()
-        ->create([
-            'description' => 'Less Recent',
-            'created_at' => now()->subDays(2),
-            'updated_at' => now()->subDays(2),
-        ]);
-
     $moreRecentUpdate = Amenity::factory()
         ->create([
             'description' => 'More Recent',
             'created_at' => now()->subDays(3),
             'updated_at' => now()->subDay(),
+        ]);
+
+    $lessRecentUpdate = Amenity::factory()
+        ->create([
+            'description' => 'Less Recent',
+            'created_at' => now()->subDays(2),
+            'updated_at' => now()->subDays(2),
         ]);
 
     $this->actingAs($user)
@@ -299,18 +299,18 @@ it('orders by updatedAt desc when sort and direction are provided.', function ()
         ->admin()
         ->create();
 
-    $lessRecentUpdate = Amenity::factory()
-        ->create([
-            'description' => 'Less Recent',
-            'created_at' => now()->subDays(3),
-            'updated_at' => now()->subDays(3),
-        ]);
-
     $moreRecentUpdate = Amenity::factory()
         ->create([
             'description' => 'More Recent',
             'created_at' => now()->subDays(2),
             'updated_at' => now()->subDay(),
+        ]);
+
+    $lessRecentUpdate = Amenity::factory()
+        ->create([
+            'description' => 'Less Recent',
+            'created_at' => now()->subDays(3),
+            'updated_at' => now()->subDays(3),
         ]);
 
     $this->actingAs($user)

@@ -10,24 +10,25 @@ use App\Models\Property;
 use App\Models\Testimonial;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('renders properties on home page.', function (string $key): void {
-    $properties = Property::factory(4)
+it('shows only the featured properties on the home page.', function (): void {
+    $featured = Property::factory()
+        ->has(Image::factory()->default())
         ->featured()
-        ->create()
-        ->each(function (Property $property): void {
-            Image::factory()
-                ->default()
-                ->create(['property_id' => $property->id]);
-        });
+        ->create();
+
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['is_featured' => false]);
 
     $this->get(route('home'))
-        ->assertInertia(function (Assert $page) use ($properties, $key): void {
+        ->assertInertia(function (Assert $page) use ($featured): void {
             $page->component(PageEnum::Home->value)
-                ->has("$key.data", $properties->count());
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $featured->uuid);
         });
-})->with(['properties']);
+});
 
-it('works with pagination.', function (): void {
+it('shows twenty featured properties per page.', function (): void {
     $perPage = 20;
 
     Property::factory($perPage + 10)

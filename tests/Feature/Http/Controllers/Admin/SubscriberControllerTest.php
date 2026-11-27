@@ -8,7 +8,7 @@ use App\Models\Subscriber;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('works on index page.', function (): void {
+it('shows the subscribers.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -21,7 +21,7 @@ it('works on index page.', function (): void {
         });
 });
 
-it('works with page query string.', function (): void {
+it('shows the requested page of subscribers.', function (): void {
     $perPage = 10;
 
     $user = User::factory()
@@ -49,7 +49,7 @@ it('validates page query string.', function (): void {
         ->assertSessionHasErrors('page');
 });
 
-it('works with search query string for email.', function (): void {
+it('shows only the subscribers whose email has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -138,11 +138,11 @@ it('orders by email asc when sort is provided.', function (): void {
         ->admin()
         ->create();
 
-    $alpha = Subscriber::factory()
-        ->create(['email' => 'alpha@example.com']);
-
     $zeta = Subscriber::factory()
         ->create(['email' => 'zeta@example.com']);
+
+    $alpha = Subscriber::factory()
+        ->create(['email' => 'alpha@example.com']);
 
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', ['sort' => 'email']))
@@ -159,11 +159,11 @@ it('orders by email desc when sort and direction are provided.', function (): vo
         ->admin()
         ->create();
 
-    $alpha = Subscriber::factory()
-        ->create(['email' => 'alpha@example.com']);
-
     $zeta = Subscriber::factory()
         ->create(['email' => 'zeta@example.com']);
+
+    $alpha = Subscriber::factory()
+        ->create(['email' => 'alpha@example.com']);
 
     $this->actingAs($user)
         ->get(route('admin.subscribers.index', [

@@ -116,7 +116,7 @@ it('updates profile with all thumbnail formats.', function (array $data, ImageFo
     ],
 ])->with(ImageFormatEnum::eachAsArray());
 
-it('updates profile with all thumbnail formats with previous thumbnail saved.', function (array $data, ImageFormatEnum $format): void {
+it('replaces the previous thumbnail with the new one, in every format.', function (array $data, ImageFormatEnum $format): void {
     Storage::fake('users');
 
     Storage::disk('users')
@@ -151,7 +151,8 @@ it('updates profile with all thumbnail formats with previous thumbnail saved.', 
     }
 
     Storage::disk('users')
-        ->assertExists($updatedUser->thumbnail);
+        ->assertExists($updatedUser->thumbnail)
+        ->assertMissing($path);
 })->with([
     [
         [

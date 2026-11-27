@@ -45,7 +45,7 @@ it('indexes properties.', function (): void {
         });
 });
 
-it('works with pagination.', function (): void {
+it('shows twenty properties per page.', function (): void {
     $perPage = 20;
 
     Property::factory($perPage + 10)
@@ -63,94 +63,107 @@ it('works with pagination.', function (): void {
         });
 });
 
-it('works searching for a property.', function (string $title): void {
-    $propertyOne = Property::factory()
-        ->create([
-            'title' => "$title one",
-        ]);
+it('shows only the properties whose title or caption has the searched text.', function (): void {
+    $byTitle = Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'A house in the Hills', 'caption' => 'Quiet place']);
 
-    $propertyTwo = Property::factory()
-        ->create([
-            'title' => "$title two",
-        ]);
+    $byCaption = Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'Sea view flat', 'caption' => 'Close to the hills']);
 
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyOne->id]);
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'Downtown loft', 'caption' => 'Near the station']);
 
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyTwo->id]);
-
-    $this->get(route('properties.index', ['search' => $title]))
-        ->assertInertia(function (Assert $page): void {
+    $this->get(route('properties.index', ['search' => 'hills']))
+        ->assertInertia(function (Assert $page) use ($byTitle, $byCaption): void {
             $page->component(PageEnum::Properties->value)
-                ->has('properties.data', 2);
+                ->has('properties.data', 2)
+                ->where('properties.data.0.uuid', $byTitle->uuid)
+                ->where('properties.data.1.uuid', $byCaption->uuid);
         });
-})->with(['Test']);
+});
 
-it('works searching for a property by location.', function (PropertyLocationEnum $location): void {
-    $propertyOne = Property::factory()
+it('shows only the properties of the searched location.', function (PropertyLocationEnum $location): void {
+    $otherLocation = collect(PropertyLocationEnum::cases())
+        ->first(fn (PropertyLocationEnum $case): bool => $case !== $location);
+
+    $property = Property::factory()
+        ->has(Image::factory()->default())
         ->create(compact('location'));
 
-    $propertyTwo = Property::factory()
-        ->create(compact('location'));
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyOne->id]);
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyTwo->id]);
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['location' => $otherLocation]);
 
     $this->get(route('properties.index', ['location' => $location->toFrontend()]))
-        ->assertInertia(function (Assert $page): void {
+        ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
-                ->has('properties.data', 2);
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
         });
 })->with(PropertyLocationEnum::cases());
 
-it('works searching for a property by type.', function (PropertyTypeEnum $type): void {
-    $propertyOne = Property::factory()
+it('shows only the properties of the searched type.', function (PropertyTypeEnum $type): void {
+    $otherType = collect(PropertyTypeEnum::cases())
+        ->first(fn (PropertyTypeEnum $case): bool => $case !== $type);
+
+    $property = Property::factory()
+        ->has(Image::factory()->default())
         ->create(compact('type'));
 
-    $propertyTwo = Property::factory()
-        ->create(compact('type'));
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyOne->id]);
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyTwo->id]);
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['type' => $otherType]);
 
     $this->get(route('properties.index', ['type' => $type->toFrontend()]))
-        ->assertInertia(function (Assert $page): void {
+        ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
-                ->has('properties.data', 2);
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
         });
 })->with(PropertyTypeEnum::cases());
 
-it('works searching for a property by price range.', function (PropertyPriceRangeEnum $range): void {
-    $price = fake()->numberBetween(...$range->toArray());
+it('shows only the properties inside the searched price range.', function (PropertyPriceRangeEnum $range): void {
+    $lowestPrice = $range->collect()->first();
 
     $property = Property::factory()
-        ->create(compact('price'));
+        ->has(Image::factory()->default())
+        ->create(['price' => fake()->numberBetween(...$range->toArray())]);
 
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $property->id]);
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['price' => $lowestPrice - 1]);
 
     $this->get(route('properties.index', ['price' => $range->value]))
-        ->assertInertia(function (Assert $page): void {
+        ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
-                ->has('properties.data', 1);
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
         });
 })->with(PropertyPriceRangeEnum::cases());
 
-it("doesn't work by price range if the query string is invalid.", function (string $price): void {
+it('leaves out the properties above the top of a closed price range.', function (PropertyPriceRangeEnum $range): void {
+    $highestPrice = $range->collect()->last();
+
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['price' => $highestPrice]);
+
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['price' => $highestPrice + 1]);
+
+    $this->get(route('properties.index', ['price' => $range->value]))
+        ->assertInertia(function (Assert $page) use ($property): void {
+            $page->component(PageEnum::Properties->value)
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
+        });
+})->with(collect(PropertyPriceRangeEnum::cases())->filter(fn (PropertyPriceRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
+
+it('rejects a price range that is written wrong.', function (string $price): void {
     $this->get(route('properties.index', compact('price')))
         ->assertSessionHasErrors('price');
 })->with([
@@ -160,24 +173,45 @@ it("doesn't work by price range if the query string is invalid.", function (stri
     'plus-plus',
 ]);
 
-it('works searching for a property by area range.', function (PropertyAreaRangeEnum $range): void {
-    $area = fake()->numberBetween(...$range->toArray());
+it('shows only the properties inside the searched area range.', function (PropertyAreaRangeEnum $range): void {
+    $smallestArea = $range->collect()->first();
 
     $property = Property::factory()
-        ->create(compact('area'));
+        ->has(Image::factory()->default())
+        ->create(['area' => fake()->numberBetween(...$range->toArray())]);
 
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $property->id]);
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['area' => $smallestArea - 1]);
 
     $this->get(route('properties.index', ['area' => $range->value]))
-        ->assertInertia(function (Assert $page): void {
+        ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
-                ->has('properties.data', 1);
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
         });
 })->with(PropertyAreaRangeEnum::cases());
 
-it("doesn't work by area range if the query string is invalid.", function (string $area): void {
+it('leaves out the properties above the top of a closed area range.', function (PropertyAreaRangeEnum $range): void {
+    $largestArea = $range->collect()->last();
+
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['area' => $largestArea]);
+
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['area' => $largestArea + 1]);
+
+    $this->get(route('properties.index', ['area' => $range->value]))
+        ->assertInertia(function (Assert $page) use ($property): void {
+            $page->component(PageEnum::Properties->value)
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
+        });
+})->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
+
+it('rejects an area range that is written wrong.', function (string $area): void {
     $this->get(route('properties.index', compact('area')))
         ->assertSessionHasErrors('area');
 })->with([
@@ -187,29 +221,24 @@ it("doesn't work by area range if the query string is invalid.", function (strin
     'plus-plus',
 ]);
 
-it('works searching for a property by featured.', function (bool $isFeatured): void {
-    $propertyOne = Property::factory()
+it('shows only the featured or only the not featured properties, as searched.', function (bool $isFeatured): void {
+    $property = Property::factory()
+        ->has(Image::factory()->default())
         ->create(['is_featured' => $isFeatured]);
 
-    $propertyTwo = Property::factory()
-        ->create(['is_featured' => $isFeatured]);
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyOne->id]);
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $propertyTwo->id]);
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['is_featured' => ! $isFeatured]);
 
     $this->get(route('properties.index', ['is_featured' => $isFeatured]))
-        ->assertInertia(function (Assert $page): void {
+        ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
-                ->has('properties.data', 2);
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $property->uuid);
         });
 })->with([true, false]);
 
-it('works showing a specific property.', function (): void {
+it('shows a property with its frequently asked questions.', function (): void {
     $property = Property::factory()
         ->create();
 
@@ -478,4 +507,24 @@ it('refuses an inquiry for a property the public site does not show.', function 
     ])->assertForbidden();
 
     expect($property->inquiries()->count())->toBe(0);
+});
+
+it('refuses an inquiry whose terms are not accepted.', function (): void {
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory(), 'pricingDetails')
+        ->create();
+
+    $this->post(route('properties.inquiries', $property), [
+        'first_name' => fake()->firstName(),
+        'last_name' => fake()->lastName(),
+        'email' => fake()->safeEmail(),
+        'phone' => fake()->phoneNumber(),
+        'message' => fake()->realText(),
+        'terms_agreed' => false,
+    ])->assertSessionHasErrors('terms_agreed');
+
+    expect($property->inquiries()->count())
+        ->toBe(0);
 });

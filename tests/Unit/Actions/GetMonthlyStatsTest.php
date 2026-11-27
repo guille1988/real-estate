@@ -7,11 +7,8 @@ use App\Enums\ChangeTypeEnum;
 use App\Models\ContactMessage;
 use App\Models\Subscriber;
 use Carbon\CarbonImmutable;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Number;
-
-pest()->use(RefreshDatabase::class);
 
 it('returns increase when this month exceeds the previous one.', function (string $model): void {
     $now = CarbonImmutable::create(2025, 1, 15, 12);

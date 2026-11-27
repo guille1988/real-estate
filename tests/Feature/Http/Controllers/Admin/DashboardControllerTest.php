@@ -11,7 +11,7 @@ it('redirects to login if there is no session', function (): void {
         ->assertRedirect(route('admin.login.create'));
 });
 
-it('works with authenticated user.', function (): void {
+it('shows the dashboard with the messages of the last twelve months and seven days and the stats.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();

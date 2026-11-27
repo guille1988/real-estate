@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('works on index page.', function (): void {
+it('shows the images.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -28,7 +28,7 @@ it('works on index page.', function (): void {
         });
 });
 
-it('works with page query string.', function (): void {
+it('shows the requested page of images.', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -46,7 +46,7 @@ it('works with page query string.', function (): void {
         });
 });
 
-it('works with search query string (by related property title).', function (): void {
+it('shows only the images of the properties whose title has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -72,7 +72,7 @@ it('works with search query string (by related property title).', function (): v
         });
 });
 
-it('works with is default true query string.', function (): void {
+it('shows only the default images when asked.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -93,7 +93,7 @@ it('works with is default true query string.', function (): void {
         });
 });
 
-it('works with is default false query string.', function (): void {
+it('shows only the images that are not the default when asked.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -114,19 +114,19 @@ it('works with is default false query string.', function (): void {
         });
 });
 
-it('works with sort created at and direction asc query strings.', function (): void {
+it('orders the images by creation date ascending.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $older = Image::factory()
-        ->create(['created_at' => now()->subDays(2)]);
+    $newer = Image::factory()
+        ->create(['created_at' => now()]);
 
     $middle = Image::factory()
         ->create(['created_at' => now()->subDay()]);
 
-    $newer = Image::factory()
-        ->create(['created_at' => now()]);
+    $older = Image::factory()
+        ->create(['created_at' => now()->subDays(2)]);
 
     $this->actingAs($user)
         ->get(route('admin.images.index', ['sort' => 'createdAt', 'direction' => SortDirectionEnum::Asc->toFrontend()]))
@@ -138,19 +138,19 @@ it('works with sort created at and direction asc query strings.', function (): v
         });
 });
 
-it('works with sort updated at and direction desc query strings.', function (): void {
+it('orders the images by update date descending.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $first = Image::factory()
-        ->create(['updated_at' => now()->subDays(2)]);
+    $third = Image::factory()
+        ->create(['updated_at' => now()]);
 
     $second = Image::factory()
         ->create(['updated_at' => now()->subDay()]);
 
-    $third = Image::factory()
-        ->create(['updated_at' => now()]);
+    $first = Image::factory()
+        ->create(['updated_at' => now()->subDays(2)]);
 
     $this->actingAs($user)
         ->get(route('admin.images.index', ['sort' => 'updatedAt', 'direction' => SortDirectionEnum::Desc->toFrontend()]))
@@ -162,7 +162,7 @@ it('works with sort updated at and direction desc query strings.', function (): 
         });
 });
 
-it('works showing create images page.', function (): void {
+it('shows the page to upload images with every property.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -178,7 +178,7 @@ it('works showing create images page.', function (): void {
         });
 });
 
-it('stores images and redirects back.', function (): void {
+it('stores the uploaded image as the default one of the property.', function (): void {
     Storage::fake('images');
 
     $user = User::factory()
@@ -202,9 +202,22 @@ it('stores images and redirects back.', function (): void {
                 ['file' => $file, 'is_default' => true],
             ],
         ])->assertRedirectBack();
+
+    $images = $property->images()
+        ->get();
+
+    expect($images)
+        ->toHaveCount(1)
+        ->and($images->where('is_default', true))
+        ->toHaveCount(1);
+
+    $images->each(function (Image $image): void {
+        Storage::disk('images')
+            ->assertExists($image->path);
+    });
 });
 
-it('stores multiple images when valid.', function (): void {
+it('stores every uploaded image of the property, with only one as the default.', function (): void {
     Storage::fake('images');
 
     $user = User::factory()
@@ -232,6 +245,19 @@ it('stores multiple images when valid.', function (): void {
                 ['file' => $fileTwo, 'is_default' => false],
             ],
         ])->assertRedirectBack();
+
+    $images = $property->images()
+        ->get();
+
+    expect($images)
+        ->toHaveCount(2)
+        ->and($images->where('is_default', true))
+        ->toHaveCount(1);
+
+    $images->each(function (Image $image): void {
+        Storage::disk('images')
+            ->assertExists($image->path);
+    });
 });
 
 it('bubbles the exception when storing images fails.', function (): void {
@@ -528,4 +554,32 @@ it('says which image of the upload each error is about.', function (): void {
             'images.2.file' => 'The 3rd image must not be greater than 2MB.',
             'images.3.file' => 'The 4th image field is required.',
         ]);
+});
+
+it('refuses more than thirty images in one upload.', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $images = collect()
+        ->times(31, fn (int $number): array => [
+            'file' => UploadedFile::fake()->image("photo-$number.jpg", 10, 10),
+            'is_default' => $number === 1,
+        ])
+        ->toArray();
+
+    $this->actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => $images,
+        ])
+        ->assertSessionHasErrors('images');
+
+    expect($property->images()->count())
+        ->toBe(0);
 });

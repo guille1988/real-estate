@@ -8,7 +8,7 @@ use App\Models\Inquiry;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('works on index page.', function (): void {
+it('shows the inquiries.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -21,7 +21,7 @@ it('works on index page.', function (): void {
         });
 });
 
-it('works with page query string.', function (): void {
+it('shows the requested page of inquiries.', function (): void {
     $perPage = 9;
 
     $user = User::factory()
@@ -48,7 +48,7 @@ it('validates page query string.', function (): void {
         ->assertSessionHasErrors('page');
 });
 
-it('works with search query string for first name, last name and email.', function (): void {
+it('shows only the inquiries whose first name, last name or email has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -182,11 +182,11 @@ it('orders by firstName asc when sort is provided.', function (): void {
         ->admin()
         ->create();
 
-    $alpha = Inquiry::factory()
-        ->create(['first_name' => 'Alpha']);
-
     $zeta = Inquiry::factory()
         ->create(['first_name' => 'Zeta']);
+
+    $alpha = Inquiry::factory()
+        ->create(['first_name' => 'Alpha']);
 
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['sort' => 'firstName']))
@@ -203,11 +203,11 @@ it('orders by lastName desc when sort and direction are provided.', function ():
         ->admin()
         ->create();
 
-    $alpha = Inquiry::factory()
-        ->create(['last_name' => 'Alpha']);
-
     $zeta = Inquiry::factory()
         ->create(['last_name' => 'Zeta']);
+
+    $alpha = Inquiry::factory()
+        ->create(['last_name' => 'Alpha']);
 
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', [

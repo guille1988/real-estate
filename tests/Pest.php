@@ -20,24 +20,11 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class, WithCachedConfig::class, WithCachedRoutes::class)
-    ->in('Feature', 'Unit')
+    ->in('Feature', 'Unit', 'Architecture')
     ->beforeEach(function (): void {
         Http::preventStrayRequests();
         $this->withoutVite();
     });
-
-/*
-|--------------------------------------------------------------------------
-| Expectations
-|--------------------------------------------------------------------------
-|
-| When you're writing tests, you often need to check that values meet certain conditions. The
-| "expect()" function gives you access to a set of "expectations" methods that you can use
-| to assert different things. Of course, you may extend the Expectation API at any time.
-|
-*/
-
-// expect()->extend('toBeOne', fn() => $this->toBe(1));
 
 /*
 |--------------------------------------------------------------------------
@@ -49,11 +36,6 @@ pest()->extend(TestCase::class)
 | global functions to help you to reduce the number of lines of code in your test files.
 |
 */
-
-function something(): void
-{
-    // ..
-}
 
 /**
  * The part of the cache that holds what depends on the properties, which the panel empties when one changes.

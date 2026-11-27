@@ -24,12 +24,12 @@ it('mirrors in each frontend enum the cases of the backend enum of the same name
 
     expect($frontendValuesByCase->only($backendValuesByCase->keys())->toArray())->toEqualCanonicalizing($backendValuesByCase->toArray());
 })->with(function (): array {
-    $paths = glob(dirname(__DIR__, 3).'/resources/js/Types/*/Enums/*.ts') ?: [];
+    $paths = glob(dirname(__DIR__, 2).'/resources/js/Types/*/Enums/*.ts') ?: [];
 
     return array_values(array_filter($paths, function (string $path): bool {
         $name = basename($path, '.ts');
 
-        return is_file(dirname(__DIR__, 3)."/app/Enums/$name.php") && ! in_array($name, ENUMS_THAT_DO_NOT_TRAVEL, true);
+        return is_file(dirname(__DIR__, 2)."/app/Enums/$name.php") && ! in_array($name, ENUMS_THAT_DO_NOT_TRAVEL, true);
     }));
 });
 
@@ -42,7 +42,7 @@ const ENUMS_THAT_NEVER_REACH_THE_FRONTEND = ['CacheTagEnum', 'ImageFormatEnum', 
 it('gives every enum that reaches the frontend the same way out and back: TravelsToFrontend.', function (): void {
     $enums = Finder::create()
         ->files()
-        ->in(dirname(__DIR__, 3).'/app/Enums')
+        ->in(dirname(__DIR__, 2).'/app/Enums')
         ->depth(0)
         ->name('*.php');
 

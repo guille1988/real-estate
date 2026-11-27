@@ -6,9 +6,6 @@ use App\Actions\GetTotalUnreadMessagesStats;
 use App\Models\ContactMessage;
 use App\Models\Inquiry;
 use App\Models\PropertyMessage;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-
-pest()->use(RefreshDatabase::class);
 
 it('counts the unread messages of the three kinds over all of them.', function (): void {
     ContactMessage::factory(2)->create(['read_at' => null]);

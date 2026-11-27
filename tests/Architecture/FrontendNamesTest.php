@@ -9,7 +9,7 @@ use Symfony\Component\Finder\SplFileInfo;
 it('names every prop, field, type key and enum value of the frontend in camelCase.', function (): void {
     $files = Finder::create()
         ->files()
-        ->in(dirname(__DIR__, 3).'/resources/js')
+        ->in(dirname(__DIR__, 2).'/resources/js')
         ->name(['*.vue', '*.ts'])
         ->notPath('Routes');
 

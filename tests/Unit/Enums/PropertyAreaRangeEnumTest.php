@@ -5,26 +5,27 @@ declare(strict_types=1);
 use App\Enums\PropertyAreaRangeEnum;
 use Illuminate\Support\Collection;
 
-it('toArray returns expected bounds for each case.', function (PropertyAreaRangeEnum $case): void {
-    expect($case->toArray())
-        ->toEqual($case->collect()->toArray());
-})->with(PropertyAreaRangeEnum::cases());
+it('closes every range but the last one, which has no top.', function (): void {
+    $ranges = collect(PropertyAreaRangeEnum::cases());
 
-it('collect returns a collection matching toArray for each case.', function (PropertyAreaRangeEnum $case): void {
-    $range = $case->collect();
+    $ranges->each(function (PropertyAreaRangeEnum $range) use ($ranges): void {
+        expect($range->collect())
+            ->toHaveCount($range === $ranges->last() ? 1 : 2);
+    });
+});
 
-    expect($range)
-        ->toBeInstanceOf(Collection::class)
-        ->and($range->toArray())
-        ->toEqual($case->toArray());
-})->with(PropertyAreaRangeEnum::cases());
+it('starts every closed range below where it ends.', function (PropertyAreaRangeEnum $range): void {
+    expect($range->collect()->first())
+        ->toBeLessThan($range->collect()->last());
+})->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
 
-it('toResponse contains correct label and value for each case.', function (PropertyAreaRangeEnum $case): void {
-    $item = PropertyAreaRangeEnum::toResponse()
-        ->firstWhere('value', $case->value);
+it('starts every range where the one before it ends, leaving no gap and no overlap.', function (): void {
+    collect(PropertyAreaRangeEnum::cases())
+        ->sliding()
+        ->each(function (Collection $pair): void {
+            [$previous, $next] = $pair->values()->toArray();
 
-    expect($item)->toEqual([
-        'label' => $case->title(),
-        'value' => $case->value,
-    ]);
-})->with(PropertyAreaRangeEnum::cases());
+            expect($next->collect()->first())
+                ->toBe($previous->collect()->last());
+        });
+});

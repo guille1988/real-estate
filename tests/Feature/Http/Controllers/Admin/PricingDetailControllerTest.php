@@ -10,7 +10,7 @@ use App\Models\Property;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('works on index page.', function (): void {
+it('shows the pricing details.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -27,7 +27,7 @@ it('works on index page.', function (): void {
         });
 });
 
-it('works with page query string.', function (): void {
+it('shows the requested page of pricing details.', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -45,7 +45,7 @@ it('works with page query string.', function (): void {
         });
 });
 
-it('works with search by name query string.', function (): void {
+it('shows only the pricing details whose name has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -67,7 +67,7 @@ it('works with search by name query string.', function (): void {
         });
 });
 
-it('works searching by property title.', function (): void {
+it('shows only the pricing details of the properties whose title has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -87,7 +87,7 @@ it('works searching by property title.', function (): void {
         });
 });
 
-it('works with category query string.', function (PricingDetailCategoryEnum $category): void {
+it('shows only the pricing details of the requested category.', function (PricingDetailCategoryEnum $category): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -111,7 +111,7 @@ it('works with category query string.', function (PricingDetailCategoryEnum $cat
     return PricingDetailCategoryEnum::cases();
 });
 
-it('works with sort price and direction asc query strings.', function (): void {
+it('orders the pricing details by price ascending.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -135,7 +135,7 @@ it('works with sort price and direction asc query strings.', function (): void {
         });
 });
 
-it('works with sort price and direction desc query strings.', function (): void {
+it('orders the pricing details by price descending.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -159,7 +159,7 @@ it('works with sort price and direction desc query strings.', function (): void 
         });
 });
 
-it('works displaying create page.', function (): void {
+it('shows the create page with the categories and the properties.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -188,6 +188,23 @@ it('shows a pricing detail.', function (): void {
                 ->has('pricingDetail');
         });
 });
+
+it('shows, instead of a price of zero, the special price of the category of the pricing detail.', function (PricingDetailCategoryEnum $category): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $pricingDetail = PricingDetail::factory()
+        ->withoutPrice()
+        ->create(compact('category'));
+
+    $this->actingAs($user)
+        ->get(route('admin.pricing-details.show', $pricingDetail->uuid))
+        ->assertInertia(function (Assert $page) use ($category): void {
+            $page->component(PageEnum::AdminPricingDetailsShow->value)
+                ->where('pricingDetail.price', $category->getSpecialPrice());
+        });
+})->with(PricingDetailCategoryEnum::cases());
 
 it('edits a pricing detail.', function (): void {
     $user = User::factory()

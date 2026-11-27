@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 
-it('works on login page.', function (): void {
+it('shows the login page.', function (): void {
     $this->get(route('admin.login.create'))
         ->assertOk();
 });

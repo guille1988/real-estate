@@ -3,28 +3,20 @@
 declare(strict_types=1);
 
 use App\Support\AssetHelper;
+use Illuminate\Support\Facades\Storage;
 
-it('works with arrays.', function (string|array $asset): void {
-    $this->app->bind(AssetHelper::class, function (): object {
-        return new class
-        {
-            public function __invoke(string|array $asset): array
-            {
-                return collect()
-                    ->wrap($asset)
-                    ->flatMap(fn (string $asset): array => [$asset => 'url'])
-                    ->toArray();
-            }
-        };
-    });
+it('answers the url of each asset in the default format of the images.', function (string|array $asset, array $names): void {
+    Storage::fake('assets');
 
-    $result = $this->app->call(AssetHelper::class, compact('asset'));
+    $format = config()->string('images.default_format');
 
-    $keys = is_string($asset)
-        ? [$asset]
-        : $asset;
+    $urls = collect($names)
+        ->mapWithKeys(fn (string $name): array => [$name => Storage::disk('assets')->url("$name.$format")])
+        ->toArray();
 
-    expect($result)
-        ->toBeArray()
-        ->toHaveKeys($keys);
-})->with(['asset', ['asset_one', 'asset_two']]);
+    expect(app(AssetHelper::class)($asset))
+        ->toBe($urls);
+})->with([
+    'one asset' => ['hero', ['hero']],
+    'several assets' => [['hero', 'logo'], ['hero', 'logo']],
+]);

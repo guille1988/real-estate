@@ -10,7 +10,7 @@ use App\Models\ContactMessage;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('works on index page.', function (): void {
+it('shows the contact messages with the inquiry types and the sources.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -25,7 +25,7 @@ it('works on index page.', function (): void {
         });
 });
 
-it('works with page query string.', function (): void {
+it('shows the requested page of contact messages.', function (): void {
     $perPage = 9;
 
     $user = User::factory()
@@ -53,7 +53,7 @@ it('validates page query string.', function (): void {
         ->assertSessionHasErrors('page');
 });
 
-it('works with search query string for first name, last name, email and phone.', function (): void {
+it('shows only the contact messages whose first name, last name, email or phone has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -189,11 +189,11 @@ it('orders by firstName asc when sort is provided.', function (): void {
         ->admin()
         ->create();
 
-    $alpha = ContactMessage::factory()
-        ->create(['first_name' => 'Alpha']);
-
     $zeta = ContactMessage::factory()
         ->create(['first_name' => 'Zeta']);
+
+    $alpha = ContactMessage::factory()
+        ->create(['first_name' => 'Alpha']);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['sort' => 'firstName']))
@@ -210,11 +210,11 @@ it('orders by lastName desc when sort and direction are provided.', function ():
         ->admin()
         ->create();
 
-    $alpha = ContactMessage::factory()
-        ->create(['last_name' => 'Alpha']);
-
     $zeta = ContactMessage::factory()
         ->create(['last_name' => 'Zeta']);
+
+    $alpha = ContactMessage::factory()
+        ->create(['last_name' => 'Alpha']);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
@@ -234,11 +234,11 @@ it('orders by enum fields inquiry type.', function (): void {
         ->admin()
         ->create();
 
-    $buy = ContactMessage::factory()
-        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Buy]);
-
     $rent = ContactMessage::factory()
         ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Rent]);
+
+    $buy = ContactMessage::factory()
+        ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Buy]);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
@@ -257,11 +257,11 @@ it('orders by enum fields by source.', function (): void {
         ->admin()
         ->create();
 
-    $search = ContactMessage::factory()
-        ->create(['source' => ContactMessageSourceEnum::Search]);
-
     $social = ContactMessage::factory()
         ->create(['source' => ContactMessageSourceEnum::Social]);
+
+    $search = ContactMessage::factory()
+        ->create(['source' => ContactMessageSourceEnum::Search]);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', [
