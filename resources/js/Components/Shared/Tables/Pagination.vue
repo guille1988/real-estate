@@ -81,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import type { PaginationLinksInterfaceInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterfaceInterface.js';
+import type { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/20/solid';
 import { Link } from '@inertiajs/vue3';
 import { computed, ComputedRef } from 'vue';
@@ -97,14 +97,14 @@ const {
     total: number;
     from: number;
     to: number;
-    links: PaginationLinksInterfaceInterface[];
+    links: PaginationLinksInterface[];
     prevPageUrl: string | null;
     nextPageUrl: string | null;
 } = defineProps<{
     total: number;
     from: number;
     to: number;
-    links: PaginationLinksInterfaceInterface[];
+    links: PaginationLinksInterface[];
     prevPageUrl: string | null;
     nextPageUrl: string | null;
 }>();
@@ -115,8 +115,8 @@ const numberClass: string =
 const separatorClass: string =
     'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-400 cursor-default select-none';
 
-const allLinks: ComputedRef<PaginationLinksInterfaceInterface[]> = computed(
-    (): PaginationLinksInterfaceInterface[] => {
+const allLinks: ComputedRef<PaginationLinksInterface[]> = computed(
+    (): PaginationLinksInterface[] => {
         return links.slice(1, links.length - 1);
     },
 );

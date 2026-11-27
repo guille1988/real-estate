@@ -1,9 +1,9 @@
 import { IndexPropertyInterface } from '@/Types/Admin/Interfaces/IndexPropertyInterface';
-import { PaginationLinksInterfaceInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterfaceInterface';
+import { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 
 export interface IndexPropertyPaginatedInterface {
     data: IndexPropertyInterface[];
-    links: PaginationLinksInterfaceInterface[];
+    links: PaginationLinksInterface[];
     from: number;
     lastPage: number;
     nextPageUrl: string;

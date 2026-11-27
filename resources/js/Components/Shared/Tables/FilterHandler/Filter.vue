@@ -47,6 +47,6 @@ const onChange = (event: Event): void => {
             String(option.value) === value,
     );
 
-    emit('update:modelValue', match ? (match.value as any) : value);
+    emit('update:modelValue', match ? match.value : value);
 };
 </script>

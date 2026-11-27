@@ -1,9 +1,9 @@
 import { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
-import { PaginationLinksInterfaceInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterfaceInterface';
+import { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 
 export interface IndexContactMessagePaginatedInterface {
     data: IndexContactMessageInterface[];
-    links: PaginationLinksInterfaceInterface[];
+    links: PaginationLinksInterface[];
     from: number;
     lastPage: number;
     nextPageUrl: string;

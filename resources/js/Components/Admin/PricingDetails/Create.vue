@@ -255,7 +255,7 @@ const disabled: Ref<boolean> = ref<boolean>(false);
 
 const form: InertiaForm<StorePricingDetailInterface> =
     useForm<StorePricingDetailInterface>({
-        property: '',
+        property: null,
         category: null,
         pricingDetails: [],
     });

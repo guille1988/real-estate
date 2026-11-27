@@ -1,9 +1,9 @@
 export interface FilterInterface {
-    page: number;
-    search: string;
-    location: string;
-    type: string;
-    price: string;
-    area: string;
-    isFeatured: boolean;
+    page: number | null;
+    search: string | null;
+    location: string | null;
+    type: string | null;
+    price: string | null;
+    area: string | null;
+    isFeatured: boolean | null;
 }

@@ -162,7 +162,7 @@ const mustLoadNextPage = (): boolean => {
 };
 
 const resetPage = (): void => {
-    const query = { ...(filters as any), page: undefined } as const;
+    const query = { ...filters, page: undefined } as const;
 
     router.get(
         PropertyController.index.url({ query }),
@@ -177,7 +177,7 @@ const resetPage = (): void => {
 };
 
 const getNextPage = (page: number): void => {
-    const query = { ...(filters as any), page: page } as const;
+    const query = { ...filters, page: page } as const;
 
     router.get(
         PropertyController.index.url({ query }),

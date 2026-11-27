@@ -225,8 +225,8 @@ import {
     displayFormErrors,
 } from '@/Composables/useErrorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
-import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
-import { UpdatePropertyInterface } from '@/Types/Admin/Interfaces/UpdatePropertyInterface';
+import { EditPropertyInterface } from '@/Types/Admin/Interfaces/EditPropertyInterface';
+import type { UpdatePropertyInterface } from '@/Types/Admin/Interfaces/UpdatePropertyInterface';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { PropertyLocationInterface } from '@/Types/App/Interfaces/PropertyLocationInterface';
 import { PropertyTypeInterface } from '@/Types/App/Interfaces/PropertyTypeInterface';
@@ -234,16 +234,16 @@ import { InertiaForm, useForm } from '@inertiajs/vue3';
 import { Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
-const { property }: { property: UpdatePropertyInterface } = defineProps<{
-    property: UpdatePropertyInterface;
+const { property }: { property: EditPropertyInterface } = defineProps<{
+    property: EditPropertyInterface;
     locations: PropertyLocationInterface[];
     types: PropertyTypeInterface[];
 }>();
 
 const disabled: Ref<boolean> = ref<boolean>(false);
 
-const form: InertiaForm<StorePropertyInterface> =
-    useForm<StorePropertyInterface>({
+const form: InertiaForm<UpdatePropertyInterface> =
+    useForm<UpdatePropertyInterface>({
         caption: property.caption,
         title: property.title,
         description: property.description,

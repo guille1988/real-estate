@@ -92,9 +92,7 @@ const selected: Ref<Record<string, boolean | number | string>> = ref({});
 const filtersAreEmpty = (): boolean => Object.keys(filters).length === 0;
 
 const getSelected = (name: string): boolean | number | string | '' => {
-    const value = selected.value[name] as boolean | number | string | undefined;
-
-    return (value as any) ?? '';
+    return selected.value[name] ?? '';
 };
 
 const onUpdate = (name: string, value: boolean | number | string): void => {
@@ -120,7 +118,7 @@ const initializeSelectedFromQuery = (): void => {
                     String(option.value) === String(raw),
             );
 
-            selected.value[name] = match ? (match.value as any) : (raw as any);
+            selected.value[name] = match ? match.value : raw;
         },
     );
 };

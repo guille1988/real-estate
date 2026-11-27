@@ -165,29 +165,29 @@ const filterCards: SearchFilterCardInterface[] = [
 ];
 
 const page: Ref<number | undefined> = ref<number | undefined>(
-    (filters as any)?.page ?? undefined,
+    filters.page ?? undefined,
 );
 
 const search: Ref<string | undefined> = ref<string | undefined>(
-    (filters as any)?.search ?? undefined,
+    filters.search ?? undefined,
 );
 const location: Ref<string | undefined> = ref<string | undefined>(
-    (filters as any)?.location ?? undefined,
+    filters.location ?? undefined,
 );
 const type: Ref<string | undefined> = ref<string | undefined>(
-    (filters as any)?.type ?? undefined,
+    filters.type ?? undefined,
 );
 
 const price: Ref<string | undefined> = ref<string | undefined>(
-    (filters as any)?.price ?? undefined,
+    filters.price ?? undefined,
 );
 
 const area: Ref<string | undefined> = ref<string | undefined>(
-    (filters as any)?.area ?? undefined,
+    filters.area ?? undefined,
 );
 
 const isFeatured: Ref<boolean | undefined> = ref<boolean | undefined>(
-    (filters as any)?.isFeatured ?? undefined,
+    filters.isFeatured ?? undefined,
 );
 
 const isSearching: Ref<boolean> = ref<boolean>(false);

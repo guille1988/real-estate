@@ -7,7 +7,7 @@ export interface StorePricingDetailInterface {
         | string
         | PricingDetailCategoryEnum
         | PricingDetailInterface[];
-    property: string;
+    property: string | null;
     category: null | PricingDetailCategoryEnum;
     pricingDetails: PricingDetailInterface[];
 }

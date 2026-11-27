@@ -235,7 +235,7 @@ defineProps<{
 const disabled: Ref<boolean> = ref<boolean>(false);
 
 const form: InertiaForm<StoreImageInterface> = useForm<StoreImageInterface>({
-    property: '',
+    property: null,
     images: [],
 });
 

@@ -23,17 +23,32 @@
 
 <script setup lang="ts">
 import { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
-import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
+import { DropdownInputOptionsInterface } from '@/Types/App/Interfaces/DropdownInputOptionsInterface';
+import { EmitDropdownInputType } from '@/Types/App/Types/EmitDropdownInputType';
 
 const dropdown: DropdownInputInterface = defineProps<DropdownInputInterface>();
 
-const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
+const emit: EmitDropdownInputType = defineEmits<EmitDropdownInputType>();
 
 const getDisplayValue = (): string => {
-    return !dropdown.modelValue ? '' : dropdown.modelValue.toString();
+    return dropdown.modelValue === null || dropdown.modelValue === undefined
+        ? ''
+        : dropdown.modelValue.toString();
 };
 
+/*
+ * The browser gives the chosen option back as text; the option itself keeps
+ * its value with its type, so a number goes to the form as a number.
+ */
 const handleInput = (event: Event): void => {
-    emit('update:modelValue', (event.target as HTMLSelectElement).value);
+    const value: string = (event.target as HTMLSelectElement).value;
+
+    const option: DropdownInputOptionsInterface | undefined =
+        dropdown.options.find(
+            (option: DropdownInputOptionsInterface): boolean =>
+                String(option.value) === value,
+        );
+
+    emit('update:modelValue', option ? option.value : null);
 };
 </script>

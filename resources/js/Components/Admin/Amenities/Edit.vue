@@ -80,6 +80,7 @@ import {
 } from '@/Composables/useErrorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
 import { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
+import { UpdateAmenityInterface } from '@/Types/Admin/Interfaces/UpdateAmenityInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
@@ -93,10 +94,11 @@ const { amenity }: { amenity: EditAmenityInterface } = defineProps<{
 
 const disabled: Ref<boolean> = ref<boolean>(false);
 
-const form: InertiaForm<any> = useForm<any>({
-    description: amenity.description,
-    property: amenity.property,
-});
+const form: InertiaForm<UpdateAmenityInterface> =
+    useForm<UpdateAmenityInterface>({
+        description: amenity.description,
+        property: amenity.property,
+    });
 
 const submit = (): void => {
     if (form.processing || disabled.value) {

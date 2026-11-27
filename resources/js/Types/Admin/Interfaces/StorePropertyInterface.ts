@@ -6,9 +6,9 @@ export interface StorePropertyInterface {
     address: string;
     type: string | null;
     location: string | null;
-    bathrooms: number;
-    bedrooms: number;
-    area: number;
-    price: number;
+    bathrooms: number | null;
+    bedrooms: number | null;
+    area: number | null;
+    price: number | null;
     isFeatured: boolean;
 }

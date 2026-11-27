@@ -1,4 +1,5 @@
 import { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
 
 export interface IndexContactMessageInterface {
     uuid: string;
@@ -7,6 +8,6 @@ export interface IndexContactMessageInterface {
     email: string;
     phone: string;
     inquiryType: ContactMessageInquiryTypeEnum;
-    source: ContactMessageInquiryTypeEnum;
+    source: ContactMessageSourceEnum;
     readAt: null | string;
 }

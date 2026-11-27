@@ -16,6 +16,8 @@ import {
     LinearScale,
     Title,
     Tooltip,
+    type ChartData,
+    type ChartOptions,
 } from 'chart.js';
 
 const {
@@ -34,7 +36,7 @@ ChartJS.register(
     LinearScale,
 );
 
-const chartData: any = {
+const chartData: ChartData<'bar'> = {
     labels: lastTwelveMonthsMessages.labels,
     datasets: [
         {
@@ -48,7 +50,7 @@ const chartData: any = {
     ],
 };
 
-const chartOptions: Object = {
+const chartOptions: ChartOptions<'bar'> = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {

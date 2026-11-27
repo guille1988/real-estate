@@ -1,4 +1,4 @@
-import { OfficeLocationTypeEnum } from '@/Types/App/Enums/OfficeLocationTypeEnum';
+import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
 import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 
 export interface MakeItHappenFormInterface {
@@ -7,7 +7,7 @@ export interface MakeItHappenFormInterface {
     lastName: string;
     email: string;
     phone: string;
-    location: OfficeLocationTypeEnum | null;
+    location: PropertyLocationEnum | null;
     propertyType: PropertyTypeEnum | null;
     bathrooms: number | null;
     bedrooms: number | null;

@@ -172,6 +172,7 @@ import {
     displayFormErrors,
 } from '@/Composables/useErrorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
+import { StoreAmenityInterface } from '@/Types/Admin/Interfaces/StoreAmenityInterface';
 import { SelectFilterOptionType } from '@/Types/Admin/Types/SelectFilterOptionType';
 import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { InertiaForm, useForm } from '@inertiajs/vue3';
@@ -184,10 +185,12 @@ defineProps<{
 
 const disabled: Ref<boolean> = ref<boolean>(false);
 
-const form: InertiaForm<any> = useForm<any>({
-    property: '',
-    amenities: [],
-});
+const form: InertiaForm<StoreAmenityInterface> = useForm<StoreAmenityInterface>(
+    {
+        property: null,
+        amenities: [],
+    },
+);
 
 const addAmenity = (): void => {
     if (form.processing) {

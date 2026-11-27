@@ -16,6 +16,8 @@ import {
     PointElement,
     Title,
     Tooltip,
+    type ChartData,
+    type ChartOptions,
 } from 'chart.js';
 import { Line } from 'vue-chartjs';
 
@@ -36,7 +38,7 @@ ChartJS.register(
     Filler,
 );
 
-const chartData: any = {
+const chartData: ChartData<'line'> = {
     labels: lastSevenDaysMessages.labels,
     datasets: [
         {
@@ -50,7 +52,7 @@ const chartData: any = {
     ],
 };
 
-const chartOptions: Object = {
+const chartOptions: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {

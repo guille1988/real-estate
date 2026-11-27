@@ -1,9 +1,9 @@
 import { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenityInterface';
-import { PaginationLinksInterfaceInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterfaceInterface';
+import { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 
 export interface IndexAmenitiesPaginatedInterface {
     data: IndexAmenityInterface[];
-    links: PaginationLinksInterfaceInterface[];
+    links: PaginationLinksInterface[];
     from: number;
     lastPage: number;
     nextPageUrl: string;
