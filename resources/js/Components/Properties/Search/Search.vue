@@ -20,14 +20,14 @@
                         type="text"
                         v-model="search"
                         placeholder="Search For A Property"
-                        class="w-full truncate rounded-lg bg-[#111] py-4 pl-16 pr-16 text-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-600 sm:pr-40"
+                        class="w-full truncate rounded-lg bg-[#111] py-4 pr-16 pl-16 text-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-600 focus:outline-hidden sm:pr-40"
                         @keyup.enter="applyFilters()"
                     />
                     <button
                         @click="clearFilters()"
                         type="button"
                         :disabled="doesntHaveActiveFilters"
-                        class="pointer-events-auto absolute left-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg bg-purple-500 text-white shadow-lg ring-1 ring-purple-300/60 hover:bg-purple-600 hover:ring-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                        class="pointer-events-auto absolute top-1/2 left-2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg bg-purple-500 text-white shadow-lg ring-1 ring-purple-300/60 hover:bg-purple-600 hover:ring-purple-400 focus:ring-2 focus:ring-purple-400 focus:outline-hidden"
                         :class="{
                             'cursor-not-allowed hover:bg-purple-600 hover:ring-purple-300/60':
                                 doesntHaveActiveFilters,
@@ -43,7 +43,7 @@
                         @click="applyFilters()"
                         type="button"
                         :disabled="isSearching"
-                        class="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2 rounded-lg bg-purple-600 px-3 py-3 text-xs font-medium text-white hover:bg-purple-700 sm:px-6 sm:text-sm"
+                        class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-2 rounded-lg bg-purple-600 px-3 py-3 text-xs font-medium text-white hover:bg-purple-700 sm:px-6 sm:text-sm"
                         :class="{
                             'cursor-not-allowed opacity-70': isSearching,
                             'cursor-pointer': !isSearching,
@@ -58,31 +58,21 @@
                 </div>
             </div>
 
-            <Transition
-                appear
-                enter-active-class="transition-opacity duration-200 ease-out"
-                enter-from-class="opacity-0"
-                enter-to-class="opacity-100"
-                leave-active-class="transition-opacity duration-200 ease-in"
-                leave-from-class="opacity-100"
-                leave-to-class="opacity-0"
-            >
-                <div>
-                    <div
-                        class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-                    >
-                        <SearchFilterCard
-                            v-for="filterCard in filterCards"
-                            :key="filterCard.id"
-                            :card="filterCard"
-                            :selected-value="getSelectedValue(filterCard)"
-                            @option-selected="handleOptionSelected"
-                        />
-                    </div>
-
-                    <Properties :properties="properties" :filters="filters" />
+            <div>
+                <div
+                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+                >
+                    <SearchFilterCard
+                        v-for="filterCard in filterCards"
+                        :key="filterCard.id"
+                        :card="filterCard"
+                        :selected-value="getSelectedValue(filterCard)"
+                        @option-selected="handleOptionSelected"
+                    />
                 </div>
-            </Transition>
+
+                <Properties :properties="properties" :filters="filters" />
+            </div>
         </div>
     </section>
 </template>

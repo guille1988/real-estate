@@ -59,7 +59,7 @@ final class AboutController
                     ])->toResourceCollection();
             });
 
-        return inertia()->render(PageEnum::About->value, [
+        return inertia()->render(PageEnum::About, [
             'assets' => fn (): array => $assets,
             'team' => fn (): ResourceCollection => $team,
             'clients' => fn (): ResourceCollection => $clients,

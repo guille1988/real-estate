@@ -17,38 +17,28 @@
             </div>
 
             <div class="mb-8 overflow-hidden">
-                <Transition
-                    appear
-                    enter-active-class="transition-opacity duration-200 ease-out"
-                    enter-from-class="opacity-0"
-                    enter-to-class="opacity-100"
-                    leave-active-class="transition-opacity duration-200 ease-in"
-                    leave-from-class="opacity-100"
-                    leave-to-class="opacity-0"
+                <div
+                    ref="sliderTrack"
+                    class="flex transition-transform duration-500 ease-in-out"
+                    :style="{
+                        transform: `translateX(-${translateX}px)`,
+                    }"
                 >
                     <div
-                        ref="sliderTrack"
-                        class="flex transition-transform duration-500 ease-in-out"
-                        :style="{
-                            transform: `translateX(-${translateX}px)`,
+                        v-for="card in clients"
+                        :key="card.uuid"
+                        class="shrink-0 pr-6"
+                        :class="{
+                            'w-full': screenSize === ScreenSizeEnum.Mobile,
+                            'w-1/2':
+                                screenSize === ScreenSizeEnum.Tablet ||
+                                screenSize === ScreenSizeEnum.Desktop,
                         }"
+                        ref="slideItems"
                     >
-                        <div
-                            v-for="card in clients"
-                            :key="card.uuid"
-                            class="flex-shrink-0 pr-6"
-                            :class="{
-                                'w-full': screenSize === ScreenSizeEnum.Mobile,
-                                'w-1/2':
-                                    screenSize === ScreenSizeEnum.Tablet ||
-                                    screenSize === ScreenSizeEnum.Desktop,
-                            }"
-                            ref="slideItems"
-                        >
-                            <ClientCard :card="card" />
-                        </div>
+                        <ClientCard :card="card" />
                     </div>
-                </Transition>
+                </div>
             </div>
 
             <div class="flex justify-end">
@@ -98,8 +88,6 @@ const { clients }: { clients: ClientInterface[] } = defineProps<{
 }>();
 
 const {
-    sliderTrack,
-    slideItems,
     translateX,
     screenSize,
     canGoBack,

@@ -23,17 +23,15 @@ final class ContactMessageController
     #[Authorize('index', ContactMessage::class)]
     public function index(ContactIndexRequest $request): Response
     {
-        $data = $request->toData();
-
         $contactMessages = ContactMessage::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (ContactMessage $contactMessage): JsonResource {
                 return $contactMessage->toResource(IndexContactMessageResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminContactMessagesIndex->value, [
+        return inertia()->render(PageEnum::AdminContactMessagesIndex, [
             'contact_messages' => fn (): array => $contactMessages,
             'inquiry_types' => fn (): Collection => ContactMessageInquiryTypeEnum::toResponse(),
             'sources' => fn (): Collection => ContactMessageSourceEnum::toResponse(),
@@ -47,7 +45,7 @@ final class ContactMessageController
             $contactMessage = $contactMessage->markAsRead();
         }
 
-        return inertia()->render(PageEnum::AdminContactMessagesShow->value, [
+        return inertia()->render(PageEnum::AdminContactMessagesShow, [
             'contact_message' => fn (): JsonResource => $contactMessage->toResource(ShowContactMessageResource::class),
         ]);
     }

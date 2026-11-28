@@ -11,6 +11,6 @@ final class ServiceController
 {
     public function __invoke(): Response
     {
-        return inertia()->render(PageEnum::Services->value);
+        return inertia()->render(PageEnum::Services);
     }
 }

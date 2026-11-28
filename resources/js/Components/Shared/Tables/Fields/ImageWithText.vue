@@ -1,5 +1,5 @@
 <template>
-    <td class="whitespace-nowrap px-4 py-5 text-sm">
+    <td class="px-4 py-5 text-sm whitespace-nowrap">
         <div class="flex items-center">
             <div class="size-11 shrink-0">
                 <button

@@ -12,7 +12,7 @@
             />
 
             <div
-                class="absolute bottom-0 left-0 right-0 bg-black/70 p-2 text-xs"
+                class="absolute right-0 bottom-0 left-0 bg-black/70 p-2 text-xs"
             >
                 <p class="text-purple-400">
                     {{ card.caption }}
@@ -35,7 +35,7 @@
                 <button
                     v-if="card.description.length > 100"
                     @click="toggleShowFullDescription()"
-                    class="mt-1 text-xs text-purple-500 hover:text-purple-400 focus:outline-none"
+                    class="mt-1 text-xs text-purple-500 hover:text-purple-400 focus:outline-hidden"
                 >
                     {{ showFullDescription ? 'Read Less' : 'Read More...' }}
                 </button>

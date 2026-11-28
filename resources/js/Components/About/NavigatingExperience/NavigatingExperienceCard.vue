@@ -2,7 +2,7 @@
     <div
         class="relative rounded-lg border border-neutral-800 bg-gray-900/50 p-8 transition-all duration-300 hover:border-purple-500/50"
     >
-        <div class="absolute left-0 top-0 h-1 w-16 bg-purple-600"></div>
+        <div class="absolute top-0 left-0 h-1 w-16 bg-purple-600"></div>
         <span class="mb-4 block text-sm text-gray-400"
             >Step {{ getStep() }}</span
         >

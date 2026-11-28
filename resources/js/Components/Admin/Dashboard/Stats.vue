@@ -35,12 +35,12 @@
                     >
                         <ArrowUpIcon
                             v-if="hasIncreased(stat)"
-                            class="-ml-1 mr-0.5 size-5 shrink-0 self-center text-green-400"
+                            class="mr-0.5 -ml-1 size-5 shrink-0 self-center text-green-400"
                             aria-hidden="true"
                         />
                         <ArrowDownIcon
                             v-else
-                            class="-ml-1 mr-0.5 size-5 shrink-0 self-center text-red-400"
+                            class="mr-0.5 -ml-1 size-5 shrink-0 self-center text-red-400"
                             aria-hidden="true"
                         />
                         <span class="sr-only">

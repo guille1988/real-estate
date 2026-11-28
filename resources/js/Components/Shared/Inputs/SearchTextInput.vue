@@ -8,7 +8,7 @@
                 v-model="searchText"
                 type="text"
                 :placeholder="placeholder"
-                class="w-full rounded border border-gray-700 bg-black/70 p-3 pr-10 text-sm focus:border-purple-500 focus:outline-none"
+                class="w-full rounded border border-gray-700 bg-black/70 p-3 pr-10 text-sm focus:border-purple-500 focus:outline-hidden"
                 @focus="open = true"
                 @blur="onBlur"
                 @keydown.down.prevent="highlightNext()"
@@ -19,7 +19,7 @@
             <button
                 v-if="hasText"
                 type="button"
-                class="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-white focus:outline-none"
+                class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-white focus:outline-hidden"
                 @mousedown.prevent
                 @click="clearSearch"
                 aria-label="Clear search"

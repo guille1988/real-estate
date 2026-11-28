@@ -28,17 +28,15 @@ final class ImageController
     #[Authorize('index', Image::class)]
     public function index(ImageRequest $request): Response
     {
-        $data = $request->toData();
-
         $images = Image::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (Image $image): JsonResource {
                 return $image->toResource(IndexImageResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminImagesIndex->value, [
+        return inertia()->render(PageEnum::AdminImagesIndex, [
             'images' => fn (): array => $images,
         ]);
     }
@@ -55,7 +53,7 @@ final class ImageController
                 ->toResourceCollection(SelectPropertyResource::class);
         }, CacheTagEnum::Properties);
 
-        return inertia()->render(PageEnum::AdminImagesCreate->value, [
+        return inertia()->render(PageEnum::AdminImagesCreate, [
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }

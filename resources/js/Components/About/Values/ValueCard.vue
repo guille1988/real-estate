@@ -4,7 +4,7 @@
     >
         <div class="flex items-start gap-4">
             <div
-                class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-indigo-600/20"
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-indigo-600/20"
             >
                 <component :is="icon" class="h-6 w-6 text-purple-600" />
             </div>

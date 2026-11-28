@@ -15,7 +15,7 @@
         <!-- Toggle icon style -->
         <label
             v-else
-            class="ml-2 flex cursor-pointer select-none items-center gap-2"
+            class="ml-2 flex cursor-pointer items-center gap-2 select-none"
         >
             <input
                 :id="id"
@@ -25,7 +25,7 @@
                 class="peer sr-only"
             />
             <span
-                class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-400"
+                class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 peer-focus:ring-2 peer-focus:ring-purple-400 peer-focus:outline-hidden"
                 :class="modelValue ? 'bg-purple-600' : 'bg-gray-600'"
                 aria-hidden="true"
             >

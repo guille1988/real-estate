@@ -3,7 +3,7 @@
         :href="card.link"
         class="group relative block cursor-pointer border border-neutral-800 bg-neutral-900/30 p-6 transition-all duration-300 hover:border-purple-500/50"
     >
-        <div class="absolute right-4 top-4">
+        <div class="absolute top-4 right-4">
             <ArrowIcon
                 :direction="ArrowDirectionEnum.UpRight"
                 class="h-4 w-4 text-gray-400 group-hover:text-purple-500"

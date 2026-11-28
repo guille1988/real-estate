@@ -18,14 +18,14 @@
                 </div>
             </div>
 
-            <div class="mb-6 mt-6 w-full">
+            <div class="mt-6 mb-6 w-full">
                 <div class="-mx-4 overflow-x-auto" ref="thumbnailContainer">
-                    <div class="flex min-w-max gap-2 px-4 pb-2 pt-3">
+                    <div class="flex min-w-max gap-2 px-4 pt-3 pb-2">
                         <div
                             v-for="image in property.images"
                             :key="image.uuid"
                             :ref="(el) => setThumbnailRef(el, image.uuid)"
-                            class="h-14 w-20 flex-shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all duration-200 sm:h-16 sm:w-24"
+                            class="h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all duration-200 sm:h-16 sm:w-24"
                             :class="{
                                 'ring-2 ring-white ring-offset-2 ring-offset-black':
                                     currentImage === image.uuid,
@@ -86,7 +86,7 @@
                     <button
                         v-for="image in property.images"
                         :key="image.uuid"
-                        class="h-2 w-2 flex-shrink-0 rounded-full"
+                        class="h-2 w-2 shrink-0 rounded-full"
                         :class="{
                             'bg-white': currentImage === image.uuid,
                             'bg-gray-600': currentImage !== image.uuid,

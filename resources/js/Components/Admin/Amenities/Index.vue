@@ -125,7 +125,7 @@
         </div>
         <Pagination
             v-if="showPagination()"
-            class="flex-shrink-0"
+            class="shrink-0"
             :total="amenities.total"
             :from="amenities.from"
             :to="amenities.to"

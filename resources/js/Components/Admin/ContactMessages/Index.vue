@@ -138,7 +138,7 @@
         </div>
         <Pagination
             v-if="showPagination()"
-            class="flex-shrink-0"
+            class="shrink-0"
             :total="contactMessages.total"
             :from="contactMessages.from"
             :to="contactMessages.to"

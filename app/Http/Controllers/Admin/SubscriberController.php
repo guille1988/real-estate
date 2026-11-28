@@ -29,7 +29,7 @@ final class SubscriberController
                 return $subscriber->toResource(IndexSubscriberResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminSubscribersIndex->value, [
+        return inertia()->render(PageEnum::AdminSubscribersIndex, [
             'subscribers' => fn (): array => $subscriber,
         ]);
     }

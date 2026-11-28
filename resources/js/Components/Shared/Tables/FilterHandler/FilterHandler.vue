@@ -2,7 +2,7 @@
     <div class="relative inline-flex" ref="container">
         <button
             type="button"
-            class="inline-flex items-center gap-2 rounded-md bg-gray-600 px-3 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-white/10 hover:bg-purple-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
+            class="inline-flex items-center gap-2 rounded-md bg-gray-600 px-3 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-white/10 ring-inset hover:bg-purple-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
             @click="toggle"
             :aria-expanded="isOpen ? 'true' : 'false'"
         >
@@ -10,7 +10,7 @@
             <span>{{ label }}</span>
             <span
                 v-if="activeCount > 0"
-                class="ml-1 inline-flex items-center rounded-full bg-purple-500/20 px-2 py-0.5 text-xs font-medium text-purple-200 ring-1 ring-inset ring-purple-300/30"
+                class="ml-1 inline-flex items-center rounded-full bg-purple-500/20 px-2 py-0.5 text-xs font-medium text-purple-200 ring-1 ring-purple-300/30 ring-inset"
             >
                 {{ activeCount }}
             </span>
@@ -18,10 +18,10 @@
 
         <div
             v-if="isOpen"
-            class="fixed inset-x-4 top-20 z-20 rounded-lg border border-white/10 bg-gray-800/90 p-3 text-sm text-gray-200 shadow-xl backdrop-blur supports-[backdrop-filter]:bg-gray-800/70 sm:absolute sm:inset-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72 sm:origin-top-right"
+            class="fixed inset-x-4 top-20 z-20 rounded-lg border border-white/10 bg-gray-800/90 p-3 text-sm text-gray-200 shadow-xl backdrop-blur supports-backdrop-filter:bg-gray-800/70 sm:absolute sm:inset-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-72 sm:origin-top-right"
         >
             <div class="flex items-center justify-between pb-2">
-                <p class="text-xs uppercase tracking-wide text-gray-400">
+                <p class="text-xs tracking-wide text-gray-400 uppercase">
                     {{ label }}
                 </p>
                 <div class="flex items-center gap-2">

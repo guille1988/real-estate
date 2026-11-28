@@ -60,39 +60,28 @@
 
             <div class="relative">
                 <div class="overflow-hidden">
-                    <Transition
-                        appear
-                        enter-active-class="transition-opacity duration-200 ease-out"
-                        enter-from-class="opacity-0"
-                        enter-to-class="opacity-100"
-                        leave-active-class="transition-opacity duration-200 ease-in"
-                        leave-from-class="opacity-100"
-                        leave-to-class="opacity-0"
+                    <div
+                        ref="sliderTrack"
+                        class="flex transition-transform duration-300 ease-in-out"
+                        :style="{
+                            transform: `translateX(-${translateX}px)`,
+                        }"
                     >
                         <div
-                            ref="sliderTrack"
-                            class="flex transition-transform duration-300 ease-in-out"
-                            :style="{
-                                transform: `translateX(-${translateX}px)`,
+                            v-for="card in filteredCards"
+                            :key="card.uuid"
+                            class="shrink-0 pr-6"
+                            :class="{
+                                'w-full': screenSize === ScreenSizeEnum.Mobile,
+                                'w-1/2':
+                                    screenSize === ScreenSizeEnum.Tablet ||
+                                    screenSize === ScreenSizeEnum.Desktop,
                             }"
+                            ref="slideItems"
                         >
-                            <div
-                                v-for="card in filteredCards"
-                                :key="card.uuid"
-                                class="flex-shrink-0 pr-6"
-                                :class="{
-                                    'w-full':
-                                        screenSize === ScreenSizeEnum.Mobile,
-                                    'w-1/2':
-                                        screenSize === ScreenSizeEnum.Tablet ||
-                                        screenSize === ScreenSizeEnum.Desktop,
-                                }"
-                                ref="slideItems"
-                            >
-                                <OfficeLocationCard :card="card" />
-                            </div>
+                            <OfficeLocationCard :card="card" />
                         </div>
-                    </Transition>
+                    </div>
                 </div>
 
                 <div class="mt-6 flex justify-end" v-if="shouldShowArrows">
@@ -189,8 +178,6 @@ const filteredCards: ComputedRef<OfficeLocationInterface[]> = computed(
 );
 
 const {
-    sliderTrack,
-    slideItems,
     currentIndex,
     translateX,
     screenSize,

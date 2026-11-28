@@ -1,5 +1,5 @@
 <template>
-    <section class="w-full bg-black pb-12 pt-16" id="explore-real-state">
+    <section class="w-full bg-black pt-16 pb-12" id="explore-real-state">
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <ExploreCard
@@ -9,7 +9,7 @@
                     class="mb-4 md:mb-0"
                 />
                 <div
-                    class="flex h-auto flex-col space-x-0 space-y-4 md:h-64 md:flex-row md:space-x-4 md:space-y-0"
+                    class="flex h-auto flex-col space-y-4 space-x-0 md:h-64 md:flex-row md:space-y-0 md:space-x-4"
                 >
                     <ExploreCard
                         v-for="card in filterCardsById([4, 5])"
@@ -35,7 +35,7 @@
                     </h2>
 
                     <p
-                        class="mt-8 text-base leading-relaxed text-gray-400 md:text-lg"
+                        class="mt-8 text-base leading-relaxed text-gray-400 md:text-lg md:leading-7"
                     >
                         Step inside the world of Real estate, where
                         professionalism meets warmth, and expertise meets

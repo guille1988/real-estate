@@ -14,7 +14,7 @@ final class LoginController
 {
     public function create(): Response
     {
-        return inertia()->render(PageEnum::AdminLogin->value);
+        return inertia()->render(PageEnum::AdminLogin);
     }
 
     public function store(LoginRequest $request): SymfonyResponse

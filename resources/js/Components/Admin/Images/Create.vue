@@ -20,7 +20,7 @@
                 @submit.prevent="submit"
             >
                 <div
-                    class="min-h-0 flex-1 space-y-8 overflow-auto pb-8 pr-3 md:pr-4"
+                    class="min-h-0 flex-1 space-y-8 overflow-auto pr-3 pb-8 md:pr-4"
                 >
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div>
@@ -33,7 +33,7 @@
                             />
                             <div
                                 v-if="form.errors.property"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.property }}
                             </div>
@@ -88,7 +88,7 @@
                         </div>
                         <div
                             v-if="form.errors.images"
-                            class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                            class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                         >
                             {{ form.errors.images }}
                         </div>
@@ -147,7 +147,7 @@
                                 </div>
                                 <div
                                     v-if="form.errors[`images.${index}.file`]"
-                                    class="mt-2 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                    class="mt-2 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                 >
                                     {{ form.errors[`images.${index}.file`] }}
                                 </div>
@@ -157,7 +157,7 @@
                                             `images.${index}.is_default`
                                         ]
                                     "
-                                    class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                    class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                 >
                                     {{
                                         form.errors[
@@ -176,7 +176,7 @@
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex flex-shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
                 >
                     <button
                         type="submit"

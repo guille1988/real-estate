@@ -18,7 +18,7 @@
                 @submit.prevent="submit"
             >
                 <div
-                    class="min-h-0 flex-1 space-y-8 overflow-auto pb-8 pr-3 md:pr-4"
+                    class="min-h-0 flex-1 space-y-8 overflow-auto pr-3 pb-8 md:pr-4"
                 >
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div>
@@ -31,7 +31,7 @@
                             />
                             <div
                                 v-if="form.errors.title"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.title }}
                             </div>
@@ -46,7 +46,7 @@
                             />
                             <div
                                 v-if="form.errors.location"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.location }}
                             </div>
@@ -61,7 +61,7 @@
                             />
                             <div
                                 v-if="form.errors.caption"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.caption }}
                             </div>
@@ -76,7 +76,7 @@
                             />
                             <div
                                 v-if="form.errors.type"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.type }}
                             </div>
@@ -91,7 +91,7 @@
                             />
                             <div
                                 v-if="form.errors.address"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.address }}
                             </div>
@@ -108,7 +108,7 @@
                                     />
                                     <div
                                         v-if="form.errors.bathrooms"
-                                        class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                        class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                     >
                                         {{ form.errors.bathrooms }}
                                     </div>
@@ -123,7 +123,7 @@
                                     />
                                     <div
                                         v-if="form.errors.bedrooms"
-                                        class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                        class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                     >
                                         {{ form.errors.bedrooms }}
                                     </div>
@@ -151,7 +151,7 @@
                                     />
                                     <div
                                         v-if="form.errors.price"
-                                        class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                        class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                     >
                                         {{ form.errors.price }}
                                     </div>
@@ -166,7 +166,7 @@
                                     />
                                     <div
                                         v-if="form.errors.area"
-                                        class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                        class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                     >
                                         {{ form.errors.area }}
                                     </div>
@@ -183,7 +183,7 @@
                             />
                             <div
                                 v-if="form.errors.description"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.description }}
                             </div>
@@ -191,7 +191,7 @@
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex flex-shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-8"
                 >
                     <button
                         type="submit"

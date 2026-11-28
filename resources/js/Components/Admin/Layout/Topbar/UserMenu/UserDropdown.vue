@@ -11,7 +11,7 @@
                 <Link
                     :href="item.route"
                     :class="[
-                        active ? 'bg-white/5 outline-none' : '',
+                        active ? 'bg-white/5 outline-hidden' : '',
                         'block px-3 py-1 text-sm/6 text-white',
                     ]"
                     >{{ item.name }}
@@ -21,7 +21,7 @@
                 <button
                     type="button"
                     :class="[
-                        active ? 'bg-white/5 outline-none' : '',
+                        active ? 'bg-white/5 outline-hidden' : '',
                         'block w-full px-3 py-1 text-left text-sm/6 text-white',
                     ]"
                     @click="submit(item)"

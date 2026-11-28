@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::create
-* @see app/Http/Controllers/Admin/ImageController.php:50
+* @see app/Http/Controllers/Admin/ImageController.php:48
 * @route '/admin/images/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -60,7 +60,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::create
-* @see app/Http/Controllers/Admin/ImageController.php:50
+* @see app/Http/Controllers/Admin/ImageController.php:48
 * @route '/admin/images/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -69,7 +69,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::create
-* @see app/Http/Controllers/Admin/ImageController.php:50
+* @see app/Http/Controllers/Admin/ImageController.php:48
 * @route '/admin/images/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -79,7 +79,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::create
-* @see app/Http/Controllers/Admin/ImageController.php:50
+* @see app/Http/Controllers/Admin/ImageController.php:48
 * @route '/admin/images/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -89,7 +89,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::store
-* @see app/Http/Controllers/Admin/ImageController.php:67
+* @see app/Http/Controllers/Admin/ImageController.php:65
 * @route '/admin/images'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -104,7 +104,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::store
-* @see app/Http/Controllers/Admin/ImageController.php:67
+* @see app/Http/Controllers/Admin/ImageController.php:65
 * @route '/admin/images'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -113,7 +113,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::store
-* @see app/Http/Controllers/Admin/ImageController.php:67
+* @see app/Http/Controllers/Admin/ImageController.php:65
 * @route '/admin/images'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -123,7 +123,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::destroy
-* @see app/Http/Controllers/Admin/ImageController.php:97
+* @see app/Http/Controllers/Admin/ImageController.php:95
 * @route '/admin/images/{image}'
 */
 export const destroy = (args: { image: string | { uuid: string } } | [image: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -138,7 +138,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::destroy
-* @see app/Http/Controllers/Admin/ImageController.php:97
+* @see app/Http/Controllers/Admin/ImageController.php:95
 * @route '/admin/images/{image}'
 */
 destroy.url = (args: { image: string | { uuid: string } } | [image: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -171,7 +171,7 @@ destroy.url = (args: { image: string | { uuid: string } } | [image: string | { u
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::destroy
-* @see app/Http/Controllers/Admin/ImageController.php:97
+* @see app/Http/Controllers/Admin/ImageController.php:95
 * @route '/admin/images/{image}'
 */
 destroy.delete = (args: { image: string | { uuid: string } } | [image: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -181,7 +181,7 @@ destroy.delete = (args: { image: string | { uuid: string } } | [image: string | 
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::markAsDefault
-* @see app/Http/Controllers/Admin/ImageController.php:88
+* @see app/Http/Controllers/Admin/ImageController.php:86
 * @route '/admin/images/{image}/default'
 */
 export const markAsDefault = (args: { image: string | { uuid: string } } | [image: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -196,7 +196,7 @@ markAsDefault.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::markAsDefault
-* @see app/Http/Controllers/Admin/ImageController.php:88
+* @see app/Http/Controllers/Admin/ImageController.php:86
 * @route '/admin/images/{image}/default'
 */
 markAsDefault.url = (args: { image: string | { uuid: string } } | [image: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions) => {
@@ -229,7 +229,7 @@ markAsDefault.url = (args: { image: string | { uuid: string } } | [image: string
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::markAsDefault
-* @see app/Http/Controllers/Admin/ImageController.php:88
+* @see app/Http/Controllers/Admin/ImageController.php:86
 * @route '/admin/images/{image}/default'
 */
 markAsDefault.patch = (args: { image: string | { uuid: string } } | [image: string | { uuid: string } ] | string | { uuid: string }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -239,7 +239,7 @@ markAsDefault.patch = (args: { image: string | { uuid: string } } | [image: stri
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::bulkDestroy
-* @see app/Http/Controllers/Admin/ImageController.php:76
+* @see app/Http/Controllers/Admin/ImageController.php:74
 * @route '/admin/images/bulk-delete'
 */
 export const bulkDestroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -254,7 +254,7 @@ bulkDestroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::bulkDestroy
-* @see app/Http/Controllers/Admin/ImageController.php:76
+* @see app/Http/Controllers/Admin/ImageController.php:74
 * @route '/admin/images/bulk-delete'
 */
 bulkDestroy.url = (options?: RouteQueryOptions) => {
@@ -263,7 +263,7 @@ bulkDestroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\ImageController::bulkDestroy
-* @see app/Http/Controllers/Admin/ImageController.php:76
+* @see app/Http/Controllers/Admin/ImageController.php:74
 * @route '/admin/images/bulk-delete'
 */
 bulkDestroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({

@@ -1,38 +1,45 @@
 <template>
-    <Teleport to="#modal">
-        <Transition>
-            <div
-                v-if="modelValue"
-                class="fixed inset-0 z-50 flex items-center justify-center p-4"
-            >
+    <!--
+        The server never renders the content of a Teleport into #modal, so the
+        modal only exists in the browser: a closed one shows nothing anyway.
+    -->
+    <WhenMounted>
+        <Teleport to="#modal">
+            <Transition>
                 <div
-                    class="fixed inset-0 bg-black opacity-75"
-                    @click="closeModal"
-                ></div>
-
-                <div
-                    class="relative max-h-[80vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-black p-8 pt-14 text-white shadow-xl"
+                    v-if="modelValue"
+                    class="fixed inset-0 z-50 flex items-center justify-center p-4"
                 >
-                    <button
+                    <div
+                        class="fixed inset-0 bg-black opacity-75"
                         @click="closeModal"
-                        class="absolute right-4 top-4 text-white hover:text-purple-400"
-                        aria-label="Close modal"
-                    >
-                        <CloseModalIcon />
-                    </button>
+                    ></div>
 
-                    <div>
-                        <slot></slot>
+                    <div
+                        class="relative max-h-[80vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-black p-8 pt-14 text-white shadow-xl"
+                    >
+                        <button
+                            @click="closeModal"
+                            class="absolute top-4 right-4 text-white hover:text-purple-400"
+                            aria-label="Close modal"
+                        >
+                            <CloseModalIcon />
+                        </button>
+
+                        <div>
+                            <slot></slot>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </Transition>
-    </Teleport>
+            </Transition>
+        </Teleport>
+    </WhenMounted>
 </template>
 
 <script setup lang="ts">
 import CloseModalIcon from '@/Components/Icons/CloseModalIcon.vue';
 import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
+import { WhenMounted } from '@inertiajs/vue3';
 import { EmitFn } from 'vue';
 
 defineProps({

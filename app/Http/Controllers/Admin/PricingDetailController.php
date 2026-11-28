@@ -32,17 +32,15 @@ final class PricingDetailController
     #[Authorize('index', PricingDetail::class)]
     public function index(PricingDetailIndexRequest $request): Response
     {
-        $data = $request->toData();
-
         $pricingDetails = PricingDetail::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (PricingDetail $pricingDetail): JsonResource {
                 return $pricingDetail->toResource(IndexPricingDetailResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminPricingDetailsIndex->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsIndex, [
             'pricing_details' => fn (): array => $pricingDetails,
             'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
         ]);
@@ -60,7 +58,7 @@ final class PricingDetailController
                 ->toResourceCollection(SelectPropertyResource::class);
         }, CacheTagEnum::Properties);
 
-        return inertia()->render(PageEnum::AdminPricingDetailsCreate->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsCreate, [
             'properties' => fn (): ResourceCollection => $properties,
             'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
         ]);
@@ -69,7 +67,7 @@ final class PricingDetailController
     #[Authorize('show', 'pricing_detail')]
     public function show(PricingDetail $pricingDetail): Response
     {
-        return inertia()->render(PageEnum::AdminPricingDetailsShow->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsShow, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(ShowPricingDetailResource::class),
         ]);
     }
@@ -86,7 +84,7 @@ final class PricingDetailController
                 ->toResourceCollection(SelectPropertyResource::class);
         }, CacheTagEnum::Properties);
 
-        return inertia()->render(PageEnum::AdminPricingDetailsEdit->value, [
+        return inertia()->render(PageEnum::AdminPricingDetailsEdit, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(EditPricingDetailResource::class),
             'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
             'properties' => fn (): ResourceCollection => $properties,

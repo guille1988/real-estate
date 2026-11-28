@@ -11,13 +11,13 @@
             @keydown.enter.prevent="onSubmit"
             :placeholder="placeholderText"
             type="search"
-            class="w-full rounded-md border border-white/10 bg-gray-900/60 py-2 pl-10 pr-9 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+            class="w-full rounded-md border border-white/10 bg-gray-900/60 py-2 pr-9 pl-10 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 focus:outline-hidden"
             aria-label="Search"
         />
         <button
             v-if="isTyping"
             type="button"
-            class="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:bg-white/10 hover:text-white"
+            class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:bg-white/10 hover:text-white"
             aria-label="Clear search"
             title="Clear"
             @click="onClear"

@@ -42,31 +42,33 @@ return [
     | components exist on disk when rendering a page. This is useful for
     | catching missing or misnamed components.
     |
-    | The `page_paths` and `page_extensions` options define where to look
-    | for page components and which file extensions to consider.
+    | The `paths` and `extensions` options define where to look for page
+    | components and which file extensions to consider.
     |
     */
 
-    'ensure_pages_exist' => false,
+    'pages' => [
 
-    'page_paths' => [
+        'ensure_pages_exist' => false,
 
-        resource_path('js/Pages'),
+        'paths' => [
+
+            resource_path('js/Pages'),
+
+        ],
+
+        'extensions' => [
+
+            'js',
+            'jsx',
+            'svelte',
+            'ts',
+            'tsx',
+            'vue',
+
+        ],
 
     ],
-
-    'page_extensions' => [
-
-        'js',
-        'jsx',
-        'svelte',
-        'ts',
-        'tsx',
-        'vue',
-
-    ],
-
-    'use_script_element_for_initial_page' => (bool) env('INERTIA_USE_SCRIPT_ELEMENT_FOR_INITIAL_PAGE', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -86,37 +88,18 @@ return [
     | Testing
     |--------------------------------------------------------------------------
     |
-    | The values described here are used to locate Inertia components on the
-    | filesystem. For instance, when using `assertInertia`, the assertion
-    | attempts to locate the component as a file relative to any of the
-    | paths AND with any of the extensions specified here.
+    | When using `assertInertia`, the assertion attempts to locate the
+    | component as a file relative to the `pages.paths` AND with any of
+    | the `pages.extensions` specified above.
     |
-    | Note: In a future release, the `page_paths` and `page_extensions`
-    | options below will be removed. The root-level options above
-    | will be used for both application and testing purposes.
+    | You can disable this behavior by setting `ensure_pages_exist`
+    | to false.
     |
     */
 
     'testing' => [
 
         'ensure_pages_exist' => true,
-
-        'page_paths' => [
-
-            resource_path('js/Pages'),
-
-        ],
-
-        'page_extensions' => [
-
-            'js',
-            'jsx',
-            'svelte',
-            'ts',
-            'tsx',
-            'vue',
-
-        ],
 
     ],
 

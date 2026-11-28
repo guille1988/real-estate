@@ -10,7 +10,7 @@
 
         <div class="mt-8 flex min-h-0 flex-1 flex-col">
             <div
-                class="min-h-0 flex-1 space-y-8 overflow-auto pb-8 pr-3 md:pr-4"
+                class="min-h-0 flex-1 space-y-8 overflow-auto pr-3 pb-8 md:pr-4"
             >
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
@@ -52,7 +52,7 @@
                     <div class="md:col-span-2">
                         <label class="mb-2 block text-sm">Description</label>
                         <div
-                            class="whitespace-pre-line rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm whitespace-pre-line text-gray-300"
                         >
                             {{ amenity.description }}
                         </div>

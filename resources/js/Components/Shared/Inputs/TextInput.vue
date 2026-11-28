@@ -9,7 +9,7 @@
                 :type="currentType"
                 :placeholder="placeholder"
                 :class="[
-                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-none',
+                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden',
                     isPassword ? 'pr-10' : '',
                 ]"
             />
@@ -17,7 +17,7 @@
             <button
                 v-if="isPassword"
                 type="button"
-                class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 focus:outline-none"
+                class="absolute top-1/2 right-2 -translate-y-1/2 text-gray-400 hover:text-gray-200 focus:outline-hidden"
                 :aria-label="getLabel"
                 :title="getLabel"
                 @click="togglePasswordVisibility"

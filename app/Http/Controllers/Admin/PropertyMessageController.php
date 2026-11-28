@@ -23,17 +23,15 @@ final class PropertyMessageController
     #[Authorize('index', PropertyMessage::class)]
     public function index(PropertyMessageIndexRequest $request): Response
     {
-        $data = $request->toData();
-
         $propertyMessages = PropertyMessage::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (PropertyMessage $propertyMessage): JsonResource {
                 return $propertyMessage->toResource(IndexPropertyMessageResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminPropertyMessagesIndex->value, [
+        return inertia()->render(PageEnum::AdminPropertyMessagesIndex, [
             'property_messages' => fn (): array => $propertyMessages,
             'property_types' => fn (): Collection => PropertyTypeEnum::toResponse(),
             'budget' => fn (): Collection => PropertyMessageBudgetEnum::toResponse(),
@@ -47,7 +45,7 @@ final class PropertyMessageController
             $propertyMessage = $propertyMessage->markAsRead();
         }
 
-        return inertia()->render(PageEnum::AdminPropertyMessagesShow->value, [
+        return inertia()->render(PageEnum::AdminPropertyMessagesShow, [
             'property_message' => fn (): JsonResource => $propertyMessage->toResource(ShowPropertyMessageResource::class),
         ]);
     }

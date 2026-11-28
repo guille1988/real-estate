@@ -20,7 +20,7 @@
                 @submit.prevent="submit"
             >
                 <div
-                    class="min-h-0 flex-1 space-y-8 overflow-auto pb-8 pr-3 md:pr-4"
+                    class="min-h-0 flex-1 space-y-8 overflow-auto pr-3 pb-8 md:pr-4"
                 >
                     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div>
@@ -33,7 +33,7 @@
                             />
                             <div
                                 v-if="form.errors.property"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.property }}
                             </div>
@@ -48,7 +48,7 @@
                             />
                             <div
                                 v-if="form.errors.category"
-                                class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                             >
                                 {{ form.errors.category }}
                             </div>
@@ -96,7 +96,7 @@
 
                         <div
                             v-if="form.errors.pricingDetails"
-                            class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                            class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                         >
                             {{ form.errors.pricingDetails }}
                         </div>
@@ -112,7 +112,7 @@
                                     @click="removePricingDetail(index)"
                                     :disabled="form.processing"
                                     :class="[
-                                        'mb-3 self-end rounded-md px-3 py-2 text-sm font-semibold md:absolute md:right-4 md:top-4 md:mb-0',
+                                        'mb-3 self-end rounded-md px-3 py-2 text-sm font-semibold md:absolute md:top-4 md:right-4 md:mb-0',
                                         form.processing
                                             ? 'cursor-not-allowed bg-red-600 text-white opacity-50'
                                             : 'bg-red-600 text-white hover:bg-red-500',
@@ -137,7 +137,7 @@
                                                     `pricingDetails.${index}.name`
                                                 ]
                                             "
-                                            class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                            class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                         >
                                             {{
                                                 form.errors[
@@ -160,7 +160,7 @@
                                                     `pricingDetails.${index}.price`
                                                 ]
                                             "
-                                            class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                            class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                         >
                                             {{
                                                 form.errors[
@@ -183,7 +183,7 @@
                                                     `pricingDetails.${index}.description`
                                                 ]
                                             "
-                                            class="mt-1 max-w-full break-words text-sm text-red-500 dark:text-red-400"
+                                            class="mt-1 max-w-full text-sm wrap-break-word text-red-500 dark:text-red-400"
                                         >
                                             {{
                                                 form.errors[
@@ -204,7 +204,7 @@
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex flex-shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
                 >
                     <button
                         type="submit"

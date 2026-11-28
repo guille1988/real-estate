@@ -9,7 +9,7 @@
                 <RealEstateIcon />
             </div>
 
-            <p class="text-sm uppercase tracking-widest text-purple-400">
+            <p class="text-sm tracking-widest text-purple-400 uppercase">
                 Error {{ statusCode }}
             </p>
 

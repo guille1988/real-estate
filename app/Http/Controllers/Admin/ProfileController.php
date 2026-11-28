@@ -15,7 +15,7 @@ final class ProfileController
 {
     public function edit(): Response
     {
-        return inertia()->render(PageEnum::AdminProfile->value);
+        return inertia()->render(PageEnum::AdminProfile);
     }
 
     public function update(ProfileRequest $request, UpdateProfile $action): RedirectResponse

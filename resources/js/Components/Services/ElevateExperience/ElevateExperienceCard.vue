@@ -3,7 +3,7 @@
         <div
             class="group relative cursor-pointer border border-neutral-800 bg-neutral-900/30 p-6 transition-colors duration-300 hover:border-purple-500/50"
         >
-            <div class="absolute right-4 top-4">
+            <div class="absolute top-4 right-4">
                 <ArrowIcon
                     class="h-5 w-5 text-gray-600 transition-colors duration-300 group-hover:text-purple-500"
                     :direction="ArrowDirectionEnum.Right"

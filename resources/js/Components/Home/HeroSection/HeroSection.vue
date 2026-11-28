@@ -4,7 +4,7 @@
             <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
                 <div>
                     <h1
-                        class="mb-4 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl"
+                        class="mb-4 text-4xl leading-tight font-bold md:text-5xl md:leading-none lg:text-6xl"
                     >
                         Discover Your Dream Property with Real estate
                     </h1>

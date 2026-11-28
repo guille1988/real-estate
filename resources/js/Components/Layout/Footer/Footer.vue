@@ -44,7 +44,7 @@
                             <RealEstateIcon />
                         </div>
                         <span
-                            class="whitespace-nowrap text-xl font-bold text-white"
+                            class="text-xl font-bold whitespace-nowrap text-white"
                             >Real estate</span
                         >
                     </Link>
@@ -58,17 +58,17 @@
                                 name="email"
                                 v-model="form.email"
                                 placeholder="Enter Your Email To Receive Updates"
-                                class="w-full rounded border border-gray-700 bg-transparent py-2 pl-8 pr-12 text-sm text-white placeholder:text-ellipsis placeholder:text-gray-400 sm:text-xs md:text-sm"
+                                class="w-full rounded border border-gray-700 bg-transparent py-2 pr-12 pl-8 text-sm text-white placeholder:text-ellipsis placeholder:text-gray-400 sm:text-xs md:text-sm"
                                 aria-label="Enter Your Email"
                             />
                             <span
-                                class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-gray-400"
+                                class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-gray-400"
                             >
                                 <EmailIcon class="mr-2 h-4 w-4 text-white" />
                             </span>
                             <button
                                 type="submit"
-                                class="absolute right-2 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-white"
+                                class="absolute top-1/2 right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-white"
                                 :disabled="disableButton"
                                 :class="{
                                     'cursor-not-allowed opacity-50':
@@ -104,7 +104,7 @@
                 class="flex flex-col items-center justify-between border-t border-gray-800 pt-6 md:flex-row"
             >
                 <div
-                    class="flex flex-col items-center space-y-2 md:flex-row md:items-start md:space-x-4 md:space-y-0"
+                    class="flex flex-col items-center space-y-2 md:flex-row md:items-start md:space-y-0 md:space-x-4"
                 >
                     <p class="text-sm text-gray-400">
                         ©2025 Real estate. All Rights Reserved

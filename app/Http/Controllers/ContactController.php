@@ -60,7 +60,7 @@ final class ContactController
                     ])->toResourceCollection();
             });
 
-        return inertia()->render(PageEnum::Contact->value, [
+        return inertia()->render(PageEnum::Contact, [
             'assets' => fn (): array => $assets,
             'office_locations' => fn (): ResourceCollection => $officeLocations,
             'inquiry_types' => fn (): Collection => ContactMessageInquiryTypeEnum::toResponse(),

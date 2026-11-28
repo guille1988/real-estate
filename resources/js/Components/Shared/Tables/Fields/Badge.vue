@@ -1,5 +1,5 @@
 <template>
-    <td class="whitespace-nowrap px-4 py-5 text-sm text-gray-400">
+    <td class="px-4 py-5 text-sm whitespace-nowrap text-gray-400">
         <ColorBadge :color="getColor()">{{ getBadge() }}</ColorBadge>
     </td>
 </template>

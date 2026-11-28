@@ -10,7 +10,7 @@
                 :min="minValue"
                 :placeholder="placeholder"
                 :class="[
-                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-none',
+                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden',
                 ]"
             />
         </div>

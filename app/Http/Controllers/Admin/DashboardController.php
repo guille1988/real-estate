@@ -24,7 +24,7 @@ final class DashboardController
         GetMonthlyStats $getMonthlyStats,
         GetTotalUnreadMessagesStats $getTotalUnreadMessagesStats,
     ): Response {
-        return inertia()->render(PageEnum::AdminDashboard->value, [
+        return inertia()->render(PageEnum::AdminDashboard, [
             'last_twelve_months_messages' => fn (): array => $getLastTwelveMonthsMessages->execute()->toArray(),
             'last_seven_days_messages' => fn (): array => $getLastSevenDaysMessages->execute()->toArray(),
             'stats' => fn (): array => array_map(

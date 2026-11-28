@@ -30,17 +30,15 @@ final class AmenityController
     #[Authorize('index', Amenity::class)]
     public function index(AmenityIndexRequest $request): Response
     {
-        $data = $request->toData();
-
         $amenities = Amenity::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (Amenity $amenity): JsonResource {
                 return $amenity->toResource(IndexAmenityResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminAmenitiesIndex->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesIndex, [
             'amenities' => fn (): array => $amenities,
         ]);
     }
@@ -57,7 +55,7 @@ final class AmenityController
                 ->toResourceCollection(SelectPropertyResource::class);
         }, CacheTagEnum::Properties);
 
-        return inertia()->render(PageEnum::AdminAmenitiesCreate->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesCreate, [
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
@@ -65,7 +63,7 @@ final class AmenityController
     #[Authorize('show', 'amenity')]
     public function show(Amenity $amenity): Response
     {
-        return inertia()->render(PageEnum::AdminAmenitiesShow->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesShow, [
             'amenity' => fn (): JsonResource => $amenity->toResource(ShowAmenityResource::class),
         ]);
     }
@@ -82,7 +80,7 @@ final class AmenityController
                 ->toResourceCollection(SelectPropertyResource::class);
         }, CacheTagEnum::Properties);
 
-        return inertia()->render(PageEnum::AdminAmenitiesEdit->value, [
+        return inertia()->render(PageEnum::AdminAmenitiesEdit, [
             'amenity' => fn (): JsonResource => $amenity->toResource(EditAmenityResource::class),
             'properties' => fn (): ResourceCollection => $properties,
         ]);

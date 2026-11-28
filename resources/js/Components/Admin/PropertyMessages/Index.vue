@@ -151,7 +151,7 @@
         </div>
         <Pagination
             v-if="showPagination()"
-            class="flex-shrink-0"
+            class="shrink-0"
             :total="propertyMessages.total"
             :from="propertyMessages.from"
             :to="propertyMessages.to"

@@ -14,7 +14,7 @@
 
             <button
                 @click="toggleMobileMenu"
-                class="focus:outline-none lg:hidden"
+                class="focus:outline-hidden lg:hidden"
                 aria-label="Toggle menu"
             >
                 <TurtleIcon :mobile-menu-opened="mobileMenuOpened" />

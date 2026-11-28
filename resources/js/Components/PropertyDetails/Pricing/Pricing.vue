@@ -26,7 +26,7 @@
 
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div>
-                    <h3 class="mb-2 text-sm uppercase text-gray-400">
+                    <h3 class="mb-2 text-sm text-gray-400 uppercase">
                         LISTING PRICE
                     </h3>
                     <p class="text-3xl font-medium">

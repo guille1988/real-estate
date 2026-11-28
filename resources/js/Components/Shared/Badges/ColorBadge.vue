@@ -9,7 +9,7 @@
 <script setup lang="ts">
 /*
  * The colors are built from a name at runtime, so the safelist of
- * tailwind.config.js lists the classes each color needs.
+ * resources/css/app.css lists the classes each color needs.
  */
 const { color }: { color: string } = defineProps<{
     color: string;

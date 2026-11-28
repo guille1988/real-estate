@@ -24,8 +24,6 @@ final class HomeController
      */
     public function __invoke(HomeRequest $request): Response
     {
-        $data = $request->toData();
-
         $assets = cache()
             ->rememberWithTtl('home_assets', function (): array {
 
@@ -53,10 +51,10 @@ final class HomeController
                     ])->toResourceCollection();
             });
 
-        return inertia()->render(PageEnum::Home->value, [
+        return inertia()->render(PageEnum::Home, [
             'assets' => fn (): array => $assets,
             'properties' => inertia()->scroll(fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
-                $data->getCacheKey(),
+                ($data = $request->toData())->getCacheKey(),
                 fn (): LengthAwarePaginator => Property::query()
                     ->featured()
                     ->paginate(20, page: $data->page)

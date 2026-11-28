@@ -25,7 +25,7 @@
                             <div
                                 v-for="property in properties.data"
                                 :key="property.uuid"
-                                class="flex-shrink-0 pr-4 md:pr-6"
+                                class="shrink-0 pr-4 md:pr-6"
                                 :class="{
                                     'w-full':
                                         screenSize === ScreenSizeEnum.Mobile,
@@ -118,7 +118,6 @@ const infiniteScroll: Ref<InfiniteScrollRef | null> =
 
 const {
     sliderTrack,
-    slideItems,
     currentIndex,
     translateX,
     screenSize,

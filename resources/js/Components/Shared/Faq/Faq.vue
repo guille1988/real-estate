@@ -27,7 +27,7 @@
                     <div
                         v-for="card in faq"
                         :key="card.uuid"
-                        class="flex-shrink-0 pr-4 md:pr-6"
+                        class="shrink-0 pr-4 md:pr-6"
                         :class="{
                             'w-full': screenSize === ScreenSizeEnum.Mobile,
                             'w-1/2': screenSize === ScreenSizeEnum.Tablet,
@@ -87,8 +87,6 @@ const { faq }: { faq: FaqInterface[] } = defineProps<{
 }>();
 
 const {
-    sliderTrack,
-    slideItems,
     translateX,
     screenSize,
     canGoBack,

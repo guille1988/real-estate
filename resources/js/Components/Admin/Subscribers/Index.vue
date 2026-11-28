@@ -100,7 +100,7 @@
         </div>
         <Pagination
             v-if="showPagination()"
-            class="flex-shrink-0"
+            class="shrink-0"
             :total="subscribers.total"
             :from="subscribers.from"
             :to="subscribers.to"

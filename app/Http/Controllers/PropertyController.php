@@ -43,7 +43,7 @@ final class PropertyController
                 return $property->toResource(IndexPropertyResource::class)->resolve();
             });
 
-        return inertia()->render(PageEnum::Properties->value, [
+        return inertia()->render(PageEnum::Properties, [
             'properties' => inertia()->scroll(fn (): LengthAwarePaginator => $data->isCacheable()
                 ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
                 : $listing()),
@@ -84,7 +84,7 @@ final class PropertyController
             CacheTagEnum::Properties,
         );
 
-        return inertia()->render(PageEnum::PropertyDetails->value, [
+        return inertia()->render(PageEnum::PropertyDetails, [
             'property' => fn (): JsonResource => $cachedProperty,
             'faq' => fn (): ResourceCollection => cache()
                 ->rememberWithTtl('faq', function (): ResourceCollection {

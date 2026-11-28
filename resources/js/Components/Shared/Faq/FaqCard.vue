@@ -5,7 +5,7 @@
         <h2 class="mb-6 text-2xl font-bold text-white">
             {{ card.title }}
         </h2>
-        <p class="mb-8 flex-grow text-gray-400">
+        <p class="mb-8 grow text-gray-400">
             {{ card.description }}
         </p>
         <button

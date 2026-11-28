@@ -10,6 +10,8 @@ import {
     onUnmounted,
     Ref,
     ref,
+    ShallowRef,
+    useTemplateRef,
     watch,
 } from 'vue';
 
@@ -20,8 +22,14 @@ import {
 export function useCarousel(
     options: CarouselOptionsInterface,
 ): CarouselInterface {
-    const sliderTrack: Ref<HTMLElement | null> = ref<HTMLElement | null>(null);
-    const slideItems: Ref<HTMLElement[]> = ref<HTMLElement[]>([]);
+    /*
+     * The template marks them with ref="sliderTrack" and ref="slideItems", so the
+     * component that uses the carousel does not have to declare them itself.
+     */
+    const sliderTrack: Readonly<ShallowRef<HTMLElement | null>> =
+        useTemplateRef<HTMLElement>('sliderTrack');
+    const slideItems: Readonly<ShallowRef<HTMLElement[] | null>> =
+        useTemplateRef<HTMLElement[]>('slideItems');
     const currentIndex: Ref<number> = ref<number>(0);
     const translateX: Ref<number> = ref<number>(0);
     const screenSize: Ref<ScreenSizeEnum> = ref<ScreenSizeEnum>(
@@ -46,7 +54,7 @@ export function useCarousel(
     );
 
     const updateTranslateX = (): void => {
-        if (!sliderTrack.value || !slideItems.value.length) return;
+        if (!sliderTrack.value || !slideItems.value?.length) return;
 
         if (currentIndex.value === 0) {
             translateX.value = 0;
@@ -129,7 +137,6 @@ export function useCarousel(
 
     return {
         sliderTrack,
-        slideItems,
         currentIndex,
         translateX,
         screenSize,

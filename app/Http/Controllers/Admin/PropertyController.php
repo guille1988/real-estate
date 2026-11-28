@@ -34,17 +34,15 @@ final class PropertyController
     #[Authorize('index', Property::class)]
     public function index(PropertyIndexRequest $request, GetRangeOfMax $action): Response
     {
-        $data = $request->toData();
-
         $properties = Property::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (Property $property): JsonResource {
                 return $property->toResource(IndexPropertyResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminPropertiesIndex->value, [
+        return inertia()->render(PageEnum::AdminPropertiesIndex, [
             'properties' => fn (): array => $properties,
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
@@ -64,7 +62,7 @@ final class PropertyController
     #[Authorize('create', Property::class)]
     public function create(): Response
     {
-        return inertia()->render(PageEnum::AdminPropertiesCreate->value, [
+        return inertia()->render(PageEnum::AdminPropertiesCreate, [
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
         ]);
@@ -73,7 +71,7 @@ final class PropertyController
     #[Authorize('edit', 'property')]
     public function edit(Property $property): Response
     {
-        return inertia()->render(PageEnum::AdminPropertiesEdit->value, [
+        return inertia()->render(PageEnum::AdminPropertiesEdit, [
             'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
             'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
             'property' => fn (): JsonResource => $property->toResource(EditPropertyResource::class),
@@ -83,7 +81,7 @@ final class PropertyController
     #[Authorize('show', 'property')]
     public function show(Property $property): Response
     {
-        return inertia()->render(PageEnum::AdminPropertiesShow->value, [
+        return inertia()->render(PageEnum::AdminPropertiesShow, [
             'property' => fn (): JsonResource => $property->toResource(ShowPropertyResource::class),
         ]);
     }

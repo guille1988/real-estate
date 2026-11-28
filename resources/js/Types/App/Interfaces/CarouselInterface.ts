@@ -1,9 +1,8 @@
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { ComputedRef, Ref } from 'vue';
+import { ComputedRef, Ref, ShallowRef } from 'vue';
 
 export interface CarouselInterface {
-    sliderTrack: Ref<HTMLElement | null>;
-    slideItems: Ref<HTMLElement[]>;
+    sliderTrack: Readonly<ShallowRef<HTMLElement | null>>;
     currentIndex: Ref<number>;
     translateX: Ref<number>;
     screenSize: Ref<ScreenSizeEnum>;

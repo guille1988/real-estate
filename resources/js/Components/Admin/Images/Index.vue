@@ -96,7 +96,7 @@
                                     <template #badge>
                                         <span
                                             v-if="image.isDefault"
-                                            class="inline-flex items-center rounded-md bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-400 ring-1 ring-inset ring-red-500/50"
+                                            class="inline-flex items-center rounded-md bg-red-900/30 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-red-400 uppercase ring-1 ring-red-500/50 ring-inset"
                                         >
                                             Default
                                         </span>
@@ -141,7 +141,7 @@
         </div>
         <Pagination
             v-if="showPagination()"
-            class="flex-shrink-0"
+            class="shrink-0"
             :total="images.total"
             :from="images.from"
             :to="images.to"

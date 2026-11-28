@@ -46,7 +46,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $statusCode = $response->getStatusCode();
 
             if (app()->isProduction() && in_array($statusCode, $statusCodes)) {
-                return inertia()->render(PageEnum::Error->value, ['status_code' => $statusCode])
+                return inertia()->render(PageEnum::Error, ['status_code' => $statusCode])
                     ->toResponse($request)
                     ->setStatusCode($statusCode);
             }

@@ -1,5 +1,5 @@
 <template>
-    <td class="w-0 whitespace-nowrap px-4 py-5 text-left text-sm font-medium">
+    <td class="w-0 px-4 py-5 text-left text-sm font-medium whitespace-nowrap">
         <div class="flex items-center gap-3">
             <Link
                 v-if="showUrl"

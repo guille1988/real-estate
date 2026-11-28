@@ -20,17 +20,15 @@ final class InquiryController
     #[Authorize('index', Inquiry::class)]
     public function index(InquiryIndexRequest $request): Response
     {
-        $data = $request->toData();
-
         $inquiries = Inquiry::query()
-            ->forIndexing($data)
+            ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
             ->through(function (Inquiry $inquiry): JsonResource {
                 return $inquiry->toResource(IndexInquiryResource::class);
             })->toArray();
 
-        return inertia()->render(PageEnum::AdminInquiriesIndex->value, [
+        return inertia()->render(PageEnum::AdminInquiriesIndex, [
             'inquiries' => fn (): array => $inquiries,
         ]);
     }
@@ -42,7 +40,7 @@ final class InquiryController
             $inquiry = $inquiry->markAsRead();
         }
 
-        return inertia()->render(PageEnum::AdminInquiriesShow->value, [
+        return inertia()->render(PageEnum::AdminInquiriesShow, [
             'inquiry' => fn (): JsonResource => $inquiry->toResource(ShowInquiryResource::class),
         ]);
     }

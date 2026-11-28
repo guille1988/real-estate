@@ -7,11 +7,12 @@
         <title>{{config('app.name', 'Real estate')}}</title>
         <link rel="icon" href="{{asset('favicon.ico')}}">
 
+        @fonts
         @vite(['resources/js/app.ts', "resources/js/Pages/{$page['component']}.vue"])
         @inertiaHead
     </head>
     <body>
         @inertia
-        <div id="modal" />
+        <div id="modal"></div>
     </body>
 </html>

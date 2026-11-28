@@ -5,30 +5,27 @@
             class="flex w-full items-center justify-between rounded-lg bg-[#111] px-4 py-3 text-left hover:bg-[#1a1a1a]"
             :class="{ 'bg-[#1a1a1a]': isOpen }"
         >
-            <div class="flex min-w-0 flex-grow items-center gap-2">
-                <component
-                    :is="icon"
-                    class="h-6 w-6 flex-shrink-0 text-gray-500"
-                />
-                <span class="flex-shrink-0 whitespace-nowrap text-gray-400">{{
+            <div class="flex min-w-0 grow items-center gap-2">
+                <component :is="icon" class="h-6 w-6 shrink-0 text-gray-500" />
+                <span class="shrink-0 whitespace-nowrap text-gray-400">{{
                     card.label
                 }}</span>
                 <span
                     v-if="selectedOption"
-                    class="ml-2 min-w-0 max-w-full flex-grow overflow-hidden text-ellipsis whitespace-nowrap pr-2 text-purple-500"
+                    class="ml-2 max-w-full min-w-0 grow overflow-hidden pr-2 text-ellipsis whitespace-nowrap text-purple-500"
                     >: {{ selectedOption.label }}</span
                 >
             </div>
             <ChevronIcon
                 :class="{ 'rotate-180': isOpen }"
-                class="h-5 w-5 flex-shrink-0 text-gray-500"
+                class="h-5 w-5 shrink-0 text-gray-500"
                 :direction="ChevronDirectionEnum.Down"
             />
         </button>
 
         <div
             v-if="isOpenDropdown()"
-            class="absolute left-0 right-0 z-10 mt-1 max-h-60 overflow-auto rounded-lg border border-gray-800 bg-[#111] shadow-lg"
+            class="absolute right-0 left-0 z-10 mt-1 max-h-60 overflow-auto rounded-lg border border-gray-800 bg-[#111] shadow-lg"
         >
             <ul class="py-1">
                 <li

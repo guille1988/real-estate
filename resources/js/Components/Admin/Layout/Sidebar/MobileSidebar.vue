@@ -36,7 +36,7 @@
                             leave-to="opacity-0"
                         >
                             <div
-                                class="absolute left-full top-0 flex w-16 justify-center pt-5"
+                                class="absolute top-0 left-full flex w-16 justify-center pt-5"
                             >
                                 <button
                                     type="button"

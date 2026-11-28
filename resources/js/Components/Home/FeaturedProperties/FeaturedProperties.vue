@@ -15,43 +15,30 @@
                     preserve-url
                 >
                     <div class="mb-8 overflow-hidden">
-                        <Transition
-                            appear
-                            enter-active-class="transition-opacity duration-200 ease-out"
-                            enter-from-class="opacity-0"
-                            enter-to-class="opacity-100"
-                            leave-active-class="transition-opacity duration-200 ease-in"
-                            leave-from-class="opacity-100"
-                            leave-to-class="opacity-0"
+                        <div
+                            ref="sliderTrack"
+                            class="flex transition-transform duration-500 ease-in-out"
+                            :style="{
+                                transform: `translateX(-${translateX}px)`,
+                            }"
                         >
                             <div
-                                ref="sliderTrack"
-                                class="flex transition-transform duration-500 ease-in-out"
-                                :style="{
-                                    transform: `translateX(-${translateX}px)`,
+                                v-for="property in properties.data"
+                                :key="property.uuid"
+                                class="shrink-0 pr-4 md:pr-6"
+                                :class="{
+                                    'w-full':
+                                        screenSize === ScreenSizeEnum.Mobile,
+                                    'w-1/2':
+                                        screenSize === ScreenSizeEnum.Tablet,
+                                    'w-1/3':
+                                        screenSize === ScreenSizeEnum.Desktop,
                                 }"
+                                ref="slideItems"
                             >
-                                <div
-                                    v-for="property in properties.data"
-                                    :key="property.uuid"
-                                    class="flex-shrink-0 pr-4 md:pr-6"
-                                    :class="{
-                                        'w-full':
-                                            screenSize ===
-                                            ScreenSizeEnum.Mobile,
-                                        'w-1/2':
-                                            screenSize ===
-                                            ScreenSizeEnum.Tablet,
-                                        'w-1/3':
-                                            screenSize ===
-                                            ScreenSizeEnum.Desktop,
-                                    }"
-                                    ref="slideItems"
-                                >
-                                    <PropertyCard :card="property" />
-                                </div>
+                                <PropertyCard :card="property" />
                             </div>
-                        </Transition>
+                        </div>
                     </div>
                 </InfiniteScroll>
 
@@ -118,7 +105,6 @@ const infiniteScroll: Ref<InfiniteScrollRef | null> =
 
 const {
     sliderTrack,
-    slideItems,
     currentIndex,
     translateX,
     screenSize,
