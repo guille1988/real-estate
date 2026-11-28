@@ -32,7 +32,7 @@ final class GetRangeOfMax
     public function execute(string $field): Collection
     {
         throw_if(
-            ! in_array($field, $this->permittedFields),
+            ! in_array($field, $this->permittedFields, true),
             InvalidArgumentException::class,
             "The field $field is not permitted.",
             Response::HTTP_UNPROCESSABLE_ENTITY,

@@ -60,7 +60,16 @@ final class ImageStoreRequest extends FormRequest
 
         return ImageStoreData::from([
             'property' => $validated->string('property')->toString(),
-            'images' => $validated->array('images'),
+            /*
+             * A form with files travels as form data, where a boolean arrives as "1" or "0";
+             * request()->boolean() turns it back into a real one.
+             */
+            'images' => collect($validated->array('images'))
+                ->keys()
+                ->map(fn (int|string $index): array => [
+                    'file' => $this->file("images.$index.file"),
+                    'is_default' => $this->boolean("images.$index.is_default"),
+                ])->toArray(),
         ]);
     }
 }

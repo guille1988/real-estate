@@ -24,7 +24,7 @@ final readonly class ImageStoreData extends AbstractData
     {
         return array_any(
             $this->images,
-            fn (array $image): bool => (bool) $image['is_default'],
+            fn (array $image): bool => $image['is_default'],
         );
     }
 }

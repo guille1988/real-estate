@@ -1,8 +1,11 @@
 includes:
     - app/Extensions/PHPStan/extension.neon
     - vendor/larastan/larastan/extension.neon
-    - vendor/phpstan/phpstan/conf/bleedingEdge.neon
+    - vendor/nesbot/carbon/extension.neon
     - vendor/pestphp/pest-plugin-phpstan/extension.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - vendor/phpstan/phpstan/conf/bleedingEdge.neon
 
 parameters:
     level: max
@@ -12,3 +15,10 @@ parameters:
         - bootstrap
         - database
         - routes
+    strictRules:
+        # Eloquent and the facades reach static methods through an instance; this rule reports every such call.
+        dynamicCallOnStaticMethod: false
+        # The short ternary (?:) is part of the project's style.
+        disallowedShortTernary: false
+        # Laravel's own config files call array_filter() with one argument.
+        strictArrayFilter: false

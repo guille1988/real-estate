@@ -7,7 +7,6 @@ namespace App\Builders;
 use App\Data\Admin\ContactIndexData;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Stringable;
 
 /**
  * @template TModel of Model
@@ -44,12 +43,11 @@ final class ContactMessageBuilder extends Builder
                         ->orWhereLike('phone', $search);
                 });
             })->when(isset($data->read), function (self $query) use ($data): void {
-                $stringQuery = str('where')
-                    ->when($data->read, fn (Stringable $stringable): Stringable => $stringable->append('Not'))
-                    ->append('Null')
-                    ->toString();
-
-                $query->$stringQuery('read_at');
+                $query->when(
+                    $data->read,
+                    fn (self $query): self => $query->whereNotNull('read_at'),
+                    fn (self $query): self => $query->whereNull('read_at'),
+                );
             })->when(isset($data->inquiryType), function (self $query) use ($data): void {
                 $query->where('inquiry_type', $data->inquiryType);
             })->when(isset($data->source), function (self $query) use ($data): void {

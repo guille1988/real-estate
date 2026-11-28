@@ -8,7 +8,6 @@ use App\Data\Admin\PropertyMessageIndexData;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Stringable;
 
 /**
  * @template TModel of Model
@@ -49,12 +48,11 @@ final class PropertyMessageBuilder extends Builder
             })->when(isset($data->budget), function (self $query) use ($data): void {
                 $query->where('budget', $data->budget);
             })->when(isset($data->read), function (self $query) use ($data): void {
-                $stringQuery = str('where')
-                    ->when($data->read, fn (Stringable $stringable): Stringable => $stringable->append('Not'))
-                    ->append('Null')
-                    ->toString();
-
-                $query->$stringQuery('read_at');
+                $query->when(
+                    $data->read,
+                    fn (self $query): self => $query->whereNotNull('read_at'),
+                    fn (self $query): self => $query->whereNull('read_at'),
+                );
             })->orderBy($data->getSort(), $data->getDirection());
     }
 

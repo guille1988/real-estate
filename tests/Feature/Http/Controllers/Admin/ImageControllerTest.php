@@ -260,6 +260,36 @@ it('stores every uploaded image of the property, with only one as the default.',
     });
 });
 
+it('marks as the default the image the form sent as default when the booleans arrive as text.', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    config()->set('images.default_format', 'jpg');
+
+    $this->actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('first.jpg'), 'is_default' => '0'],
+                ['file' => UploadedFile::fake()->image('second.jpg'), 'is_default' => '1'],
+            ],
+        ])->assertRedirectBack();
+
+    $images = Image::query()
+        ->whereBelongsTo($property)
+        ->orderBy('id')
+        ->get();
+
+    expect($images->pluck('is_default')->toArray())
+        ->toBe([false, true]);
+});
+
 it('bubbles the exception when storing images fails.', function (): void {
     $this->withoutExceptionHandling();
 

@@ -93,7 +93,7 @@ final readonly class PropertyData extends AbstractData
                 return "$key:$value";
             })->implode('_');
 
-        $prefix = empty($key)
+        $prefix = $key === ''
             ? ''
             : "_$key";
 
