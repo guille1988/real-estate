@@ -13,7 +13,7 @@ final class TestimonialSeeder extends Seeder
     /**
      * @var array<int, array<string, string>>
      */
-    private array $testimonials = [
+    private const array TESTIMONIALS = [
         [
             'title' => 'Exceptional Attention',
             'description' => "Our experience with Real estate was outstanding. Their team's dedication and professionalism made finding our dream home a breeze. Highly recommended!",
@@ -51,34 +51,6 @@ final class TestimonialSeeder extends Seeder
         ],
     ];
 
-    /**
-     * Deletes all the current images of the storage.
-     */
-    private function deleteCurrentTestimonials(): void
-    {
-        File::deleteDirectory(storage_path('app/public/testimonials'));
-    }
-
-    /**
-     * Copies seeded images to storage.
-     */
-    private function copyTestimonialsToSeed(): void
-    {
-        File::copyDirectory(
-            storage_path('app/private/seeders/testimonials'),
-            storage_path('app/public/testimonials'),
-        );
-    }
-
-    /**
-     * Seeds all testimonials to the database.
-     */
-    private function seedTestimonials(): void
-    {
-        Testimonial::query()
-            ->fillAndInsert($this->testimonials);
-    }
-
     public function run(): void
     {
         $isProduction = app()->isProduction();
@@ -94,5 +66,24 @@ final class TestimonialSeeder extends Seeder
 
         $this->copyTestimonialsToSeed();
         $this->seedTestimonials();
+    }
+
+    private function deleteCurrentTestimonials(): void
+    {
+        File::deleteDirectory(storage_path('app/public/testimonials'));
+    }
+
+    private function copyTestimonialsToSeed(): void
+    {
+        File::copyDirectory(
+            storage_path('app/private/seeders/testimonials'),
+            storage_path('app/public/testimonials'),
+        );
+    }
+
+    private function seedTestimonials(): void
+    {
+        Testimonial::query()
+            ->fillAndInsert(self::TESTIMONIALS);
     }
 }

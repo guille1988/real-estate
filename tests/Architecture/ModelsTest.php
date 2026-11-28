@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 
 /**
  * Every model of the application, by its short name.
  *
- * @return array<string, array{class-string<Model>}>
+ * @return array<string, array{string}>
  */
 function everyModel(): array
 {
@@ -19,17 +20,20 @@ function everyModel(): array
 }
 
 it('resolves each model in a route by its uuid, which the model generates on its own.', function (string $model): void {
-    /** @var Model $record */
-    $record = $model::factory()
-        ->create();
+    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+    $record = Factory::factoryForModel($model)
+        ->createOne();
 
     expect($record->getRouteKeyName())
         ->toBe('uuid')
-        ->and(str($record->getRouteKey())->isUuid())
-        ->toBeTrue();
+        ->and($record->getRouteKey())
+        ->toBeUuid();
 })->with(everyModel());
 
 it('declares on each model its own factory.', function (string $model): void {
+    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
     $name = new ReflectionClass($model)
         ->getShortName();
 
@@ -43,9 +47,10 @@ it('declares on each model its own factory.', function (string $model): void {
 })->with(everyModel());
 
 it('keeps the secret columns of each model out of its array and its JSON.', function (string $model): void {
-    /** @var Model $record */
-    $record = $model::factory()
-        ->create();
+    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+    $record = Factory::factoryForModel($model)
+        ->createOne();
 
     $secretColumns = collect(Schema::getColumnListing($record->getTable()))
         ->filter(fn (string $column): bool => str($column)->contains(['password', 'token', 'secret']));

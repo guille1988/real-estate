@@ -11,6 +11,7 @@ use App\Enums\PropertyAreaRangeEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyPriceRangeEnum;
+use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Http\Requests\PropertyInquireRequest;
 use App\Http\Requests\PropertyRequest;
@@ -23,7 +24,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
-use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
@@ -47,20 +47,20 @@ final class PropertyController
             'properties' => inertia()->scroll(fn (): LengthAwarePaginator => $data->isCacheable()
                 ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
                 : $listing()),
-            'filters' => fn (): array => $data->toFilters(),
-            'areas' => fn (): Collection => PropertyAreaRangeEnum::toResponse(),
-            'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
-            'prices' => fn (): Collection => PropertyPriceRangeEnum::toResponse(),
-            'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
-            'budgets' => fn (): Collection => PropertyMessageBudgetEnum::toResponse(),
+            'filters' => $data->toFilters(...),
+            'areas' => PropertyAreaRangeEnum::toResponse(...),
+            'locations' => PropertyLocationEnum::toResponse(...),
+            'prices' => PropertyPriceRangeEnum::toResponse(...),
+            'types' => PropertyTypeEnum::toResponse(...),
+            'budgets' => PropertyMessageBudgetEnum::toResponse(...),
             'bathrooms' => fn (): array => cache()->rememberUnlessEmpty(
                 'bathrooms_range',
-                fn (): array => $action->execute('bathrooms')->toArray(),
+                fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
                 CacheTagEnum::Properties,
             ),
             'bedrooms' => fn (): array => cache()->rememberUnlessEmpty(
                 'bedrooms_range',
-                fn (): array => $action->execute('bedrooms')->toArray(),
+                fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
                 CacheTagEnum::Properties,
             ),
         ]);

@@ -47,8 +47,6 @@ final class Amenity extends Model
     }
 
     /**
-     * Get the property that owns the amenity.
-     *
      * @return BelongsTo<Property, $this>
      */
     public function property(): BelongsTo

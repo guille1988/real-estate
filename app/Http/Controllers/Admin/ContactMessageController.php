@@ -15,7 +15,6 @@ use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
-use Illuminate\Support\Collection;
 use Inertia\Response;
 
 final class ContactMessageController
@@ -33,8 +32,8 @@ final class ContactMessageController
 
         return inertia()->render(PageEnum::AdminContactMessagesIndex, [
             'contact_messages' => fn (): array => $contactMessages,
-            'inquiry_types' => fn (): Collection => ContactMessageInquiryTypeEnum::toResponse(),
-            'sources' => fn (): Collection => ContactMessageSourceEnum::toResponse(),
+            'inquiry_types' => ContactMessageInquiryTypeEnum::toResponse(...),
+            'sources' => ContactMessageSourceEnum::toResponse(...),
         ]);
     }
 

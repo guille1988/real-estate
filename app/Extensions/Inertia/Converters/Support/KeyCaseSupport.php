@@ -11,6 +11,37 @@ use stdClass;
 final readonly class KeyCaseSupport
 {
     /**
+     * Every key, at every level of arrays and objects; the values keep their text.
+     *
+     * @param  array<array-key, mixed>  $content
+     * @return ($content is array<string, mixed> ? array<string, mixed> : array<array-key, mixed>)
+     */
+    public function toCamelKeys(array $content): array
+    {
+        return $this->convertKeys($content, 'camel');
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $content
+     * @return ($content is array<string, mixed> ? array<string, mixed> : array<array-key, mixed>)
+     */
+    public function toSnakeKeys(array $content): array
+    {
+        return $this->convertKeys($content, 'snake');
+    }
+
+    // A prop name can be a path (`user_rows.items`), so each of its segments is converted.
+    public function toCamelPath(string $path): string
+    {
+        return $this->convertPath($path, 'camel');
+    }
+
+    public function toSnakePath(string $path): string
+    {
+        return $this->convertPath($path, 'snake');
+    }
+
+    /**
      * An object stays an object, so the validation errors still reach the frontend as `{}` when there are none.
      *
      * @param  array<array-key, mixed>  $content
@@ -56,36 +87,5 @@ final readonly class KeyCaseSupport
             'camel' => fn (Stringable $key): Stringable => $key->camel(),
             'snake' => fn (Stringable $key): Stringable => $key->snake(),
         };
-    }
-
-    /**
-     * Every key, at every level of arrays and objects; the values keep their text.
-     *
-     * @param  array<array-key, mixed>  $content
-     * @return ($content is array<string, mixed> ? array<string, mixed> : array<array-key, mixed>)
-     */
-    public function toCamelKeys(array $content): array
-    {
-        return $this->convertKeys($content, 'camel');
-    }
-
-    /**
-     * @param  array<array-key, mixed>  $content
-     * @return ($content is array<string, mixed> ? array<string, mixed> : array<array-key, mixed>)
-     */
-    public function toSnakeKeys(array $content): array
-    {
-        return $this->convertKeys($content, 'snake');
-    }
-
-    // A prop name can be a path (`user_rows.items`), so each of its segments is converted.
-    public function toCamelPath(string $path): string
-    {
-        return $this->convertPath($path, 'camel');
-    }
-
-    public function toSnakePath(string $path): string
-    {
-        return $this->convertPath($path, 'snake');
     }
 }

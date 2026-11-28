@@ -13,7 +13,7 @@ final class PropertyMessageSeeder extends Seeder
     /**
      * @var array<int, int>
      */
-    private array $lastTwelveMonthsMapping = [
+    private const array LAST_TWELVE_MONTHS_MAPPING = [
         1 => 16,
         2 => 22,
         3 => 18,
@@ -31,7 +31,7 @@ final class PropertyMessageSeeder extends Seeder
     /**
      * @var array<int, int>
      */
-    private array $lastSevenDaysMapping = [
+    private const array LAST_SEVEN_DAYS_MAPPING = [
         1 => 16,
         2 => 22,
         3 => 18,
@@ -41,12 +41,20 @@ final class PropertyMessageSeeder extends Seeder
         7 => 28,
     ];
 
-    /*
-     * Seed last twelve-months property messages.
-     */
+    public function run(): void
+    {
+        // Made-up records to develop with: production has nothing to seed here.
+        if (app()->isProduction()) {
+            return;
+        }
+
+        $this->seedLastTwelveMonthsPropertyMessages();
+        $this->seedLastSevenDaysPropertyMessages();
+    }
+
     private function seedLastTwelveMonthsPropertyMessages(): void
     {
-        foreach ($this->lastTwelveMonthsMapping as $month => $count) {
+        foreach (self::LAST_TWELVE_MONTHS_MAPPING as $month => $count) {
             /**
              * @var CarbonImmutable $date
              */
@@ -59,12 +67,9 @@ final class PropertyMessageSeeder extends Seeder
         }
     }
 
-    /*
-     * Seed last seven-day property messages.
-     */
     private function seedLastSevenDaysPropertyMessages(): void
     {
-        foreach ($this->lastSevenDaysMapping as $day => $count) {
+        foreach (self::LAST_SEVEN_DAYS_MAPPING as $day => $count) {
             /**
              * @var CarbonImmutable $date
              */
@@ -74,16 +79,5 @@ final class PropertyMessageSeeder extends Seeder
                 ->createdOn($date)
                 ->create();
         }
-    }
-
-    public function run(): void
-    {
-        // Made-up records to develop with: production has nothing to seed here.
-        if (app()->isProduction()) {
-            return;
-        }
-
-        $this->seedLastTwelveMonthsPropertyMessages();
-        $this->seedLastSevenDaysPropertyMessages();
     }
 }

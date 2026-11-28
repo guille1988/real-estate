@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
+use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\PropertyMessage;
 
@@ -13,9 +14,9 @@ it('saves a message with every location, type of property and budget.', function
         'last_name' => fake()->lastName(),
         'email' => fake()->unique()->safeEmail(),
         'phone' => fake()->phoneNumber(),
-        'location' => fake()->randomElement(PropertyLocationEnum::cases())->toFrontend(),
-        'property_type' => fake()->randomElement(PropertyTypeEnum::cases())->toFrontend(),
-        'budget' => fake()->randomElement(PropertyMessageBudgetEnum::cases())->value,
+        'location' => collect(PropertyLocationEnum::cases())->random()->toFrontend(),
+        'property_type' => collect(PropertyTypeEnum::cases())->random()->toFrontend(),
+        'budget' => collect(PropertyMessageBudgetEnum::cases())->random()->value,
         'bedrooms' => fake()->numberBetween(1, 4),
         'bathrooms' => fake()->numberBetween(1, 4),
         'message' => fake()->realText(),
@@ -55,8 +56,8 @@ it('rejects an email longer than two hundred characters.', function (): void {
     expect(PropertyMessage::query()->count())->toBe(0);
 });
 
-it('refuses more bedrooms or bathrooms than a property can have.', function (string $field): void {
-    $this->post(route('properties.messages'), [
+it('refuses more bedrooms or bathrooms than a property can have.', function (PropertyRoomEnum $room): void {
+    $validMessage = [
         'first_name' => 'Ada',
         'last_name' => 'Lovelace',
         'email' => 'ada@example.com',
@@ -67,11 +68,13 @@ it('refuses more bedrooms or bathrooms than a property can have.', function (str
         'bedrooms' => 2,
         'bathrooms' => 1,
         'terms_agreed' => true,
-        $field => 11,
-    ])->assertSessionHasErrors($field);
+    ];
+
+    $this->post(route('properties.messages'), [...$validMessage, $room->value => 11])
+        ->assertSessionHasErrors($room->value);
 
     expect(PropertyMessage::query()->count())->toBe(0);
-})->with(['bedrooms', 'bathrooms']);
+})->with(PropertyRoomEnum::cases());
 
 it('refuses a message whose terms are not accepted.', function (): void {
     $this->post(route('properties.messages'), [
@@ -79,9 +82,9 @@ it('refuses a message whose terms are not accepted.', function (): void {
         'last_name' => fake()->lastName(),
         'email' => fake()->safeEmail(),
         'phone' => fake()->phoneNumber(),
-        'location' => PropertyLocationEnum::cases()[0]->toFrontend(),
-        'property_type' => PropertyTypeEnum::cases()[0]->toFrontend(),
-        'budget' => PropertyMessageBudgetEnum::cases()[0]->value,
+        'location' => PropertyLocationEnum::Austin->toFrontend(),
+        'property_type' => PropertyTypeEnum::Apartment->toFrontend(),
+        'budget' => PropertyMessageBudgetEnum::Under100000->value,
         'bedrooms' => 2,
         'bathrooms' => 2,
         'message' => fake()->realText(),

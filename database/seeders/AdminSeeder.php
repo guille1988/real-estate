@@ -12,6 +12,22 @@ use Throwable;
 final class AdminSeeder extends Seeder
 {
     /**
+     * @throws Throwable
+     */
+    public function run(): void
+    {
+        if (app()->isProduction()) {
+            $this->ensureAdministratorExists();
+
+            return;
+        }
+
+        User::factory()
+            ->admin()
+            ->create();
+    }
+
+    /**
      * Production has no Faker, so the factory cannot run there; and it must
      * keep what already exists. The administrator is created only when the
      * application has none, whatever email the existing one uses now.
@@ -44,21 +60,5 @@ final class AdminSeeder extends Seeder
                 ...$credentials->toArray(),
                 'is_admin' => true,
             ]);
-    }
-
-    /**
-     * @throws Throwable
-     */
-    public function run(): void
-    {
-        if (app()->isProduction()) {
-            $this->ensureAdministratorExists();
-
-            return;
-        }
-
-        User::factory()
-            ->admin()
-            ->create();
     }
 }

@@ -6,9 +6,6 @@ namespace App\Enums;
 
 use App\Enums\Traits\TravelsToFrontend;
 
-/**
- * The columns the list can be sorted by.
- */
 enum AmenitySortEnum: string
 {
     use TravelsToFrontend;

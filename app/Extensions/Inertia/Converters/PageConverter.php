@@ -26,25 +26,6 @@ final readonly class PageConverter
     public function __construct(private KeyCaseSupport $keyCaseSupport) {}
 
     /**
-     * These parts hold prop names in their values too: `['default' => ['user_rows']]`, `['prop' => 'user_rows']`.
-     *
-     * @param  array<array-key, mixed>  $names
-     * @return array<array-key, mixed>
-     */
-    private function toCamelNames(array $names): array
-    {
-        return collect($this->keyCaseSupport->toCamelKeys($names))
-            ->map(function (mixed $name): mixed {
-                return match (true) {
-                    is_array($name) => $this->toCamelNames($name),
-                    is_string($name) => $this->keyCaseSupport->toCamelPath($name),
-                    default => $name,
-                };
-            })
-            ->toArray();
-    }
-
-    /**
      * @param  array<array-key, mixed>  $page
      * @return array<string, mixed>
      */
@@ -63,6 +44,25 @@ final readonly class PageConverter
                 return in_array($part, self::LISTS_PROPS, true)
                     ? $this->toCamelNames($content)
                     : $content;
+            })
+            ->toArray();
+    }
+
+    /**
+     * These parts hold prop names in their values too: `['default' => ['user_rows']]`, `['prop' => 'user_rows']`.
+     *
+     * @param  array<array-key, mixed>  $names
+     * @return array<array-key, mixed>
+     */
+    private function toCamelNames(array $names): array
+    {
+        return collect($this->keyCaseSupport->toCamelKeys($names))
+            ->map(function (mixed $name): mixed {
+                return match (true) {
+                    is_array($name) => $this->toCamelNames($name),
+                    is_string($name) => $this->keyCaseSupport->toCamelPath($name),
+                    default => $name,
+                };
             })
             ->toArray();
     }

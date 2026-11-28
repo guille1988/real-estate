@@ -13,8 +13,8 @@ use Laravel\Horizon\HorizonApplicationServiceProvider;
 final class HorizonServiceProvider extends HorizonApplicationServiceProvider
 {
     /*
-     * Unlike the Horizon default, the local environment is not exempt: only
-     * administrators may view the dashboard in every environment.
+     * Unlike the Horizon default, the local environment is not exempt: only administrators may
+     * view the dashboard in every environment.
      */
     protected function authorization(): void // @pest-arch-ignore-line
     {

@@ -7,13 +7,10 @@ use App\Extensions\Inertia\Middleware\ConvertRequestKeysToSnakeCaseMiddleware;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Contracts\Http\Kernel as HttpKernelContract;
 use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use Illuminate\View\Factory;
 
 it('converts the requests and the pages of the web group while camelCase is on.', function (): void {
     $kernel = app(HttpKernelContract::class);
-
-    throw_unless($kernel instanceof HttpKernel, 'The HTTP kernel is not the one of the framework.');
 
     $webMiddleware = data_get($kernel->getMiddlewareGroups(), 'web');
     $composesTheRootView = app(Factory::class)
@@ -36,8 +33,6 @@ it('leaves the requests and the pages as the backend writes them while camelCase
     $application->make(Kernel::class)->bootstrap();
 
     $kernel = $application->make(HttpKernelContract::class);
-
-    throw_unless($kernel instanceof HttpKernel, 'The HTTP kernel is not the one of the framework.');
 
     $webMiddleware = data_get($kernel->getMiddlewareGroups(), 'web');
     $composesTheRootView = $application->make(Factory::class)

@@ -6,10 +6,7 @@ namespace App\Data\Traits;
 
 use App\Enums\SortDirectionEnum;
 
-/**
- * The order of a listing of the panel: by id, from the first
- * to the last, unless the request asks for another one.
- */
+// The order of a listing of the panel: by id, from the first to the last, unless the request asks for another one.
 trait SortsListing
 {
     public function getSort(): string

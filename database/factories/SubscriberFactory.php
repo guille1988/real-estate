@@ -23,9 +23,6 @@ final class SubscriberFactory extends Factory
         ];
     }
 
-    /*
-     * Creates the subscriber on a specific date.
-     */
     public function createdOn(CarbonImmutable $date): self
     {
         return $this->state([

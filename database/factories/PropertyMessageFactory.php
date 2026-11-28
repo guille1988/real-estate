@@ -36,17 +36,11 @@ final class PropertyMessageFactory extends Factory
         ];
     }
 
-    /*
-     * Mark the message as unread.
-     */
     public function unread(): self
     {
         return $this->state(['read_at' => null]);
     }
 
-    /*
-     * Creates the message on a specific date.
-     */
     public function createdOn(CarbonImmutable $date): self
     {
         return $this->state([

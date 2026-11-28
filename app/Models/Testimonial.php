@@ -43,9 +43,6 @@ final class Testimonial extends Model
         return ['uuid'];
     }
 
-    /*
-     * Returns the thumbnail url.
-     */
     public function getUrl(): string
     {
         return Storage::disk('testimonials')

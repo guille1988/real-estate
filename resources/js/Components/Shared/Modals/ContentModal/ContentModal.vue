@@ -21,10 +21,7 @@ import { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalIt
 import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 import { computed, ComputedRef, EmitFn } from 'vue';
 
-/*
- * A modal that only shows text: a title and its sections, each one with a
- * subtitle and its paragraphs.
- */
+// A modal that only shows text: a title and its sections, each one with a subtitle and its paragraphs.
 const {
     modelValue,
     title,

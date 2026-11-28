@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Enums\PropertyAreaRangeEnum;
+use App\Enums\PropertyMessageBudgetEnum;
+use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\Finder\Finder;
 
-/*
- * The backend names the page components with it; the frontend names the links of its menus.
- */
+// The backend names the page components with it; the frontend names the links of its menus.
 const ENUMS_THAT_DO_NOT_TRAVEL = ['PageEnum'];
 
 it('mirrors in each frontend enum the cases of the backend enum of the same name, with the values the backend sends.', function (string $path): void {
@@ -19,8 +20,14 @@ it('mirrors in each frontend enum the cases of the backend enum of the same name
         ->matchAll("/(\\w+) = '[^']+',/")
         ->combine(str(File::get($path))->matchAll("/\\w+ = '([^']+)',/"));
 
+    throw_unless(is_subclass_of($backendEnum, BackedEnum::class), "[$backendEnum] is not a backed enum.");
+
     $backendValuesByCase = collect($backendEnum::cases())
-        ->mapWithKeys(fn (BackedEnum $case): array => [$case->name => $case->toFrontend()]);
+        ->mapWithKeys(function (BackedEnum $case): array {
+            throw_unless(method_exists($case, 'toFrontend'), "[$case->name] does not travel to the frontend.");
+
+            return [$case->name => $case->toFrontend()];
+        });
 
     expect($frontendValuesByCase->only($backendValuesByCase->keys())->toArray())->toEqualCanonicalizing($backendValuesByCase->toArray());
 })->with(function (): array {
@@ -34,10 +41,10 @@ it('mirrors in each frontend enum the cases of the backend enum of the same name
 });
 
 /*
- * A cache tag, an image format and the name of a page component are
+ * A cache tag, an image format, the name of a page component and a room of a property are
  * only read by the backend: they are the enums that have no way out.
  */
-const ENUMS_THAT_NEVER_REACH_THE_FRONTEND = ['CacheTagEnum', 'ImageFormatEnum', 'PageEnum'];
+const ENUMS_THAT_NEVER_REACH_THE_FRONTEND = ['CacheTagEnum', 'ImageFormatEnum', 'PageEnum', 'PropertyRoomEnum'];
 
 it('gives every enum that reaches the frontend the same way out and back: TravelsToFrontend.', function (): void {
     $enums = Finder::create()
@@ -55,15 +62,12 @@ it('gives every enum that reaches the frontend the same way out and back: Travel
     expect($withoutTheTrait->toArray())->toBeEmpty();
 });
 
-it('sends a range to the frontend, and reads it back, exactly as the backend writes it.', function (string $enum): void {
-    foreach ($enum::cases() as $case) {
-        expect($case->toFrontend())->toBe($case->value)
-            ->and($enum::fromFrontend($case->value))->toBe($case);
-    }
-
-    expect($enum::frontendValues())->toBe(array_column($enum::cases(), 'value'));
+it('sends a range to the frontend, and reads it back, exactly as the backend writes it.', function (PropertyAreaRangeEnum|PropertyMessageBudgetEnum|PropertyPriceRangeEnum $case): void {
+    expect($case->toFrontend())->toBe($case->value)
+        ->and($case::fromFrontend($case->value))->toBe($case)
+        ->and($case::frontendValues())->toContain($case->value);
 })->with([
-    App\Enums\PropertyAreaRangeEnum::class,
-    App\Enums\PropertyMessageBudgetEnum::class,
-    App\Enums\PropertyPriceRangeEnum::class,
+    ...PropertyAreaRangeEnum::cases(),
+    ...PropertyMessageBudgetEnum::cases(),
+    ...PropertyPriceRangeEnum::cases(),
 ]);

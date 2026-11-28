@@ -10,6 +10,7 @@ use App\Actions\GetRangeOfMax;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
+use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Http\Requests\Admin\PropertyBulkDestroyRequest;
 use App\Http\Requests\Admin\PropertyIndexRequest;
@@ -22,7 +23,6 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
-use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
@@ -44,16 +44,16 @@ final class PropertyController
 
         return inertia()->render(PageEnum::AdminPropertiesIndex, [
             'properties' => fn (): array => $properties,
-            'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
-            'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
+            'locations' => PropertyLocationEnum::toResponse(...),
+            'types' => PropertyTypeEnum::toResponse(...),
             'bathrooms' => fn (): array => cache()->rememberUnlessEmpty(
                 'bathrooms_range',
-                fn (): array => $action->execute('bathrooms')->toArray(),
+                fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
                 CacheTagEnum::Properties,
             ),
             'bedrooms' => fn (): array => cache()->rememberUnlessEmpty(
                 'bedrooms_range',
-                fn (): array => $action->execute('bedrooms')->toArray(),
+                fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
                 CacheTagEnum::Properties,
             ),
         ]);
@@ -63,8 +63,8 @@ final class PropertyController
     public function create(): Response
     {
         return inertia()->render(PageEnum::AdminPropertiesCreate, [
-            'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
-            'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
+            'locations' => PropertyLocationEnum::toResponse(...),
+            'types' => PropertyTypeEnum::toResponse(...),
         ]);
     }
 
@@ -72,8 +72,8 @@ final class PropertyController
     public function edit(Property $property): Response
     {
         return inertia()->render(PageEnum::AdminPropertiesEdit, [
-            'locations' => fn (): Collection => PropertyLocationEnum::toResponse(),
-            'types' => fn (): Collection => PropertyTypeEnum::toResponse(),
+            'locations' => PropertyLocationEnum::toResponse(...),
+            'types' => PropertyTypeEnum::toResponse(...),
             'property' => fn (): JsonResource => $property->toResource(EditPropertyResource::class),
         ]);
     }

@@ -32,9 +32,6 @@ final class ContactMessageFactory extends Factory
         ];
     }
 
-    /*
-     * Creates the contact message on a specific date.
-     */
     public function createdOn(CarbonImmutable $date): self
     {
         return $this->state([

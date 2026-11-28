@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Data\Admin\ImageStoreData;
+use App\Data\Admin\UploadedImageData;
 use App\Models\Property;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
@@ -38,20 +38,17 @@ final readonly class StoreImages
                 $property->setAllImagesAsNonDefault();
             }
 
-            /**
-             * @var array{file: UploadedFile, is_default: bool} $image
-             */
-            foreach ($data->images as $image) {
+            $data->images->each(function (UploadedImageData $image) use ($property): void {
                 $this->action->execute($property, $image);
-            }
+            });
 
             DB::commit();
-        } catch (Throwable $exception) {
+        } catch (Throwable $throwable) {
             DB::rollBack();
 
             $disk->delete(array_diff($disk->files($folder), $filesBeforeTheUpload));
 
-            throw $exception;
+            throw $throwable;
         }
     }
 }

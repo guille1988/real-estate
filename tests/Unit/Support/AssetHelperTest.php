@@ -5,18 +5,23 @@ declare(strict_types=1);
 use App\Support\AssetHelper;
 use Illuminate\Support\Facades\Storage;
 
-it('answers the url of each asset in the default format of the images.', function (string|array $asset, array $names): void {
+it('answers the url of one asset in the default format of the images.', function (): void {
     Storage::fake('assets');
 
     $format = config()->string('images.default_format');
 
-    $urls = collect($names)
-        ->mapWithKeys(fn (string $name): array => [$name => Storage::disk('assets')->url("$name.$format")])
-        ->toArray();
+    expect(app(AssetHelper::class)('hero'))
+        ->toBe(['hero' => Storage::disk('assets')->url("hero.$format")]);
+});
 
-    expect(app(AssetHelper::class)($asset))
-        ->toBe($urls);
-})->with([
-    'one asset' => ['hero', ['hero']],
-    'several assets' => [['hero', 'logo'], ['hero', 'logo']],
-]);
+it('answers the url of each of several assets in the default format of the images.', function (): void {
+    Storage::fake('assets');
+
+    $format = config()->string('images.default_format');
+
+    expect(app(AssetHelper::class)(['hero', 'logo']))
+        ->toBe([
+            'hero' => Storage::disk('assets')->url("hero.$format"),
+            'logo' => Storage::disk('assets')->url("logo.$format"),
+        ]);
+});

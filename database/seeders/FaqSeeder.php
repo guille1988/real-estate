@@ -12,7 +12,7 @@ final class FaqSeeder extends Seeder
     /**
      * @var array<int, array<string, string>>
      */
-    private array $faq = [
+    private const array FAQ = [
         [
             'title' => 'How do I search for properties on Real estate?',
             'description' => 'Learn how to use our user-friendly search tools to find properties that match your criteria.',
@@ -47,6 +47,6 @@ final class FaqSeeder extends Seeder
         }
 
         Faq::query()
-            ->fillAndInsert($this->faq);
+            ->fillAndInsert(self::FAQ);
     }
 }

@@ -29,14 +29,14 @@ it('renders contact page.', function (): void {
         });
 });
 
-it('stores a contact message with every inquiry type and source.', function (string $field, BackedEnum $case): void {
+it('stores a contact message with every inquiry type and source.', function (string $field, ContactMessageInquiryTypeEnum|ContactMessageSourceEnum $case): void {
     $data = [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
         'email' => fake()->unique()->safeEmail(),
         'phone' => fake()->phoneNumber(),
-        'inquiry_type' => fake()->randomElement(ContactMessageInquiryTypeEnum::cases())->toFrontend(),
-        'source' => fake()->randomElement(ContactMessageSourceEnum::cases())->toFrontend(),
+        'inquiry_type' => collect(ContactMessageInquiryTypeEnum::cases())->random()->toFrontend(),
+        'source' => collect(ContactMessageSourceEnum::cases())->random()->toFrontend(),
         'message' => fake()->realText(),
         'terms_agreed' => true,
         $field => $case->toFrontend(),
@@ -77,7 +77,7 @@ it('refuses a message whose terms are not accepted.', function (): void {
         'email' => fake()->safeEmail(),
         'phone' => fake()->phoneNumber(),
         'inquiry_type' => ContactMessageInquiryTypeEnum::Buy->toFrontend(),
-        'source' => ContactMessageSourceEnum::cases()[0]->toFrontend(),
+        'source' => ContactMessageSourceEnum::Search->toFrontend(),
         'message' => fake()->realText(),
         'terms_agreed' => false,
     ])

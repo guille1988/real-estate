@@ -13,7 +13,7 @@ final class OfficeLocationSeeder extends Seeder
     /**
      * @var array<int, array<string,OfficeLocationTypeEnum|string>>
      */
-    private array $officeLocations = [
+    private const array OFFICE_LOCATIONS = [
         [
             'email' => 'main@realestate.com',
             'type' => OfficeLocationTypeEnum::Regional,
@@ -54,6 +54,6 @@ final class OfficeLocationSeeder extends Seeder
         }
 
         OfficeLocation::query()
-            ->fillAndInsert($this->officeLocations);
+            ->fillAndInsert(self::OFFICE_LOCATIONS);
     }
 }

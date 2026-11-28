@@ -23,7 +23,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
-use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
@@ -42,7 +41,7 @@ final class PricingDetailController
 
         return inertia()->render(PageEnum::AdminPricingDetailsIndex, [
             'pricing_details' => fn (): array => $pricingDetails,
-            'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
+            'categories' => PricingDetailCategoryEnum::toResponse(...),
         ]);
     }
 
@@ -60,7 +59,7 @@ final class PricingDetailController
 
         return inertia()->render(PageEnum::AdminPricingDetailsCreate, [
             'properties' => fn (): ResourceCollection => $properties,
-            'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
+            'categories' => PricingDetailCategoryEnum::toResponse(...),
         ]);
     }
 
@@ -86,7 +85,7 @@ final class PricingDetailController
 
         return inertia()->render(PageEnum::AdminPricingDetailsEdit, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(EditPricingDetailResource::class),
-            'categories' => fn (): Collection => PricingDetailCategoryEnum::toResponse(),
+            'categories' => PricingDetailCategoryEnum::toResponse(...),
             'properties' => fn (): ResourceCollection => $properties,
         ]);
     }

@@ -1,3 +1,8 @@
+parameters:
+    stubFiles:
+        - laravel-console-testing.stub
+        - laravel-stringable.stub
+
 services:
     -
         class: App\Extensions\PHPStan\CacheMacroTypeExtension
@@ -12,6 +17,15 @@ services:
         tags:
             - phpstan.broker.dynamicMethodReturnTypeExtension
     -
+        class: App\Extensions\PHPStan\CollectionToArrayTypeExtension
+        tags:
+            - phpstan.broker.dynamicMethodReturnTypeExtension
+    -
         class: App\Extensions\PHPStan\StrHelperTypeExtension
         tags:
             - phpstan.broker.expressionTypeResolverExtension
+
+rules:
+    - App\Extensions\PHPStan\NoArrayBracketAccessRule
+    - App\Extensions\PHPStan\NoForeachOverCollectionRule
+    - App\Extensions\PHPStan\NoPropertyHookRule

@@ -1,0 +1,17 @@
+<?php
+
+namespace Illuminate\Foundation\Testing\Concerns;
+
+use Illuminate\Testing\PendingCommand;
+
+trait InteractsWithConsole
+{
+    /**
+     * The tests never turn $mockConsoleOutput off, so a command always answers a pending command to assert on.
+     *
+     * @param  string  $command
+     * @param  array<array-key, mixed>  $parameters
+     * @return PendingCommand
+     */
+    public function artisan($command, $parameters = []) {}
+}

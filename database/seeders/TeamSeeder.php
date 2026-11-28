@@ -13,7 +13,7 @@ final class TeamSeeder extends Seeder
     /**
      * @var array<int, array<string, string>>
      */
-    private array $team = [
+    private const array TEAM = [
         [
             'name' => 'Max Mitchell',
             'position' => 'Founder',
@@ -46,34 +46,6 @@ final class TeamSeeder extends Seeder
         ],
     ];
 
-    /**
-     * Deletes all the current images of the storage.
-     */
-    private function deleteCurrentTeam(): void
-    {
-        File::deleteDirectory(storage_path('app/public/team'));
-    }
-
-    /**
-     * Copies seeded images to storage.
-     */
-    private function copyTeamToSeed(): void
-    {
-        File::copyDirectory(
-            storage_path('app/private/seeders/team'),
-            storage_path('app/public/team'),
-        );
-    }
-
-    /**
-     * Seeds all testimonials to the database.
-     */
-    private function seedTeam(): void
-    {
-        Team::query()
-            ->fillAndInsert($this->team);
-    }
-
     public function run(): void
     {
         $isProduction = app()->isProduction();
@@ -89,5 +61,24 @@ final class TeamSeeder extends Seeder
 
         $this->copyTeamToSeed();
         $this->seedTeam();
+    }
+
+    private function deleteCurrentTeam(): void
+    {
+        File::deleteDirectory(storage_path('app/public/team'));
+    }
+
+    private function copyTeamToSeed(): void
+    {
+        File::copyDirectory(
+            storage_path('app/private/seeders/team'),
+            storage_path('app/public/team'),
+        );
+    }
+
+    private function seedTeam(): void
+    {
+        Team::query()
+            ->fillAndInsert(self::TEAM);
     }
 }

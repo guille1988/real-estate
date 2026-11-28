@@ -137,9 +137,7 @@ const {
     onForward: (): void => loadNextPageNearTheEnd(),
 });
 
-/*
- * InfiniteScroll tags the cards of the track with the page they came from.
- */
+// InfiniteScroll tags the cards of the track with the page they came from.
 const sliderTrackElement = (): HTMLElement | null => sliderTrack.value;
 
 const currentVisibleEnd: ComputedRef<number> = computed(
@@ -168,9 +166,7 @@ const loadNextPageNearTheEnd = (): void => {
     }
 };
 
-/*
- * A new search shows its results from the first card.
- */
+// A new search shows its results from the first card.
 watch(
     (): FilterInterface | undefined => filters,
     (): void => {

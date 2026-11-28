@@ -6,6 +6,22 @@ use App\Enums\ImageFormatEnum;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 
+/**
+ * The fields the profile form sends to change the password, or none when it stays the same.
+ *
+ * @return array<string, string>
+ */
+function passwordChange(?string $newPassword): array
+{
+    return isset($newPassword)
+        ? [
+            'current_password' => 'a-password-only-for-tests',
+            'password' => $newPassword,
+            'password_confirmation' => $newPassword,
+        ]
+        : [];
+}
+
 it('displays profile page.', function (): void {
     $user = User::factory()
         ->admin()
@@ -33,99 +49,71 @@ it("doesn't update if the password is the same.", function (): void {
         ->assertSessionHasErrors('password');
 });
 
-it('updates profile without thumbnail.', function (array $data): void {
+it('updates profile without thumbnail.', function (?string $newPassword): void {
     $user = User::factory()
         ->admin()
         ->create();
 
+    $passwordChange = passwordChange($newPassword);
+
     $this->actingAs($user)
-        ->patch(route('admin.profile.update'), $data)
+        ->patch(route('admin.profile.update'), ['name' => 'Ada Lovelace', ...$passwordChange])
         ->assertRedirectBack();
 
-    $updatedUser = $user->fresh();
+    $user->refresh();
 
-    expect($updatedUser->thumbnail)
+    expect($user->thumbnail)
         ->toBeNull()
-        ->and($updatedUser->name)
-        ->toBe($data['name']);
-
-    if (isset($data['password'])) {
-        expect(Hash::check($data['password'], $updatedUser->password))
-            ->toBeTrue();
-    }
+        ->and($user->name)
+        ->toBe('Ada Lovelace')
+        ->and(Hash::check($newPassword ?? 'a-password-only-for-tests', $user->password))
+        ->toBeTrue();
 })->with([
-    [
-        [
-            'name' => fake()->name(),
-        ],
-        [
-            'name' => fake()->name(),
-            'current_password' => 'a-password-only-for-tests',
-            'password' => $password = fake()->password(10),
-            'password_confirmation' => $password,
-        ],
-    ],
+    'keeping the password' => [null],
+    'changing the password' => ['a-brand-new-password'],
 ]);
 
-it('updates profile with all thumbnail formats.', function (array $data, ImageFormatEnum $format): void {
+it('updates profile with all thumbnail formats.', function (?string $newPassword, ImageFormatEnum $format): void {
     Storage::fake('users');
 
     Storage::disk('users')
         ->makeDirectory('thumbnails');
 
-    $thumbnail = UploadedFile::fake()
-        ->image("avatar.$format->value");
-
-    $data['thumbnail'] = $thumbnail;
-
     $user = User::factory()
         ->admin()
         ->create();
 
+    $passwordChange = passwordChange($newPassword);
+
     $this->actingAs($user)
-        ->patch(route('admin.profile.update'), $data)
+        ->patch(route('admin.profile.update'), [
+            'name' => 'Ada Lovelace',
+            'thumbnail' => UploadedFile::fake()->image("avatar.$format->value"),
+            ...$passwordChange,
+        ])
         ->assertRedirectBack();
 
-    $updatedUser = $user->fresh();
+    $user->refresh();
 
-    expect($updatedUser->thumbnail)
+    expect($user->thumbnail)
         ->not->toBeNull()
-        ->and($updatedUser->name)
-        ->toBe($data['name']);
-
-    if (isset($data['password'])) {
-        expect(Hash::check($data['password'], $updatedUser->password))
-            ->toBeTrue();
-    }
+        ->and($user->name)
+        ->toBe('Ada Lovelace')
+        ->and(Hash::check($newPassword ?? 'a-password-only-for-tests', $user->password))
+        ->toBeTrue();
 
     Storage::disk('users')
         ->assertCount('thumbnails', 1);
 })->with([
-    [
-        [
-            'name' => fake()->name(),
-        ],
-    ],
-    [
-        [
-            'name' => fake()->name(),
-            'current_password' => 'a-password-only-for-tests',
-            'password' => $password = fake()->password(10),
-            'password_confirmation' => $password,
-        ],
-    ],
+    'keeping the password' => [null],
+    'changing the password' => ['a-brand-new-password'],
 ])->with(ImageFormatEnum::eachAsArray());
 
-it('replaces the previous thumbnail with the new one, in every format.', function (array $data, ImageFormatEnum $format): void {
+it('replaces the previous thumbnail with the new one, in every format.', function (?string $newPassword, ImageFormatEnum $format): void {
     Storage::fake('users');
 
     Storage::disk('users')
         ->makeDirectory('thumbnails');
-
-    $thumbnail = UploadedFile::fake()
-        ->image("avatar.$format->value");
-
-    $data['thumbnail'] = $thumbnail;
 
     $user = User::factory()
         ->admin()
@@ -134,39 +122,32 @@ it('replaces the previous thumbnail with the new one, in every format.', functio
     Storage::disk('users')
         ->put($path, 'test');
 
-    $this->actingAs($user->fresh())
-        ->patch(route('admin.profile.update'), $data)
+    $passwordChange = passwordChange($newPassword);
+
+    $this->actingAs($user)
+        ->patch(route('admin.profile.update'), [
+            'name' => 'Ada Lovelace',
+            'thumbnail' => UploadedFile::fake()->image("avatar.$format->value"),
+            ...$passwordChange,
+        ])
         ->assertRedirectBack();
 
-    $updatedUser = $user->fresh();
+    $user->refresh();
 
-    expect($updatedUser->thumbnail)
-        ->not->toBeNull()
-        ->and($updatedUser->name)
-        ->toBe($data['name']);
-
-    if (isset($data['password'])) {
-        expect(Hash::check($data['password'], $updatedUser->password))
-            ->toBeTrue();
-    }
+    expect($user->thumbnail)
+        ->toBeString()
+        ->not->toBe($path)
+        ->and($user->name)
+        ->toBe('Ada Lovelace')
+        ->and(Hash::check($newPassword ?? 'a-password-only-for-tests', $user->password))
+        ->toBeTrue();
 
     Storage::disk('users')
-        ->assertExists($updatedUser->thumbnail)
+        ->assertExists((string) $user->thumbnail)
         ->assertMissing($path);
 })->with([
-    [
-        [
-            'name' => fake()->name(),
-        ],
-    ],
-    [
-        [
-            'name' => fake()->name(),
-            'current_password' => 'a-password-only-for-tests',
-            'password' => $password = fake()->password(10),
-            'password_confirmation' => $password,
-        ],
-    ],
+    'keeping the password' => [null],
+    'changing the password' => ['a-brand-new-password'],
 ])->with(ImageFormatEnum::eachAsArray());
 
 it('redirects a guest to the login instead of showing or updating the profile.', function (string $method): void {
@@ -188,7 +169,7 @@ it('rejects a new password when the current one is missing or wrong.', function 
         ])
         ->assertSessionHasErrors('current_password');
 
-    expect(Hash::check('a-password-only-for-tests', $user->fresh()->password))->toBeTrue();
+    expect(Hash::check('a-password-only-for-tests', $user->refresh()->password))->toBeTrue();
 })->with([
     'missing' => [[]],
     'wrong' => [['current_password' => 'not-the-current-password']],
@@ -208,7 +189,7 @@ it('changes the password when the current one is right.', function (): void {
         ])
         ->assertSessionHasNoErrors();
 
-    expect(Hash::check('a-brand-new-password', $user->fresh()->password))->toBeTrue();
+    expect(Hash::check('a-brand-new-password', $user->refresh()->password))->toBeTrue();
 });
 
 it('updates the name without asking for any password.', function (): void {
@@ -220,8 +201,8 @@ it('updates the name without asking for any password.', function (): void {
         ->patch(route('admin.profile.update'), ['name' => 'Ada Lovelace'])
         ->assertSessionHasNoErrors();
 
-    expect($user->fresh()->name)->toBe('Ada Lovelace')
-        ->and(Hash::check('a-password-only-for-tests', $user->fresh()->password))->toBeTrue();
+    expect($user->refresh()->name)->toBe('Ada Lovelace')
+        ->and(Hash::check('a-password-only-for-tests', $user->refresh()->password))->toBeTrue();
 });
 
 it('signs out a session that was opened before the password changed.', function (): void {
@@ -255,5 +236,5 @@ it('rejects a thumbnail wider than six thousand pixels.', function (): void {
         ])
         ->assertSessionHasErrors(['thumbnail' => 'The thumbnail must not be larger than 6000 × 6000 pixels.']);
 
-    expect($user->fresh()->thumbnail)->toBeNull();
+    expect($user->refresh()->thumbnail)->toBeNull();
 });

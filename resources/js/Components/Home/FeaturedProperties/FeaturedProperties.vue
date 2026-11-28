@@ -123,9 +123,7 @@ const {
     onForward: (): void => loadNextPageNearTheEnd(),
 });
 
-/*
- * InfiniteScroll tags the cards of the track with the page they came from.
- */
+// InfiniteScroll tags the cards of the track with the page they came from.
 const sliderTrackElement = (): HTMLElement | null => sliderTrack.value;
 
 const currentVisibleEnd: ComputedRef<number> = computed(

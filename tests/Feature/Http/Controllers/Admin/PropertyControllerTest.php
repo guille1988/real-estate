@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
+use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Enums\SortDirectionEnum;
 use App\Models\Amenity;
@@ -12,6 +13,7 @@ use App\Models\Inquiry;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use App\Models\User;
+use Illuminate\Support\Arr;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('shows the properties with the options of the filters.', function (): void {
@@ -256,7 +258,7 @@ it('shows the edit page with the property, the types and the locations.', functi
         ->create();
 
     $this->actingAs($user)
-        ->get(route('admin.properties.edit', compact('property')))
+        ->get(route('admin.properties.edit', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesEdit->value)
                 ->has('types')
@@ -274,7 +276,7 @@ it('shows a property.', function (): void {
         ->create();
 
     $this->actingAs($user)
-        ->get(route('admin.properties.show', compact('property')))
+        ->get(route('admin.properties.show', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesShow->value)
                 ->has('property');
@@ -314,20 +316,21 @@ it('updates a property.', function (): void {
         ->toArray();
 
     $this->actingAs($user)
-        ->patch(route('admin.properties.update', compact('property')), [
+        ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$data,
             'type' => PropertyTypeEnum::House->toFrontend(),
             'location' => PropertyLocationEnum::NewYork->toFrontend(),
         ])
         ->assertRedirectBack();
 
-    $freshProperty = $property->fresh()
-        ->except(['id', 'uuid', 'created_at', 'updated_at']);
+    $property->refresh();
 
-    $freshProperty['type'] = $freshProperty['type']->value;
-    $freshProperty['location'] = $freshProperty['location']->value;
-
-    expect($freshProperty)->toEqual($data);
+    expect($property->except(['id', 'uuid', 'created_at', 'updated_at', 'type', 'location']))
+        ->toEqual(Arr::except($data, ['type', 'location']))
+        ->and($property->type)
+        ->toBe(PropertyTypeEnum::House)
+        ->and($property->location)
+        ->toBe(PropertyLocationEnum::NewYork);
 });
 
 it('destroys a property together with its records and its folder of photos.', function (): void {
@@ -345,7 +348,7 @@ it('destroys a property together with its records and its folder of photos.', fu
         ->toString();
 
     $createFilePath = fn (string $name): string => str($folderPath)
-        ->append('/', $name, '.', config('images.default_format'))
+        ->append('/', $name, '.', config()->string('images.default_format'))
         ->toString();
 
     $hasBeenCreated = Storage::disk('images')
@@ -437,7 +440,7 @@ it('bulk destroys the selected properties together with their records and their 
         ->toString();
 
     $createFilePath = fn (string $name): string => str($folderPath)
-        ->append('/', $name, '.', config('images.default_format'))
+        ->append('/', $name, '.', config()->string('images.default_format'))
         ->toString();
 
     $hasBeenCreated = Storage::disk('images')
@@ -523,7 +526,7 @@ it('sends the location and the type of the property to edit as the frontend writ
         ->create(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork]);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.edit', compact('property')))
+        ->get(route('admin.properties.edit', ['property' => $property]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::AdminPropertiesEdit->value)
                 ->where('property.uuid', $property->uuid)
@@ -577,7 +580,7 @@ it('sends the property to show with the names the frontend reads.', function ():
         ->create(['is_featured' => true]);
 
     $this->actingAs($user)
-        ->get(route('admin.properties.show', compact('property')))
+        ->get(route('admin.properties.show', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesShow->value)
                 ->where('property.isFeatured', 'Yes')
@@ -603,7 +606,7 @@ it('empties the cache of the site when a property is updated.', function (): voi
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->patch(route('admin.properties.update', compact('property')), [
+        ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$data,
             'type' => PropertyTypeEnum::House->toFrontend(),
             'location' => PropertyLocationEnum::NewYork->toFrontend(),
@@ -649,15 +652,15 @@ it('bulk destroys every property of the selection when some have no images yet.'
     expect(Property::query()->count())->toBe(0);
 });
 
-it('refuses to filter the properties by more bedrooms or bathrooms than a property can have.', function (string $field): void {
+it('refuses to filter the properties by more bedrooms or bathrooms than a property can have.', function (PropertyRoomEnum $room): void {
     $user = User::factory()
         ->admin()
         ->create();
 
     $this->actingAs($user)
-        ->get(route('admin.properties.index', [$field => 11]))
-        ->assertSessionHasErrors($field);
-})->with(['bedrooms', 'bathrooms']);
+        ->get(route('admin.properties.index', [$room->value => 11]))
+        ->assertSessionHasErrors($room->value);
+})->with(PropertyRoomEnum::cases());
 
 it('destroys a property together with the inquiries made about it.', function (): void {
     $user = User::factory()
@@ -711,11 +714,14 @@ it('refuses to give a property the title of another one.', function (): void {
         ->admin()
         ->create();
 
-    [$property, $otherProperty] = Property::factory(2)
+    $property = Property::factory()
+        ->create();
+
+    $otherProperty = Property::factory()
         ->create();
 
     $this->actingAs($user)
-        ->patch(route('admin.properties.update', compact('property')), [
+        ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$property->toArray(),
             'title' => $otherProperty->title,
             'type' => $property->type->toFrontend(),
@@ -733,7 +739,7 @@ it('lets a property keep its own title when it is updated.', function (): void {
         ->create();
 
     $this->actingAs($user)
-        ->patch(route('admin.properties.update', compact('property')), [
+        ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$property->toArray(),
             'caption' => 'A new caption',
             'type' => $property->type->toFrontend(),
@@ -741,11 +747,11 @@ it('lets a property keep its own title when it is updated.', function (): void {
         ])
         ->assertSessionHasNoErrors();
 
-    expect($property->fresh()->caption)
+    expect($property->refresh()->caption)
         ->toBe('A new caption');
 });
 
-it('refuses a property without bedrooms or bathrooms, or with more than ten.', function (string $action, string $field, int $rooms): void {
+it('refuses a property without bedrooms or bathrooms, or with more than ten.', function (string $action, PropertyRoomEnum $room, int $rooms): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -757,12 +763,12 @@ it('refuses a property without bedrooms or bathrooms, or with more than ten.', f
         ...Property::factory()->make()->toArray(),
         'type' => PropertyTypeEnum::House->toFrontend(),
         'location' => PropertyLocationEnum::NewYork->toFrontend(),
-        $field => $rooms,
+        $room->value => $rooms,
     ];
 
     $request = $action === 'store'
         ? $this->actingAs($user)->post(route('admin.properties.store'), $data)
-        : $this->actingAs($user)->patch(route('admin.properties.update', compact('property')), $data);
+        : $this->actingAs($user)->patch(route('admin.properties.update', ['property' => $property]), $data);
 
-    $request->assertSessionHasErrors($field);
-})->with(['store', 'update'])->with(['bedrooms', 'bathrooms'])->with([0, 11]);
+    $request->assertSessionHasErrors($room->value);
+})->with(['store', 'update'])->with(PropertyRoomEnum::cases())->with([0, 11]);

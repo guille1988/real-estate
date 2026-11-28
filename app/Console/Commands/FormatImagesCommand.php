@@ -10,43 +10,49 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Image;
 use Illuminate\Support\LazyCollection;
+use Illuminate\Support\ValidatedInput;
 use Illuminate\Validation\Rule;
 use Symfony\Component\Finder\SplFileInfo;
 use Throwable;
 
 final class FormatImagesCommand extends Command
 {
-    private string $successMessage = 'There are no images to format.' {
-        get {
-            return $this->successMessage;
-        }
-        set {
-            $this->successMessage = $value;
-        }
-    }
-
     /**
-     * The name and signature of the console command.
-     *
      * @var string
      */
     protected $signature = 'format:images {--format=} {--path=}';
 
     /**
-     * The console command description.
-     *
      * @var string
      */
     protected $description = 'This command formats images to the desired format given a path.';
 
+    private string $successMessage = 'There are no images to format.';
+
     /**
-     * Validates the command input options.
-     *
+     * @throws Throwable
+     */
+    public function handle(): void
+    {
+        /**
+         * @var array<string,string> $options
+         */
+        $options = $this->options();
+
+        $validated = $this->validateInput($options);
+
+        $this->formatSeederImages(
+            ImageFormatEnum::from($validated->string('format')->toString()),
+            $validated->string('path')->toString(),
+        );
+    }
+
+    /**
      * @param  array<string,string>  $options
      *
      * @throws Throwable
      */
-    private function validateInput(array $options): void
+    private function validateInput(array $options): ValidatedInput
     {
         $validator = validator($options, [
             'format' => ['required', 'string', Rule::enum(ImageFormatEnum::class)],
@@ -56,21 +62,15 @@ final class FormatImagesCommand extends Command
         if ($validator->fails()) {
             $this->fail($validator->errors()->first());
         }
+
+        return $validator->safe();
     }
 
-    /**
-     * Main method to process and format seeder images.
-     * Determines the target format and path, then
-     * processes all unformatted images.
-     *
-     * @param  array<string,string>  $options
-     */
-    private function formatSeederImages(array $options): void
+    private function formatSeederImages(ImageFormatEnum $format, string $path): void
     {
-        $format = ImageFormatEnum::from($options['format']);
         $this->startMessage($format->toUpper());
 
-        $images = $this->filterUnformattedImages($options['path'], $format);
+        $images = $this->filterUnformattedImages($path, $format);
 
         if ($images->isNotEmpty()) {
             $this->formatImages($images, $format);
@@ -79,27 +79,18 @@ final class FormatImagesCommand extends Command
         $this->outputSuccessMessage();
     }
 
-    /**
-     * Displays the starting message for the image formatting process.
-     */
     private function startMessage(string $format): void
     {
         $this->newLine();
         $this->info(sprintf('Formatting images to %s format...', $format));
     }
 
-    /*
-     * Checks if the given path is an image.
-     */
     private function isImage(string $path): bool
     {
         return @getimagesize($path) !== false;
     }
 
     /**
-     * First, filter files that are images and not files.
-     * Then, filter images that are already in the desired format.
-     *
      * @return LazyCollection<int, SplFileInfo>
      */
     private function filterUnformattedImages(string $folderPath, ImageFormatEnum $format): LazyCollection
@@ -114,8 +105,6 @@ final class FormatImagesCommand extends Command
     }
 
     /**
-     * Gets the image format according to the file name.
-     *
      * @throws Throwable
      */
     private function getImageFormat(string $path): ImageFormatEnum
@@ -128,8 +117,6 @@ final class FormatImagesCommand extends Command
     }
 
     /**
-     * Format all the images according to the desired format.
-     *
      * @param  LazyCollection<int, SplFileInfo>  $images
      */
     private function formatImages(LazyCollection $images, ImageFormatEnum $format): void
@@ -153,9 +140,6 @@ final class FormatImagesCommand extends Command
             ->toString();
     }
 
-    /**
-     * Formats the image according to the desired format.
-     */
     private function formatImage(string $path, ImageFormatEnum $format): void
     {
         $image = str($path)
@@ -171,29 +155,9 @@ final class FormatImagesCommand extends Command
         File::delete($path);
     }
 
-    /*
-     * Displays the success message after the image formatting process.
-     * Uses the stored success message to provide feedback to the user.
-     */
     private function outputSuccessMessage(): void
     {
         $this->newLine(2);
         $this->output->success($this->successMessage);
-    }
-
-    /**
-     * Execute the console command.
-     *
-     * @throws Throwable
-     */
-    public function handle(): void
-    {
-        /**
-         * @var array<string,string> $options
-         */
-        $options = $this->options();
-
-        $this->validateInput($options);
-        $this->formatSeederImages($options);
     }
 }

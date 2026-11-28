@@ -19,23 +19,12 @@ enum PropertyPriceRangeEnum: string
     case Between800000And1200000 = '800000-1200000';
     case MoreThan1200000 = '1200000-plus';
 
-    private static function toBackend(string $value): string
-    {
-        return $value;
-    }
-
-    /*
-     * A range is written the same on both sides: turning it
-     * to camelCase would break it, so it travels as it is.
-     */
+    // A range is written the same on both sides: turning it to camelCase would break it, so it travels as it is.
     public function toFrontend(): string
     {
         return $this->value;
     }
 
-    /*
-     * Returns the label version of the price range value.
-     */
     public function title(): string
     {
         $label = str($this->value)
@@ -63,8 +52,6 @@ enum PropertyPriceRangeEnum: string
     }
 
     /**
-     * Get the range of prices for the given price range.
-     *
      * @return array<int, int<min, -1>|int<1, max>>
      */
     public function toArray(): array
@@ -80,12 +67,15 @@ enum PropertyPriceRangeEnum: string
     }
 
     /**
-     * Get the range of prices for the given price range.
-     *
      * @return Collection<int, int<min, -1>|int<1, max>>
      */
     public function collect(): Collection
     {
         return collect($this->toArray());
+    }
+
+    private static function toBackend(string $value): string
+    {
+        return $value;
     }
 }

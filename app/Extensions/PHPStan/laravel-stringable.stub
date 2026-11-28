@@ -1,0 +1,12 @@
+<?php
+
+namespace Illuminate\Support;
+
+class Stringable
+{
+    /**
+     * @param  string  $pattern
+     * @return Collection<int, string>
+     */
+    public function matchAll($pattern) {}
+}

@@ -13,8 +13,6 @@ use Throwable;
 final class HandleInertiaRequestMiddleware extends Middleware
 {
     /**
-     * Define the props that are shared by default.
-     *
      * @return array<string, mixed>
      *
      * @throws Throwable

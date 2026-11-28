@@ -30,8 +30,8 @@ final class LoginController
         $intended = redirect()->intended(route('admin.dashboard'));
 
         /*
-         * Horizon is not an Inertia page: Inertia would show it inside a modal
-         * over the login, so the browser is told to visit it as a whole page.
+         * Horizon is not an Inertia page: Inertia would show it inside a modal over the login, so
+         * the browser is told to visit it as a whole page.
          */
         $wantsHorizon = str($intended->getTargetUrl())->startsWith(route('horizon.index'));
 

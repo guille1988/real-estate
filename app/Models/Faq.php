@@ -41,8 +41,6 @@ final class Faq extends Model
     }
 
     /**
-     * Get the faq items for the faq.
-     *
      * @return HasMany<FaqItem, $this>
      */
     public function faqItems(): HasMany

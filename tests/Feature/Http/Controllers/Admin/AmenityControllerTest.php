@@ -382,28 +382,17 @@ it('stores an amenity.', function (string $description): void {
     $property = Property::factory()
         ->create();
 
-    $data = [
-        'property' => $property->uuid,
-        'amenities' => [
-            ['description' => "$description A"],
-            ['description' => "$description B"],
-            ['description' => "$description C"],
-        ],
-    ];
+    $descriptions = ["$description A", "$description B", "$description C"];
 
     $this->actingAs($user)
-        ->post(route('admin.amenities.store'), $data)
+        ->post(route('admin.amenities.store'), [
+            'property' => $property->uuid,
+            'amenities' => array_map(fn (string $text): array => ['description' => $text], $descriptions),
+        ])
         ->assertRedirectBack();
 
-    foreach (data_get($data, 'amenities') as $description) {
-        $expected = Amenity::query()
-            ->where([
-                'description' => $description,
-                'property_id' => $property->id,
-            ])->exists();
-
-        expect($expected)->toBeTrue();
-    }
+    expect(Amenity::query()->whereBelongsTo($property)->pluck('description')->toArray())
+        ->toEqualCanonicalizing($descriptions);
 
 })->with([
     'Test description one',
@@ -464,7 +453,7 @@ it('updates an amenity.', function (string $description): void {
         ->put(route('admin.amenities.update', $amenity->uuid), $data)
         ->assertRedirectBack();
 
-    $freshAmenity = $amenity->fresh();
+    $freshAmenity = $amenity->refresh();
 
     expect($freshAmenity->description)
         ->toBe($description)

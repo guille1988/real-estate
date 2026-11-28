@@ -54,8 +54,8 @@ return Application::configure(basePath: dirname(__DIR__))
             $isTooManyAttempts = $statusCode === Response::HTTP_TOO_MANY_REQUESTS && ! $request->isMethodSafe();
 
             /*
-             * A form that is sent too often gets its answer where it shows its errors, with the
-             * time left to wait. A page that is only read keeps the plain answer of the throttle.
+             * A form that is sent too often gets its answer where it shows its errors, with the time
+             * left to wait. A page that is only read keeps the plain answer of the throttle.
              */
             if ($isTooManyAttempts) {
                 $seconds = max(1, (int) $response->headers->get('Retry-After'));

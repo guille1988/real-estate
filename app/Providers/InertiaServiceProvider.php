@@ -13,6 +13,11 @@ use Illuminate\Support\ServiceProvider;
 
 final class InertiaServiceProvider extends ServiceProvider
 {
+    public function boot(): void
+    {
+        $this->configureCamelCase();
+    }
+
     private function configureCamelCase(): void
     {
         if (! config()->boolean('inertia.camel_case')) {
@@ -20,9 +25,9 @@ final class InertiaServiceProvider extends ServiceProvider
         }
 
         /*
-         * Into the kernel and not the router: the kernel writes its groups over the router's
-         * when it is created, which in a test happens after the providers boot. Through its
-         * contract, which is what the container shares: asking for the class would build a second kernel.
+         * Into the kernel and not the router: the kernel writes its groups over the router's when it
+         * is created, which in a test happens after the providers boot. Through its contract, which
+         * is what the container shares: asking for the class would build a second kernel.
          */
         $this->callAfterResolving(HttpKernelContract::class, function (HttpKernel $kernel): void {
             $camelCaseMiddleware = [
@@ -36,10 +41,5 @@ final class InertiaServiceProvider extends ServiceProvider
         });
 
         view()->composer('app', CamelCasePageComposer::class);
-    }
-
-    public function boot(): void
-    {
-        $this->configureCamelCase();
     }
 }

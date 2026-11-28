@@ -93,7 +93,7 @@ it('shows only the pricing details of the requested category.', function (Pricin
         ->create();
 
     PricingDetail::factory(2)
-        ->create(compact('category'));
+        ->create(['category' => $category]);
 
     $oppositeCategory = collect(PricingDetailCategoryEnum::cases())
         ->first(fn (PricingDetailCategoryEnum $other): bool => $other !== $category);
@@ -196,7 +196,7 @@ it('shows, instead of a price of zero, the special price of the category of the 
 
     $pricingDetail = PricingDetail::factory()
         ->withoutPrice()
-        ->create(compact('category'));
+        ->create(['category' => $category]);
 
     $this->actingAs($user)
         ->get(route('admin.pricing-details.show', $pricingDetail->uuid))
@@ -282,7 +282,7 @@ it('requires authentication to store pricing details.', function (): void {
         ->assertRedirect(route('admin.login.create'));
 });
 
-it('updates a pricing detail.', function (array $data): void {
+it('updates a pricing detail.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -290,37 +290,32 @@ it('updates a pricing detail.', function (array $data): void {
     $property = Property::factory()
         ->create();
 
-    $data['property'] = $property->uuid;
-
     $pricingDetail = PricingDetail::factory()
         ->create();
 
     $this->actingAs($user)
-        ->put(route('admin.pricing-details.update', $pricingDetail->uuid), $data)
-        ->assertRedirectBack();
-
-    $freshPricingDetail = $pricingDetail->fresh();
-
-    expect($freshPricingDetail->name)
-        ->toBe($data['name'])
-        ->and($freshPricingDetail->category)
-        ->toBe(PricingDetailCategoryEnum::fromFrontend($data['category']))
-        ->and($freshPricingDetail->property_id)
-        ->toBe($property->id)
-        ->and($freshPricingDetail->price)
-        ->toBe($data['price'])
-        ->and($freshPricingDetail->description)
-        ->toBe($data['description']);
-})->with([
-    [
-        [
+        ->put(route('admin.pricing-details.update', $pricingDetail->uuid), [
+            'property' => $property->uuid,
             'name' => 'Test name.',
             'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
             'price' => 888888,
             'description' => 'Test description.',
-        ],
-    ],
-]);
+        ])
+        ->assertRedirectBack();
+
+    $pricingDetail->refresh();
+
+    expect($pricingDetail->name)
+        ->toBe('Test name.')
+        ->and($pricingDetail->category)
+        ->toBe(PricingDetailCategoryEnum::MonthlyCosts)
+        ->and($pricingDetail->property_id)
+        ->toBe($property->id)
+        ->and($pricingDetail->price)
+        ->toBe(888888)
+        ->and($pricingDetail->description)
+        ->toBe('Test description.');
+});
 
 it('deletes a pricing detail.', function (): void {
     $user = User::factory()

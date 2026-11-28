@@ -62,8 +62,6 @@ final class Inquiry extends Model
     }
 
     /**
-     * Get the property that owns the inquiry.
-     *
      * @return BelongsTo<Property, $this>
      */
     public function property(): BelongsTo
@@ -71,26 +69,16 @@ final class Inquiry extends Model
         return $this->belongsTo(Property::class);
     }
 
-    /*
-     * Returns the message.
-     */
     public function getMessage(): string
     {
         return $this->message ?? 'No message provided.';
     }
 
-    /*
-     * Determines if the inquiry is unread.
-     */
     public function unread(): bool
     {
         return is_null($this->read_at);
     }
 
-    /*
-     * Marks the inquiry as read
-     * and returns the updated model.
-     */
     public function markAsRead(): self
     {
         $this->update(['read_at' => now()]);

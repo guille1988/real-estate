@@ -25,7 +25,6 @@
             </div>
         </div>
 
-        <!-- Image Preview Modal -->
         <Modal v-model="isPreviewOpen">
             <div class="flex items-center justify-center">
                 <img

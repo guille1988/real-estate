@@ -6,12 +6,9 @@ use App\Data\AbstractData;
 use App\Data\Admin\ChartData;
 use App\Models\Property;
 
-/**
- * A data object that only exists for these tests, so they do not depend on the
- * fields of a real one. It is anonymous because a class with a name needs its
- * own file to be autoloaded.
- *
- * @var class-string<AbstractData> $exampleData
+/*
+ * A data object that only exists for these tests, so they do not depend on the fields of a
+ * real one. It is anonymous because a class with a name needs its own file to be autoloaded.
  */
 $exampleData = new readonly class('a-uuid', false) extends AbstractData
 {

@@ -84,18 +84,18 @@ it('filters by read flag true.', function (): void {
         ->create();
 
     $read = PropertyMessage::factory()
-        ->create(['read_at' => now()]);
+        ->create(['read_at' => $readAt = now()]);
 
     PropertyMessage::factory()
         ->create(['read_at' => null]);
 
     $this->actingAs($user)
         ->get(route('admin.property-messages.index', ['read' => true]))
-        ->assertInertia(function (Assert $page) use ($read): void {
+        ->assertInertia(function (Assert $page) use ($read, $readAt): void {
             $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages.data', 1)
                 ->where('propertyMessages.data.0.uuid', $read->uuid)
-                ->where('propertyMessages.data.0.readAt', $read->read_at->toDateTimeString());
+                ->where('propertyMessages.data.0.readAt', $readAt->toDateTimeString());
         });
 });
 
@@ -371,7 +371,7 @@ it('shows a property message.', function (): void {
                 ->where('propertyMessage.location', 'New York');
         });
 
-    expect($propertyMessage->fresh()->read_at)
+    expect($propertyMessage->refresh()->read_at)
         ->not()
         ->toBeNull();
 });
@@ -425,7 +425,7 @@ it('keeps the cache of the site when an unread property message is opened, and m
         ->assertOk();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')
-        ->and($propertyMessage->fresh()->read_at)->not->toBeNull();
+        ->and($propertyMessage->refresh()->read_at)->not->toBeNull();
 });
 
 it('keeps the cache of the site when a property message is deleted.', function (): void {

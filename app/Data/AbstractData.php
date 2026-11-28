@@ -15,6 +15,26 @@ use Illuminate\Support\Stringable;
 abstract readonly class AbstractData implements Arrayable
 {
     /**
+     * @param  array<string, mixed>  $attributes
+     */
+    final public static function from(array $attributes): static
+    {
+        $arguments = self::convertKeys($attributes, self::transformation('camel'));
+
+        return new (static::class)(...$arguments);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    final public function toArray(): array
+    {
+        $properties = array_filter(get_object_vars($this), is_string(...), ARRAY_FILTER_USE_KEY);
+
+        return self::convertKeys($properties, self::transformation('snake'));
+    }
+
+    /**
      * @param  array<string, mixed>  $values
      * @param  Closure(Stringable): Stringable  $convertKey
      * @return array<string, mixed>
@@ -38,25 +58,5 @@ abstract readonly class AbstractData implements Arrayable
             'camel' => fn (Stringable $key): Stringable => $key->camel(),
             'snake' => fn (Stringable $key): Stringable => $key->snake(),
         };
-    }
-
-    /**
-     * @param  array<string, mixed>  $attributes
-     */
-    final public static function from(array $attributes): static
-    {
-        $arguments = self::convertKeys($attributes, self::transformation('camel'));
-
-        return new (static::class)(...$arguments);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    final public function toArray(): array
-    {
-        $properties = array_filter(get_object_vars($this), is_string(...), ARRAY_FILTER_USE_KEY);
-
-        return self::convertKeys($properties, self::transformation('snake'));
     }
 }

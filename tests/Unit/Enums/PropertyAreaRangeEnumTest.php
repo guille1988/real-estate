@@ -15,17 +15,18 @@ it('closes every range but the last one, which has no top.', function (): void {
 });
 
 it('starts every closed range below where it ends.', function (PropertyAreaRangeEnum $range): void {
-    expect($range->collect()->first())
-        ->toBeLessThan($range->collect()->last());
+    expect($range->collect()->firstOrFail())
+        ->toBeLessThan($range->collect()->reverse()->firstOrFail());
 })->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
 
 it('starts every range where the one before it ends, leaving no gap and no overlap.', function (): void {
     collect(PropertyAreaRangeEnum::cases())
         ->sliding()
         ->each(function (Collection $pair): void {
-            [$previous, $next] = $pair->values()->toArray();
+            $previous = $pair->firstOrFail();
+            $next = $pair->reverse()->firstOrFail();
 
-            expect($next->collect()->first())
-                ->toBe($previous->collect()->last());
+            expect($next->collect()->firstOrFail())
+                ->toBe($previous->collect()->reverse()->firstOrFail());
         });
 });

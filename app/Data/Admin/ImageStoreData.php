@@ -5,26 +5,20 @@ declare(strict_types=1);
 namespace App\Data\Admin;
 
 use App\Data\AbstractData;
-use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
 
 final readonly class ImageStoreData extends AbstractData
 {
     public function __construct(
         public string $property,
         /**
-         * @var array<int, array{file: UploadedFile, is_default: bool}>
+         * @var Collection<int, UploadedImageData>
          */
-        public array $images,
+        public Collection $images,
     ) {}
 
-    /*
-     * Check if the image array contains at least one default image.
-     */
     public function containsDefaultImage(): bool
     {
-        return array_any(
-            $this->images,
-            fn (array $image): bool => $image['is_default'],
-        );
+        return $this->images->contains->isDefault;
     }
 }

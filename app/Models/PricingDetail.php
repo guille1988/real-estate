@@ -64,9 +64,6 @@ final class PricingDetail extends Model
         return ['uuid'];
     }
 
-    /*
-     * Formats the price to dollar.
-     */
     public function getDollarPrice(): string
     {
         return $this->doesntHavePrice()
@@ -74,25 +71,16 @@ final class PricingDetail extends Model
             : $this->getPrice();
     }
 
-    /*
-     * Determines if the pricing detail has a price.
-     */
     public function doesntHavePrice(): bool
     {
         return $this->price === 0;
     }
 
-    /*
-     * Gets the price for special cases.
-     */
     public function getSpecialPrice(): string
     {
         return $this->category->getSpecialPrice();
     }
 
-    /*
-     * Gets the formatted price.
-     */
     public function getPrice(): string
     {
         /** @var string */
@@ -103,17 +91,12 @@ final class PricingDetail extends Model
         );
     }
 
-    /*
-     * Gets the category title.
-     */
     public function categoryTitle(): string
     {
         return $this->category->title();
     }
 
     /**
-     * Get the property that owns the pricing detail.
-     *
      * @return BelongsTo<Property, $this>
      */
     public function property(): BelongsTo

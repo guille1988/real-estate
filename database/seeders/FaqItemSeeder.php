@@ -13,7 +13,7 @@ final class FaqItemSeeder extends Seeder
     /**
      * @var array<int, array<string, list<string>|string>>
      */
-    private array $faqItems = [
+    private const array FAQ_ITEMS = [
         [
             'subtitle' => 'Lorem ipsum dolor sit amet',
             'paragraphs' => [
@@ -79,12 +79,10 @@ final class FaqItemSeeder extends Seeder
         Faq::query()
             ->get('id')
             ->each(function (Faq $faq): void {
-                $faqItems = [];
-
-                foreach ($this->faqItems as $faqItem) {
-                    $faqItem['faq_id'] = $faq->id;
-                    $faqItems[] = $faqItem;
-                }
+                $faqItems = array_map(
+                    fn (array $faqItem): array => [...$faqItem, 'faq_id' => $faq->id],
+                    self::FAQ_ITEMS,
+                );
 
                 FaqItem::query()
                     ->fillAndInsert($faqItems);

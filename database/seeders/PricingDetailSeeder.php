@@ -15,7 +15,7 @@ final class PricingDetailSeeder extends Seeder
     /**
      * @var array<int, array<string, mixed>>
      */
-    private array $pricingDetails = [
+    private const array PRICING_DETAILS = [
         [
             'name' => 'Property Transfer Tax',
             'description' => 'Based on the sale price and local regulations',
@@ -118,11 +118,10 @@ final class PricingDetailSeeder extends Seeder
         Property::query()
             ->get('id')
             ->flatMap(function (Property $property): array {
-                return array_map(function (array $pricingDetail) use ($property): array {
-                    $pricingDetail['property_id'] = $property->id;
-
-                    return $pricingDetail;
-                }, $this->pricingDetails);
+                return array_map(
+                    fn (array $pricingDetail): array => [...$pricingDetail, 'property_id' => $property->id],
+                    self::PRICING_DETAILS,
+                );
             })
             ->lazy()
             ->chunk(100)

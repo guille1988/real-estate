@@ -25,17 +25,11 @@ final class ImageFactory extends Factory
         ];
     }
 
-    /**
-     * Defines the image default state.
-     */
     public function default(): self
     {
         return $this->state(['is_default' => true]);
     }
 
-    /**
-     * Defines the image not the default state.
-     */
     public function notDefault(): self
     {
         return $this->state(['is_default' => false]);

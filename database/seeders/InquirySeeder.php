@@ -15,7 +15,7 @@ final class InquirySeeder extends Seeder
     /**
      * @var array<int, int>
      */
-    private array $lastTwelveMonthsMapping = [
+    private const array LAST_TWELVE_MONTHS_MAPPING = [
         1 => 16,
         2 => 22,
         3 => 18,
@@ -33,7 +33,7 @@ final class InquirySeeder extends Seeder
     /**
      * @var array<int, int>
      */
-    private array $lastSevenDaysMapping = [
+    private const array LAST_SEVEN_DAYS_MAPPING = [
         1 => 16,
         2 => 22,
         3 => 18,
@@ -42,61 +42,6 @@ final class InquirySeeder extends Seeder
         6 => 26,
         7 => 28,
     ];
-
-    /**
-     * Seed last twelve-months inquiries.
-     *
-     * @param  Collection<int,Property>  $properties
-     */
-    private function seedLastTwelveMonthsInquiries(Collection $properties): void
-    {
-        foreach ($this->lastTwelveMonthsMapping as $month => $count) {
-            /**
-             * @var CarbonImmutable $date
-             */
-            $date = now()->subMonths(12 - $month)
-                ->startOfMonth();
-
-            /**
-             * @var Property $property
-             */
-            $property = $properties->first(
-                fn (Property $property): bool => $property->id === $month
-            );
-
-            Inquiry::factory($count)
-                ->for($property)
-                ->createdOn($date)
-                ->create();
-        }
-    }
-
-    /**
-     * Seed last seven-days inquiries.
-     *
-     * @param  Collection<int,Property>  $properties
-     */
-    private function seedLastSevenDaysInquiries(Collection $properties): void
-    {
-        foreach ($this->lastSevenDaysMapping as $day => $count) {
-            /**
-             * @var CarbonImmutable $date
-             */
-            $date = now()->subDays(7 - $day);
-
-            /**
-             * @var Property $property
-             */
-            $property = $properties->first(
-                fn (Property $property): bool => $property->id === $day + 12
-            );
-
-            Inquiry::factory($count)
-                ->for($property)
-                ->createdOn($date)
-                ->create();
-        }
-    }
 
     public function run(): void
     {
@@ -121,5 +66,56 @@ final class InquirySeeder extends Seeder
 
         $this->seedLastTwelveMonthsInquiries($firstTwelveProperties);
         $this->seedLastSevenDaysInquiries($sevenPropertiesFromTheRest);
+    }
+
+    /**
+     * @param  Collection<int,Property>  $properties
+     */
+    private function seedLastTwelveMonthsInquiries(Collection $properties): void
+    {
+        foreach (self::LAST_TWELVE_MONTHS_MAPPING as $month => $count) {
+            /**
+             * @var CarbonImmutable $date
+             */
+            $date = now()->subMonths(12 - $month)
+                ->startOfMonth();
+
+            /**
+             * @var Property $property
+             */
+            $property = $properties->first(
+                fn (Property $property): bool => $property->id === $month
+            );
+
+            Inquiry::factory($count)
+                ->for($property)
+                ->createdOn($date)
+                ->create();
+        }
+    }
+
+    /**
+     * @param  Collection<int,Property>  $properties
+     */
+    private function seedLastSevenDaysInquiries(Collection $properties): void
+    {
+        foreach (self::LAST_SEVEN_DAYS_MAPPING as $day => $count) {
+            /**
+             * @var CarbonImmutable $date
+             */
+            $date = now()->subDays(7 - $day);
+
+            /**
+             * @var Property $property
+             */
+            $property = $properties->first(
+                fn (Property $property): bool => $property->id === $day + 12
+            );
+
+            Inquiry::factory($count)
+                ->for($property)
+                ->createdOn($date)
+                ->create();
+        }
     }
 }

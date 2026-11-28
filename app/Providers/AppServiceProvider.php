@@ -23,15 +23,26 @@ use Illuminate\Validation\Rules\Password;
 
 final class AppServiceProvider extends ServiceProvider
 {
-    /*
-     * Configure the cache.
-     */
+    public function boot(): void
+    {
+        $this->configureCache();
+        $this->configureCommands();
+        $this->configureDates();
+        $this->configureGates();
+        $this->configureModels();
+        $this->configurePasswordValidation();
+        $this->configureRateLimiting();
+        $this->configureResources();
+        $this->configureUrl();
+        $this->configureVite();
+    }
+
     private function configureCache(): void
     {
         /*
-         * Nothing is remembered forever: every item expires after the time to live
-         * of the application, so what changes outside the panel corrects itself.
-         * An item that depends on something the panel changes carries its tag.
+         * Nothing is remembered forever: every item expires after the time to live of the
+         * application, so what changes outside the panel corrects itself. An item that depends on
+         * something the panel changes carries its tag.
          */
         Repository::macro('rememberWithTtl', function (string $key, Closure $callback, ?CacheTagEnum $tag = null): mixed {
             /** @var Repository $this */
@@ -43,8 +54,8 @@ final class AppServiceProvider extends ServiceProvider
         });
 
         /*
-         * A listing with no records is not kept: the pages nobody has, or the
-         * options of an empty table, would stay in the cache as if they were real.
+         * A listing with no records is not kept: the pages nobody has, or the options of an empty
+         * table, would stay in the cache as if they were real.
          */
         Repository::macro('rememberUnlessEmpty', function (string $key, Closure $callback, ?CacheTagEnum $tag = null): mixed {
             /** @var Repository $this */
@@ -66,8 +77,8 @@ final class AppServiceProvider extends ServiceProvider
         });
 
         /*
-         * Empties only the items that carry the tag: the rest of the cache and the
-         * counters of the rate limiters, which live in the same store, stay.
+         * Empties only the items that carry the tag: the rest of the cache and the counters of the
+         * rate limiters, which live in the same store, stay.
          */
         Repository::macro('flushTag', function (CacheTagEnum $tag): bool {
             /** @var Repository $this */
@@ -75,33 +86,22 @@ final class AppServiceProvider extends ServiceProvider
         });
     }
 
-    /*
-     * Configure commands.
-     */
     private function configureCommands(): void
     {
         DB::prohibitDestructiveCommands($this->app->isProduction());
     }
 
-    /*
-     * Configure dates.
-     */
     private function configureDates(): void
     {
         Date::use(CarbonImmutable::class);
     }
 
-    /*
-     * Configure the gates of what has no model behind it.
-     */
+    // Configure the gates of what has no model behind it.
     private function configureGates(): void
     {
         Gate::define('viewDashboard', fn (User $user): bool => $user->isAdmin());
     }
 
-    /*
-     * Configure models.
-     */
     private function configureModels(): void
     {
         Model::shouldBeStrict(! $this->app->isProduction());
@@ -109,8 +109,6 @@ final class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Configure application's password validation.
-     *
      * @codeCoverageIgnore
      */
     private function configurePasswordValidation(): void
@@ -129,9 +127,6 @@ final class AppServiceProvider extends ServiceProvider
         });
     }
 
-    /*
-     * Configure rate limiting.
-     */
     private function configureRateLimiting(): void
     {
         RateLimiter::for('app', function (Request $request): Limit {
@@ -155,44 +150,18 @@ final class AppServiceProvider extends ServiceProvider
         });
     }
 
-    /*
-     * Configure resources.
-     */
     private function configureResources(): void
     {
         JsonResource::withoutWrapping();
     }
 
-    /*
-     * Configure URL.
-     */
     private function configureUrl(): void
     {
         url()->forceHttps($this->app->isProduction());
     }
 
-    /*
-     * Configure Vite loading strategy.
-     */
     private function configureVite(): void
     {
         Vite::useAggressivePrefetching();
-    }
-
-    /*
-     * Bootstrap any application services.
-     */
-    public function boot(): void
-    {
-        $this->configureCache();
-        $this->configureCommands();
-        $this->configureDates();
-        $this->configureGates();
-        $this->configureModels();
-        $this->configurePasswordValidation();
-        $this->configureRateLimiting();
-        $this->configureResources();
-        $this->configureUrl();
-        $this->configureVite();
     }
 }

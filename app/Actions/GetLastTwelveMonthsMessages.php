@@ -7,8 +7,9 @@ namespace App\Actions;
 use App\Data\Admin\ChartData;
 use App\Models\Inquiry;
 use App\Models\PropertyMessage;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
 
 final readonly class GetLastTwelveMonthsMessages
 {
@@ -43,8 +44,8 @@ final readonly class GetLastTwelveMonthsMessages
 
         /** @var Collection<int, string> $rawLabels */
         $rawLabels = $keys->map(function (string $yearMonth): string {
-            /** @var Carbon $date */
-            $date = Carbon::createFromFormat('Y-m', $yearMonth);
+            /** @var CarbonImmutable $date */
+            $date = Date::createFromFormat('Y-m', $yearMonth);
 
             return $date->format("M 'y");
         })->values();

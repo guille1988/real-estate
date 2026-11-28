@@ -329,10 +329,10 @@ it('bulk deletes images and clears cache, removing files from storage.', functio
     $images = Image::factory(3)
         ->create();
 
-    foreach ($images as $image) {
+    $images->each(function (Image $image): void {
         Storage::disk('images')
             ->put($image->path, 'content');
-    }
+    });
 
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
@@ -343,13 +343,13 @@ it('bulk deletes images and clears cache, removing files from storage.', functio
             'uuids' => $images->pluck('uuid')->toArray(),
         ])->assertRedirect(route('admin.images.index'));
 
-    foreach ($images as $image) {
+    $images->each(function (Image $image): void {
         Storage::disk('images')
             ->assertMissing($image->path);
 
         expect(Image::query()->whereKey($image->getKey())->exists())
             ->toBeFalse();
-    }
+    });
 
     expect(propertiesCache()->has('properties'))
         ->toBeFalse()
@@ -404,9 +404,9 @@ it('marks an image as the default one of its property and takes the mark from th
         ->patch(route('admin.images.default', $image))
         ->assertRedirectBack();
 
-    expect($image->fresh()->isDefault())->toBeTrue()
-        ->and($previousDefault->fresh()->isDefault())->toBeFalse()
-        ->and($defaultOfAnotherProperty->fresh()->isDefault())->toBeTrue();
+    expect($image->refresh()->isDefault())->toBeTrue()
+        ->and($previousDefault->refresh()->isDefault())->toBeFalse()
+        ->and($defaultOfAnotherProperty->refresh()->isDefault())->toBeTrue();
 });
 
 it('keeps an image that already is the default one as the default.', function (): void {
@@ -422,7 +422,7 @@ it('keeps an image that already is the default one as the default.', function ()
         ->patch(route('admin.images.default', $image))
         ->assertRedirectBack();
 
-    expect($image->fresh()->isDefault())->toBeTrue();
+    expect($image->refresh()->isDefault())->toBeTrue();
 });
 
 it('destroys a single image completely and clears cache, keeping folder until last file is removed.', function (): void {

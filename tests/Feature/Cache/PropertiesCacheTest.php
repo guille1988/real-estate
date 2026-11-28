@@ -11,11 +11,12 @@ use App\Models\Image;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use App\Models\User;
+use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
 
 /*
- * What the public site keeps in the cache about the properties, seen through its pages:
- * each test fills the cache with a visit, changes something from the panel and visits again.
+ * What the public site keeps in the cache about the properties, seen through its pages: each
+ * test fills the cache with a visit, changes something from the panel and visits again.
  */
 
 /**
@@ -42,9 +43,7 @@ function visibleProperty(array $attributes = []): Property
     return $property;
 }
 
-/**
- * The same property with another title, sent from the panel as the frontend sends it.
- */
+// The same property with another title, sent from the panel as the frontend sends it.
 function renameFromThePanel(Property $property, string $title, int $bedrooms = 2): void
 {
     $administrator = User::factory()
@@ -52,7 +51,7 @@ function renameFromThePanel(Property $property, string $title, int $bedrooms = 2
         ->create();
 
     test()->actingAs($administrator)
-        ->patch(route('admin.properties.update', compact('property')), [
+        ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$property->only(['caption', 'address', 'description', 'bathrooms', 'area', 'price', 'is_featured']),
             'title' => $title,
             'bedrooms' => $bedrooms,
@@ -185,9 +184,8 @@ it('keeps refusing the attempts of a login after the panel changes a property.',
 
     $property = visibleProperty();
 
-    foreach (range(1, 5) as $ignored) {
-        $this->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password']);
-    }
+    collect(range(1, 5))
+        ->each(fn (): TestResponse => $this->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password']));
 
     renameFromThePanel($property, 'New title');
 

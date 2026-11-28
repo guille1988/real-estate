@@ -5,41 +5,20 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Data\OptionData;
+use App\Enums\PropertyRoomEnum;
 use App\Models\Property;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Number;
-use InvalidArgumentException;
-use Symfony\Component\HttpFoundation\Response;
-use Throwable;
 
 final class GetRangeOfMax
 {
     /**
-     * @var array<int, string>
-     */
-    private array $permittedFields = [
-        'bedrooms',
-        'bathrooms',
-    ];
-
-    /**
      * @return Collection<int, OptionData>
-     *
-     * @throws Throwable
-     *
-     * Generate a range of label value numbers.
      */
-    public function execute(string $field): Collection
+    public function execute(PropertyRoomEnum $room): Collection
     {
-        throw_if(
-            ! in_array($field, $this->permittedFields, true),
-            InvalidArgumentException::class,
-            "The field $field is not permitted.",
-            Response::HTTP_UNPROCESSABLE_ENTITY,
-        );
-
         $maxNumber = Property::query()
-            ->max($field);
+            ->max($room->value);
 
         // Without properties there is no maximum, so there are no options to offer.
         if (is_null($maxNumber)) {

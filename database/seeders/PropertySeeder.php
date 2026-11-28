@@ -18,90 +18,6 @@ use Throwable;
 final class PropertySeeder extends Seeder
 {
     /**
-     * Deletes all the current images of the storage.
-     */
-    private function deleteCurrentImages(): void
-    {
-        File::deleteDirectory(storage_path('app/public/images'));
-    }
-
-    /**
-     * Copies seeded images to storage.
-     */
-    private function copyImagesToSeed(): void
-    {
-        File::copyDirectory(
-            storage_path('app/private/seeders/images'),
-            storage_path('app/public/images'),
-        );
-    }
-
-    /**
-     * Seeds all images to the database.
-     *
-     * @throws Throwable
-     */
-    private function seedImages(): void
-    {
-        LazyCollection::make(File::directories(storage_path('app/public/images')))
-            ->each(function (mixed $propertyTypeDirectory): void {
-                /**
-                 * @var string $propertyTypeDirectory
-                 */
-                LazyCollection::make(File::directories($propertyTypeDirectory))
-                    ->each(function (mixed $imageDirectory) use ($propertyTypeDirectory): void {
-                        $propertyId = Property::factory()
-                            ->featured()
-                            ->create(['type' => $this->getPropertyType($propertyTypeDirectory)])->id;
-
-                        /**
-                         * @var string $imageDirectory
-                         */
-                        LazyCollection::make(File::allFiles($imageDirectory))
-                            ->each(function (SplFileInfo $image) use ($propertyId): void {
-                                $this->createImages($image, $propertyId);
-                            });
-                    });
-            });
-    }
-
-    /**
-     * Gets the property type according to the storage directory.
-     *
-     * @throws Throwable
-     */
-    private function getPropertyType(string $propertyTypeDirectory): PropertyTypeEnum
-    {
-        $rawPropertyType = str($propertyTypeDirectory)
-            ->afterLast('/')
-            ->singular()
-            ->toString();
-
-        $propertyType = PropertyTypeEnum::tryFrom($rawPropertyType);
-        throw_if(is_null($propertyType), NotFoundPropertyTypeException::class);
-
-        return $propertyType;
-    }
-
-    /**
-     * Creates images according to the storage path.
-     */
-    private function createImages(SplFileInfo $image, int $propertyId): void
-    {
-        $path = str($image->getPathname())
-            ->remove(storage_path('app/public/images/'))
-            ->toString();
-
-        Image::query()
-            ->create([
-                'path' => $path,
-                'property_id' => $propertyId,
-                'is_default' => str($image->getFilename())
-                    ->contains('default'),
-            ]);
-    }
-
-    /**
      * @throws RandomException
      */
     public function seedFillingFactories(int $count = 1000): void
@@ -145,5 +61,76 @@ final class PropertySeeder extends Seeder
         $this->copyImagesToSeed();
         $this->seedImages();
         $this->seedFillingFactories();
+    }
+
+    private function deleteCurrentImages(): void
+    {
+        File::deleteDirectory(storage_path('app/public/images'));
+    }
+
+    private function copyImagesToSeed(): void
+    {
+        File::copyDirectory(
+            storage_path('app/private/seeders/images'),
+            storage_path('app/public/images'),
+        );
+    }
+
+    /**
+     * @throws Throwable
+     */
+    private function seedImages(): void
+    {
+        LazyCollection::make(File::directories(storage_path('app/public/images')))
+            ->each(function (mixed $propertyTypeDirectory): void {
+                /**
+                 * @var string $propertyTypeDirectory
+                 */
+                LazyCollection::make(File::directories($propertyTypeDirectory))
+                    ->each(function (mixed $imageDirectory) use ($propertyTypeDirectory): void {
+                        $propertyId = Property::factory()
+                            ->featured()
+                            ->create(['type' => $this->getPropertyType($propertyTypeDirectory)])->id;
+
+                        /**
+                         * @var string $imageDirectory
+                         */
+                        LazyCollection::make(File::allFiles($imageDirectory))
+                            ->each(function (SplFileInfo $image) use ($propertyId): void {
+                                $this->createImages($image, $propertyId);
+                            });
+                    });
+            });
+    }
+
+    /**
+     * @throws Throwable
+     */
+    private function getPropertyType(string $propertyTypeDirectory): PropertyTypeEnum
+    {
+        $rawPropertyType = str($propertyTypeDirectory)
+            ->afterLast('/')
+            ->singular()
+            ->toString();
+
+        $propertyType = PropertyTypeEnum::tryFrom($rawPropertyType);
+        throw_if(is_null($propertyType), NotFoundPropertyTypeException::class);
+
+        return $propertyType;
+    }
+
+    private function createImages(SplFileInfo $image, int $propertyId): void
+    {
+        $path = str($image->getPathname())
+            ->remove(storage_path('app/public/images/'))
+            ->toString();
+
+        Image::query()
+            ->create([
+                'path' => $path,
+                'property_id' => $propertyId,
+                'is_default' => str($image->getFilename())
+                    ->contains('default'),
+            ]);
     }
 }

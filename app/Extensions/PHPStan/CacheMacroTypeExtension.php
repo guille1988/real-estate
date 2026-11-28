@@ -11,9 +11,9 @@ use PHPStan\Type\DynamicMethodReturnTypeExtension;
 use PHPStan\Type\Type;
 
 /*
- * AppServiceProvider adds `rememberWithTtl()` and `rememberUnlessEmpty()` to the
- * cache as macros, and PHPStan types what a macro gives back as `mixed`. Both
- * give back what their callback does, so this extension tells PHPStan exactly that.
+ * AppServiceProvider adds `rememberWithTtl()` and `rememberUnlessEmpty()` to the cache as
+ * macros, and PHPStan types what a macro gives back as `mixed`. Both give back what their
+ * callback does, so this extension tells PHPStan exactly that.
  */
 final readonly class CacheMacroTypeExtension implements DynamicMethodReturnTypeExtension
 {

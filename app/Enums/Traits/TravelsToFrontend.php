@@ -14,13 +14,6 @@ use Illuminate\Support\Collection;
  */
 trait TravelsToFrontend
 {
-    private static function toBackend(string $value): string
-    {
-        return str($value)
-            ->snake()
-            ->toString();
-    }
-
     public static function fromFrontend(string $value): self
     {
         return self::from(self::toBackend($value));
@@ -55,14 +48,19 @@ trait TravelsToFrontend
             ->toString();
     }
 
-    /*
-     * The value as a person reads it: 'new_york' is 'New York'.
-     */
+    // The value as a person reads it: 'new_york' is 'New York'.
     public function title(): string
     {
         return str($this->value)
             ->replace('_', ' ')
             ->title()
+            ->toString();
+    }
+
+    private static function toBackend(string $value): string
+    {
+        return str($value)
+            ->snake()
             ->toString();
     }
 }

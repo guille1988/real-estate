@@ -15,9 +15,6 @@ enum PricingDetailCategoryEnum: string
     case TotalInitialCosts = 'total_initial_costs';
     case MonthlyExpenses = 'monthly_expenses';
 
-    /*
-     * Returns the special price for the pricing detail category.
-     */
     public function getSpecialPrice(): string
     {
         return match ($this) {

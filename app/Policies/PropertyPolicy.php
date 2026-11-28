@@ -49,18 +49,13 @@ final class PropertyPolicy
         return $user->isAdmin();
     }
 
-    /*
-     * The public site shows a property to anyone, signed in or
-     * not, as long as it has its image, amenities and prices.
-     */
+    // The public site shows a property to anyone, signed in or not, as long as it has its image, amenities and prices.
     public function showPublicly(?User $user, Property $property): bool
     {
         return $property->canShowProperty(true);
     }
 
-    /*
-     * An inquiry is only taken for a property the public site shows.
-     */
+    // An inquiry is only taken for a property the public site shows.
     public function inquire(?User $user, Property $property): bool
     {
         return $property->canShowProperty(true);

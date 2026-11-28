@@ -14,17 +14,6 @@ final readonly class ProfileData extends AbstractData
         public ?UploadedFile $thumbnail = null,
     ) {}
 
-    /*
-     * Check if the password is null.
-     */
-    private function doesntHavePassword(): bool
-    {
-        return is_null($this->password);
-    }
-
-    /*
-     * Check if the thumbnail is not null.
-     */
     public function hasThumbnail(): bool
     {
         return $this->thumbnail instanceof UploadedFile;
@@ -44,5 +33,10 @@ final readonly class ProfileData extends AbstractData
         return collect($this->toArray())
             ->except($fieldsStoredApart)
             ->toArray();
+    }
+
+    private function doesntHavePassword(): bool
+    {
+        return is_null($this->password);
     }
 }

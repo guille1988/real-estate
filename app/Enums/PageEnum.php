@@ -14,7 +14,6 @@ enum PageEnum: string
     case PropertyDetails = 'PropertyDetails';
     case Services = 'Services';
 
-    // Admin pages.
     case AdminDashboard = 'Admin/Dashboard';
     case AdminLogin = 'Admin/Login';
     case AdminProfile = 'Admin/Profile';

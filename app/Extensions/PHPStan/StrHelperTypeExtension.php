@@ -14,10 +14,9 @@ use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 
 /*
- * Larastan types `str()` without arguments as `mixed`, which makes
- * `str()->random()` fail at the maximum level. At runtime that call returns
- * an object that forwards every method to `Illuminate\Support\Str`, so this
- * extension tells PHPStan exactly that.
+ * Larastan types `str()` without arguments as `mixed`, which makes `str()->random()` fail at
+ * the maximum level. At runtime that call returns an object that forwards every method to
+ * `Illuminate\Support\Str`, so this extension tells PHPStan exactly that.
  */
 final class StrHelperTypeExtension implements ExpressionTypeResolverExtension
 {

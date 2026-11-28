@@ -236,10 +236,7 @@ const submit = (): void => {
         };
     });
 
-    /*
-        "forceFormData" attribute to upload the file,
-        makes me put post-method and spoof to patch later.
-     */
+    // A file only travels in a POST, so the form is posted and spoofs the PATCH with _method.
     form.post(ProfileController.update.url(), {
         forceFormData: true,
         preserveScroll: true,

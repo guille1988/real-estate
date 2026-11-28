@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\User;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Testing\TestResponse;
 
 it('shows the login page.', function (): void {
     $this->get(route('admin.login.create'))
@@ -115,9 +116,8 @@ it('refuses the sixth attempt of a minute for the same email and says how long t
         'password' => 'a-wrong-password',
     ]);
 
-    foreach (range(1, 5) as $ignored) {
-        $attempt()->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']);
-    }
+    collect(range(1, 5))
+        ->each(fn (): TestResponse => $attempt()->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']));
 
     $attempt()
         ->assertRedirect(route('admin.login.create'))
@@ -136,9 +136,8 @@ it('keeps the plain answer of the throttle for a page that is only read.', funct
 });
 
 it('keeps counting the attempts of each email apart.', function (): void {
-    foreach (range(1, 5) as $ignored) {
-        $this->post(route('admin.login.store'), ['email' => 'admin@example.com', 'password' => 'a-wrong-password']);
-    }
+    collect(range(1, 5))
+        ->each(fn (): TestResponse => $this->post(route('admin.login.store'), ['email' => 'admin@example.com', 'password' => 'a-wrong-password']));
 
     $this->post(route('admin.login.store'), ['email' => 'another@example.com', 'password' => 'a-wrong-password'])
         ->assertRedirect();
@@ -154,9 +153,8 @@ it('keeps refusing the attempts of an email after the administrator opens an unr
     $message = App\Models\ContactMessage::factory()
         ->create(['read_at' => null]);
 
-    foreach (range(1, 5) as $ignored) {
-        $this->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password']);
-    }
+    collect(range(1, 5))
+        ->each(fn (): TestResponse => $this->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password']));
 
     $this->actingAs($administrator)
         ->get(route('admin.contact-messages.show', $message->uuid))

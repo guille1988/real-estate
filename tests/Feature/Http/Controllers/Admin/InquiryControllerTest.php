@@ -79,18 +79,18 @@ it('filters by read flag true.', function (): void {
         ->create();
 
     $read = Inquiry::factory()
-        ->create(['read_at' => now()]);
+        ->create(['read_at' => $readAt = now()]);
 
     Inquiry::factory()
         ->create(['read_at' => null]);
 
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['read' => true]))
-        ->assertInertia(function (Assert $page) use ($read): void {
+        ->assertInertia(function (Assert $page) use ($read, $readAt): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
                 ->has('inquiries.data', 1)
                 ->where('inquiries.data.0.uuid', $read->uuid)
-                ->where('inquiries.data.0.readAt', $read->read_at->toDateTimeString());
+                ->where('inquiries.data.0.readAt', $readAt->toDateTimeString());
         });
 });
 
@@ -251,7 +251,7 @@ it('shows an inquiry.', function (): void {
                 ->has('inquiry');
         });
 
-    expect($inquiry->fresh()->read_at)
+    expect($inquiry->refresh()->read_at)
         ->not()
         ->toBeNull();
 });
@@ -305,7 +305,7 @@ it('keeps the cache of the site when an unread inquiry is opened, and marks it a
         ->assertOk();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')
-        ->and($inquiry->fresh()->read_at)->not->toBeNull();
+        ->and($inquiry->refresh()->read_at)->not->toBeNull();
 });
 
 it('keeps the cache of the site when a inquiry is deleted.', function (): void {

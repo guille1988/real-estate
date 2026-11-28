@@ -23,7 +23,7 @@ final class PricingDetailCollection extends EloquentCollection
             ->groupBy(fn (PricingDetail $pricingDetail): string => $pricingDetail->categoryTitle())
             ->map(fn (Collection $pricingDetails, string $category): array => [
                 'category' => $category,
-                'details' => new self($pricingDetails->all())->toResourceCollection(),
+                'details' => self::make($pricingDetails)->toResourceCollection(),
             ])->values();
     }
 }

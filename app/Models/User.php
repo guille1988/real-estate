@@ -47,10 +47,7 @@ final class User extends Authenticatable
         ];
     }
 
-    /*
-     * Returns null because we don't use
-     * remember token functionality.
-     */
+    // The panel has no "remember me", so no token is ever kept.
     public function getRememberToken(): ?string
     {
         return null;
@@ -64,27 +61,17 @@ final class User extends Authenticatable
         return ['uuid'];
     }
 
-    /**
-     * Checks if the user is admin.
-     */
     public function isAdmin(): bool
     {
         return $this->is_admin;
     }
 
-    /*
-     * Returns the user thumbnail or
-     * the placeholder if there is none.
-     */
     public function getThumbnail(): string
     {
         return Storage::disk('users')
             ->url($this->thumbnail ?? $this->getPlaceholder());
     }
 
-    /*
-     * Returns the placeholder image.
-     */
     public function getPlaceholder(): string
     {
         return 'thumbnails/placeholder.jpeg';

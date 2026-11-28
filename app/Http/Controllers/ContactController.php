@@ -13,7 +13,6 @@ use App\Models\OfficeLocation;
 use App\Support\AssetHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
@@ -63,8 +62,8 @@ final class ContactController
         return inertia()->render(PageEnum::Contact, [
             'assets' => fn (): array => $assets,
             'office_locations' => fn (): ResourceCollection => $officeLocations,
-            'inquiry_types' => fn (): Collection => ContactMessageInquiryTypeEnum::toResponse(),
-            'sources' => fn (): Collection => ContactMessageSourceEnum::toResponse(),
+            'inquiry_types' => ContactMessageInquiryTypeEnum::toResponse(...),
+            'sources' => ContactMessageSourceEnum::toResponse(...),
         ]);
     }
 

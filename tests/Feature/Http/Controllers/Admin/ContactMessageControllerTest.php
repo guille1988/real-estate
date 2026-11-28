@@ -87,18 +87,18 @@ it('filters by read flag true.', function (): void {
         ->create();
 
     $read = ContactMessage::factory()
-        ->create(['read_at' => now()]);
+        ->create(['read_at' => $readAt = now()]);
 
     ContactMessage::factory()
         ->create(['read_at' => null]);
 
     $this->actingAs($user)
         ->get(route('admin.contact-messages.index', ['read' => true]))
-        ->assertInertia(function (Assert $page) use ($read): void {
+        ->assertInertia(function (Assert $page) use ($read, $readAt): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
                 ->has('contactMessages.data', 1)
                 ->where('contactMessages.data.0.uuid', $read->uuid)
-                ->where('contactMessages.data.0.readAt', $read->read_at->toDateTimeString());
+                ->where('contactMessages.data.0.readAt', $readAt->toDateTimeString());
         });
 });
 
@@ -337,7 +337,7 @@ it('shows a contact message.', function (): void {
                 ->has('contactMessage');
         });
 
-    expect($contactMessage->fresh()->read_at)
+    expect($contactMessage->refresh()->read_at)
         ->not()
         ->toBeNull();
 });
@@ -391,7 +391,7 @@ it('keeps the cache of the site when an unread contact message is opened, and ma
         ->assertOk();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')
-        ->and($contactMessage->fresh()->read_at)->not->toBeNull();
+        ->and($contactMessage->refresh()->read_at)->not->toBeNull();
 });
 
 it('keeps the cache of the site when a contact message is deleted.', function (): void {

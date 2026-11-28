@@ -13,9 +13,6 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 final class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     private static ?string $password = null;
 
     /**
@@ -32,9 +29,6 @@ final class UserFactory extends Factory
         ];
     }
 
-    /**
-     * Defines an admin state.
-     */
     public function admin(): self
     {
         return $this->state([

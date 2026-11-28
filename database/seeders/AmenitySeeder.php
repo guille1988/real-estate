@@ -13,7 +13,7 @@ final class AmenitySeeder extends Seeder
     /**
      * @var array<string>
      */
-    private array $amenities = [
+    private const array AMENITIES = [
         'Expansive oceanfront terrace for outdoor entertaining',
         'Gourmet kitchen with top-of-the-line appliances',
         'Private beach access for morning strolls and sunset views',
@@ -28,17 +28,14 @@ final class AmenitySeeder extends Seeder
             return;
         }
 
-        /**
-         * @var array<int, array<string, mixed>> $amenities
-         */
         $amenities = Property::query()
             ->get('id')
             ->flatMap(function (Property $property): array {
                 return array_map(fn (string $description): array => [
                     'description' => $description,
                     'property_id' => $property->id,
-                ], $this->amenities);
-            })->toArray();
+                ], self::AMENITIES);
+            })->values()->toArray();
 
         Amenity::query()
             ->fillAndInsert($amenities);

@@ -19,23 +19,12 @@ enum PropertyAreaRangeEnum: string
     case Between2000And3000 = '2000-3000';
     case MoreThan3000 = '3000-plus';
 
-    private static function toBackend(string $value): string
-    {
-        return $value;
-    }
-
-    /*
-     * A range is written the same on both sides: turning it
-     * to camelCase would break it, so it travels as it is.
-     */
+    // A range is written the same on both sides: turning it to camelCase would break it, so it travels as it is.
     public function toFrontend(): string
     {
         return $this->value;
     }
 
-    /*
-     * Returns the label version of the area range value.
-     */
     public function title(): string
     {
         $label = str($this->value)
@@ -64,8 +53,6 @@ enum PropertyAreaRangeEnum: string
     }
 
     /**
-     * Get the range of areas for the given area range.
-     *
      * @return array<int, int<min, -1>|int<1, max>>
      */
     public function toArray(): array
@@ -81,12 +68,15 @@ enum PropertyAreaRangeEnum: string
     }
 
     /**
-     * Get the range of areas for the given area range.
-     *
      * @return Collection<int, int<min, -1>|int<1, max>>
      */
     public function collect(): Collection
     {
         return collect($this->toArray());
+    }
+
+    private static function toBackend(string $value): string
+    {
+        return $value;
     }
 }

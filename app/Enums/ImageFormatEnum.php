@@ -16,8 +16,6 @@ enum ImageFormatEnum: string
     case Webp = 'webp';
 
     /**
-     * Returns all the values of the enum.
-     *
      * @return array<int, string>
      */
     public static function values(): array
@@ -29,11 +27,7 @@ enum ImageFormatEnum: string
     }
 
     /**
-     * Returns each enum as an array.
-     *
-     * This method is ignored in code coverage
-     * because it is not used in the application,
-     * only on the tests.
+     * Only the tests use it, so it is left out of the code coverage.
      *
      * @return array<int, array{self}>
      *
@@ -47,33 +41,21 @@ enum ImageFormatEnum: string
         );
     }
 
-    /*
-     * Returns true if the format is jpg.
-     */
     public function isJpg(): bool
     {
         return $this === self::Jpg;
     }
 
-    /*
-     * Returns true if the format is equal to the given format.
-     */
     public function equalsTo(self $format): bool
     {
         return $this === $format;
     }
 
-    /*
-     * Returns true if the format is not equal to the given format.
-     */
     public function isNotEqualTo(self $format): bool
     {
         return ! $this->equalsTo($format);
     }
 
-    /*
-     * Returns the format in uppercase.
-     */
     public function toUpper(): string
     {
         return str($this->value)
@@ -81,9 +63,6 @@ enum ImageFormatEnum: string
             ->toString();
     }
 
-    /*
-     * Returns the encode method for the given image.
-     */
     public function getEncodeMethod(Image $image): Image
     {
         return match ($this) {
@@ -94,9 +73,6 @@ enum ImageFormatEnum: string
         };
     }
 
-    /*
-     * Returns the extension for the format.
-     */
     public function getExtension(): string
     {
         return str($this->value)

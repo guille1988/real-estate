@@ -73,9 +73,6 @@ final class Property extends Model
         return ['uuid'];
     }
 
-    /*
-     * Formats the price to dollar.
-     */
     public function getDollarPrice(): string
     {
         /** @var string */
@@ -86,9 +83,6 @@ final class Property extends Model
         );
     }
 
-    /*
-     * Formats the bathrooms and bedrooms to have a left pad.
-     */
     public function getBathroomWithLeftPad(): string
     {
         return str((string) $this->bathrooms)
@@ -96,9 +90,6 @@ final class Property extends Model
             ->toString();
     }
 
-    /*
-     * Formats the bathrooms and bedrooms to have a left pad.
-     */
     public function getBedroomWithLeftPad(): string
     {
         return str((string) $this->bedrooms)
@@ -106,9 +97,6 @@ final class Property extends Model
             ->toString();
     }
 
-    /*
-     * Formats the area to square feet.
-     */
     public function getAreaOnSquareFeet(): string
     {
         /**
@@ -121,9 +109,6 @@ final class Property extends Model
             ->toString();
     }
 
-    /*
-     * Formats the address with the location.
-     */
     public function getFullAddress(): string
     {
         return str($this->address)
@@ -132,8 +117,6 @@ final class Property extends Model
     }
 
     /**
-     * Returns the folder path for the property.
-     *
      * @throws Throwable
      */
     public function getFolderPath(): string
@@ -147,19 +130,11 @@ final class Property extends Model
         return $image->getFolderPath();
     }
 
-    /**
-     * Returns the folder path for the property
-     * only for the new images.
-     */
     public function getFolderPathForNewImages(): string
     {
         return "{$this->type->plural()}/$this->uuid";
     }
 
-    /*
-     * Returns the file path for the property
-     * only for the new images.
-     */
     public function getFilePathForNewImages(): string
     {
         return str($this->getFolderPathForNewImages())
@@ -168,10 +143,6 @@ final class Property extends Model
             ->toString();
     }
 
-    /*
-     * Returns the default image for the property.
-     * Otherwise, returns the wildcard image.
-     */
     public function getDefaultImage(): string
     {
         return is_null($defaultImage = $this->defaultImage)
@@ -179,13 +150,7 @@ final class Property extends Model
             : $defaultImage->getUrl();
     }
 
-    /*
-     * Returns true if the property can be shown.
-     * We cannot let the user see the property if
-     * the default image is not set, the amenities
-     * of that property are not set, and the pricing
-     * details of that property are not set.
-     */
+    // A property is shown only with its images, its amenities and its pricing details.
     public function canShowProperty(bool $loadCount = false): bool
     {
         $countsByRelation = [
@@ -201,17 +166,12 @@ final class Property extends Model
         return array_all($countsByRelation, fn (string $field): bool => isset($this->$field) && $this->$field !== 0);
     }
 
-    /*
-     * Sets all images of the property as non-default.
-     */
     public function setAllImagesAsNonDefault(): void
     {
         $this->images()->update(['is_default' => false]);
     }
 
     /**
-     * Get the default image for the property.
-     *
      * @return HasOne<Image, $this>
      */
     public function defaultImage(): HasOne
@@ -221,8 +181,6 @@ final class Property extends Model
     }
 
     /**
-     * Get the amenities for the property.
-     *
      * @return HasMany<Amenity, $this>
      */
     public function amenities(): HasMany
@@ -231,8 +189,6 @@ final class Property extends Model
     }
 
     /**
-     * Get the images for the property.
-     *
      * @return HasMany<Image, $this>
      */
     public function images(): HasMany
@@ -242,8 +198,6 @@ final class Property extends Model
     }
 
     /**
-     * Get the inquiries for the property.
-     *
      * @return HasMany<Inquiry, $this>
      */
     public function inquiries(): HasMany
@@ -252,8 +206,6 @@ final class Property extends Model
     }
 
     /**
-     * Get the pricing details for the property.
-     *
      * @return HasMany<PricingDetail, $this>
      */
     public function pricingDetails(): HasMany

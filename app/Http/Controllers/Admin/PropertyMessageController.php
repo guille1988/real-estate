@@ -15,7 +15,6 @@ use App\Models\PropertyMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
-use Illuminate\Support\Collection;
 use Inertia\Response;
 
 final class PropertyMessageController
@@ -33,8 +32,8 @@ final class PropertyMessageController
 
         return inertia()->render(PageEnum::AdminPropertyMessagesIndex, [
             'property_messages' => fn (): array => $propertyMessages,
-            'property_types' => fn (): Collection => PropertyTypeEnum::toResponse(),
-            'budget' => fn (): Collection => PropertyMessageBudgetEnum::toResponse(),
+            'property_types' => PropertyTypeEnum::toResponse(...),
+            'budget' => PropertyMessageBudgetEnum::toResponse(...),
         ]);
     }
 

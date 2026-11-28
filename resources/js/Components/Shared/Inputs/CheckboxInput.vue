@@ -1,6 +1,5 @@
 <template>
     <div>
-        <!-- Default checkbox -->
         <label v-if="!icon" class="flex items-center">
             <input
                 :id="id"
@@ -12,7 +11,6 @@
             <span class="text-sm" :class="textClass">{{ label }}</span>
         </label>
 
-        <!-- Toggle icon style -->
         <label
             v-else
             class="ml-2 flex cursor-pointer items-center gap-2 select-none"

@@ -10,9 +10,6 @@ final readonly class HomeData extends AbstractData
         public ?int $page = null,
     ) {}
 
-    /*
-     * Get the cache key for the data.
-     */
     public function getCacheKey(): string
     {
         $tag = 'featured_properties';

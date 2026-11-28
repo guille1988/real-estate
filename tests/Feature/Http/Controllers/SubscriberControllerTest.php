@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Models\Subscriber;
 
 it('subscribes.', function (string $email): void {
-    $this->post(route('subscribers'), compact('email'))
+    $this->post(route('subscribers'), ['email' => $email])
         ->assertRedirect();
 
     expect(Subscriber::query()->count())
@@ -31,7 +31,7 @@ it('rejects an email longer than two hundred characters.', function (): void {
         ->append('@example.com')
         ->toString();
 
-    $this->post(route('subscribers'), compact('email'))
+    $this->post(route('subscribers'), ['email' => $email])
         ->assertSessionHasErrors('email');
 
     expect(Subscriber::query()->count())->toBe(0);

@@ -41,17 +41,13 @@ final readonly class PropertyData extends AbstractData
         ];
     }
 
-    /*
-     * A search by text is never kept in the cache: its texts have no end.
-     */
+    // A search by text is never kept in the cache: its texts have no end.
     public function isCacheable(): bool
     {
         return is_null($this->search);
     }
 
     /**
-     * Get the price of the data.
-     *
      * @return Collection<int, int<min, -1>|int<1, max>>|null
      */
     public function getPrice(): ?Collection
@@ -60,8 +56,6 @@ final readonly class PropertyData extends AbstractData
     }
 
     /**
-     * Get the area of the data.
-     *
      * @return Collection<int, int<min, -1>|int<1, max>>|null
      */
     public function getArea(): ?Collection
@@ -69,9 +63,6 @@ final readonly class PropertyData extends AbstractData
         return $this->area?->collect();
     }
 
-    /*
-     * Get the cache key for the data.
-     */
     public function getCacheKey(): string
     {
         $key = collect($this->toArray())

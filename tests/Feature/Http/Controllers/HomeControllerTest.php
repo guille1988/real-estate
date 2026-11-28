@@ -101,7 +101,7 @@ it('sends the featured properties so the carousel can load them one page after a
     $page = $this->get(route('home'))
         ->viewData('page');
 
-    expect($page['scrollProps']['properties'])
+    expect(data_get($page, 'scrollProps.properties'))
         ->toMatchArray([
             'pageName' => 'page',
             'previousPage' => null,

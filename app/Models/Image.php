@@ -56,26 +56,17 @@ final class Image extends Model
         return ['uuid'];
     }
 
-    /*
-     * Returns the image url.
-     */
     public function getUrl(): string
     {
         return Storage::disk('images')
             ->url($this->path);
     }
 
-    /*
-     * Returns if the image is the default one.
-     */
     public function isDefault(): bool
     {
         return $this->is_default;
     }
 
-    /*
-     * Returns the folder path of the image.
-     */
     public function getFolderPath(): string
     {
         return str($this->path)
@@ -83,10 +74,6 @@ final class Image extends Model
             ->toString();
     }
 
-    /*
-     * Deletes the image completely from
-     * the storage and the database.
-     */
     public function deleteCompletely(): void
     {
         $wasDeleted = Storage::disk('images')
@@ -98,9 +85,6 @@ final class Image extends Model
         }
     }
 
-    /*
-     * Deletes the folder if it is empty.
-     */
     public function deleteFolderIfEmpty(): void
     {
         $remainingFiles = Storage::disk('images')
@@ -113,8 +97,6 @@ final class Image extends Model
     }
 
     /**
-     * Get the property that owns the image.
-     *
      * @return BelongsTo<Property, $this>
      */
     public function property(): BelongsTo

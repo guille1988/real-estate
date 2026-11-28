@@ -15,6 +15,7 @@ use App\Models\FaqItem;
 use App\Models\Image;
 use App\Models\PricingDetail;
 use App\Models\Property;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('indexes properties.', function (): void {
@@ -91,7 +92,7 @@ it('shows only the properties of the searched location.', function (PropertyLoca
 
     $property = Property::factory()
         ->has(Image::factory()->default())
-        ->create(compact('location'));
+        ->create(['location' => $location]);
 
     Property::factory()
         ->has(Image::factory()->default())
@@ -111,7 +112,7 @@ it('shows only the properties of the searched type.', function (PropertyTypeEnum
 
     $property = Property::factory()
         ->has(Image::factory()->default())
-        ->create(compact('type'));
+        ->create(['type' => $type]);
 
     Property::factory()
         ->has(Image::factory()->default())
@@ -126,7 +127,7 @@ it('shows only the properties of the searched type.', function (PropertyTypeEnum
 })->with(PropertyTypeEnum::cases());
 
 it('shows only the properties inside the searched price range.', function (PropertyPriceRangeEnum $range): void {
-    $lowestPrice = $range->collect()->first();
+    $lowestPrice = $range->collect()->firstOrFail();
 
     $property = Property::factory()
         ->has(Image::factory()->default())
@@ -145,7 +146,7 @@ it('shows only the properties inside the searched price range.', function (Prope
 })->with(PropertyPriceRangeEnum::cases());
 
 it('leaves out the properties above the top of a closed price range.', function (PropertyPriceRangeEnum $range): void {
-    $highestPrice = $range->collect()->last();
+    $highestPrice = $range->collect()->reverse()->firstOrFail();
 
     $property = Property::factory()
         ->has(Image::factory()->default())
@@ -164,7 +165,7 @@ it('leaves out the properties above the top of a closed price range.', function 
 })->with(collect(PropertyPriceRangeEnum::cases())->filter(fn (PropertyPriceRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
 
 it('rejects a price range that is written wrong.', function (string $price): void {
-    $this->get(route('properties.index', compact('price')))
+    $this->get(route('properties.index', ['price' => $price]))
         ->assertSessionHasErrors('price');
 })->with([
     '100000/300000',
@@ -174,7 +175,7 @@ it('rejects a price range that is written wrong.', function (string $price): voi
 ]);
 
 it('shows only the properties inside the searched area range.', function (PropertyAreaRangeEnum $range): void {
-    $smallestArea = $range->collect()->first();
+    $smallestArea = $range->collect()->firstOrFail();
 
     $property = Property::factory()
         ->has(Image::factory()->default())
@@ -193,7 +194,7 @@ it('shows only the properties inside the searched area range.', function (Proper
 })->with(PropertyAreaRangeEnum::cases());
 
 it('leaves out the properties above the top of a closed area range.', function (PropertyAreaRangeEnum $range): void {
-    $largestArea = $range->collect()->last();
+    $largestArea = $range->collect()->reverse()->firstOrFail();
 
     $property = Property::factory()
         ->has(Image::factory()->default())
@@ -212,7 +213,7 @@ it('leaves out the properties above the top of a closed area range.', function (
 })->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
 
 it('rejects an area range that is written wrong.', function (string $area): void {
-    $this->get(route('properties.index', compact('area')))
+    $this->get(route('properties.index', ['area' => $area]))
         ->assertSessionHasErrors('area');
 })->with([
     '500/1000',
@@ -353,7 +354,7 @@ it('submits an inquiry.', function (array $data): void {
     $this->post(route('properties.inquiries', $property), $data)
         ->assertRedirect();
 
-    expect($property->fresh()->inquiries->count())
+    expect($property->refresh()->inquiries->count())
         ->toBe(1);
 })->with([
     [
@@ -448,7 +449,11 @@ it('keeps the resolved records in the cache, not the models.', function (): void
     $this->get(route('properties.index'))
         ->assertOk();
 
-    expect(propertiesCache()->get('properties')->items())->each->toBeArray();
+    $cachedProperties = propertiesCache()->get('properties');
+
+    throw_unless($cachedProperties instanceof LengthAwarePaginator, 'The properties are not cached as a page.');
+
+    expect($cachedProperties->items())->each->toBeArray();
 });
 
 it('answers a page of properties from the cache until it expires, four hours later.', function (): void {
@@ -537,7 +542,7 @@ it('sends the properties so the carousel can load them one page after another.',
     $page = $this->get(route('properties.index'))
         ->viewData('page');
 
-    expect($page['scrollProps']['properties'])
+    expect(data_get($page, 'scrollProps.properties'))
         ->toMatchArray([
             'pageName' => 'page',
             'previousPage' => null,

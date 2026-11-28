@@ -30,17 +30,11 @@ final class InquiryFactory extends Factory
         ];
     }
 
-    /*
-     * Mark the inquiry as unread.
-     */
     public function unread(): self
     {
         return $this->state(['read_at' => null]);
     }
 
-    /*
-     * Create the inquiry on a specific date.
-     */
     public function createdOn(CarbonImmutable $date): self
     {
         return $this->state([

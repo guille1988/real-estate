@@ -12,7 +12,7 @@ final class ClientSeeder extends Seeder
     /**
      * @var array<int, array<string, int|string>>
      */
-    private array $clients = [
+    private const array CLIENTS = [
         [
             'since' => 2019,
             'url' => 'https://www.google.com',
@@ -55,6 +55,6 @@ final class ClientSeeder extends Seeder
         }
 
         Client::query()
-            ->fillAndInsert($this->clients);
+            ->fillAndInsert(self::CLIENTS);
     }
 }

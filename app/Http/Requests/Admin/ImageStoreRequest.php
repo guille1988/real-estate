@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Admin;
 
 use App\Data\Admin\ImageStoreData;
+use App\Data\Admin\UploadedImageData;
 use App\Enums\ImageFormatEnum;
 use App\Models\Property;
 use Illuminate\Foundation\Http\FormRequest;
@@ -66,10 +67,10 @@ final class ImageStoreRequest extends FormRequest
              */
             'images' => collect($validated->array('images'))
                 ->keys()
-                ->map(fn (int|string $index): array => [
+                ->map(fn (int|string $index): UploadedImageData => UploadedImageData::from([
                     'file' => $this->file("images.$index.file"),
                     'is_default' => $this->boolean("images.$index.is_default"),
-                ])->toArray(),
+                ])),
         ]);
     }
 }
