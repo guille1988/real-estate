@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Show from '@/Components/Admin/PropertyMessages/Show.vue';
-import { ShowPropertyMessageInterface } from '@/Types/Admin/Interfaces/ShowPropertyMessageInterface';
+import type { ShowPropertyMessageInterface } from '@/Types/Admin/Interfaces/ShowPropertyMessageInterface';
 
 defineProps<{
     propertyMessage: ShowPropertyMessageInterface;

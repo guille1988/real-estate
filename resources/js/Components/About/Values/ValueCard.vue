@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { iconComponent } from '@/Lib/icon';
-import { ValueCardInterface } from '@/Types/App/Interfaces/ValueCardInterface';
+import type { ValueCardInterface } from '@/Types/App/Interfaces/ValueCardInterface';
 import { type Component } from 'vue';
 
 const { card }: { card: ValueCardInterface } = defineProps<{

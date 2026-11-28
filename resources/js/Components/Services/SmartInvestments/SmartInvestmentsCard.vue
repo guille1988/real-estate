@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { iconComponent } from '@/Lib/icon';
-import { SmartInvestmentsCardInterface } from '@/Types/App/Interfaces/SmartInvestmentsCardInterface';
+import type { SmartInvestmentsCardInterface } from '@/Types/App/Interfaces/SmartInvestmentsCardInterface';
 import { type Component } from 'vue';
 
 const { card }: { card: SmartInvestmentsCardInterface } = defineProps<{

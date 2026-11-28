@@ -21,8 +21,9 @@
 
 <script setup lang="ts">
 import FaqModal from '@/Components/Shared/Faq/FaqModal/FaqModal.vue';
-import { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
-import { ref, Ref } from 'vue';
+import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
 defineProps<{
     card: FaqInterface;

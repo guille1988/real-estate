@@ -162,15 +162,13 @@ import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import { useTableSelection } from '@/Composables/useTableSelection';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
-import { IndexPropertyInterface } from '@/Types/Admin/Interfaces/IndexPropertyInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
-import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
-import {
-    PropertyTypeColors,
-    PropertyTypeEnum,
-} from '@/Types/App/Enums/PropertyTypeEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { IndexPropertyInterface } from '@/Types/Admin/Interfaces/IndexPropertyInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import { Link } from '@inertiajs/vue3';
 
 const {

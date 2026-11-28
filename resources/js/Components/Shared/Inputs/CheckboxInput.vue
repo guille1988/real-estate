@@ -38,8 +38,8 @@
 </template>
 
 <script setup lang="ts">
-import { CheckboxInputInterface } from '@/Types/App/Interfaces/CheckboxInputInterface';
-import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
+import type { CheckboxInputInterface } from '@/Types/App/Interfaces/CheckboxInputInterface';
+import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 
 const {
     id,

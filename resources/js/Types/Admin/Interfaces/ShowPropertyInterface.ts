@@ -1,4 +1,4 @@
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 
 export interface ShowPropertyInterface {
     uuid: string;

@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Create from '@/Components/Admin/Images/Create.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     properties: OptionInterface<number | string>[];

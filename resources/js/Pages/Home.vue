@@ -13,10 +13,10 @@ import FeaturedProperties from '@/Components/Home/FeaturedProperties/FeaturedPro
 import HeroSection from '@/Components/Home/HeroSection/HeroSection.vue';
 import Layout from '@/Components/Layout/Layout.vue';
 import Faq from '@/Components/Shared/Faq/Faq.vue';
-import { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
-import { HomeAssetsInterface } from '@/Types/App/Interfaces/HomeAssetsInterface';
-import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterface';
+import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
+import type { HomeAssetsInterface } from '@/Types/App/Interfaces/HomeAssetsInterface';
+import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
+import type { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterface';
 
 defineProps<{
     assets: HomeAssetsInterface;

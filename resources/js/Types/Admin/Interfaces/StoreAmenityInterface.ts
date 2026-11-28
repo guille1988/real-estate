@@ -1,4 +1,4 @@
-import { AmenityInterface } from '@/Types/Admin/Interfaces/AmenityInterface';
+import type { AmenityInterface } from '@/Types/Admin/Interfaces/AmenityInterface';
 
 export interface StoreAmenityInterface {
     [key: string]: null | string | AmenityInterface[];

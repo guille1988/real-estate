@@ -9,7 +9,7 @@
     </div>
 </template>
 <script setup lang="ts">
-import { JourneyCardInterface } from '@/Types/App/Interfaces/JourneyCardInterface';
+import type { JourneyCardInterface } from '@/Types/App/Interfaces/JourneyCardInterface';
 
 defineProps<{
     card: JourneyCardInterface;

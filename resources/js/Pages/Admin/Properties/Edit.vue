@@ -6,10 +6,10 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Edit from '@/Components/Admin/Properties/Edit.vue';
-import { EditPropertyInterface } from '@/Types/Admin/Interfaces/EditPropertyInterface';
-import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { EditPropertyInterface } from '@/Types/Admin/Interfaces/EditPropertyInterface';
+import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     property: EditPropertyInterface;

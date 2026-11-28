@@ -10,8 +10,8 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/Images/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { IndexImageInterface } from '@/Types/Admin/Interfaces/IndexImageInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { IndexImageInterface } from '@/Types/Admin/Interfaces/IndexImageInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
 
 defineProps<{
     images: PaginatedInterface<IndexImageInterface>;

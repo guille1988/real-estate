@@ -22,14 +22,14 @@
                 class="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
             >
                 <EffortlessPropertyManagementCard
-                    v-for="card in getFirstThreeCards()"
+                    v-for="card in firstThreeCards"
                     :key="card.id"
                     :card="card"
                 />
             </div>
 
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-                <EffortlessPropertyManagementCard :card="getLastCard()" />
+                <EffortlessPropertyManagementCard :card="lastCard" />
 
                 <div
                     class="border border-neutral-800 bg-neutral-900 p-6 md:col-span-2"
@@ -67,10 +67,11 @@
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import EffortlessPropertyManagementCard from '@/Components/Services/EffortlessPropertyManagement/EffortlessPropertyManagementCard.vue';
 import EffortlessPropertyManagementModal from '@/Components/Services/EffortlessPropertyManagement/EffortlessPropertyManagementModal/EffortlessPropertyManagementModal.vue';
-import { EffortlessPropertyCardInterface } from '@/Types/App/Interfaces/EffortlessPropertyCardInterface';
-import { ref, Ref } from 'vue';
+import type { EffortlessPropertyCardInterface } from '@/Types/App/Interfaces/EffortlessPropertyCardInterface';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
-const cards: EffortlessPropertyCardInterface[] = [
+const firstThreeCards: EffortlessPropertyCardInterface[] = [
     {
         id: 1,
         icon: 'GridIcon',
@@ -92,23 +93,19 @@ const cards: EffortlessPropertyCardInterface[] = [
         description:
             'Managing property finances can be complex. Our financial experts take care of rent collection.',
     },
-    {
-        id: 4,
-        icon: 'SunIcon',
-        title: 'Legal Guardian',
-        description:
-            'Stay compliant with property laws and regulations effortlessly.',
-    },
 ];
+
+const lastCard: EffortlessPropertyCardInterface = {
+    id: 4,
+    icon: 'SunIcon',
+    title: 'Legal Guardian',
+    description:
+        'Stay compliant with property laws and regulations effortlessly.',
+};
 
 const showModal: Ref<boolean> = ref<boolean>(false);
 
 const openModal = (): void => {
     showModal.value = true;
 };
-
-const getFirstThreeCards = (): EffortlessPropertyCardInterface[] =>
-    cards.slice(0, 3);
-const getLastCard = (): EffortlessPropertyCardInterface =>
-    cards[cards.length - 1];
 </script>

@@ -128,13 +128,15 @@ import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
-import { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
-import { UpdatePricingDetailInterface } from '@/Types/Admin/Interfaces/UpdatePricingDetailInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
-import { ref, Ref } from 'vue';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
+import type { UpdatePricingDetailInterface } from '@/Types/Admin/Interfaces/UpdatePricingDetailInterface';
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const { pricingDetail }: { pricingDetail: EditPricingDetailInterface } =

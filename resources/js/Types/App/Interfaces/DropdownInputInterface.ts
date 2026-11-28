@@ -1,4 +1,4 @@
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 export interface DropdownInputInterface {
     id: string;

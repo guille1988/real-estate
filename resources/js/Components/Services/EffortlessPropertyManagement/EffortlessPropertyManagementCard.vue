@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { iconComponent } from '@/Lib/icon';
-import { EffortlessPropertyCardInterface } from '@/Types/App/Interfaces/EffortlessPropertyCardInterface';
+import type { EffortlessPropertyCardInterface } from '@/Types/App/Interfaces/EffortlessPropertyCardInterface';
 import { type Component } from 'vue';
 
 const { card }: { card: EffortlessPropertyCardInterface } = defineProps<{

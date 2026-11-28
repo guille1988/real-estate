@@ -149,10 +149,10 @@ import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import { useTableSelection } from '@/Composables/useTableSelection';
 import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
-import { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     inquiries,

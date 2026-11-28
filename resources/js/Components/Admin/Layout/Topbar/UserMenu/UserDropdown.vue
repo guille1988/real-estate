@@ -37,7 +37,7 @@
 import LoginController from '@/Routes/actions/App/Http/Controllers/Admin/LoginController';
 import ProfileController from '@/Routes/actions/App/Http/Controllers/Admin/ProfileController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
-import { UserDropdownInterface } from '@/Types/Admin/Interfaces/UserDropdownInterface';
+import type { UserDropdownInterface } from '@/Types/Admin/Interfaces/UserDropdownInterface';
 import { MenuItem, MenuItems } from '@headlessui/vue';
 import { Link, router } from '@inertiajs/vue3';
 

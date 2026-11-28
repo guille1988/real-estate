@@ -1,4 +1,4 @@
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
+import type { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 
 export interface CarouselOptionsInterface {
     itemCount: () => number;

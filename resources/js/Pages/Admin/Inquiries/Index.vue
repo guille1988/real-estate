@@ -10,8 +10,8 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/Inquiries/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { IndexInquiryInterface } from '@/Types/Admin/Interfaces/IndexInquiryInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
 
 defineProps<{
     inquiries: PaginatedInterface<IndexInquiryInterface>;

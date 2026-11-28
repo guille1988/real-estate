@@ -1,4 +1,4 @@
-import { OfficeLocationTypeEnum } from '@/Types/App/Enums/OfficeLocationTypeEnum';
+import type { OfficeLocationTypeEnum } from '@/Types/App/Enums/OfficeLocationTypeEnum';
 
 export interface OfficeLocationInterface {
     uuid: string;

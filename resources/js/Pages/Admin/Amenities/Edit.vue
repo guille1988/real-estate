@@ -10,8 +10,8 @@
 <script setup lang="ts">
 import Edit from '@/Components/Admin/Amenities/Edit.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     amenity: EditAmenityInterface;

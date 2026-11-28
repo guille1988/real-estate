@@ -13,8 +13,8 @@
 </template>
 
 <script setup lang="ts">
-import { TextAreaInputInterface } from '@/Types/App/Interfaces/TextAreaInputInterface';
-import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
+import type { TextAreaInputInterface } from '@/Types/App/Interfaces/TextAreaInputInterface';
+import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 
 defineProps<TextAreaInputInterface>();
 

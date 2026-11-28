@@ -133,9 +133,10 @@ import { clearErrorsLater } from '@/Lib/errorHandling';
 import { sectionUrl } from '@/Lib/section';
 import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
 import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
-import { FooterCategoryInterface } from '@/Types/App/Interfaces/FooterCategoryInterface';
-import { SocialLinkInterface } from '@/Types/App/Interfaces/SocialLinkInterface';
-import { InertiaForm, Link, useForm } from '@inertiajs/vue3';
+import type { FooterCategoryInterface } from '@/Types/App/Interfaces/FooterCategoryInterface';
+import type { SocialLinkInterface } from '@/Types/App/Interfaces/SocialLinkInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
 
 const footerCategories: FooterCategoryInterface[] = [
     {

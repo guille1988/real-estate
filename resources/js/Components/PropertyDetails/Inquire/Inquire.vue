@@ -165,8 +165,9 @@ import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/Pr
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
-import { InquireFormInterface } from '@/Types/App/Interfaces/InquireFormInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
+import type { InquireFormInterface } from '@/Types/App/Interfaces/InquireFormInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 import { ref, type Ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

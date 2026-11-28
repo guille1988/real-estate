@@ -1,4 +1,4 @@
-import { FaqItemInterface } from './FaqItemInterface';
+import type { FaqItemInterface } from './FaqItemInterface';
 
 export interface FaqInterface {
     uuid: string;

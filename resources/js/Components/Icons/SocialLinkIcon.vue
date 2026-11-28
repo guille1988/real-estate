@@ -19,7 +19,7 @@ import LinkedinPath from '@/Components/Icons/Paths/LinkedinPath.vue';
 import XPath from '@/Components/Icons/Paths/XPath.vue';
 import YoutubePath from '@/Components/Icons/Paths/YoutubePath.vue';
 import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
-import { PathComponentType } from '@/Types/App/Types/PathComponentType';
+import type { PathComponentType } from '@/Types/App/Types/PathComponentType';
 
 const { icon }: { icon: SocialLinkIconEnum } = defineProps<{
     icon: SocialLinkIconEnum;

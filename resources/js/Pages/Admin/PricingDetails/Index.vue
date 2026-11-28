@@ -10,10 +10,10 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/PricingDetails/Index.vue';
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
-import { IndexPricingDetailInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { IndexPricingDetailInterface } from '@/Types/Admin/Interfaces/IndexPricingDetailInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;

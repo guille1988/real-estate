@@ -1,16 +1,14 @@
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
-import { CarouselOptionsInterface } from '@/Types/App/Interfaces/CarouselOptionsInterface';
-import { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { CarouselOptionsInterface } from '@/Types/App/Interfaces/CarouselOptionsInterface';
+import type { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
+import type { ComputedRef, Ref, ShallowRef } from 'vue';
 import {
     computed,
-    ComputedRef,
     nextTick,
     onMounted,
     onUnmounted,
-    Ref,
     ref,
-    ShallowRef,
     useTemplateRef,
     watch,
 } from 'vue';

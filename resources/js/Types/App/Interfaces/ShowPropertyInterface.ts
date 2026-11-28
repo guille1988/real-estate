@@ -1,7 +1,7 @@
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { PricingCardInterface } from '@/Types/App/Interfaces/PricingCardInterface';
-import { PropertyAmenityInterface } from '@/Types/App/Interfaces/PropertyAmenityInterface';
-import { PropertyImageInterface } from '@/Types/App/Interfaces/PropertyImageInterface';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { PricingCardInterface } from '@/Types/App/Interfaces/PricingCardInterface';
+import type { PropertyAmenityInterface } from '@/Types/App/Interfaces/PropertyAmenityInterface';
+import type { PropertyImageInterface } from '@/Types/App/Interfaces/PropertyImageInterface';
 
 export interface ShowPropertyInterface {
     uuid: string;

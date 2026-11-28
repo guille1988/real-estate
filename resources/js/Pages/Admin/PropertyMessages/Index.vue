@@ -14,11 +14,11 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Index from '@/Components/Admin/PropertyMessages/Index.vue';
-import { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;

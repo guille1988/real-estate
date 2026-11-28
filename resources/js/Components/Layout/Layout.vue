@@ -10,8 +10,8 @@
 import Footer from '@/Components/Layout/Footer/Footer.vue';
 import Navbar from '@/Components/Layout/Navbar.vue';
 import { displayErrors } from '@/Lib/errorHandling';
-import { PageProps } from '@/Types/Core';
-import { Page } from '@inertiajs/core';
+import type { PageProps } from '@/Types/Core';
+import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
 import { onMounted } from 'vue';
 

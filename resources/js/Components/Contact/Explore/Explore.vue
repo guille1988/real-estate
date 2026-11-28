@@ -51,8 +51,8 @@
 <script setup lang="ts">
 import ExploreCard from '@/Components/Contact/Explore/ExploreCard.vue';
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
-import { ContactAssetsInterface } from '@/Types/App/Interfaces/ContactAssetsInterface';
-import { ExploreCardInterface } from '@/Types/App/Interfaces/ExploreCardInterface';
+import type { ContactAssetsInterface } from '@/Types/App/Interfaces/ContactAssetsInterface';
+import type { ExploreCardInterface } from '@/Types/App/Interfaces/ExploreCardInterface';
 
 const { assets }: { assets: ContactAssetsInterface } = defineProps<{
     assets: ContactAssetsInterface;

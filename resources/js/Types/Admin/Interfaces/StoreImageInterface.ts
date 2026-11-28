@@ -1,4 +1,4 @@
-import { ImageInterface } from '@/Types/Admin/Interfaces/ImageInterface';
+import type { ImageInterface } from '@/Types/Admin/Interfaces/ImageInterface';
 
 export interface StoreImageInterface {
     [key: string]: null | string | ImageInterface[];

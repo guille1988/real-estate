@@ -32,7 +32,7 @@
 </template>
 <script setup lang="ts">
 import StarIcon from '@/Components/Icons/StarIcon.vue';
-import { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterface';
+import type { TestimonialInterface } from '@/Types/App/Interfaces/TestimonialInterface';
 
 const { card }: { card: TestimonialInterface } = defineProps<{
     card: TestimonialInterface;

@@ -17,9 +17,9 @@ import MeetTeam from '@/Components/About/MeetTeam/MeetTeam.vue';
 import NavigatingExperience from '@/Components/About/NavigatingExperience/NavigatingExperience.vue';
 import Values from '@/Components/About/Values/Values.vue';
 import Layout from '@/Components/Layout/Layout.vue';
-import { AboutAssetsInterface } from '@/Types/App/Interfaces/AboutAssetsInterface';
-import { ClientInterface } from '@/Types/App/Interfaces/ClientInterface';
-import { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
+import type { AboutAssetsInterface } from '@/Types/App/Interfaces/AboutAssetsInterface';
+import type { ClientInterface } from '@/Types/App/Interfaces/ClientInterface';
+import type { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
 
 defineProps<{
     assets: AboutAssetsInterface;

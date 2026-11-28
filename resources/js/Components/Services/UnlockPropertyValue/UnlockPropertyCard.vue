@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { iconComponent } from '@/Lib/icon';
-import { UnlockPropertyCardInterface } from '@/Types/App/Interfaces/UnlockPropertyCardInterface';
+import type { UnlockPropertyCardInterface } from '@/Types/App/Interfaces/UnlockPropertyCardInterface';
 import { type Component } from 'vue';
 
 const { card }: { card: UnlockPropertyCardInterface } = defineProps<{

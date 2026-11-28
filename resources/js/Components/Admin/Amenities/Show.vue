@@ -66,7 +66,7 @@
 <script setup lang="ts">
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
-import { ShowAmenityInterface } from '@/Types/Admin/Interfaces/ShowAmenityInterface';
+import type { ShowAmenityInterface } from '@/Types/Admin/Interfaces/ShowAmenityInterface';
 
 const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
     amenity: ShowAmenityInterface;

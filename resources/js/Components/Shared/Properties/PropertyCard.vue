@@ -96,9 +96,10 @@ import BedroomIcon from '@/Components/Icons/BedroomIcon.vue';
 import BuildingIcon from '@/Components/Icons/BuildingIcon.vue';
 import { title } from '@/Lib/titleCase';
 import { show } from '@/Routes/actions/App/Http/Controllers/PropertyController';
-import { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
+import type { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
 import { Link } from '@inertiajs/vue3';
-import { Ref, ref } from 'vue';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
 const { card }: { card: IndexPropertyInterface } = defineProps<{
     card: IndexPropertyInterface;

@@ -18,10 +18,11 @@
 import Sidebar from '@/Components/Admin/Layout/Sidebar/Sidebar.vue';
 import Topbar from '@/Components/Admin/Layout/Topbar/Topbar.vue';
 import { displayErrors } from '@/Lib/errorHandling';
-import { PageProps } from '@/Types/Core';
-import { Page } from '@inertiajs/core';
+import type { PageProps } from '@/Types/Core';
+import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
-import { onMounted, ref, Ref } from 'vue';
+import type { Ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const open: Ref<boolean> = ref<boolean>(false);
 

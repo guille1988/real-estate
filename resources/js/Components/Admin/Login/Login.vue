@@ -64,8 +64,9 @@ import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import { clearErrorsLater } from '@/Lib/errorHandling';
 import LoginController from '@/Routes/actions/App/Http/Controllers/Admin/LoginController';
-import { LoginFormInterface } from '@/Types/Admin/Interfaces/LoginFormInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
+import type { LoginFormInterface } from '@/Types/Admin/Interfaces/LoginFormInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 
 const form: InertiaForm<LoginFormInterface> = useForm<LoginFormInterface>({
     email: '',

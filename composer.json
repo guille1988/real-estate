@@ -81,7 +81,8 @@
             "npm run prettier-check"
         ],
         "test:types": [
-            "phpstan analyse"
+            "phpstan analyse",
+            "npm run types:check"
         ],
         "test:quality": [
             "rector --dry-run"

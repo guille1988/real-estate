@@ -1,5 +1,5 @@
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
-import { PricingDetailInterface } from '@/Types/Admin/Interfaces/PricingDetailInterface';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { PricingDetailInterface } from '@/Types/Admin/Interfaces/PricingDetailInterface';
 
 export interface StorePricingDetailInterface {
     [key: string]:

@@ -1,4 +1,4 @@
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
 
 export interface IndexPricingDetailInterface {
     uuid: string;

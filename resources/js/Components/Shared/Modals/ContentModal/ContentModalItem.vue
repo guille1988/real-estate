@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalItemInterface';
+import type { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalItemInterface';
 
 const { item }: { item: ContentModalItemInterface } = defineProps<{
     item: ContentModalItemInterface;

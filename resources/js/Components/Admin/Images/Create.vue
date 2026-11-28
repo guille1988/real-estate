@@ -217,11 +217,13 @@ import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import Modal from '@/Components/Shared/Modals/Modal.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
-import { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
-import { onBeforeUnmount, ref, Ref, watch } from 'vue';
+import type { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import { toast } from 'vue3-toastify';
 
 defineProps<{

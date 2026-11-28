@@ -14,11 +14,11 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/ContactMessages/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
-import { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import type { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     contactMessages: PaginatedInterface<IndexContactMessageInterface>;

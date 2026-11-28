@@ -147,7 +147,7 @@
 import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
-import { ShowContactMessageInterface } from '@/Types/Admin/Interfaces/ShowContactMessageInterface';
+import type { ShowContactMessageInterface } from '@/Types/Admin/Interfaces/ShowContactMessageInterface';
 import { ContactMessageInquiryTypeColors } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
 import { ContactMessageSourceColors } from '@/Types/App/Enums/ContactMessageSourceEnum';
 

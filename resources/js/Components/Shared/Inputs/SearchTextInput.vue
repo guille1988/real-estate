@@ -57,17 +57,10 @@
 
 <script setup lang="ts">
 import CancelSearchIcon from '@/Components/Icons/CancelSearchIcon.vue';
-import { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import {
-    computed,
-    ComputedRef,
-    nextTick,
-    onMounted,
-    Ref,
-    ref,
-    watch,
-} from 'vue';
+import type { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 const {
     label,
@@ -183,12 +176,16 @@ const qualifiesForSelection: ComputedRef<boolean> = computed(
 );
 
 const selectHighlighted = (): void => {
-    if (qualifiesForSelection.value) {
-        selectOption(filteredOptions.value[highlightedIndex.value]);
-    } else {
-        if (filteredOptions.value.length === 1) {
-            selectOption(filteredOptions.value[0]);
-        }
+    // at() counts from the end for a negative index, so the highlighted one is read only once it is in the list.
+    const option: OptionInterface<string | number> | undefined =
+        qualifiesForSelection.value
+            ? filteredOptions.value.at(highlightedIndex.value)
+            : filteredOptions.value.length === 1
+              ? filteredOptions.value.at(0)
+              : undefined;
+
+    if (option) {
+        selectOption(option);
     }
 };
 

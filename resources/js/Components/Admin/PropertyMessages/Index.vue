@@ -173,19 +173,17 @@ import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import { useTableSelection } from '@/Composables/useTableSelection';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
-import { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { IndexPropertyMessageInterface } from '@/Types/Admin/Interfaces/IndexPropertyMessageInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
 import {
     PropertyMessageBudgetColors,
-    PropertyMessageBudgetEnum,
     PropertyMessageBudgetLabels,
 } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
-import {
-    PropertyTypeColors,
-    PropertyTypeEnum,
-} from '@/Types/App/Enums/PropertyTypeEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     propertyMessages,

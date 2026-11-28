@@ -14,9 +14,9 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Edit from '@/Components/Admin/PricingDetails/Edit.vue';
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
-import { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPricingDetailInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     pricingDetail: EditPricingDetailInterface;

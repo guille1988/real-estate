@@ -1,4 +1,4 @@
-import { PricingDetailInterface } from './PricingDetailInterface';
+import type { PricingDetailInterface } from './PricingDetailInterface';
 
 export interface PricingCardInterface {
     category: string;

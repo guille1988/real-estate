@@ -1,7 +1,8 @@
-import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
-import { TableSelectionOptionsInterface } from '@/Types/Admin/Interfaces/TableSelectionOptionsInterface';
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { TableSelectionOptionsInterface } from '@/Types/Admin/Interfaces/TableSelectionOptionsInterface';
 import { router } from '@inertiajs/vue3';
-import { computed, ref, Ref } from 'vue';
+import type { Ref } from 'vue';
+import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 /*

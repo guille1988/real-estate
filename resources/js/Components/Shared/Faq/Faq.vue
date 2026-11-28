@@ -74,13 +74,13 @@
 <script setup lang="ts">
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import { useCarousel } from '@/Composables/useCarousel';
-import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import FaqCard from '@/Components/Shared/Faq/FaqCard.vue';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
+import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
 
 const { faq }: { faq: FaqInterface[] } = defineProps<{
     faq: FaqInterface[];

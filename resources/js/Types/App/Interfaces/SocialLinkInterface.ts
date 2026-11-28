@@ -1,4 +1,4 @@
-import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
+import type { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
 
 export interface SocialLinkInterface {
     id: number;

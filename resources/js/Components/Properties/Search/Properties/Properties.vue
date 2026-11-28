@@ -89,29 +89,24 @@ import { useCarousel } from '@/Composables/useCarousel';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
-import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
-import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
+import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
 import type { InfiniteScrollRef } from '@inertiajs/core';
 import { InfiniteScroll, router, usePage } from '@inertiajs/vue3';
-import {
-    computed,
-    ComputedRef,
-    nextTick,
-    onMounted,
-    ref,
-    Ref,
-    watch,
-} from 'vue';
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 const {
     properties,
     filters,
-}: { properties: IndexPropertyPaginatedInterface; filters?: FilterInterface } =
-    defineProps<{
-        properties: IndexPropertyPaginatedInterface;
-        filters?: FilterInterface;
-    }>();
+}: {
+    properties: IndexPropertyPaginatedInterface;
+    filters?: FilterInterface | undefined;
+} = defineProps<{
+    properties: IndexPropertyPaginatedInterface;
+    filters?: FilterInterface;
+}>();
 
 const infiniteScroll: Ref<InfiniteScrollRef | null> =
     ref<InfiniteScrollRef | null>(null);

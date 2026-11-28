@@ -1,4 +1,4 @@
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { toast } from 'vue3-toastify';
 
 const defaultFormError: string =
@@ -11,9 +11,9 @@ const defaultFormError: string =
 export function displayFormErrors(errors: ErrorInterface): void {
     const formError: string | string[] | undefined = errors.email;
 
-    const message: string = Array.isArray(formError)
-        ? formError[0]
-        : (formError ?? defaultFormError);
+    const message: string =
+        (Array.isArray(formError) ? formError.at(0) : formError) ??
+        defaultFormError;
 
     toast.error(message);
 }
@@ -21,17 +21,15 @@ export function displayFormErrors(errors: ErrorInterface): void {
 export function displayErrors(errors: ErrorInterface): void {
     if (errors === undefined) return;
 
-    const errorsToDisplay: (string | string[])[] = Object.values(errors);
+    const firstError: string | string[] | undefined =
+        Object.values(errors).at(0);
+    const message: string | undefined = Array.isArray(firstError)
+        ? firstError.at(0)
+        : firstError;
 
-    if (errorsToDisplay.length === 0) {
+    if (message === undefined) {
         return;
     }
-
-    const firstError: string | string[] = errorsToDisplay[0];
-
-    const message: string = Array.isArray(firstError)
-        ? firstError[0]
-        : firstError;
 
     toast.error(message);
 }

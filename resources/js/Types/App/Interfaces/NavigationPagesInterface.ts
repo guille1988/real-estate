@@ -1,4 +1,4 @@
-import { PageEnum } from '@/Types/App/Enums/PageEnum';
+import type { PageEnum } from '@/Types/App/Enums/PageEnum';
 
 export interface NavigationPagesInterface {
     name: string;

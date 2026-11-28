@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { LastSevenDaysMessagesInterface } from '@/Types/App/Interfaces/LastSevenDaysMessagesInterface';
+import type { LastSevenDaysMessagesInterface } from '@/Types/App/Interfaces/LastSevenDaysMessagesInterface';
 import {
     CategoryScale,
     Chart as ChartJS,

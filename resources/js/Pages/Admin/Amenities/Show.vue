@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Show from '@/Components/Admin/Amenities/Show.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { ShowAmenityInterface } from '@/Types/Admin/Interfaces/ShowAmenityInterface';
+import type { ShowAmenityInterface } from '@/Types/Admin/Interfaces/ShowAmenityInterface';
 
 defineProps<{
     amenity: ShowAmenityInterface;

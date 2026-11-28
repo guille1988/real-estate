@@ -68,10 +68,11 @@ import HeroSectionCard from '@/Components/Home/HeroSection/HeroSectionCard.vue';
 import HeroSectionModal from '@/Components/Home/HeroSection/HeroSectionModal/HeroSectionModal.vue';
 import StatsCard from '@/Components/Home/HeroSection/StatsCard.vue';
 import { sectionUrl } from '@/Lib/section';
-import { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
-import { StatCardInterface } from '@/Types/App/Interfaces/StatCardInterface';
+import type { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
+import type { StatCardInterface } from '@/Types/App/Interfaces/StatCardInterface';
 import { Link } from '@inertiajs/vue3';
-import { ref, Ref } from 'vue';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
 defineProps<{
     blueBuilding: string;

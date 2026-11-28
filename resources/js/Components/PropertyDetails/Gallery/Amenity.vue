@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import ThunderIcon from '@/Components/Icons/ThunderIcon.vue';
-import { PropertyAmenityInterface } from '@/Types/App/Interfaces/PropertyAmenityInterface';
+import type { PropertyAmenityInterface } from '@/Types/App/Interfaces/PropertyAmenityInterface';
 
 const { card }: { card: PropertyAmenityInterface } = defineProps<{
     card: PropertyAmenityInterface;

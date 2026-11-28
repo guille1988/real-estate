@@ -76,12 +76,14 @@ import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
-import { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
-import { UpdateAmenityInterface } from '@/Types/Admin/Interfaces/UpdateAmenityInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
-import { ref, Ref } from 'vue';
+import type { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityInterface';
+import type { UpdateAmenityInterface } from '@/Types/Admin/Interfaces/UpdateAmenityInterface';
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const { amenity }: { amenity: EditAmenityInterface } = defineProps<{

@@ -1,4 +1,4 @@
-import { ChangeTypeEnum } from '@/Types/Admin/Enums/ChangeTypeEnum';
+import type { ChangeTypeEnum } from '@/Types/Admin/Enums/ChangeTypeEnum';
 
 export interface StatsInterface {
     name: string;

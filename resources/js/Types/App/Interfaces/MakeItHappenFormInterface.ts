@@ -1,5 +1,5 @@
-import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 
 export interface MakeItHappenFormInterface {
     [key: string]: null | boolean | number | string;

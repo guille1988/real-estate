@@ -18,14 +18,14 @@
                 class="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
             >
                 <UnlockPropertyCard
-                    v-for="card in getFirstThreeCards()"
+                    v-for="card in firstThreeCards"
                     :key="card.id"
                     :card="card"
                 />
             </div>
 
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-                <UnlockPropertyCard :card="getLastCard()" />
+                <UnlockPropertyCard :card="lastCard" />
 
                 <div
                     class="border border-neutral-800 bg-neutral-900 p-6 md:col-span-2"
@@ -63,10 +63,11 @@
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import UnlockPropertyCard from '@/Components/Services/UnlockPropertyValue/UnlockPropertyCard.vue';
 import UnlockPropertyModal from '@/Components/Services/UnlockPropertyValue/UnlockPropertyValueModal/UnlockPropertyModal.vue';
-import { UnlockPropertyCardInterface } from '@/Types/App/Interfaces/UnlockPropertyCardInterface';
-import { Ref, ref } from 'vue';
+import type { UnlockPropertyCardInterface } from '@/Types/App/Interfaces/UnlockPropertyCardInterface';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
-const cards: UnlockPropertyCardInterface[] = [
+const firstThreeCards: UnlockPropertyCardInterface[] = [
     {
         id: 1,
         icon: 'ChartIcon',
@@ -88,23 +89,19 @@ const cards: UnlockPropertyCardInterface[] = [
         description:
             'Negotiating the best deal is an art, and our negotiation experts are masters of it.',
     },
-    {
-        id: 4,
-        icon: 'HornIcon',
-        title: 'Closing Success',
-        description:
-            'A successful sale is not complete until the closing. We guide you through the intricate closing process.',
-    },
 ];
+
+const lastCard: UnlockPropertyCardInterface = {
+    id: 4,
+    icon: 'HornIcon',
+    title: 'Closing Success',
+    description:
+        'A successful sale is not complete until the closing. We guide you through the intricate closing process.',
+};
 
 const showModal: Ref<boolean> = ref<boolean>(false);
 
 const openModal = (): void => {
     showModal.value = true;
 };
-
-const getFirstThreeCards = (): UnlockPropertyCardInterface[] =>
-    cards.slice(0, 3);
-
-const getLastCard = (): UnlockPropertyCardInterface => cards[cards.length - 1];
 </script>

@@ -78,8 +78,8 @@ import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import { useCarousel } from '@/Composables/useCarousel';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
-import { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
 
 const { team }: { team: TeamInterface[] } = defineProps<{
     team: TeamInterface[];

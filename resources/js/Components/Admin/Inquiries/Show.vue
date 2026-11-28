@@ -114,7 +114,7 @@
 <script setup lang="ts">
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
-import { ShowInquiryInterface } from '@/Types/Admin/Interfaces/ShowInquiryInterface';
+import type { ShowInquiryInterface } from '@/Types/Admin/Interfaces/ShowInquiryInterface';
 
 const { inquiry }: { inquiry: ShowInquiryInterface } = defineProps<{
     inquiry: ShowInquiryInterface;

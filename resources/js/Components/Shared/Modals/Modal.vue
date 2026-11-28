@@ -38,9 +38,9 @@
 
 <script setup lang="ts">
 import CloseModalIcon from '@/Components/Icons/CloseModalIcon.vue';
-import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
+import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 import { WhenMounted } from '@inertiajs/vue3';
-import { EmitFn } from 'vue';
+import type { EmitFn } from 'vue';
 
 defineProps({
     modelValue: {

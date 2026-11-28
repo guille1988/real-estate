@@ -192,12 +192,14 @@ import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/Pr
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/Lib/errorHandling';
 import ContactController from '@/Routes/actions/App/Http/Controllers/ContactController';
-import { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
-import { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
-import { LetsConnectFormInterface } from '@/Types/App/Interfaces/LetsConnectFormInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
-import { Ref, ref } from 'vue';
+import type { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import type { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
+import type { LetsConnectFormInterface } from '@/Types/App/Interfaces/LetsConnectFormInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const {

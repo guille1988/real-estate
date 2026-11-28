@@ -15,8 +15,8 @@ import Gallery from '@/Components/PropertyDetails/Gallery/Gallery.vue';
 import Inquire from '@/Components/PropertyDetails/Inquire/Inquire.vue';
 import Pricing from '@/Components/PropertyDetails/Pricing/Pricing.vue';
 import Faq from '@/Components/Shared/Faq/Faq.vue';
-import { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
-import { ShowPropertyInterface } from '@/Types/App/Interfaces/ShowPropertyInterface';
+import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
+import type { ShowPropertyInterface } from '@/Types/App/Interfaces/ShowPropertyInterface';
 
 defineProps<{
     property: ShowPropertyInterface;

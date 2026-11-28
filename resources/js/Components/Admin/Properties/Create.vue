@@ -223,12 +223,14 @@ import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
 import type { StorePropertyInterface } from '@/Types/Admin/Interfaces/StorePropertyInterface';
-import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
-import { Ref, ref } from 'vue';
+import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 defineProps<{

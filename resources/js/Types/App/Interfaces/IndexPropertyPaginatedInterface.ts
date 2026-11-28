@@ -1,4 +1,4 @@
-import { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
+import type { IndexPropertyInterface } from '@/Types/App/Interfaces/IndexPropertyInterface';
 
 export interface IndexPropertyPaginatedInterface {
     data: IndexPropertyInterface[];

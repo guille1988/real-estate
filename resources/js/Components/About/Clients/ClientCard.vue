@@ -45,7 +45,7 @@
 import FaceIcon from '@/Components/Icons/FaceIcon.vue';
 import GridIcon from '@/Components/Icons/GridIcon.vue';
 import ThunderIcon from '@/Components/Icons/ThunderIcon.vue';
-import { ClientInterface } from '@/Types/App/Interfaces/ClientInterface';
+import type { ClientInterface } from '@/Types/App/Interfaces/ClientInterface';
 
 const { card }: { card: ClientInterface } = defineProps<{
     card: ClientInterface;

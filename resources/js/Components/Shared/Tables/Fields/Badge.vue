@@ -12,8 +12,8 @@ const {
     label,
 }: {
     badge: string;
-    mapping?: Record<string, string>;
-    label?: string;
+    mapping?: Record<string, string> | undefined;
+    label?: string | undefined;
 } = defineProps<{
     badge: string;
     mapping?: Record<string, string>;

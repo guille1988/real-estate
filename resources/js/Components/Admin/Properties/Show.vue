@@ -182,7 +182,7 @@
 import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
-import { ShowPropertyInterface } from '@/Types/Admin/Interfaces/ShowPropertyInterface';
+import type { ShowPropertyInterface } from '@/Types/Admin/Interfaces/ShowPropertyInterface';
 import { PropertyTypeColors } from '@/Types/App/Enums/PropertyTypeEnum';
 
 const { property }: { property: ShowPropertyInterface } = defineProps<{

@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import { Bar } from 'vue-chartjs';
 
-import { LastTwelveMonthsMessagesInterface } from '@/Types/App/Interfaces/LastTwelveMonthsMessagesInterface';
+import type { LastTwelveMonthsMessagesInterface } from '@/Types/App/Interfaces/LastTwelveMonthsMessagesInterface';
 import {
     BarElement,
     CategoryScale,

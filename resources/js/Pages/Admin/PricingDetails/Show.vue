@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Show from '@/Components/Admin/PricingDetails/Show.vue';
-import { ShowPricingDetailInterface } from '@/Types/Admin/Interfaces/ShowPricingDetailInterface';
+import type { ShowPricingDetailInterface } from '@/Types/Admin/Interfaces/ShowPricingDetailInterface';
 
 defineProps<{
     pricingDetail: ShowPricingDetailInterface;

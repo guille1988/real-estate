@@ -1,4 +1,4 @@
-import { PageProps } from '@/Types/Core';
+import type { PageProps } from '@/Types/Core';
 
 export interface GlobalAssetsInterface extends PageProps {
     globalAssets: {

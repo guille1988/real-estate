@@ -89,11 +89,12 @@ import { useCarousel } from '@/Composables/useCarousel';
 import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
-import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
 import type { InfiniteScrollRef } from '@inertiajs/core';
 import { InfiniteScroll, router, usePage } from '@inertiajs/vue3';
-import { computed, ComputedRef, onMounted, ref, Ref } from 'vue';
+import type { ComputedRef, Ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const { properties }: { properties: IndexPropertyPaginatedInterface } =
     defineProps<{

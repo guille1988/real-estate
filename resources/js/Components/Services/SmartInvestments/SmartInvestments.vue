@@ -56,8 +56,9 @@
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import SmartInvestmentsCard from '@/Components/Services/SmartInvestments/SmartInvestmentsCard.vue';
 import SmartInvestmentsModal from '@/Components/Services/SmartInvestments/SmartInvestmentsModal/SmartInvestmentsModal.vue';
-import { SmartInvestmentsCardInterface } from '@/Types/App/Interfaces/SmartInvestmentsCardInterface';
-import { ref, Ref } from 'vue';
+import type { SmartInvestmentsCardInterface } from '@/Types/App/Interfaces/SmartInvestmentsCardInterface';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
 const cards: SmartInvestmentsCardInterface[] = [
     {

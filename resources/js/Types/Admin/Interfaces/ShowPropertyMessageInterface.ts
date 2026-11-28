@@ -1,5 +1,5 @@
-import { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 
 export interface ShowPropertyMessageInterface {
     uuid: string;

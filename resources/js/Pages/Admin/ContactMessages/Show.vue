@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Show from '@/Components/Admin/ContactMessages/Show.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { ShowContactMessageInterface } from '@/Types/Admin/Interfaces/ShowContactMessageInterface';
+import type { ShowContactMessageInterface } from '@/Types/Admin/Interfaces/ShowContactMessageInterface';
 
 defineProps<{
     contactMessage: ShowContactMessageInterface;

@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import { GlobalAssetsInterface } from '@/Types/App/Interfaces/GlobalAssetsInterface';
+import type { GlobalAssetsInterface } from '@/Types/App/Interfaces/GlobalAssetsInterface';
 import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
 

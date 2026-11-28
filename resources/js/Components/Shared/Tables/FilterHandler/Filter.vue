@@ -19,8 +19,8 @@
 </template>
 
 <script setup lang="ts">
-import { EmitSelectFilterType } from '@/Types/Admin/Types/EmitSelectFilterType';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { EmitSelectFilterType } from '@/Types/Admin/Types/EmitSelectFilterType';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     modelValue,

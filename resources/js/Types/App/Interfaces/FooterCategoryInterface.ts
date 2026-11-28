@@ -1,4 +1,4 @@
-import { FooterLinkInterface } from './FooterLinkInterface';
+import type { FooterLinkInterface } from './FooterLinkInterface';
 
 export interface FooterCategoryInterface {
     id: number;

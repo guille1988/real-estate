@@ -259,12 +259,13 @@ import PrivacyPolicyModal from '@/Components/Shared/Modals/PrivacyPolicyModal/Pr
 import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/Lib/errorHandling';
 import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/PropertyMessageController';
-import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
-import { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { MakeItHappenFormInterface } from '@/Types/App/Interfaces/MakeItHappenFormInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { InertiaForm, useForm } from '@inertiajs/vue3';
+import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import type { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { MakeItHappenFormInterface } from '@/Types/App/Interfaces/MakeItHappenFormInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 import { type Ref, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 

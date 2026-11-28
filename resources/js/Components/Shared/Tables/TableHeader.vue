@@ -26,7 +26,8 @@
 import { SortDirectionEnum } from '@/Types/Admin/Enums/SortDirectionEnum';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
 import { router, usePage } from '@inertiajs/vue3';
-import { computed, ComputedRef } from 'vue';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 
 const {
     label,

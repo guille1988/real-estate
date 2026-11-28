@@ -8,7 +8,7 @@
     </div>
 </template>
 <script setup lang="ts">
-import { PropertyDescriptionInterface } from '@/Types/App/Interfaces/PropertyDescriptionInterface';
+import type { PropertyDescriptionInterface } from '@/Types/App/Interfaces/PropertyDescriptionInterface';
 
 const { card }: { card: PropertyDescriptionInterface } = defineProps<{
     card: PropertyDescriptionInterface;

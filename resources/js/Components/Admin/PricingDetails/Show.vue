@@ -108,7 +108,7 @@ import ColorBadge from '@/Components/Shared/Badges/ColorBadge.vue';
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
 import { PricingDetailCategoryColors } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
-import { ShowPricingDetailInterface } from '@/Types/Admin/Interfaces/ShowPricingDetailInterface';
+import type { ShowPricingDetailInterface } from '@/Types/Admin/Interfaces/ShowPricingDetailInterface';
 
 const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
     defineProps<{

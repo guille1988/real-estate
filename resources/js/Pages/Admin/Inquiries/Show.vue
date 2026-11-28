@@ -10,7 +10,7 @@
 <script setup lang="ts">
 import Show from '@/Components/Admin/Inquiries/Show.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { ShowInquiryInterface } from '@/Types/Admin/Interfaces/ShowInquiryInterface';
+import type { ShowInquiryInterface } from '@/Types/Admin/Interfaces/ShowInquiryInterface';
 
 defineProps<{
     inquiry: ShowInquiryInterface;

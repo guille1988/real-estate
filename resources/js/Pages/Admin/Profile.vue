@@ -206,11 +206,13 @@ import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/Lib/errorHandling';
 import ProfileController from '@/Routes/actions/App/Http/Controllers/Admin/ProfileController';
 import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
-import { ProfileFormInterface } from '@/Types/Admin/Interfaces/ProfileFormInterface';
-import { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
-import { UserInterface } from '@/Types/App/Interfaces/UserInterface';
-import { InertiaForm, useForm, usePage } from '@inertiajs/vue3';
-import { Ref, ref } from 'vue';
+import type { ProfileFormInterface } from '@/Types/Admin/Interfaces/ProfileFormInterface';
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
+import type { UserInterface } from '@/Types/App/Interfaces/UserInterface';
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm, usePage } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 const user: UserInterface = usePage().props.auth.user;

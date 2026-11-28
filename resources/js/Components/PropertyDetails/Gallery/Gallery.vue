@@ -53,7 +53,7 @@
                         aria-label="View larger image"
                     >
                         <img
-                            :src="getCurrentImage.url"
+                            :src="getCurrentImage?.url"
                             alt="Property Photo"
                             class="h-[300px] w-full cursor-zoom-in object-cover sm:h-[400px] md:h-[500px]"
                         />
@@ -64,7 +64,7 @@
             <Modal v-model="isPreviewOpen">
                 <div class="flex items-center justify-center">
                     <img
-                        :src="getCurrentImage.url"
+                        :src="getCurrentImage?.url"
                         alt="Property Photo"
                         class="max-h-[65vh] w-auto max-w-full rounded-md"
                     />
@@ -145,18 +145,11 @@ import Amenity from '@/Components/PropertyDetails/Gallery/Amenity.vue';
 import Description from '@/Components/PropertyDetails/Gallery/Description.vue';
 import Modal from '@/Components/Shared/Modals/Modal.vue';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import { PropertyDescriptionInterface } from '@/Types/App/Interfaces/PropertyDescriptionInterface';
-import { PropertyImageInterface } from '@/Types/App/Interfaces/PropertyImageInterface';
-import { ShowPropertyInterface } from '@/Types/App/Interfaces/ShowPropertyInterface';
-import {
-    ComponentPublicInstance,
-    computed,
-    ComputedRef,
-    onMounted,
-    type Ref,
-    ref,
-    watch,
-} from 'vue';
+import type { PropertyDescriptionInterface } from '@/Types/App/Interfaces/PropertyDescriptionInterface';
+import type { PropertyImageInterface } from '@/Types/App/Interfaces/PropertyImageInterface';
+import type { ShowPropertyInterface } from '@/Types/App/Interfaces/ShowPropertyInterface';
+import type { ComponentPublicInstance, ComputedRef } from 'vue';
+import { computed, onMounted, type Ref, ref, watch } from 'vue';
 
 const { property }: { property: ShowPropertyInterface } = defineProps<{
     property: ShowPropertyInterface;
@@ -204,18 +197,17 @@ const setThumbnailRef = (
 };
 
 const currentImage: Ref<string> = ref<string>(
-    property.images.length > 0 ? property.images[0].uuid : '',
+    property.images.at(0)?.uuid ?? '',
 );
 
-const getCurrentImage: ComputedRef<PropertyImageInterface> =
-    computed<PropertyImageInterface>(() => {
-        return (
+const getCurrentImage: ComputedRef<PropertyImageInterface | undefined> =
+    computed<PropertyImageInterface | undefined>(
+        (): PropertyImageInterface | undefined =>
             property.images.find(
                 (image: PropertyImageInterface) =>
                     image.uuid === currentImage.value,
-            ) || property.images[0]
-        );
-    });
+            ) ?? property.images.at(0),
+    );
 
 const scrollToSelectedThumbnail = (): void => {
     if (!thumbnailContainer.value) return;
@@ -258,7 +250,9 @@ const nextImage = (): void => {
         (image: PropertyImageInterface) => image.uuid === currentImage.value,
     );
     const nextIndex: number = (currentIndex + 1) % property.images.length;
-    currentImage.value = property.images[nextIndex].uuid;
+
+    currentImage.value =
+        property.images.at(nextIndex)?.uuid ?? currentImage.value;
 };
 
 const previousImage = (): void => {
@@ -267,7 +261,9 @@ const previousImage = (): void => {
     );
     const prevIndex: number =
         (currentIndex - 1 + property.images.length) % property.images.length;
-    currentImage.value = property.images[prevIndex].uuid;
+
+    currentImage.value =
+        property.images.at(prevIndex)?.uuid ?? currentImage.value;
 };
 
 watch(currentImage, (): void => {

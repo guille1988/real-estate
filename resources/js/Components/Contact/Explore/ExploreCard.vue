@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExploreCardInterface } from '@/Types/App/Interfaces/ExploreCardInterface';
+import type { ExploreCardInterface } from '@/Types/App/Interfaces/ExploreCardInterface';
 
 const { card }: { card: ExploreCardInterface } = defineProps<{
     card: ExploreCardInterface;

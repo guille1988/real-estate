@@ -147,9 +147,10 @@ import { useCarousel } from '@/Composables/useCarousel';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { OfficeLocationTypeEnum } from '@/Types/App/Enums/OfficeLocationTypeEnum';
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
-import { OfficeLocationInterface } from '@/Types/App/Interfaces/OfficeLocationInterface';
-import { computed, ComputedRef, nextTick, Ref, ref, watch } from 'vue';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { OfficeLocationInterface } from '@/Types/App/Interfaces/OfficeLocationInterface';
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 const { officeLocations }: { officeLocations: OfficeLocationInterface[] } =
     defineProps<{

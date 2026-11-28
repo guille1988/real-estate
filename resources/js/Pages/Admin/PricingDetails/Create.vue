@@ -10,8 +10,8 @@
 <script setup lang="ts">
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import Create from '@/Components/Admin/PricingDetails/Create.vue';
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     properties: OptionInterface<number | string>[];

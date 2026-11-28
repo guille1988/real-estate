@@ -14,12 +14,12 @@
             </p>
 
             <h1 class="mt-2 text-4xl font-bold sm:text-5xl">
-                {{ title }}
+                {{ error.title }}
             </h1>
             <p
                 class="mx-auto mt-5 max-w-3xl text-base text-gray-400 sm:text-lg"
             >
-                {{ description }}
+                {{ error.description }}
             </p>
 
             <div
@@ -48,31 +48,38 @@
 import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
 import { Link, router } from '@inertiajs/vue3';
-import { computed, Ref } from 'vue';
+import type { ErrorPageInterface } from '@/Types/App/Interfaces/ErrorPageInterface';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 
 const { statusCode }: { statusCode: number } = defineProps<{
     statusCode: number;
 }>();
 
-const titles: Record<number, string> = {
-    503: 'Service Unavailable',
-    500: 'Server Error',
-    404: 'Page Not Found',
-    403: 'Forbidden',
+const serverError: ErrorPageInterface = {
+    title: 'Server Error',
+    description: 'Whoops, something went wrong on our servers.',
 };
 
-const descriptions: Record<number, string> = {
-    503: 'Sorry, we are doing some maintenance. Please check back soon.',
-    500: 'Whoops, something went wrong on our servers.',
-    404: 'Sorry, the page you are looking for could not be found.',
-    403: 'Sorry, you are forbidden from accessing this page.',
+const errorsByStatusCode: Record<number, ErrorPageInterface> = {
+    503: {
+        title: 'Service Unavailable',
+        description:
+            'Sorry, we are doing some maintenance. Please check back soon.',
+    },
+    500: serverError,
+    404: {
+        title: 'Page Not Found',
+        description: 'Sorry, the page you are looking for could not be found.',
+    },
+    403: {
+        title: 'Forbidden',
+        description: 'Sorry, you are forbidden from accessing this page.',
+    },
 };
 
-const title: Ref<string> = computed(
-    (): string => titles[statusCode] ?? titles[500],
-);
-const description: Ref<string> = computed(
-    (): string => descriptions[statusCode] ?? descriptions[500],
+const error: ComputedRef<ErrorPageInterface> = computed(
+    (): ErrorPageInterface => errorsByStatusCode[statusCode] ?? serverError,
 );
 
 const goBack = (): void => {

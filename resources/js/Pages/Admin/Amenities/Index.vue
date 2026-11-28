@@ -10,8 +10,8 @@
 <script setup lang="ts">
 import Index from '@/Components/Admin/Amenities/Index.vue';
 import Layout from '@/Components/Admin/Layout/Layout.vue';
-import { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenityInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenityInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
 
 defineProps<{
     amenities: PaginatedInterface<IndexAmenityInterface>;

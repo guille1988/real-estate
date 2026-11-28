@@ -28,6 +28,8 @@ export default defineConfigWithVueTs(
         rules: {
             'vue/multi-word-component-names': 'off',
             'no-undef': 'off',
+            // tsconfig has verbatimModuleSyntax, so a type is imported with `import type`.
+            '@typescript-eslint/consistent-type-imports': 'error',
         },
     },
 );

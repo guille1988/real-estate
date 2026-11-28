@@ -120,9 +120,9 @@ import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import { useTableSelection } from '@/Composables/useTableSelection';
 import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
-import { IndexSubscriberInterface } from '@/Types/Admin/Interfaces/IndexSubscriberInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { IndexSubscriberInterface } from '@/Types/Admin/Interfaces/IndexSubscriberInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
 
 const {
     subscribers,

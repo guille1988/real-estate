@@ -4,9 +4,10 @@
 
 <script setup lang="ts">
 import ContentModal from '@/Components/Shared/Modals/ContentModal/ContentModal.vue';
-import { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
-import { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
-import { computed, ComputedRef, EmitFn } from 'vue';
+import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
+import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
+import type { ComputedRef, EmitFn } from 'vue';
+import { computed } from 'vue';
 
 const { modelValue, card }: { modelValue: boolean; card: FaqInterface } =
     defineProps({

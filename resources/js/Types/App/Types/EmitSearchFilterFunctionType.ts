@@ -1,4 +1,4 @@
-import { EmitSearchFilterEventsType } from './EmitSearchFilterEventsType';
+import type { EmitSearchFilterEventsType } from './EmitSearchFilterEventsType';
 
 export type EmitSearchFilterFunctionType = {
     <T extends keyof EmitSearchFilterEventsType>(

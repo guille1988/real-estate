@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { StatCardInterface } from '@/Types/App/Interfaces/StatCardInterface';
+import type { StatCardInterface } from '@/Types/App/Interfaces/StatCardInterface';
 
 defineProps<{
     card: StatCardInterface;

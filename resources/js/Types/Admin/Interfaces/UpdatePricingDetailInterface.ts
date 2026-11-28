@@ -1,4 +1,4 @@
-import { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
+import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetailCategoryEnum';
 
 export interface UpdatePricingDetailInterface {
     [key: string]: null | number | string | PricingDetailCategoryEnum;

@@ -160,18 +160,14 @@ import SearchBar from '@/Components/Shared/Tables/SearchBar.vue';
 import TableHeader from '@/Components/Shared/Tables/TableHeader.vue';
 import { useTableSelection } from '@/Composables/useTableSelection';
 import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
-import { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
-import { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
-import { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
-import {
-    ContactMessageInquiryTypeColors,
-    ContactMessageInquiryTypeEnum,
-} from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
-import {
-    ContactMessageSourceColors,
-    ContactMessageSourceEnum,
-} from '@/Types/App/Enums/ContactMessageSourceEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { IndexContactMessageInterface } from '@/Types/Admin/Interfaces/IndexContactMessageInterface';
+import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { ContactMessageInquiryTypeEnum } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import { ContactMessageInquiryTypeColors } from '@/Types/App/Enums/ContactMessageInquiryTypeEnum';
+import type { ContactMessageSourceEnum } from '@/Types/App/Enums/ContactMessageSourceEnum';
+import { ContactMessageSourceColors } from '@/Types/App/Enums/ContactMessageSourceEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 const {
     contactMessages,

@@ -22,14 +22,14 @@
 import Layout from '@/Components/Layout/Layout.vue';
 import MakeItHappen from '@/Components/Properties/MakeItHappen/MakeItHappen.vue';
 import Search from '@/Components/Properties/Search/Search.vue';
-import { PropertyAreaRangeEnum } from '@/Types/App/Enums/PropertyAreaRangeEnum';
-import { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
-import { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
-import { PropertyPriceRangeEnum } from '@/Types/App/Enums/PropertyPriceRangeEnum';
-import { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
-import { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { PropertyAreaRangeEnum } from '@/Types/App/Enums/PropertyAreaRangeEnum';
+import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
+import type { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessageBudgetEnum';
+import type { PropertyPriceRangeEnum } from '@/Types/App/Enums/PropertyPriceRangeEnum';
+import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
+import type { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
+import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 
 defineProps<{
     properties: IndexPropertyPaginatedInterface;

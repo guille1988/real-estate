@@ -53,10 +53,10 @@
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import { iconComponent } from '@/Lib/icon';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
-import { EmitSearchFilterEventsType } from '@/Types/App/Types/EmitSearchFilterEventsType';
-import { EmitSearchFilterFunctionType } from '@/Types/App/Types/EmitSearchFilterFunctionType';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
+import type { EmitSearchFilterEventsType } from '@/Types/App/Types/EmitSearchFilterEventsType';
+import type { EmitSearchFilterFunctionType } from '@/Types/App/Types/EmitSearchFilterFunctionType';
 import {
     type Component,
     onMounted,
@@ -71,7 +71,7 @@ const {
     selectedValue,
 }: {
     card: SearchFilterCardInterface;
-    selectedValue?: string | boolean | null;
+    selectedValue?: string | boolean | null | undefined;
 } = defineProps<{
     card: SearchFilterCardInterface;
     selectedValue?: string | boolean | null;

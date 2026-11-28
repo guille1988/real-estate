@@ -17,7 +17,7 @@ import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Adm
 import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
 import { PageEnum } from '@/Types/Admin/Enums/PageEnum';
 import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
-import { PageProps } from '@/Types/Core';
+import type { PageProps } from '@/Types/Core';
 import {
     ChartPieIcon,
     CurrencyDollarIcon,
@@ -29,9 +29,10 @@ import {
     PhotoIcon,
     UserGroupIcon,
 } from '@heroicons/vue/24/outline';
-import { Page } from '@inertiajs/core';
+import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
-import { computed, ComputedRef } from 'vue';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 
 const navigationItems: SidebarNavigationInterface[] = [
     {

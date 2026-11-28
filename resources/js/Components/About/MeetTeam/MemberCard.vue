@@ -20,7 +20,7 @@
     </div>
 </template>
 <script setup lang="ts">
-import { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
+import type { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
 
 defineProps<{
     card: TeamInterface;

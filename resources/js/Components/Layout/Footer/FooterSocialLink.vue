@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import SocialLinkIcon from '@/Components/Icons/SocialLinkIcon.vue';
-import { SocialLinkInterface } from '@/Types/App/Interfaces/SocialLinkInterface';
+import type { SocialLinkInterface } from '@/Types/App/Interfaces/SocialLinkInterface';
 
 const { socialLink }: { socialLink: SocialLinkInterface } = defineProps<{
     socialLink: SocialLinkInterface;

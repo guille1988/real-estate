@@ -1,4 +1,4 @@
-import { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
+import type { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 
 export interface PaginatedInterface<T> {
     data: T[];

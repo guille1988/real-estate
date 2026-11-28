@@ -44,7 +44,8 @@
 </template>
 
 <script setup lang="ts">
-import { Ref, computed, onBeforeUnmount, ref, watch } from 'vue';
+import type { Ref } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
 const {
     id,
@@ -58,10 +59,10 @@ const {
     id: string;
     label: string;
     modelValue: File | null;
-    defaultImage?: string | null;
+    defaultImage?: string | null | undefined;
     alt: string;
     buttonText: string;
-    circle?: boolean;
+    circle?: boolean | undefined;
 } = defineProps<{
     id: string;
     label: string;
@@ -91,19 +92,20 @@ const openFilePicker = (): void => {
 
 const onFileChange = (event: Event): void => {
     const input: HTMLInputElement = event.target as HTMLInputElement;
+    const file: File | null = input.files?.item(0) ?? null;
 
-    if (!input.files || input.files.length === 0) {
+    if (!file) {
         emit('update:modelValue', null);
         return;
     }
 
-    emit('update:modelValue', input.files[0]);
+    emit('update:modelValue', file);
 
     if (preview.value) {
         URL.revokeObjectURL(preview.value);
     }
 
-    preview.value = URL.createObjectURL(input.files[0]);
+    preview.value = URL.createObjectURL(file);
 };
 
 onBeforeUnmount((): void => {

@@ -22,9 +22,9 @@
 </template>
 
 <script setup lang="ts">
-import { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
-import { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { EmitDropdownInputType } from '@/Types/App/Types/EmitDropdownInputType';
+import type { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { EmitDropdownInputType } from '@/Types/App/Types/EmitDropdownInputType';
 
 const dropdown: DropdownInputInterface = defineProps<DropdownInputInterface>();
 

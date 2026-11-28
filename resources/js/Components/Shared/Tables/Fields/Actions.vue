@@ -48,14 +48,17 @@ const {
     deleteUrl,
     resource,
     deleteConfirmationMessage,
-}: { deleteUrl: string; resource: string; deleteConfirmationMessage?: string } =
-    defineProps<{
-        showUrl?: string;
-        editUrl?: string;
-        deleteUrl: string;
-        resource: string;
-        deleteConfirmationMessage?: string;
-    }>();
+}: {
+    deleteUrl: string;
+    resource: string;
+    deleteConfirmationMessage?: string | undefined;
+} = defineProps<{
+    showUrl?: string;
+    editUrl?: string;
+    deleteUrl: string;
+    resource: string;
+    deleteConfirmationMessage?: string;
+}>();
 
 const getTitle = (action: ActionEnum): string => {
     const tooltip: string = `${action} ${resource}`;

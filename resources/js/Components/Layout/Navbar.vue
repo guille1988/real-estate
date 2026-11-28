@@ -104,9 +104,10 @@ import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import ServiceController from '@/Routes/actions/App/Http/Controllers/ServiceController';
 import { PageEnum } from '@/Types/App/Enums/PageEnum';
-import { NavigationPagesInterface } from '@/Types/App/Interfaces/NavigationPagesInterface';
+import type { NavigationPagesInterface } from '@/Types/App/Interfaces/NavigationPagesInterface';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Ref, ref } from 'vue';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
 
 const navigationPages: NavigationPagesInterface[] = [
     {

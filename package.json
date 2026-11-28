@@ -5,7 +5,8 @@
         "build": "vue-tsc && vite build && vite build --ssr",
         "dev": "vite",
         "lint": "eslint resources/js --fix",
-        "prettier-check": "prettier --config .prettierrc --check resources/js"
+        "prettier-check": "prettier --config .prettierrc --check resources/js",
+        "types:check": "vue-tsc --noEmit"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
