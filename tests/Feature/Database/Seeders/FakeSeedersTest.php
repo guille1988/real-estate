@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Exceptions\NotFoundPropertyTypeException;
 use App\Models\Amenity;
 use App\Models\ContactMessage;
 use App\Models\Inquiry;
@@ -62,3 +63,24 @@ it('seeds the made-up records outside production.', function (string $seeder, st
     'contact messages' => [ContactMessageSeeder::class, ContactMessage::class],
     'subscribers' => [SubscriberSeeder::class, Subscriber::class],
 ]);
+
+it('refuses to seed the photos of a folder whose property type does not exist, and creates no property.', function (): void {
+    $castles = storage_path('app/public/images/castles');
+
+    File::partialMock()
+        ->shouldReceive('deleteDirectory', 'copyDirectory')
+        ->andReturnTrue();
+
+    File::shouldReceive('directories')
+        ->with(storage_path('app/public/images'))
+        ->andReturn([$castles]);
+
+    File::shouldReceive('directories')
+        ->with($castles)
+        ->andReturn(["$castles/a-castle"]);
+
+    expect(fn (): mixed => $this->seed(PropertySeeder::class))
+        ->toThrow(NotFoundPropertyTypeException::class)
+        ->and(Property::query()->count())
+        ->toBe(0);
+});
