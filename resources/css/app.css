@@ -302,15 +302,12 @@
 }
 
 /*
- * The pages grow with the window up to 1536px, instead of jumping between the widths
- * of the breakpoints and leaving wide empty sides just below each one.
+ * Tailwind's container stops at a fixed width per breakpoint and leaves the rest of
+ * the window empty; here the pages always take the whole width, and each section
+ * keeps its own side padding.
  */
 @utility container {
-    max-width: 96rem;
-
-    @media (width >= 64rem) {
-        max-width: min(96rem, 100vw - 6rem);
-    }
+    max-width: none;
 }
 
 :root {
