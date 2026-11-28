@@ -301,6 +301,18 @@
     }
 }
 
+/*
+ * The pages grow with the window up to 1536px, instead of jumping between the widths
+ * of the breakpoints and leaving wide empty sides just below each one.
+ */
+@utility container {
+    max-width: 96rem;
+
+    @media (width >= 64rem) {
+        max-width: min(96rem, 100vw - 6rem);
+    }
+}
+
 :root {
     --toastify-color-success: #7c3aed;
     --toastify-icon-color-success: #ffffff;

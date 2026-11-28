@@ -19,6 +19,7 @@ clear:
 lint:
 	@echo Fixing code style...
 	@./vendor/bin/sail composer lint
+	@./vendor/bin/sail bin pint --blade resources/views
 
 test:
 	@echo Running tests...

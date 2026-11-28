@@ -14,11 +14,6 @@ use App\Models\User;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
 
-/*
- * What the public site keeps in the cache about the properties, seen through its pages: each
- * test fills the cache with a visit, changes something from the panel and visits again.
- */
-
 /**
  * A property the public site shows: it has its default image, an amenity and a pricing detail.
  *

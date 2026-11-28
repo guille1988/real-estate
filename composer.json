@@ -82,6 +82,7 @@
         ],
         "test:lint": [
             "pint --parallel --test",
+            "pint --blade --test resources/views",
             "npm run check"
         ],
         "test:types": [

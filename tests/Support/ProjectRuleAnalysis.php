@@ -9,12 +9,11 @@ use PhpParser\Node;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
 
-/*
+/**
  * Runs one of the project's PHPStan rules with PHPStan's real analyser, Larastan and the
  * project's extensions loaded, so a test sees what the project's analysis would report on a
  * fixture.
- */
-/**
+ *
  * @extends RuleTestCase<Rule<covariant Node>>
  */
 final class ProjectRuleAnalysis extends RuleTestCase

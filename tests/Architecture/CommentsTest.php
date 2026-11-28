@@ -36,3 +36,22 @@ it('writes one line comments with //, longer ones as a block and docblocks only 
 
     expect($violations)->toBeEmpty();
 });
+
+it('never stacks a comment on top of another one', function (): void {
+    $root = dirname(__DIR__, 2);
+
+    $files = Finder::create()
+        ->files()
+        ->in(["$root/app", "$root/bootstrap", "$root/database", "$root/routes", "$root/tests", "$root/resources/js", "$root/resources/css"])
+        ->name(['*.php', '*.ts', '*.vue', '*.css'])
+        ->notPath(['Fixtures', 'Routes/', 'cache']);
+
+    $stackedComment = '/(\*\/|^[ \t]*\/\/[^\n]*)[ \t]*\n(?:[ \t]*\n)+[ \t]*(?:\/\/|\/\*)|\*\/[ \t]*\n[ \t]*(?:\/\/|\/\*)/m';
+
+    $violations = collect(iterator_to_array($files))
+        ->filter(fn (SplFileInfo $file): bool => preg_match($stackedComment, $file->getContents()) === 1)
+        ->map->getRelativePathname()
+        ->values();
+
+    expect($violations)->toBeEmpty();
+});
