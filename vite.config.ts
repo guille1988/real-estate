@@ -93,9 +93,7 @@ export default defineConfig({
         ignorePatterns: [
             '.ai/mcp/**',
             '.claude/**',
-            '.junie/**',
             '.mcp.json',
-            'AGENTS.md',
             'CLAUDE.md',
             'boost.json',
             'composer.json',
