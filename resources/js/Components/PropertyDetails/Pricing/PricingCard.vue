@@ -17,6 +17,7 @@
 
 <script setup lang="ts">
 import type { PricingCardInterface } from '@/Types/App/Interfaces/PricingCardInterface';
+
 import PricingDetailCard from './PricingDetailCard.vue';
 
 const { card }: { card: PricingCardInterface } = defineProps<{

@@ -227,6 +227,12 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
@@ -239,11 +245,6 @@ import type { PricingDetailCategoryEnum } from '@/Types/Admin/Enums/PricingDetai
 import type { StorePricingDetailInterface } from '@/Types/Admin/Interfaces/StorePricingDetailInterface';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 defineProps<{
     properties: OptionInterface<number | string>[];

@@ -137,6 +137,8 @@
 </template>
 
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
 import Actions from '@/Components/Shared/Tables/Fields/Actions.vue';
 import ImageWithText from '@/Components/Shared/Tables/Fields/ImageWithText.vue';
 import Text from '@/Components/Shared/Tables/Fields/Text.vue';
@@ -151,7 +153,6 @@ import type { IndexAmenityInterface } from '@/Types/Admin/Interfaces/IndexAmenit
 import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
 import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { Link } from '@inertiajs/vue3';
 
 const {
     amenities,

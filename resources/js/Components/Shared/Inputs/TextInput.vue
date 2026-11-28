@@ -29,11 +29,12 @@
 </template>
 
 <script setup lang="ts">
+import type { ComputedRef } from 'vue';
+import { computed, ref } from 'vue';
+
 import PasswordIcon from '@/Components/Icons/PasswordIcon.vue';
 import type { TextInputInterface } from '@/Types/App/Interfaces/TextInputInterface';
 import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
-import type { ComputedRef } from 'vue';
-import { computed, ref } from 'vue';
 
 const {
     id,

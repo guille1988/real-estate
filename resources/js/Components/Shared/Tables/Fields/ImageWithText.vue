@@ -38,8 +38,9 @@
 </template>
 
 <script setup lang="ts">
-import Modal from '@/Components/Shared/Modals/Modal.vue';
 import { ref, type Ref } from 'vue';
+
+import Modal from '@/Components/Shared/Modals/Modal.vue';
 
 defineProps<{
     image: string;

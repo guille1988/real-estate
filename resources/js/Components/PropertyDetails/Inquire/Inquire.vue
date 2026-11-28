@@ -157,6 +157,11 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import { ref, type Ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
@@ -166,10 +171,6 @@ import TermsOfUseModal from '@/Components/Shared/Modals/TermsOfUseModal/TermsOfU
 import { clearErrorsLater } from '@/Lib/errorHandling';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import type { InquireFormInterface } from '@/Types/App/Interfaces/InquireFormInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import { ref, type Ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const { propertyUuid }: { propertyUuid: string } = defineProps<{
     propertyUuid: string;

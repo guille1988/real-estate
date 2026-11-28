@@ -72,15 +72,16 @@
 </template>
 
 <script setup lang="ts">
-import Filter from '@/Components/Shared/Tables/FilterHandler/Filter.vue';
-import type { FiltersInterface } from '@/Types/Admin/Interfaces/FiltersInterface';
-import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { PageProps } from '@/Types/Core';
 import { FunnelIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import type { Page } from '@inertiajs/core';
 import { router, usePage } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+
+import Filter from '@/Components/Shared/Tables/FilterHandler/Filter.vue';
+import type { FiltersInterface } from '@/Types/Admin/Interfaces/FiltersInterface';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { PageProps } from '@/Types/Core';
 
 const { filters } = defineProps<FiltersInterface>();
 
@@ -100,7 +101,7 @@ const onUpdate = (name: string, value: boolean | number | string): void => {
     selected.value[name] = value;
 };
 
-const isSet = (value: undefined | null | boolean | number | string) =>
+const isSet = (value: undefined | null | boolean | number | string): boolean =>
     value !== '' && value !== undefined && value !== null;
 
 const initializeSelectedFromQuery = (): void => {

@@ -164,6 +164,12 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
@@ -172,11 +178,6 @@ import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/Ameni
 import type { StoreAmenityInterface } from '@/Types/Admin/Interfaces/StoreAmenityInterface';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 defineProps<{
     properties: OptionInterface<number | string>[];

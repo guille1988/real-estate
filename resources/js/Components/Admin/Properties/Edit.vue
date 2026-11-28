@@ -214,6 +214,12 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
@@ -228,11 +234,6 @@ import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnu
 import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const { property }: { property: EditPropertyInterface } = defineProps<{
     property: EditPropertyInterface;

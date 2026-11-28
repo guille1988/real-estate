@@ -124,6 +124,9 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3';
+
 import EmailIcon from '@/Components/Icons/EmailIcon.vue';
 import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import SendIcon from '@/Components/Icons/SendIcon.vue';
@@ -135,8 +138,6 @@ import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController
 import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
 import type { FooterCategoryInterface } from '@/Types/App/Interfaces/FooterCategoryInterface';
 import type { SocialLinkInterface } from '@/Types/App/Interfaces/SocialLinkInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { Link, useForm } from '@inertiajs/vue3';
 
 const footerCategories: FooterCategoryInterface[] = [
     {
@@ -251,9 +252,10 @@ const footerCategories: FooterCategoryInterface[] = [
     },
 ];
 
-import SubscriberController from '@/Routes/actions/App/Http/Controllers/SubscriberController';
 import { ref, type Ref } from 'vue';
 import { toast } from 'vue3-toastify';
+
+import SubscriberController from '@/Routes/actions/App/Http/Controllers/SubscriberController';
 
 const successMessage: string = 'Thanks for subscribing!';
 const disableButton: Ref<boolean> = ref<boolean>(false);

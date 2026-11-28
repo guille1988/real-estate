@@ -20,10 +20,11 @@
 </template>
 
 <script setup lang="ts">
-import FaqModal from '@/Components/Shared/Faq/FaqModal/FaqModal.vue';
-import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
+
+import FaqModal from '@/Components/Shared/Faq/FaqModal/FaqModal.vue';
+import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
 
 defineProps<{
     card: FaqInterface;

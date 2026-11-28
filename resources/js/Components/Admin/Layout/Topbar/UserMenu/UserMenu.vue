@@ -15,7 +15,8 @@
 </template>
 
 <script setup lang="ts">
+import { Menu } from '@headlessui/vue';
+
 import UserDropdown from '@/Components/Admin/Layout/Topbar/UserMenu/UserDropdown.vue';
 import UserMenuButton from '@/Components/Admin/Layout/Topbar/UserMenu/UserMenuButton.vue';
-import { Menu } from '@headlessui/vue';
 </script>

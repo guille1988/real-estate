@@ -14,8 +14,9 @@
 </template>
 
 <script setup lang="ts">
-import type { FooterCategoryInterface } from '@/Types/App/Interfaces/FooterCategoryInterface';
 import { Link } from '@inertiajs/vue3';
+
+import type { FooterCategoryInterface } from '@/Types/App/Interfaces/FooterCategoryInterface';
 
 const { category }: { category: FooterCategoryInterface } = defineProps<{
     category: FooterCategoryInterface;

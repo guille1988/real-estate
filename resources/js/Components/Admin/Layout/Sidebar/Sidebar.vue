@@ -4,20 +4,6 @@
 </template>
 
 <script setup lang="ts">
-import DesktopSidebar from '@/Components/Admin/Layout/Sidebar/DesktopSidebar.vue';
-import MobileSidebar from '@/Components/Admin/Layout/Sidebar/MobileSidebar.vue';
-import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
-import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
-import DashboardController from '@/Routes/actions/App/Http/Controllers/Admin/DashboardController';
-import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
-import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
-import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
-import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
-import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
-import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
-import { PageEnum } from '@/Types/Admin/Enums/PageEnum';
-import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
-import type { PageProps } from '@/Types/Core';
 import {
     ChartPieIcon,
     CurrencyDollarIcon,
@@ -33,6 +19,21 @@ import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
+
+import DesktopSidebar from '@/Components/Admin/Layout/Sidebar/DesktopSidebar.vue';
+import MobileSidebar from '@/Components/Admin/Layout/Sidebar/MobileSidebar.vue';
+import AmenityController from '@/Routes/actions/App/Http/Controllers/Admin/AmenityController';
+import ContactMessageController from '@/Routes/actions/App/Http/Controllers/Admin/ContactMessageController';
+import DashboardController from '@/Routes/actions/App/Http/Controllers/Admin/DashboardController';
+import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageController';
+import InquiryController from '@/Routes/actions/App/Http/Controllers/Admin/InquiryController';
+import PricingDetailController from '@/Routes/actions/App/Http/Controllers/Admin/PricingDetailController';
+import PropertyController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyController';
+import PropertyMessageController from '@/Routes/actions/App/Http/Controllers/Admin/PropertyMessageController';
+import SubscriberController from '@/Routes/actions/App/Http/Controllers/Admin/SubscriberController';
+import { PageEnum } from '@/Types/Admin/Enums/PageEnum';
+import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
+import type { PageProps } from '@/Types/Core';
 
 const navigationItems: SidebarNavigationInterface[] = [
     {

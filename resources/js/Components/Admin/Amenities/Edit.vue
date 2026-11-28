@@ -71,6 +71,12 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import SearchTextInput from '@/Components/Shared/Inputs/SearchTextInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
@@ -80,11 +86,6 @@ import type { EditAmenityInterface } from '@/Types/Admin/Interfaces/EditAmenityI
 import type { UpdateAmenityInterface } from '@/Types/Admin/Interfaces/UpdateAmenityInterface';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const { amenity }: { amenity: EditAmenityInterface } = defineProps<{
     amenity: EditAmenityInterface;

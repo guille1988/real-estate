@@ -56,9 +56,10 @@
 </template>
 
 <script setup lang="ts">
+import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/vue/20/solid';
+
 import { ChangeTypeEnum } from '@/Types/Admin/Enums/ChangeTypeEnum';
 import type { StatsInterface } from '@/Types/Admin/Interfaces/StatsInterface';
-import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/vue/20/solid';
 
 defineProps<{
     stats: StatsInterface[];

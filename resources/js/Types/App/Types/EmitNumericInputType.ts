@@ -1,3 +1,3 @@
-export type EmitNumericInputType = {
+export interface EmitNumericInputType {
     (event: 'update:modelValue', value: number | null): void;
-};
+}

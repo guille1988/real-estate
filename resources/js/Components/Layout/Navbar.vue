@@ -96,6 +96,10 @@
 </template>
 
 <script setup lang="ts">
+import { Link, usePage } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
 import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import TurtleIcon from '@/Components/Icons/TurtleIcon.vue';
 import AboutController from '@/Routes/actions/App/Http/Controllers/AboutController';
@@ -105,9 +109,6 @@ import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyCo
 import ServiceController from '@/Routes/actions/App/Http/Controllers/ServiceController';
 import { PageEnum } from '@/Types/App/Enums/PageEnum';
 import type { NavigationPagesInterface } from '@/Types/App/Interfaces/NavigationPagesInterface';
-import { Link, usePage } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
 
 const navigationPages: NavigationPagesInterface[] = [
     {

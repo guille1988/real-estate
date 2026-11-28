@@ -1,8 +1,8 @@
 import type { EmitSearchFilterEventsType } from './EmitSearchFilterEventsType';
 
-export type EmitSearchFilterFunctionType = {
+export interface EmitSearchFilterFunctionType {
     <T extends keyof EmitSearchFilterEventsType>(
         event: T,
         ...args: EmitSearchFilterEventsType[T]
     ): void;
-};
+}

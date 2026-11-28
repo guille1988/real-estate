@@ -15,14 +15,15 @@
 </template>
 
 <script setup lang="ts">
-import Sidebar from '@/Components/Admin/Layout/Sidebar/Sidebar.vue';
-import Topbar from '@/Components/Admin/Layout/Topbar/Topbar.vue';
-import { displayErrors } from '@/Lib/errorHandling';
-import type { PageProps } from '@/Types/Core';
 import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { onMounted, ref } from 'vue';
+
+import Sidebar from '@/Components/Admin/Layout/Sidebar/Sidebar.vue';
+import Topbar from '@/Components/Admin/Layout/Topbar/Topbar.vue';
+import { displayErrors } from '@/Lib/errorHandling';
+import type { PageProps } from '@/Types/Core';
 
 const open: Ref<boolean> = ref<boolean>(false);
 

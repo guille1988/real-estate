@@ -32,38 +32,38 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 
 ### Backend
 
-| Component | Detail |
-|---|---|
-| Language / Framework | PHP ^8.5, Laravel ^13.0 |
-| Frontend bridge | Inertia.js v2 (`inertiajs/inertia-laravel`) |
-| Queues / monitoring | Laravel Horizon (Redis) |
-| Auth | Custom session auth for the admin panel + Laravel Sanctum installed |
-| Validation / DTOs | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class |
-| Authorization | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method |
-| Images | `intervention/image` (configurable Imagick/GD driver) |
-| Typed frontend routes | `laravel/wayfinder` |
+| Component             | Detail                                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Language / Framework  | PHP ^8.5, Laravel ^13.0                                                                                                     |
+| Frontend bridge       | Inertia.js v2 (`inertiajs/inertia-laravel`)                                                                                 |
+| Queues / monitoring   | Laravel Horizon (Redis)                                                                                                     |
+| Auth                  | Custom session auth for the admin panel + Laravel Sanctum installed                                                         |
+| Validation / DTOs     | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class |
+| Authorization         | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method                                             |
+| Images                | `intervention/image` (configurable Imagick/GD driver)                                                                       |
+| Typed frontend routes | `laravel/wayfinder`                                                                                                         |
 
 ### Frontend
 
-| Component | Detail |
-|---|---|
-| Framework | Vue 3 (Composition API) + TypeScript |
-| SPA bridge | Inertia.js v2. The SSR bundle is built by `npm run build`; its server is not part of the development services and is started on demand with `make init-ssr` |
-| Build | Vite 6 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`) |
-| Styling | Tailwind CSS + `@tailwindcss/forms` |
-| UI | Headless UI, Heroicons |
-| Charts (admin dashboard) | Chart.js + vue-chartjs |
-| Notifications | vue3-toastify |
+| Component                | Detail                                                                                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework                | Vue 3 (Composition API) + TypeScript                                                                                                                        |
+| SPA bridge               | Inertia.js v3. The SSR bundle is built by `npm run build`; its server is not part of the development services and is started on demand with `make init-ssr` |
+| Build                    | Vite+ 1.4, on Vite 8 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`)                                                                              |
+| Styling                  | Tailwind CSS + `@tailwindcss/forms`                                                                                                                         |
+| UI                       | Headless UI, Heroicons                                                                                                                                      |
+| Charts (admin dashboard) | Chart.js + vue-chartjs                                                                                                                                      |
+| Notifications            | vue3-toastify                                                                                                                                               |
 
 ### Infrastructure
 
-| Component | Detail |
-|---|---|
-| Local environment | Laravel Sail (Docker Compose) |
-| Database | MySQL 8.0 |
-| Cache / session / queues | Redis (alpine) |
-| Workers | Dedicated container running Horizon via Supervisor |
-| Scheduler | Dedicated container running `schedule:run` in a loop |
+| Component                | Detail                                               |
+| ------------------------ | ---------------------------------------------------- |
+| Local environment        | Laravel Sail (Docker Compose)                        |
+| Database                 | MySQL 8.0                                            |
+| Cache / session / queues | Redis (alpine)                                       |
+| Workers                  | Dedicated container running Horizon via Supervisor   |
+| Scheduler                | Dedicated container running `schedule:run` in a loop |
 
 ## Architecture
 
@@ -138,13 +138,13 @@ Team, Clients, Testimonials, FAQ, and Office Locations currently have **no scree
 
 The development environment runs entirely on **Laravel Sail** (`docker-compose.yml`), with 5 services:
 
-| Service | Image / build | Role |
-|---|---|---|
-| `app` | Sail PHP 8.5 runtime | Application (HTTP + Vite dev server) |
-| `mysql` | `mysql/mysql-server:8.0` | Database |
-| `redis` | `redis:alpine` | Cache, session, and queues |
-| `horizon` | Sail PHP 8.5 runtime (same image as `app`) | Runs Laravel Horizon (`php artisan horizon:listen --poll`) |
-| `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`) |
+| Service     | Image / build                              | Role                                                       |
+| ----------- | ------------------------------------------ | ---------------------------------------------------------- |
+| `app`       | Sail PHP 8.5 runtime                       | Application (HTTP + Vite dev server)                       |
+| `mysql`     | `mysql/mysql-server:8.0`                   | Database                                                   |
+| `redis`     | `redis:alpine`                             | Cache, session, and queues                                 |
+| `horizon`   | Sail PHP 8.5 runtime (same image as `app`) | Runs Laravel Horizon (`php artisan horizon:listen --poll`) |
+| `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`)           |
 
 This setup is intended for **local development**. Today the repo does not include:
 
@@ -187,53 +187,55 @@ The site will be available at `http://localhost` (or whatever port `APP_PORT` is
 
 Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 
-| Command | What it does |
-|---|---|
-| `make init` | Brings up containers + full setup + `npm run dev` |
-| `make init-ssr` | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
-| `make al` | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches |
-| `make all` | `al` + the full test suite |
-| `make whole` | `composer update` + `all` |
-| `make migrate-seed` | `artisan migrate:fresh --seed` |
-| `make wayfinder` | Regenerates the typed route helpers in `resources/js/Routes` |
-| `make clear` | `artisan clear:all` |
-| `make test` | `composer test` (see details below) |
-| `make build` | `sail build --no-cache` |
-| `make down` | `sail down` |
+| Command             | What it does                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `make init`         | Brings up containers + full setup + `npm run dev`                                                                                          |
+| `make init-ssr`     | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
+| `make al`           | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches                                        |
+| `make all`          | `al` + the full test suite                                                                                                                 |
+| `make whole`        | `composer update` + `all`                                                                                                                  |
+| `make migrate-seed` | `artisan migrate:fresh --seed`                                                                                                             |
+| `make wayfinder`    | Regenerates the typed route helpers in `resources/js/Routes`                                                                               |
+| `make clear`        | `artisan clear:all`                                                                                                                        |
+| `make test`         | `composer test` (see details below)                                                                                                        |
+| `make build`        | `sail build --no-cache`                                                                                                                    |
+| `make down`         | `sail down`                                                                                                                                |
 
 The most relevant `composer.json` / `package.json` scripts:
 
-| Script | What it runs |
-|---|---|
-| `composer dev` | `artisan serve` + `queue:listen` + `artisan pail` + `npm run dev`, all in parallel |
-| `composer test:lint` | Pint (`--test`) + `eslint` + `prettier --check` |
-| `composer test:types` | Larastan/PHPStan |
-| `composer test:quality` | Rector in `--dry-run` mode |
-| `composer test:type-coverage` | Pest, requires 100% type coverage |
-| `composer test:feature-unit` | Pest, requires 100% feature/unit coverage |
-| `composer test` | Runs all of the above in sequence |
-| `npm run build` | `vue-tsc` + Vite build (client and SSR) |
-| `npm run lint` | ESLint over `resources/js` |
+| Script                        | What it runs                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `composer dev`                | `artisan serve` + `queue:listen` + `artisan pail` + `npm run dev`, all in parallel |
+| `composer test:lint`          | Pint (`--test`) + `npm run check`                                                  |
+| `composer test:types`         | Larastan/PHPStan + `npm run types:check`                                           |
+| `composer test:quality`       | Rector in `--dry-run` mode                                                         |
+| `composer test:type-coverage` | Pest, requires 100% type coverage                                                  |
+| `composer test:feature-unit`  | Pest, requires 100% feature/unit coverage                                          |
+| `composer test`               | Runs all of the above in sequence                                                  |
+| `npm run build`               | Vite+ build (client and SSR)                                                       |
+| `npm run check`               | Vite+ `vp check`: Oxlint (type-aware) and Oxfmt over the project                   |
+| `npm run check:fix`           | The same, fixing what it can                                                       |
+| `npm run types:check`         | `vue-tsc` over `resources/js`                                                      |
 
 ## Testing and code quality
 
 - **Pest 4** as the test runner (on top of PHPUnit), with `Unit` and `Feature` suites, including an architecture test (`tests/Feature/ArchitectureTest.php`) that enforces the conventions described above.
 - **100% coverage is required**, both type coverage (`test:type-coverage`) and feature/unit coverage (`test:feature-unit`) — `composer test` fails if it drops below that threshold.
 - **Larastan/PHPStan** for static analysis, **Rector** for refactor/upgrade rule checks, **Pint** for PHP code style.
-- **ESLint + Prettier** (with Tailwind and import-sorting plugins) for the frontend.
+- **Vite+** (`vp check`) for the frontend: Oxlint with type-aware TypeScript rules, and Oxfmt, which also sorts the imports and the Tailwind classes. `vue-tsc` checks the types at the strictest settings of `tsconfig.json`.
 
 ## Environment variables
 
 Summary of what's relevant in `.env.example` (see the full file for the rest):
 
-| Variable | Default | Note |
-|---|---|---|
-| `DB_CONNECTION` / `DB_HOST` | `mysql` | Points at Sail's `mysql` service |
-| `CACHE_STORE` / `SESSION_DRIVER` / `QUEUE_CONNECTION` | `redis` | Everything runs on the `redis` service |
-| `FILESYSTEM_DISK` | `local` | `AWS_*` variables are ready to enable S3, but empty by default |
-| `MAIL_MAILER` | `log` | Supports Postmark/SES/Resend via `config/services.php` |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | — | Credentials of the administrator the seeder creates. Both are required and have no default: seeding fails while either is missing. Never commit real values. |
-| `BROADCAST_CONNECTION` | `reverb` | ⚠️ Present but **not functional** (see Roadmap). |
+| Variable                                              | Default  | Note                                                                                                                                                         |
+| ----------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DB_CONNECTION` / `DB_HOST`                           | `mysql`  | Points at Sail's `mysql` service                                                                                                                             |
+| `CACHE_STORE` / `SESSION_DRIVER` / `QUEUE_CONNECTION` | `redis`  | Everything runs on the `redis` service                                                                                                                       |
+| `FILESYSTEM_DISK`                                     | `local`  | `AWS_*` variables are ready to enable S3, but empty by default                                                                                               |
+| `MAIL_MAILER`                                         | `log`    | Supports Postmark/SES/Resend via `config/services.php`                                                                                                       |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD`                      | —        | Credentials of the administrator the seeder creates. Both are required and have no default: seeding fails while either is missing. Never commit real values. |
+| `BROADCAST_CONNECTION`                                | `reverb` | ⚠️ Present but **not functional** (see Roadmap).                                                                                                             |
 
 ## Roadmap / known limitations
 

@@ -200,6 +200,12 @@
     </Layout>
 </template>
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm, usePage } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import Layout from '@/Components/Admin/Layout/Layout.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
 import TextInput from '@/Components/Shared/Inputs/TextInput.vue';
@@ -209,11 +215,6 @@ import { FormMethodEnum } from '@/Types/Admin/Enums/FormMethodEnum';
 import type { ProfileFormInterface } from '@/Types/Admin/Interfaces/ProfileFormInterface';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { UserInterface } from '@/Types/App/Interfaces/UserInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm, usePage } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const user: UserInterface = usePage().props.auth.user;
 

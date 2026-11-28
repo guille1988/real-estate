@@ -34,8 +34,6 @@
 </template>
 
 <script setup lang="ts">
-import { title } from '@/Lib/titleCase';
-import { ActionEnum } from '@/Types/Admin/Enums/ActionEnum';
 import {
     EyeIcon,
     PencilSquareIcon,
@@ -43,6 +41,9 @@ import {
 } from '@heroicons/vue/24/outline';
 import { Link, router } from '@inertiajs/vue3';
 import { toast } from 'vue3-toastify';
+
+import { title } from '@/Lib/titleCase';
+import { ActionEnum } from '@/Types/Admin/Enums/ActionEnum';
 
 const {
     deleteUrl,

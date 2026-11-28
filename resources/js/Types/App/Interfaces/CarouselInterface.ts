@@ -1,5 +1,6 @@
-import type { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { ComputedRef, Ref, ShallowRef } from 'vue';
+
+import type { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 
 export interface CarouselInterface {
     sliderTrack: Readonly<ShallowRef<HTMLElement | null>>;

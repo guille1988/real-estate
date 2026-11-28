@@ -50,13 +50,6 @@
 </template>
 
 <script setup lang="ts">
-import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
-import { iconComponent } from '@/Lib/icon';
-import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
-import type { EmitSearchFilterEventsType } from '@/Types/App/Types/EmitSearchFilterEventsType';
-import type { EmitSearchFilterFunctionType } from '@/Types/App/Types/EmitSearchFilterFunctionType';
 import {
     type Component,
     onMounted,
@@ -65,6 +58,14 @@ import {
     ref,
     watch,
 } from 'vue';
+
+import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
+import { iconComponent } from '@/Lib/icon';
+import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
+import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
+import type { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
+import type { EmitSearchFilterEventsType } from '@/Types/App/Types/EmitSearchFilterEventsType';
+import type { EmitSearchFilterFunctionType } from '@/Types/App/Types/EmitSearchFilterFunctionType';
 
 const {
     card,

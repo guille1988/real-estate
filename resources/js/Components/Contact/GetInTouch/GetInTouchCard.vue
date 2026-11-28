@@ -22,11 +22,12 @@
     </a>
 </template>
 <script setup lang="ts">
+import { type Component } from 'vue';
+
 import ArrowIcon from '@/Components/Icons/ArrowIcon.vue';
 import { iconComponent } from '@/Lib/icon';
 import { ArrowDirectionEnum } from '@/Types/App/Enums/ArrowDirectionEnum';
 import type { GetInTouchCardInterface } from '@/Types/App/Interfaces/GetInTouchCardInterface';
-import { type Component } from 'vue';
 
 const { card }: { card: GetInTouchCardInterface } = defineProps<{
     card: GetInTouchCardInterface;

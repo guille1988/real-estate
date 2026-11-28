@@ -120,6 +120,12 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import NumericInput from '@/Components/Shared/Inputs/NumericInput.vue';
@@ -133,11 +139,6 @@ import type { EditPricingDetailInterface } from '@/Types/Admin/Interfaces/EditPr
 import type { UpdatePricingDetailInterface } from '@/Types/Admin/Interfaces/UpdatePricingDetailInterface';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const { pricingDetail }: { pricingDetail: EditPricingDetailInterface } =
     defineProps<{

@@ -9,9 +9,10 @@
 </template>
 
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
 import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
 import DashboardController from '@/Routes/actions/App/Http/Controllers/Admin/DashboardController';
-import { Link } from '@inertiajs/vue3';
 
 const appName: string = import.meta.env.VITE_APP_NAME || 'Laravel';
 </script>

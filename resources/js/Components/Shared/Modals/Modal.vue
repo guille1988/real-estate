@@ -37,10 +37,11 @@
 </template>
 
 <script setup lang="ts">
-import CloseModalIcon from '@/Components/Icons/CloseModalIcon.vue';
-import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 import { WhenMounted } from '@inertiajs/vue3';
 import type { EmitFn } from 'vue';
+
+import CloseModalIcon from '@/Components/Icons/CloseModalIcon.vue';
+import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
 
 defineProps({
     modelValue: {

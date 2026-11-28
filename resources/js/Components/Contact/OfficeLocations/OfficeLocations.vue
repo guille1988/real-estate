@@ -140,6 +140,9 @@
 </template>
 
 <script setup lang="ts">
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
+
 import OfficeLocationCard from '@/Components/Contact/OfficeLocations/OfficeLocationCard.vue';
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
@@ -149,8 +152,6 @@ import { OfficeLocationTypeEnum } from '@/Types/App/Enums/OfficeLocationTypeEnum
 import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { OfficeLocationInterface } from '@/Types/App/Interfaces/OfficeLocationInterface';
-import type { ComputedRef, Ref } from 'vue';
-import { computed, nextTick, ref, watch } from 'vue';
 
 const { officeLocations }: { officeLocations: OfficeLocationInterface[] } =
     defineProps<{

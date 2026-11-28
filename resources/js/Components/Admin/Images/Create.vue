@@ -210,6 +210,12 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import BackToIndexButton from '@/Components/Shared/Buttons/BackToIndexButton.vue';
 import CheckboxInput from '@/Components/Shared/Inputs/CheckboxInput.vue';
 import ImageInput from '@/Components/Shared/Inputs/ImageInput.vue';
@@ -220,11 +226,6 @@ import ImageController from '@/Routes/actions/App/Http/Controllers/Admin/ImageCo
 import type { StoreImageInterface } from '@/Types/Admin/Interfaces/StoreImageInterface';
 import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { onBeforeUnmount, ref, watch } from 'vue';
-import { toast } from 'vue3-toastify';
 
 defineProps<{
     properties: OptionInterface<number | string>[];

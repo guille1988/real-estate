@@ -1,9 +1,10 @@
-import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
-import type { TableSelectionOptionsInterface } from '@/Types/Admin/Interfaces/TableSelectionOptionsInterface';
 import { router } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
+
+import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
+import type { TableSelectionOptionsInterface } from '@/Types/Admin/Interfaces/TableSelectionOptionsInterface';
 
 /*
  * The rows a table of the panel has marked, and the deletion of all of them
@@ -50,8 +51,8 @@ export function useTableSelection(
                 selected.value.delete(uuid),
             );
         } else {
-            uuids.forEach(
-                (uuid: string): Set<string> => selected.value.add(uuid),
+            uuids.forEach((uuid: string): Set<string> =>
+                selected.value.add(uuid),
             );
         }
 

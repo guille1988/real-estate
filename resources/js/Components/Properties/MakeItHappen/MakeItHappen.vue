@@ -251,6 +251,11 @@
 </template>
 
 <script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import { type Ref, ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import DropdownInput from '@/Components/Shared/Inputs/DropdownInput.vue';
 import TextAreaInput from '@/Components/Shared/Inputs/TextAreaInput.vue';
@@ -264,10 +269,6 @@ import type { PropertyMessageBudgetEnum } from '@/Types/App/Enums/PropertyMessag
 import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
 import type { MakeItHappenFormInterface } from '@/Types/App/Interfaces/MakeItHappenFormInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import { type Ref, ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const {
     locations,

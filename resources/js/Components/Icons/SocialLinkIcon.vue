@@ -14,19 +14,20 @@
 </template>
 
 <script setup lang="ts">
+import type { Component } from 'vue';
+
 import FacebookPath from '@/Components/Icons/Paths/FacebookPath.vue';
 import LinkedinPath from '@/Components/Icons/Paths/LinkedinPath.vue';
 import XPath from '@/Components/Icons/Paths/XPath.vue';
 import YoutubePath from '@/Components/Icons/Paths/YoutubePath.vue';
 import { SocialLinkIconEnum } from '@/Types/App/Enums/SocialLinkIconEnum';
-import type { PathComponentType } from '@/Types/App/Types/PathComponentType';
 
 const { icon }: { icon: SocialLinkIconEnum } = defineProps<{
     icon: SocialLinkIconEnum;
 }>();
 
-const getComponent = (): PathComponentType => {
-    const paths: Record<SocialLinkIconEnum, PathComponentType> = {
+const getComponent = (): Component => {
+    const paths: Record<SocialLinkIconEnum, Component> = {
         [SocialLinkIconEnum.Facebook]: FacebookPath,
         [SocialLinkIconEnum.Linkedin]: LinkedinPath,
         [SocialLinkIconEnum.X]: XPath,

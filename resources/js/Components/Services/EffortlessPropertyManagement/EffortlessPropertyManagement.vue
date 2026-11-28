@@ -64,12 +64,13 @@
     </section>
 </template>
 <script setup lang="ts">
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import EffortlessPropertyManagementCard from '@/Components/Services/EffortlessPropertyManagement/EffortlessPropertyManagementCard.vue';
 import EffortlessPropertyManagementModal from '@/Components/Services/EffortlessPropertyManagement/EffortlessPropertyManagementModal/EffortlessPropertyManagementModal.vue';
 import type { EffortlessPropertyCardInterface } from '@/Types/App/Interfaces/EffortlessPropertyCardInterface';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
 
 const firstThreeCards: EffortlessPropertyCardInterface[] = [
     {

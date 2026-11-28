@@ -31,7 +31,7 @@ import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyCo
 import ServiceController from '@/Routes/actions/App/Http/Controllers/ServiceController';
 import type { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
 
-const getServiceSection = (section: string) =>
+const getServiceSection = (section: string): string =>
     ServiceController.url() + section;
 
 const cards: HeroSectionCardInterface[] = [

@@ -9,9 +9,10 @@
 </template>
 
 <script setup lang="ts">
-import type { GlobalAssetsInterface } from '@/Types/App/Interfaces/GlobalAssetsInterface';
 import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
+
+import type { GlobalAssetsInterface } from '@/Types/App/Interfaces/GlobalAssetsInterface';
 
 withDefaults(
     defineProps<{

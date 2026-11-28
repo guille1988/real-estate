@@ -153,6 +153,11 @@
 </template>
 
 <script setup lang="ts">
+import { StarIcon } from '@heroicons/vue/24/outline';
+import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
+import { Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue3-toastify';
+
 import Actions from '@/Components/Shared/Tables/Fields/Actions.vue';
 import ImageWithText from '@/Components/Shared/Tables/Fields/ImageWithText.vue';
 import Text from '@/Components/Shared/Tables/Fields/Text.vue';
@@ -167,10 +172,6 @@ import type { IndexImageInterface } from '@/Types/Admin/Interfaces/IndexImageInt
 import type { PaginatedInterface } from '@/Types/Admin/Interfaces/PaginatedInterface';
 import type { TableSelectionInterface } from '@/Types/Admin/Interfaces/TableSelectionInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import { StarIcon } from '@heroicons/vue/24/outline';
-import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
-import { Link, router } from '@inertiajs/vue3';
-import { toast } from 'vue3-toastify';
 
 const {
     images,

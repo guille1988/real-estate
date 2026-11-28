@@ -83,6 +83,11 @@
 </template>
 
 <script setup lang="ts">
+import type { InfiniteScrollRef } from '@inertiajs/core';
+import { InfiniteScroll, router, usePage } from '@inertiajs/vue3';
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import PropertyCard from '@/Components/Shared/Properties/PropertyCard.vue';
 import { useCarousel } from '@/Composables/useCarousel';
@@ -92,10 +97,6 @@ import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
-import type { InfiniteScrollRef } from '@inertiajs/core';
-import { InfiniteScroll, router, usePage } from '@inertiajs/vue3';
-import type { ComputedRef, Ref } from 'vue';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 const {
     properties,

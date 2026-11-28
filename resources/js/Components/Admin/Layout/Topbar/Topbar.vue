@@ -26,8 +26,9 @@
 </template>
 
 <script setup lang="ts">
-import UserMenu from '@/Components/Admin/Layout/Topbar/UserMenu/UserMenu.vue';
 import { Bars3Icon } from '@heroicons/vue/24/outline';
+
+import UserMenu from '@/Components/Admin/Layout/Topbar/UserMenu/UserMenu.vue';
 
 defineProps<{
     open: boolean;

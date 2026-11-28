@@ -81,11 +81,12 @@
 </template>
 
 <script setup lang="ts">
-import type { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/20/solid';
 import { Link } from '@inertiajs/vue3';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
+
+import type { PaginationLinksInterface } from '@/Types/Admin/Interfaces/PaginationLinksInterface';
 
 const {
     total,

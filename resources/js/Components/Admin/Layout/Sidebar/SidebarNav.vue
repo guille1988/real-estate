@@ -52,10 +52,11 @@
 </template>
 
 <script setup lang="ts">
-import HomeController from '@/Routes/actions/Laravel/Horizon/Http/Controllers/HomeController';
-import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
 import { QueueListIcon } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
+
+import HomeController from '@/Routes/actions/Laravel/Horizon/Http/Controllers/HomeController';
+import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
 
 defineProps<{ items: SidebarNavigationInterface[] }>();
 </script>

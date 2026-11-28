@@ -1,11 +1,11 @@
 import '../css/app.css';
-
 import { createInertiaApp } from '@inertiajs/vue3';
 import type { App } from 'vue';
 import Vue3Toastify from 'vue3-toastify';
+
 import 'vue3-toastify/dist/index.css';
 
-const appName: string = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName: string = import.meta.env.VITE_APP_NAME ?? 'Laravel';
 
 /*
  * The Inertia plugin of Vite finds the pages and builds the SSR server from this

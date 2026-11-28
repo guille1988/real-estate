@@ -48,6 +48,7 @@
 <script setup lang="ts">
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import type { PricingCardInterface } from '@/Types/App/Interfaces/PricingCardInterface';
+
 import PricingCard from './PricingCard.vue';
 
 defineProps<{

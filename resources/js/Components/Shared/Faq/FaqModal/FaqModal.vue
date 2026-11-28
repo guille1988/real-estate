@@ -3,11 +3,12 @@
 </template>
 
 <script setup lang="ts">
+import type { ComputedRef, EmitFn } from 'vue';
+import { computed } from 'vue';
+
 import ContentModal from '@/Components/Shared/Modals/ContentModal/ContentModal.vue';
 import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
 import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
-import type { ComputedRef, EmitFn } from 'vue';
-import { computed } from 'vue';
 
 const { modelValue, card }: { modelValue: boolean; card: FaqInterface } =
     defineProps({

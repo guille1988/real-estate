@@ -1,7 +1,3 @@
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
-import type { CarouselOptionsInterface } from '@/Types/App/Interfaces/CarouselOptionsInterface';
-import type { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import type { ComputedRef, Ref, ShallowRef } from 'vue';
 import {
     computed,
@@ -12,6 +8,11 @@ import {
     useTemplateRef,
     watch,
 } from 'vue';
+
+import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
+import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
+import type { CarouselOptionsInterface } from '@/Types/App/Interfaces/CarouselOptionsInterface';
+import type { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 
 /*
  * A row of cards that moves one card at a time. How many cards fit depends on
@@ -52,7 +53,7 @@ export function useCarousel(
     );
 
     const updateTranslateX = (): void => {
-        if (!sliderTrack.value || !slideItems.value?.length) return;
+        if (!sliderTrack.value || (slideItems.value?.length ?? 0) === 0) return;
 
         if (currentIndex.value === 0) {
             translateX.value = 0;
@@ -60,7 +61,7 @@ export function useCarousel(
         }
 
         const containerWidth: number =
-            sliderTrack.value.parentElement?.clientWidth || 0;
+            sliderTrack.value.parentElement?.clientWidth ?? 0;
         const cardWidth: number = containerWidth / visibleCards.value;
 
         translateX.value = cardWidth * currentIndex.value;
@@ -101,7 +102,7 @@ export function useCarousel(
 
         currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
 
-        nextTick((): void => {
+        void nextTick((): void => {
             updateTranslateX();
         });
     };

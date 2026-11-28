@@ -136,6 +136,9 @@
 </template>
 
 <script setup lang="ts">
+import type { ComponentPublicInstance, ComputedRef } from 'vue';
+import { computed, onMounted, type Ref, ref, watch } from 'vue';
+
 import BathroomIcon from '@/Components/Icons/BathroomIcon.vue';
 import BedroomIcon from '@/Components/Icons/BedroomIcon.vue';
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
@@ -148,8 +151,6 @@ import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import type { PropertyDescriptionInterface } from '@/Types/App/Interfaces/PropertyDescriptionInterface';
 import type { PropertyImageInterface } from '@/Types/App/Interfaces/PropertyImageInterface';
 import type { ShowPropertyInterface } from '@/Types/App/Interfaces/ShowPropertyInterface';
-import type { ComponentPublicInstance, ComputedRef } from 'vue';
-import { computed, onMounted, type Ref, ref, watch } from 'vue';
 
 const { property }: { property: ShowPropertyInterface } = defineProps<{
     property: ShowPropertyInterface;

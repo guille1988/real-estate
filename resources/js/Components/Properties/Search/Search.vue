@@ -78,6 +78,11 @@
 </template>
 
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
 import SearchIcon from '@/Components/Icons/SearchIcon.vue';
 import TrashIcon from '@/Components/Icons/TrashIcon.vue';
 import Properties from '@/Components/Properties/Search/Properties/Properties.vue';
@@ -93,10 +98,6 @@ import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/Ind
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
 import type { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import type { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
-import { router } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
-import { toast } from 'vue3-toastify';
 
 const {
     areas,

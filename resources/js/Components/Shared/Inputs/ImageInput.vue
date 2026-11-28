@@ -73,9 +73,9 @@ const {
     circle?: boolean;
 }>();
 
-type Emits = {
+interface Emits {
     (e: 'update:modelValue', value: File | null): void;
-};
+}
 
 const accept: string = 'image/*';
 const emit = defineEmits<Emits>();

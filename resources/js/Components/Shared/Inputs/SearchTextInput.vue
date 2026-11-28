@@ -56,11 +56,12 @@
 </template>
 
 <script setup lang="ts">
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
+
 import CancelSearchIcon from '@/Components/Icons/CancelSearchIcon.vue';
 import type { DropdownInputInterface } from '@/Types/App/Interfaces/DropdownInputInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { ComputedRef, Ref } from 'vue';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 const {
     label,
@@ -74,9 +75,9 @@ const {
     options: OptionInterface<number | string>[];
 } = defineProps<DropdownInputInterface>();
 
-type Emits = {
+interface Emits {
     (e: 'update:modelValue', value: string | number | null): void;
-};
+}
 
 const emit = defineEmits<Emits>();
 

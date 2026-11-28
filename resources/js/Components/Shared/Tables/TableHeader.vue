@@ -23,11 +23,12 @@
 </template>
 
 <script setup lang="ts">
-import { SortDirectionEnum } from '@/Types/Admin/Enums/SortDirectionEnum';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
 import { router, usePage } from '@inertiajs/vue3';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
+
+import { SortDirectionEnum } from '@/Types/Admin/Enums/SortDirectionEnum';
 
 const {
     label,

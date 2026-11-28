@@ -17,9 +17,10 @@
 </template>
 
 <script setup lang="ts">
+import { type Component } from 'vue';
+
 import { iconComponent } from '@/Lib/icon';
 import type { SmartInvestmentsCardInterface } from '@/Types/App/Interfaces/SmartInvestmentsCardInterface';
-import { type Component } from 'vue';
 
 const { card }: { card: SmartInvestmentsCardInterface } = defineProps<{
     card: SmartInvestmentsCardInterface;

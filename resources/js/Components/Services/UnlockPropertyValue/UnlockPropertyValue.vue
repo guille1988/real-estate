@@ -60,12 +60,13 @@
     </section>
 </template>
 <script setup lang="ts">
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import UnlockPropertyCard from '@/Components/Services/UnlockPropertyValue/UnlockPropertyCard.vue';
 import UnlockPropertyModal from '@/Components/Services/UnlockPropertyValue/UnlockPropertyValueModal/UnlockPropertyModal.vue';
 import type { UnlockPropertyCardInterface } from '@/Types/App/Interfaces/UnlockPropertyCardInterface';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
 
 const firstThreeCards: UnlockPropertyCardInterface[] = [
     {

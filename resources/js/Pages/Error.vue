@@ -45,12 +45,13 @@
 </template>
 
 <script setup lang="ts">
-import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
-import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
 import { Link, router } from '@inertiajs/vue3';
-import type { ErrorPageInterface } from '@/Types/App/Interfaces/ErrorPageInterface';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
+
+import RealEstateIcon from '@/Components/Icons/RealEstateIcon.vue';
+import HomeController from '@/Routes/actions/App/Http/Controllers/HomeController';
+import type { ErrorPageInterface } from '@/Types/App/Interfaces/ErrorPageInterface';
 
 const { statusCode }: { statusCode: number } = defineProps<{
     statusCode: number;

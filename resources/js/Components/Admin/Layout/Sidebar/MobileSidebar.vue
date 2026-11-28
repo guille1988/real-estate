@@ -66,9 +66,6 @@
 </template>
 
 <script setup lang="ts">
-import RealEstateSidebarTitle from '@/Components/Admin/Layout/Sidebar/RealEstateSidebarTitle.vue';
-import SidebarNav from '@/Components/Admin/Layout/Sidebar/SidebarNav.vue';
-import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
 import {
     Dialog,
     DialogPanel,
@@ -76,6 +73,10 @@ import {
     TransitionRoot,
 } from '@headlessui/vue';
 import { XMarkIcon } from '@heroicons/vue/24/outline';
+
+import RealEstateSidebarTitle from '@/Components/Admin/Layout/Sidebar/RealEstateSidebarTitle.vue';
+import SidebarNav from '@/Components/Admin/Layout/Sidebar/SidebarNav.vue';
+import type { SidebarNavigationInterface } from '@/Types/Admin/Interfaces/SidebarNavigationInterface';
 
 defineProps<{
     open: boolean;

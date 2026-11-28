@@ -18,10 +18,11 @@
 </template>
 
 <script setup lang="ts">
-import type { NumericInputInterface } from '@/Types/App/Interfaces/NumericInputInterface';
-import type { EmitNumericInputType } from '@/Types/App/Types/EmitNumericInputType';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
+
+import type { NumericInputInterface } from '@/Types/App/Interfaces/NumericInputInterface';
+import type { EmitNumericInputType } from '@/Types/App/Types/EmitNumericInputType';
 
 const {
     id,

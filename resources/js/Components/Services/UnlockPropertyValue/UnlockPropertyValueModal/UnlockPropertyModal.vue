@@ -7,11 +7,12 @@
 </template>
 
 <script setup lang="ts">
+import type { ComputedRef, EmitFn } from 'vue';
+import { computed } from 'vue';
+
 import ContentModal from '@/Components/Shared/Modals/ContentModal/ContentModal.vue';
 import type { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalItemInterface';
 import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
-import type { ComputedRef, EmitFn } from 'vue';
-import { computed } from 'vue';
 
 const { modelValue }: { modelValue: boolean } = defineProps({
     modelValue: {

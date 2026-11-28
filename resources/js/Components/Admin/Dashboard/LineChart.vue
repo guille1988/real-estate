@@ -5,7 +5,6 @@
 </template>
 
 <script setup lang="ts">
-import type { LastSevenDaysMessagesInterface } from '@/Types/App/Interfaces/LastSevenDaysMessagesInterface';
 import {
     CategoryScale,
     Chart as ChartJS,
@@ -20,6 +19,8 @@ import {
     type ChartOptions,
 } from 'chart.js';
 import { Line } from 'vue-chartjs';
+
+import type { LastSevenDaysMessagesInterface } from '@/Types/App/Interfaces/LastSevenDaysMessagesInterface';
 
 const {
     lastSevenDaysMessages,

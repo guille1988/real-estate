@@ -25,12 +25,13 @@
 </template>
 
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import { type Component } from 'vue';
+
 import ArrowIcon from '@/Components/Icons/ArrowIcon.vue';
 import { iconComponent } from '@/Lib/icon';
 import { ArrowDirectionEnum } from '@/Types/App/Enums/ArrowDirectionEnum';
 import type { HeroSectionCardInterface } from '@/Types/App/Interfaces/HeroSectionCardInterface';
-import { Link } from '@inertiajs/vue3';
-import { type Component } from 'vue';
 
 const { card }: { card: HeroSectionCardInterface } = defineProps<{
     card: HeroSectionCardInterface;

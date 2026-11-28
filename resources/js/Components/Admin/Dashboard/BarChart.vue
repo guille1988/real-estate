@@ -5,9 +5,6 @@
 </template>
 
 <script setup lang="ts">
-import { Bar } from 'vue-chartjs';
-
-import type { LastTwelveMonthsMessagesInterface } from '@/Types/App/Interfaces/LastTwelveMonthsMessagesInterface';
 import {
     BarElement,
     CategoryScale,
@@ -19,6 +16,9 @@ import {
     type ChartData,
     type ChartOptions,
 } from 'chart.js';
+import { Bar } from 'vue-chartjs';
+
+import type { LastTwelveMonthsMessagesInterface } from '@/Types/App/Interfaces/LastTwelveMonthsMessagesInterface';
 
 const {
     lastTwelveMonthsMessages,

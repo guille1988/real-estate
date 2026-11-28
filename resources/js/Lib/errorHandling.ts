@@ -1,5 +1,6 @@
-import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 import { toast } from 'vue3-toastify';
+
+import type { ErrorInterface } from '@/Types/App/Interfaces/ErrorInterface';
 
 const defaultFormError: string =
     'There are some errors on the form. Please check and try again.';

@@ -15,12 +15,13 @@
 </template>
 
 <script setup lang="ts">
+import type { ComputedRef, EmitFn } from 'vue';
+import { computed } from 'vue';
+
 import ContentModalItem from '@/Components/Shared/Modals/ContentModal/ContentModalItem.vue';
 import Modal from '@/Components/Shared/Modals/Modal.vue';
 import type { ContentModalItemInterface } from '@/Types/App/Interfaces/ContentModalItemInterface';
 import type { EmitInputFunctionType } from '@/Types/App/Types/EmitInputFunctionType';
-import type { ComputedRef, EmitFn } from 'vue';
-import { computed } from 'vue';
 
 // A modal that only shows text: a title and its sections, each one with a subtitle and its paragraphs.
 const {
