@@ -82,6 +82,7 @@
         "test:type-coverage": "pest --type-coverage --min=100.0",
         "test:feature-unit": "pest --ci --coverage --min=100.0 --tia",
         "test": [
+            "@php artisan config:clear --ansi",
             "@test:lint",
             "@test:types",
             "@test:quality",
