@@ -27,13 +27,7 @@
                     <div
                         v-for="card in clients"
                         :key="card.uuid"
-                        class="shrink-0 pr-6"
-                        :class="{
-                            'w-full': screenSize === ScreenSizeEnum.Mobile,
-                            'w-1/2':
-                                screenSize === ScreenSizeEnum.Tablet ||
-                                screenSize === ScreenSizeEnum.Desktop,
-                        }"
+                        class="w-full shrink-0 pr-6 md:w-1/2 3xl:w-1/3 4xl:w-1/4"
                         ref="slideItems"
                     >
                         <ClientCard :card="card" />
@@ -79,7 +73,6 @@ import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import { useCarousel } from '@/Composables/useCarousel';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { ClientInterface } from '@/Types/App/Interfaces/ClientInterface';
 
@@ -89,17 +82,12 @@ const { clients }: { clients: ClientInterface[] } = defineProps<{
 
 const {
     translateX,
-    screenSize,
     canGoBack,
     canGoForward,
     nextSlide,
     previousSlide,
 }: CarouselInterface = useCarousel({
     itemCount: (): number => clients.length,
-    cardsPerScreen: {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 2,
-    },
+    desktopVisibleCards: 2,
 });
 </script>

@@ -70,13 +70,7 @@
                         <div
                             v-for="card in filteredCards"
                             :key="card.uuid"
-                            class="shrink-0 pr-6"
-                            :class="{
-                                'w-full': screenSize === ScreenSizeEnum.Mobile,
-                                'w-1/2':
-                                    screenSize === ScreenSizeEnum.Tablet ||
-                                    screenSize === ScreenSizeEnum.Desktop,
-                            }"
+                            class="w-full shrink-0 pr-6 md:w-1/2 3xl:w-1/3 4xl:w-1/4"
                             ref="slideItems"
                         >
                             <OfficeLocationCard :card="card" />
@@ -149,7 +143,6 @@ import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import { useCarousel } from '@/Composables/useCarousel';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
 import { OfficeLocationTypeEnum } from '@/Types/App/Enums/OfficeLocationTypeEnum';
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { OfficeLocationInterface } from '@/Types/App/Interfaces/OfficeLocationInterface';
 
@@ -182,7 +175,6 @@ const filteredCards: ComputedRef<OfficeLocationInterface[]> = computed(
 const {
     currentIndex,
     translateX,
-    screenSize,
     visibleCards,
     maxIndex,
     canGoBack,
@@ -193,11 +185,7 @@ const {
     updateTranslateX,
 }: CarouselInterface = useCarousel({
     itemCount: (): number => filteredCards.value.length,
-    cardsPerScreen: {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 2,
-    },
+    desktopVisibleCards: 2,
 });
 
 const totalSlidesAreGreaterThan = (slide: number): boolean =>

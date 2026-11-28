@@ -1,7 +1,6 @@
-import type { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
-
 export interface CarouselOptionsInterface {
     itemCount: () => number;
-    cardsPerScreen: Record<ScreenSizeEnum, number>;
+    // How many cards fit on a desktop: the server-rendered page counts with it until the carousel measures the screen.
+    desktopVisibleCards: number;
     onForward?: () => void;
 }

@@ -27,12 +27,7 @@
                     <div
                         v-for="card in team"
                         :key="card.uuid"
-                        class="shrink-0 pr-6"
-                        :class="{
-                            'w-full': screenSize === ScreenSizeEnum.Mobile,
-                            'w-1/2': screenSize === ScreenSizeEnum.Tablet,
-                            'w-1/4': screenSize === ScreenSizeEnum.Desktop,
-                        }"
+                        class="w-full shrink-0 pr-6 md:w-1/2 lg:w-1/4 3xl:w-1/6 4xl:w-1/8"
                         ref="slideItems"
                     >
                         <MemberCard :card="card" />
@@ -77,7 +72,6 @@ import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
 import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import { useCarousel } from '@/Composables/useCarousel';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { TeamInterface } from '@/Types/App/Interfaces/TeamInterface';
 
@@ -87,17 +81,12 @@ const { team }: { team: TeamInterface[] } = defineProps<{
 
 const {
     translateX,
-    screenSize,
     canGoBack,
     canGoForward,
     nextSlide,
     previousSlide,
 }: CarouselInterface = useCarousel({
     itemCount: (): number => team.length,
-    cardsPerScreen: {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 4,
-    },
+    desktopVisibleCards: 4,
 });
 </script>

@@ -80,7 +80,7 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
 import SearchIcon from '@/Components/Icons/SearchIcon.vue';
@@ -92,11 +92,9 @@ import type { PropertyAreaRangeEnum } from '@/Types/App/Enums/PropertyAreaRangeE
 import type { PropertyLocationEnum } from '@/Types/App/Enums/PropertyLocationEnum';
 import type { PropertyPriceRangeEnum } from '@/Types/App/Enums/PropertyPriceRangeEnum';
 import type { PropertyTypeEnum } from '@/Types/App/Enums/PropertyTypeEnum';
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
 import type { OptionInterface } from '@/Types/App/Interfaces/OptionInterface';
-import type { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 import type { SearchFilterCardInterface } from '@/Types/App/Interfaces/SearchFilterCardInterface';
 
 const {
@@ -183,8 +181,6 @@ const isFeatured: Ref<boolean | undefined> = ref<boolean | undefined>(
 );
 
 const isSearching: Ref<boolean> = ref<boolean>(false);
-const screenSize = ref<ScreenSizeEnum>(ScreenSizeEnum.Desktop);
-const resizeTimeout = ref<number | null>(null);
 const selectedFilters = ref<
     Record<number, OptionInterface<number[] | string | boolean>>
 >({});
@@ -317,38 +313,4 @@ const clearFilters = (): void => {
 
     applyFilters(true);
 };
-
-const updateScreenSize = (): void => {
-    const screenSizes: ScreenSizeConfigInterface[] = [
-        { max: 768, type: ScreenSizeEnum.Mobile },
-        { max: 1024, type: ScreenSizeEnum.Tablet },
-    ];
-
-    const width: number =
-        typeof window !== 'undefined' ? window.innerWidth : 1920;
-    const match = screenSizes.find((cfg) => width < cfg.max);
-    screenSize.value =
-        match === undefined ? ScreenSizeEnum.Desktop : match.type;
-};
-
-const handleResize = (): void => {
-    if (resizeTimeout.value !== null) {
-        window.clearTimeout(resizeTimeout.value);
-    }
-    resizeTimeout.value = window.setTimeout((): void => {
-        updateScreenSize();
-    }, 200);
-};
-
-onMounted((): void => {
-    updateScreenSize();
-    window.addEventListener('resize', handleResize);
-});
-
-onUnmounted((): void => {
-    if (resizeTimeout.value !== null) {
-        window.clearTimeout(resizeTimeout.value);
-    }
-    window.removeEventListener('resize', handleResize);
-});
 </script>

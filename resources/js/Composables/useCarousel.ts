@@ -1,22 +1,13 @@
 import type { ComputedRef, Ref, ShallowRef } from 'vue';
-import {
-    computed,
-    nextTick,
-    onMounted,
-    onUnmounted,
-    ref,
-    useTemplateRef,
-    watch,
-} from 'vue';
+import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue';
 
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { CarouselOptionsInterface } from '@/Types/App/Interfaces/CarouselOptionsInterface';
-import type { ScreenSizeConfigInterface } from '@/Types/App/Interfaces/ScreenSizeConfigInterface';
 
 /*
- * A row of cards that moves one card at a time. How many cards fit depends on
- * the width of the screen, so it is measured again when the window changes.
+ * A row of cards that moves one card at a time. The width classes of the cards
+ * decide how many fit on each screen; the carousel only measures them, so the
+ * page the server renders already has the right widths.
  */
 export function useCarousel(
     options: CarouselOptionsInterface,
@@ -31,14 +22,9 @@ export function useCarousel(
         useTemplateRef<HTMLElement[]>('slideItems');
     const currentIndex: Ref<number> = ref<number>(0);
     const translateX: Ref<number> = ref<number>(0);
-    const screenSize: Ref<ScreenSizeEnum> = ref<ScreenSizeEnum>(
-        ScreenSizeEnum.Desktop,
-    );
     const resizeTimeout: Ref<number | null> = ref<number | null>(null);
 
-    const visibleCards: ComputedRef<number> = computed(
-        (): number => options.cardsPerScreen[screenSize.value],
-    );
+    const visibleCards: Ref<number> = ref<number>(options.desktopVisibleCards);
 
     const maxIndex: ComputedRef<number> = computed((): number =>
         Math.max(0, options.itemCount() - visibleCards.value),
@@ -52,19 +38,11 @@ export function useCarousel(
         (): boolean => currentIndex.value < maxIndex.value,
     );
 
+    const cardWidth = (): number =>
+        slideItems.value?.at(0)?.getBoundingClientRect().width ?? 0;
+
     const updateTranslateX = (): void => {
-        if (!sliderTrack.value || (slideItems.value?.length ?? 0) === 0) return;
-
-        if (currentIndex.value === 0) {
-            translateX.value = 0;
-            return;
-        }
-
-        const containerWidth: number =
-            sliderTrack.value.parentElement?.clientWidth ?? 0;
-        const cardWidth: number = containerWidth / visibleCards.value;
-
-        translateX.value = cardWidth * currentIndex.value;
+        translateX.value = cardWidth() * currentIndex.value;
     };
 
     const setCurrentSlide = (slide: number): void => {
@@ -85,26 +63,18 @@ export function useCarousel(
         updateTranslateX();
     };
 
-    const updateScreenSize = (): void => {
-        const screenSizes: ScreenSizeConfigInterface[] = [
-            { max: 768, type: ScreenSizeEnum.Mobile },
-            { max: 1024, type: ScreenSizeEnum.Tablet },
-        ];
+    const measure = (): void => {
+        const trackWidth: number =
+            sliderTrack.value?.getBoundingClientRect().width ?? 0;
+        const width: number = cardWidth();
 
-        const width: number = window.innerWidth;
-        const match: ScreenSizeConfigInterface | undefined = screenSizes.find(
-            (screenSizeConfig: ScreenSizeConfigInterface) =>
-                width < screenSizeConfig.max,
-        );
-
-        screenSize.value =
-            match === undefined ? ScreenSizeEnum.Desktop : match.type;
-
+        visibleCards.value =
+            width === 0
+                ? options.desktopVisibleCards
+                : Math.max(1, Math.round(trackWidth / width));
         currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
 
-        void nextTick((): void => {
-            updateTranslateX();
-        });
+        updateTranslateX();
     };
 
     const handleResize = (): void => {
@@ -113,16 +83,12 @@ export function useCarousel(
         }
 
         resizeTimeout.value = window.setTimeout((): void => {
-            updateScreenSize();
+            measure();
         }, 200);
     };
 
-    watch(screenSize, (): void => {
-        updateTranslateX();
-    });
-
     onMounted((): void => {
-        updateScreenSize();
+        measure();
         window.addEventListener('resize', handleResize);
     });
 
@@ -138,7 +104,6 @@ export function useCarousel(
         sliderTrack,
         currentIndex,
         translateX,
-        screenSize,
         visibleCards,
         maxIndex,
         canGoBack,

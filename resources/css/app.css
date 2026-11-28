@@ -20,6 +20,8 @@
 @plugin '@tailwindcss/forms';
 
 @theme {
+    --breakpoint-3xl: 120rem;
+    --breakpoint-4xl: 160rem;
     --font-sans:
         'Urbanist', 'Urbanist fallback', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',

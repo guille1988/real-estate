@@ -27,12 +27,7 @@
                     <div
                         v-for="card in faq"
                         :key="card.uuid"
-                        class="shrink-0 pr-4 md:pr-6"
-                        :class="{
-                            'w-full': screenSize === ScreenSizeEnum.Mobile,
-                            'w-1/2': screenSize === ScreenSizeEnum.Tablet,
-                            'w-1/3': screenSize === ScreenSizeEnum.Desktop,
-                        }"
+                        class="w-full shrink-0 pr-4 md:w-1/2 md:pr-6 lg:w-1/3 3xl:w-1/4 4xl:w-1/5"
                         ref="slideItems"
                     >
                         <FaqCard :card="card" />
@@ -77,7 +72,6 @@ import ThreeStars from '@/Components/Icons/ThreeStarsIcon.vue';
 import FaqCard from '@/Components/Shared/Faq/FaqCard.vue';
 import { useCarousel } from '@/Composables/useCarousel';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { FaqInterface } from '@/Types/App/Interfaces/FaqInterface';
 
@@ -87,17 +81,12 @@ const { faq }: { faq: FaqInterface[] } = defineProps<{
 
 const {
     translateX,
-    screenSize,
     canGoBack,
     canGoForward,
     nextSlide,
     previousSlide,
 }: CarouselInterface = useCarousel({
     itemCount: (): number => faq.length,
-    cardsPerScreen: {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 3,
-    },
+    desktopVisibleCards: 3,
 });
 </script>

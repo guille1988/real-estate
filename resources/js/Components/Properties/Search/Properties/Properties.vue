@@ -25,15 +25,7 @@
                             <div
                                 v-for="property in properties.data"
                                 :key="property.uuid"
-                                class="shrink-0 pr-4 md:pr-6"
-                                :class="{
-                                    'w-full':
-                                        screenSize === ScreenSizeEnum.Mobile,
-                                    'w-1/2':
-                                        screenSize === ScreenSizeEnum.Tablet,
-                                    'w-1/3':
-                                        screenSize === ScreenSizeEnum.Desktop,
-                                }"
+                                class="w-full shrink-0 pr-4 md:w-1/2 md:pr-6 lg:w-1/3 3xl:w-1/4 4xl:w-1/5"
                                 ref="slideItems"
                             >
                                 <PropertyCard :card="property" />
@@ -43,9 +35,10 @@
                 </InfiniteScroll>
 
                 <div class="flex items-center justify-between">
-                    <p class="text-xs text-gray-400 md:text-sm">
-                        {{ `${currentSlides} of ${slidesTotal}` }}
-                    </p>
+                    <CarouselCounter
+                        :current-index="currentIndex"
+                        :total="properties.total"
+                    />
                     <div class="flex gap-2">
                         <button
                             class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
@@ -89,11 +82,11 @@ import type { ComputedRef, Ref } from 'vue';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 import ChevronIcon from '@/Components/Icons/ChevronIcon.vue';
+import CarouselCounter from '@/Components/Shared/Carousels/CarouselCounter.vue';
 import PropertyCard from '@/Components/Shared/Properties/PropertyCard.vue';
 import { useCarousel } from '@/Composables/useCarousel';
 import PropertyController from '@/Routes/actions/App/Http/Controllers/PropertyController';
 import { ChevronDirectionEnum } from '@/Types/App/Enums/ChevronDirectionEnum';
-import { ScreenSizeEnum } from '@/Types/App/Enums/ScreenSizeEnum';
 import type { CarouselInterface } from '@/Types/App/Interfaces/CarouselInterface';
 import type { FilterInterface } from '@/Types/App/Interfaces/FilterInterface';
 import type { IndexPropertyPaginatedInterface } from '@/Types/App/Interfaces/IndexPropertyPaginatedInterface';
@@ -116,7 +109,6 @@ const {
     sliderTrack,
     currentIndex,
     translateX,
-    screenSize,
     visibleCards,
     canGoBack,
     canGoForward,
@@ -125,11 +117,7 @@ const {
     updateTranslateX,
 }: CarouselInterface = useCarousel({
     itemCount: (): number => properties.total,
-    cardsPerScreen: {
-        [ScreenSizeEnum.Mobile]: 1,
-        [ScreenSizeEnum.Tablet]: 2,
-        [ScreenSizeEnum.Desktop]: 3,
-    },
+    desktopVisibleCards: 3,
     onForward: (): void => loadNextPageNearTheEnd(),
 });
 
@@ -138,16 +126,6 @@ const sliderTrackElement = (): HTMLElement | null => sliderTrack.value;
 
 const currentVisibleEnd: ComputedRef<number> = computed(
     (): number => currentIndex.value + visibleCards.value,
-);
-
-const currentSlides: ComputedRef<string> = computed((): string =>
-    Math.min(currentVisibleEnd.value, properties.total)
-        .toString()
-        .padStart(2, '0'),
-);
-
-const slidesTotal: ComputedRef<string> = computed((): string =>
-    properties.total.toString().padStart(2, '0'),
 );
 
 /*
