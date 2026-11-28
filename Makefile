@@ -33,7 +33,7 @@ migrate-seed:
 
 wayfinder:
 	@echo Generating wayfinder routes and actions...
-	@./vendor/bin/sail artisan wayfinder:generate --path=resources/js/Routes
+	@./vendor/bin/sail artisan wayfinder:generate --with-form
 
 clear:
 	@echo Clearing all types of cache...

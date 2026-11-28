@@ -9,7 +9,7 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
     plugins: lazyPlugins(() => [
         wayfinder({
-            path: 'resources/js/Routes',
+            formVariants: true,
         }),
         laravel({
             input: 'resources/js/app.ts',
@@ -59,7 +59,9 @@ export default defineConfig({
             'node_modules/**',
             'public/**',
             'bootstrap/ssr/**',
-            'resources/js/Routes/**',
+            'resources/js/actions/**',
+            'resources/js/routes/**',
+            'resources/js/wayfinder/**',
         ],
         options: {
             denyWarnings: true,
@@ -98,7 +100,9 @@ export default defineConfig({
             'boost.json',
             'composer.json',
             'public/**',
-            'resources/js/Routes/**',
+            'resources/js/actions/**',
+            'resources/js/routes/**',
+            'resources/js/wayfinder/**',
         ],
         sortImports: true,
         sortTailwindcss: {

@@ -31,7 +31,7 @@ it('mirrors in each frontend enum the cases of the backend enum of the same name
 
     expect($frontendValuesByCase->only($backendValuesByCase->keys())->toArray())->toEqualCanonicalizing($backendValuesByCase->toArray());
 })->with(function (): array {
-    $paths = glob(dirname(__DIR__, 2).'/resources/js/Types/*/Enums/*.ts') ?: [];
+    $paths = glob(dirname(__DIR__, 2).'/resources/js/types/*/enums/*.ts') ?: [];
 
     return array_values(array_filter($paths, function (string $path): bool {
         $name = basename($path, '.ts');

@@ -195,7 +195,7 @@ Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 | `make all`          | `al` + the full test suite                                                                                                                 |
 | `make whole`        | `composer update` + `all`                                                                                                                  |
 | `make migrate-seed` | `artisan migrate:fresh --seed`                                                                                                             |
-| `make wayfinder`    | Regenerates the typed route helpers in `resources/js/Routes`                                                                               |
+| `make wayfinder`    | Regenerates the typed route helpers in `resources/js/{actions,routes,wayfinder}`                                                           |
 | `make clear`        | `artisan clear:all`                                                                                                                        |
 | `make test`         | `composer test` (see details below)                                                                                                        |
 | `make build`        | `sail build --no-cache`                                                                                                                    |

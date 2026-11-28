@@ -8,7 +8,7 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" />
 
     @fonts
-    @vite(['resources/js/app.ts', "resources/js/Pages/{$page['component']}.vue"])
+    @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
     @inertiaHead
 </head>
 <body>

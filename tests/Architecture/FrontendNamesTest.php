@@ -11,7 +11,7 @@ it('names every prop, field, type key and enum value of the frontend in camelCas
         ->files()
         ->in(dirname(__DIR__, 2).'/resources/js')
         ->name(['*.vue', '*.ts'])
-        ->notPath('Routes');
+        ->notPath(['actions', 'routes/', 'wayfinder']);
 
     $violations = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file): Collection {
         return str($file->getContents())

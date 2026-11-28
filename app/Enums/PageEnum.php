@@ -14,36 +14,36 @@ enum PageEnum: string
     case PropertyDetails = 'PropertyDetails';
     case Services = 'Services';
 
-    case AdminDashboard = 'Admin/Dashboard';
-    case AdminLogin = 'Admin/Login';
-    case AdminProfile = 'Admin/Profile';
+    case AdminDashboard = 'admin/Dashboard';
+    case AdminLogin = 'admin/Login';
+    case AdminProfile = 'admin/Profile';
 
-    case AdminPropertiesIndex = 'Admin/Properties/Index';
-    case AdminPropertiesCreate = 'Admin/Properties/Create';
-    case AdminPropertiesEdit = 'Admin/Properties/Edit';
-    case AdminPropertiesShow = 'Admin/Properties/Show';
+    case AdminPropertiesIndex = 'admin/properties/Index';
+    case AdminPropertiesCreate = 'admin/properties/Create';
+    case AdminPropertiesEdit = 'admin/properties/Edit';
+    case AdminPropertiesShow = 'admin/properties/Show';
 
-    case AdminImagesIndex = 'Admin/Images/Index';
-    case AdminImagesCreate = 'Admin/Images/Create';
+    case AdminImagesIndex = 'admin/images/Index';
+    case AdminImagesCreate = 'admin/images/Create';
 
-    case AdminPricingDetailsIndex = 'Admin/PricingDetails/Index';
-    case AdminPricingDetailsCreate = 'Admin/PricingDetails/Create';
-    case AdminPricingDetailsShow = 'Admin/PricingDetails/Show';
-    case AdminPricingDetailsEdit = 'Admin/PricingDetails/Edit';
+    case AdminPricingDetailsIndex = 'admin/pricing-details/Index';
+    case AdminPricingDetailsCreate = 'admin/pricing-details/Create';
+    case AdminPricingDetailsShow = 'admin/pricing-details/Show';
+    case AdminPricingDetailsEdit = 'admin/pricing-details/Edit';
 
-    case AdminAmenitiesIndex = 'Admin/Amenities/Index';
-    case AdminAmenitiesCreate = 'Admin/Amenities/Create';
-    case AdminAmenitiesShow = 'Admin/Amenities/Show';
-    case AdminAmenitiesEdit = 'Admin/Amenities/Edit';
+    case AdminAmenitiesIndex = 'admin/amenities/Index';
+    case AdminAmenitiesCreate = 'admin/amenities/Create';
+    case AdminAmenitiesShow = 'admin/amenities/Show';
+    case AdminAmenitiesEdit = 'admin/amenities/Edit';
 
-    case AdminPropertyMessagesIndex = 'Admin/PropertyMessages/Index';
-    case AdminPropertyMessagesShow = 'Admin/PropertyMessages/Show';
+    case AdminPropertyMessagesIndex = 'admin/property-messages/Index';
+    case AdminPropertyMessagesShow = 'admin/property-messages/Show';
 
-    case AdminInquiriesIndex = 'Admin/Inquiries/Index';
-    case AdminInquiriesShow = 'Admin/Inquiries/Show';
+    case AdminInquiriesIndex = 'admin/inquiries/Index';
+    case AdminInquiriesShow = 'admin/inquiries/Show';
 
-    case AdminContactMessagesIndex = 'Admin/ContactMessages/Index';
-    case AdminContactMessagesShow = 'Admin/ContactMessages/Show';
+    case AdminContactMessagesIndex = 'admin/contact-messages/Index';
+    case AdminContactMessagesShow = 'admin/contact-messages/Show';
 
-    case AdminSubscribersIndex = 'Admin/Subscribers/Index';
+    case AdminSubscribersIndex = 'admin/subscribers/Index';
 }
