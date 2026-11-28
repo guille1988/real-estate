@@ -1,3 +1,5 @@
+.PHONY: format-seeder-images migrate-seed wayfinder clear lint test update al all whole init init-ssr build down
+
 format-seeder-images:
 	@echo Formatting seeder images...
 	@./vendor/bin/sail artisan format:seeder-images
@@ -13,6 +15,10 @@ wayfinder:
 clear:
 	@echo Clearing all types of cache...
 	@./vendor/bin/sail artisan clear:all
+
+lint:
+	@echo Fixing code style...
+	@./vendor/bin/sail composer lint
 
 test:
 	@echo Running tests...
