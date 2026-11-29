@@ -23,8 +23,8 @@ final class IndexAmenityResource extends JsonResource
         return [
             'uuid' => $this->uuid,
             'description' => $description,
-            'property_title' => $this->property?->title,
-            'property_default_image' => $this->property?->getDefaultImage(),
+            'property_title' => $this->property->title,
+            'property_default_image' => $this->property->getDefaultImage(),
             'created_at' => $this->created_at?->toDateTimeString(),
             'updated_at' => $this->updated_at?->toDateTimeString(),
         ];

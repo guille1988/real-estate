@@ -76,6 +76,15 @@
 - Data that is already an array and needs one simple step uses the native function (`in_array()`, one `array_filter()`); work of several steps (filter, map, group) becomes a collection.
 - `toArray()` and `all()`: when both give the same result (a request, a collection of strings or numbers) use the shorter `all()`; when they differ use the one the place needs. `toArray()` turns the objects inside into arrays and is the one for a paginator, a model, and a collection of data objects or resources that must arrive as arrays; `all()` keeps the objects inside as they are.
 
+=== .ai/project-models rules ===
+
+# Project Model Rules
+
+- Every model hides its `id` and every foreign key with `#[Hidden]` (`#[Hidden(['id', 'property_id'])]`, `#[Hidden('id')]` when it has none), so a model that is turned into an array or JSON without its resource never shows them; the frontend knows a record only by its `uuid`.
+- `casts()` lists every column of the table, in the order of the table, each with its type: `id` and the numbers `integer`, the texts `string`, the timestamps `datetime`, and the booleans, enums and JSON with their own cast. No column is left uncast and no cast names a column that does not exist.
+- The docblock of a model lists every column and every relation as `@property-read`, never `@property`: a model changes only through `create()` or `update()`. A relation is listed with what it returns (`@property-read Property $property`, `@property-read Collection<int, Image> $images`, `@property-read PricingDetailCollection $pricingDetails` when the model has its own collection).
+- `tests/Architecture/ModelsTest.php` checks every model in `app/Models` on its own and fails when one of these rules breaks, naming the model and the column.
+
 === .ai/project-security rules ===
 
 # Project Security Rules

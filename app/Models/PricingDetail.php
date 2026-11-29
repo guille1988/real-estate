@@ -11,6 +11,7 @@ use App\Policies\PricingDetailPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\PricingDetailFactory;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
@@ -24,18 +25,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Number;
 
 /**
- *  @property-read int $id
- *  @property-read string $uuid
- *  @property-read string $name
- *  @property-read null|string $description
- *  @property-read PricingDetailCategoryEnum $category
- *  @property-read int $price
- *  @property-read int $property_id
- *  @property-read CarbonImmutable|null $created_at
- *  @property-read CarbonImmutable|null $updated_at
+ * @property-read int $id
+ * @property-read string $uuid
+ * @property-read string $name
+ * @property-read string|null $description
+ * @property-read PricingDetailCategoryEnum $category
+ * @property-read int $price
+ * @property-read int $property_id
+ * @property-read CarbonImmutable|null $created_at
+ * @property-read CarbonImmutable|null $updated_at
+ * @property-read Property $property
  */
 #[Table('pricing_details')]
 #[Unguarded]
+#[Hidden(['id', 'property_id'])]
 #[RouteKey('uuid')]
 #[CollectedBy(PricingDetailCollection::class)]
 #[UseEloquentBuilder(PricingDetailBuilder::class)]
@@ -52,7 +55,15 @@ final class PricingDetail extends Model
     protected function casts(): array // @pest-arch-ignore-line
     {
         return [
+            'id' => 'integer',
+            'uuid' => 'string',
+            'name' => 'string',
+            'description' => 'string',
             'category' => PricingDetailCategoryEnum::class,
+            'price' => 'integer',
+            'property_id' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
         ];
     }
 

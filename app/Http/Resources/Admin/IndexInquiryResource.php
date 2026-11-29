@@ -23,8 +23,8 @@ final class IndexInquiryResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'read_at' => $this->read_at?->toDateTimeString(),
-            'property_title' => $this->property?->title,
-            'property_default_image' => $this->property?->getDefaultImage(),
+            'property_title' => $this->property->title,
+            'property_default_image' => $this->property->getDefaultImage(),
         ];
     }
 }

@@ -21,8 +21,8 @@ final class IndexPricingDetailResource extends JsonResource
             'name' => $this->name,
             'price' => $this->getDollarPrice(),
             'category' => $this->category->toFrontend(),
-            'property_title' => $this->property?->title,
-            'property_default_image' => $this->property?->getDefaultImage(),
+            'property_title' => $this->property->title,
+            'property_default_image' => $this->property->getDefaultImage(),
         ];
     }
 }

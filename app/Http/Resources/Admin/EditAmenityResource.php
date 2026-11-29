@@ -19,7 +19,7 @@ final class EditAmenityResource extends JsonResource
         return [
             'uuid' => $this->uuid,
             'description' => $this->description,
-            'property' => $this->property?->uuid,
+            'property' => $this->property->uuid,
         ];
     }
 }

@@ -10,6 +10,7 @@ use App\Enums\ContactMessageSourceEnum;
 use App\Policies\ContactMessagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ContactMessageFactory;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
@@ -21,21 +22,22 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- *  @property-read int $id
- *  @property-read string $uuid
- *  @property-read string $first_name
- *  @property-read string $last_name
- *  @property-read string $email
- *  @property-read string $phone
- *  @property-read ContactMessageInquiryTypeEnum $inquiry_type
- *  @property-read ContactMessageSourceEnum $source
- *  @property-read string|null $message
- *  @property-read CarbonImmutable|null $read_at
- *  @property-read CarbonImmutable|null $created_at
- *  @property-read CarbonImmutable|null $updated_at
+ * @property-read int $id
+ * @property-read string $uuid
+ * @property-read string $first_name
+ * @property-read string $last_name
+ * @property-read string $email
+ * @property-read string $phone
+ * @property-read ContactMessageInquiryTypeEnum $inquiry_type
+ * @property-read ContactMessageSourceEnum $source
+ * @property-read string|null $message
+ * @property-read CarbonImmutable|null $read_at
+ * @property-read CarbonImmutable|null $created_at
+ * @property-read CarbonImmutable|null $updated_at
  */
 #[Table('contact_messages')]
 #[Unguarded]
+#[Hidden('id')]
 #[RouteKey('uuid')]
 #[UseEloquentBuilder(ContactMessageBuilder::class)]
 #[UseFactory(ContactMessageFactory::class)]
@@ -51,9 +53,18 @@ final class ContactMessage extends Model
     protected function casts(): array // @pest-arch-ignore-line
     {
         return [
-            'read_at' => 'datetime',
+            'id' => 'integer',
+            'uuid' => 'string',
+            'first_name' => 'string',
+            'last_name' => 'string',
+            'email' => 'string',
+            'phone' => 'string',
             'inquiry_type' => ContactMessageInquiryTypeEnum::class,
             'source' => ContactMessageSourceEnum::class,
+            'message' => 'string',
+            'read_at' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
         ];
     }
 

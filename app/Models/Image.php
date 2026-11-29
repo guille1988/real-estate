@@ -8,6 +8,7 @@ use App\Builders\ImageBuilder;
 use App\Policies\ImagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ImageFactory;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
@@ -21,16 +22,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
 /**
- *  @property-read int $id
- *  @property-read string $uuid
- *  @property-read string $path
- *  @property-read bool $is_default
- *  @property-read int $property_id
- *  @property-read CarbonImmutable|null $created_at
- *  @property-read CarbonImmutable|null $updated_at
+ * @property-read int $id
+ * @property-read string $uuid
+ * @property-read string $path
+ * @property-read bool $is_default
+ * @property-read int $property_id
+ * @property-read CarbonImmutable|null $created_at
+ * @property-read CarbonImmutable|null $updated_at
+ * @property-read Property $property
  */
 #[Table('images')]
 #[Unguarded]
+#[Hidden(['id', 'property_id'])]
 #[RouteKey('uuid')]
 #[UseEloquentBuilder(ImageBuilder::class)]
 #[UseFactory(ImageFactory::class)]
@@ -45,7 +48,15 @@ final class Image extends Model
      */
     protected function casts(): array // @pest-arch-ignore-line
     {
-        return ['is_default' => 'boolean'];
+        return [
+            'id' => 'integer',
+            'uuid' => 'string',
+            'path' => 'string',
+            'is_default' => 'boolean',
+            'property_id' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
     }
 
     /**

@@ -18,7 +18,7 @@ final class IndexImageResource extends JsonResource
     {
         return [
             'uuid' => $this->uuid,
-            'property' => $this->property?->title,
+            'property' => $this->property->title,
             'url' => $this->getUrl(),
             'is_default' => $this->isDefault(),
             'created_at' => $this->created_at?->toDateTimeString(),

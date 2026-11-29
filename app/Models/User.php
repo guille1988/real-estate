@@ -17,18 +17,19 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Storage;
 
 /**
- *  @property-read string $uuid
- *  @property-read string $name
- *  @property-read string $email
- *  @property-read string $password
- *  @property-read string|null $thumbnail
- *  @property-read bool $is_admin
- *  @property-read CarbonImmutable|null $created_at
- *  @property-read CarbonImmutable|null $updated_at
+ * @property-read int $id
+ * @property-read string $uuid
+ * @property-read string $name
+ * @property-read string $email
+ * @property-read string $password
+ * @property-read string|null $thumbnail
+ * @property-read bool $is_admin
+ * @property-read CarbonImmutable|null $created_at
+ * @property-read CarbonImmutable|null $updated_at
  */
 #[Table('users')]
 #[Unguarded]
-#[Hidden('password')]
+#[Hidden(['id', 'password'])]
 #[RouteKey('uuid')]
 #[UseFactory(UserFactory::class)]
 final class User extends Authenticatable
@@ -42,8 +43,15 @@ final class User extends Authenticatable
     protected function casts(): array // @pest-arch-ignore-line
     {
         return [
+            'id' => 'integer',
+            'uuid' => 'string',
+            'name' => 'string',
+            'email' => 'string',
             'password' => 'hashed',
+            'thumbnail' => 'string',
             'is_admin' => 'boolean',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
         ];
     }
 

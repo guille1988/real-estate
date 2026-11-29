@@ -22,7 +22,7 @@ final class EditPricingDetailResource extends JsonResource
             'category' => $this->category->toFrontend(),
             'description' => $this->description,
             'price' => $this->price,
-            'property' => $this->property?->uuid,
+            'property' => $this->property->uuid,
         ];
     }
 }
