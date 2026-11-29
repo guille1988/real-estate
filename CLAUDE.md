@@ -61,6 +61,14 @@
 - Data that is already an array and needs one simple step uses the native function (`in_array()`, one `array_filter()`); work of several steps (filter, map, group) becomes a collection.
 - `toArray()` and `all()`: when both give the same result (a request, a collection of strings or numbers) use the shorter `all()`; when they differ use the one the place needs. `toArray()` turns the objects inside into arrays and is the one for a paginator, a model, and a collection of data objects or resources that must arrive as arrays; `all()` keeps the objects inside as they are.
 
+=== .ai/project-security rules ===
+
+# Project Security Rules
+
+- A parameter whose job is to carry a secret is marked `#[SensitiveParameter]` (with `use SensitiveParameter;`), so a stack trace never shows its value: a password, a token, a key, or an array of credentials (`#[SensitiveParameter] public string $password` in `LoginData`). This is the convention Laravel follows in its own code (`Hasher::make()`, `SessionGuard::attempt(array $credentials)`, `Http::withToken()`).
+- A generic entry point for data is not marked, even when a secret sometimes travels through it: `AbstractData::from(array $attributes)` stays unmarked, as Laravel leaves `Model::fill(array $attributes)`.
+- This is a judgement made while writing the code, not a test: decide by what the parameter is for, not by its name.
+
 === foundation rules ===
 
 # Laravel Boost Guidelines

@@ -8,6 +8,7 @@ use App\Actions\UpdateProfile;
 use App\Enums\PageEnum;
 use App\Http\Requests\ProfileRequest;
 use App\Models\User;
+use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Response;
 
@@ -18,13 +19,8 @@ final class ProfileController
         return inertia()->render(PageEnum::AdminProfile);
     }
 
-    public function update(ProfileRequest $request, UpdateProfile $action): RedirectResponse
+    public function update(ProfileRequest $request, #[CurrentUser] User $user, UpdateProfile $action): RedirectResponse
     {
-        /**
-         * @var User $user
-         */
-        $user = auth()->user();
-
         $action->execute($user, $request->toData());
 
         return back();

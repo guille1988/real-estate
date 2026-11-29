@@ -205,6 +205,29 @@ it('updates the name without asking for any password.', function (): void {
         ->and(Hash::check('a-password-only-for-tests', $user->refresh()->password))->toBeTrue();
 });
 
+it('updates the profile of the signed-in user and of no one else.', function (bool $isOtherUserOlder): void {
+    $createOtherUser = fn (): User => User::factory()
+        ->create(['name' => 'Grace Hopper']);
+
+    $otherUser = $isOtherUserOlder ? $createOtherUser() : null;
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $otherUser ??= $createOtherUser();
+
+    $this->actingAs($user)
+        ->patch(route('admin.profile.update'), ['name' => 'Ada Lovelace'])
+        ->assertSessionHasNoErrors();
+
+    expect($user->refresh()->name)->toBe('Ada Lovelace')
+        ->and($otherUser->refresh()->name)->toBe('Grace Hopper');
+})->with([
+    'the other user signed up before' => [true],
+    'the other user signed up after' => [false],
+]);
+
 it('signs out a session that was opened before the password changed.', function (): void {
     $user = User::factory()
         ->admin()

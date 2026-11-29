@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Data;
 
 use Illuminate\Http\UploadedFile;
+use SensitiveParameter;
 
 final readonly class ProfileData extends AbstractData
 {
     public function __construct(
         public string $name,
-        public ?string $password = null,
+        #[SensitiveParameter] public ?string $password = null,
         public ?UploadedFile $thumbnail = null,
     ) {}
 

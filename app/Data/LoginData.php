@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use SensitiveParameter;
+
 final readonly class LoginData extends AbstractData
 {
     public function __construct(
         public string $email,
-        public string $password,
+        #[SensitiveParameter] public string $password,
     ) {}
 
     /**
