@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
+#[Signature('clear:log {log}')]
+#[Description('Clear a project specific log file.')]
 final class ClearLogCommand extends Command
 {
     public const array PERMITTED_LOGS = ['laravel', 'browser'];
-
-    protected $signature = 'clear:log {log}';
-
-    protected $description = 'Clear a project specific log file.';
 
     public function handle(): int
     {

@@ -6,6 +6,8 @@ namespace App\Console\Commands;
 
 use App\Enums\ImageFormatEnum;
 use App\Rules\IsValidPath;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Image;
@@ -15,18 +17,10 @@ use Illuminate\Validation\Rule;
 use Symfony\Component\Finder\SplFileInfo;
 use Throwable;
 
+#[Signature('format:images {--format=} {--path=}')]
+#[Description('This command formats images to the desired format given a path.')]
 final class FormatImagesCommand extends Command
 {
-    /**
-     * @var string
-     */
-    protected $signature = 'format:images {--format=} {--path=}';
-
-    /**
-     * @var string
-     */
-    protected $description = 'This command formats images to the desired format given a path.';
-
     private string $successMessage = 'There are no images to format.';
 
     /**

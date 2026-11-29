@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('clear:all')]
+#[Description('Clear the cache and the log file by executing the optimize:clear and the clear:log commands.')]
 final class ClearAllCommand extends Command
 {
-    protected $signature = 'clear:all';
-
-    protected $description = 'Clear the cache and the log file by executing the optimize:clear and the clear:log commands.';
-
     public function handle(): void
     {
         $this->call('optimize:clear');
