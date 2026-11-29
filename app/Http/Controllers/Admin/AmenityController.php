@@ -8,7 +8,6 @@ use App\Actions\StoreAmenities;
 use App\Actions\UpdateAmenity;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
-use App\Http\Requests\Admin\AmenityBulkDestroyRequest;
 use App\Http\Requests\Admin\AmenityIndexRequest;
 use App\Http\Requests\Admin\AmenityStoreRequest;
 use App\Http\Requests\Admin\AmenityUpdateRequest;
@@ -89,18 +88,6 @@ final class AmenityController
     public function store(AmenityStoreRequest $request, StoreAmenities $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flushTag(CacheTagEnum::Properties);
-
-        return back();
-    }
-
-    #[Authorize('bulkDestroy', Amenity::class)]
-    public function bulkDestroy(AmenityBulkDestroyRequest $request): RedirectResponse
-    {
-        Amenity::query()
-            ->whereIn('uuid', $request->safe()->array('uuids'))
-            ->delete();
-
         cache()->flushTag(CacheTagEnum::Properties);
 
         return back();

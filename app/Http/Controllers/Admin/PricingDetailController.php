@@ -9,7 +9,6 @@ use App\Actions\UpdatePricingDetail;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Enums\PricingDetailCategoryEnum;
-use App\Http\Requests\Admin\PricingDetailBulkDestroyRequest;
 use App\Http\Requests\Admin\PricingDetailIndexRequest;
 use App\Http\Requests\Admin\PricingDetailStoreRequest;
 use App\Http\Requests\Admin\PricingDetailUpdateRequest;
@@ -93,18 +92,6 @@ final class PricingDetailController
     public function store(PricingDetailStoreRequest $request, StorePricingDetails $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flushTag(CacheTagEnum::Properties);
-
-        return back();
-    }
-
-    #[Authorize('bulkDestroy', PricingDetail::class)]
-    public function bulkDestroy(PricingDetailBulkDestroyRequest $request): RedirectResponse
-    {
-        PricingDetail::query()
-            ->whereIn('uuid', $request->safe()->array('uuids'))
-            ->delete();
-
         cache()->flushTag(CacheTagEnum::Properties);
 
         return back();

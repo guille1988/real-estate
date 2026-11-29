@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\PageEnum;
-use App\Http\Requests\Admin\SubscriberBulkDestroyRequest;
 use App\Http\Requests\Admin\SubscriberIndexRequest;
 use App\Http\Resources\Admin\IndexSubscriberResource;
 use App\Models\Subscriber;
@@ -29,16 +28,6 @@ final class SubscriberController
         return inertia()->render(PageEnum::AdminSubscribersIndex, [
             'subscribers' => $subscribers,
         ]);
-    }
-
-    #[Authorize('bulkDestroy', Subscriber::class)]
-    public function bulkDestroy(SubscriberBulkDestroyRequest $request): RedirectResponse
-    {
-        Subscriber::query()
-            ->whereIn('uuid', $request->safe()->array('uuids'))
-            ->delete();
-
-        return back();
     }
 
     #[Authorize('destroy', 'subscriber')]

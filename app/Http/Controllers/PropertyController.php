@@ -13,13 +13,11 @@ use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
-use App\Http\Requests\PropertyInquireRequest;
 use App\Http\Requests\PropertyRequest;
 use App\Http\Resources\IndexPropertyResource;
 use App\Http\Resources\ShowPropertyResource;
 use App\Models\Faq;
 use App\Models\Property;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -106,18 +104,5 @@ final class PropertyController
             'property' => fn (): JsonResource => $cachedProperty,
             'faq' => $faq,
         ]);
-    }
-
-    #[Authorize('inquire', 'property')]
-    public function inquire(PropertyInquireRequest $request, Property $property): RedirectResponse
-    {
-        /**
-         * @var array<string, mixed> $inquiry
-         */
-        $inquiry = $request->safe()->except('terms_agreed');
-
-        $property->inquiries()->create($inquiry);
-
-        return back();
     }
 }

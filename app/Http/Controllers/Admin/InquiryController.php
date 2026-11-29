@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\PageEnum;
-use App\Http\Requests\Admin\InquiryBulkDestroyRequest;
 use App\Http\Requests\Admin\InquiryIndexRequest;
 use App\Http\Resources\Admin\IndexInquiryResource;
 use App\Http\Resources\Admin\ShowInquiryResource;
@@ -42,16 +41,6 @@ final class InquiryController
         return inertia()->render(PageEnum::AdminInquiriesShow, [
             'inquiry' => fn (): JsonResource => $inquiry->toResource(ShowInquiryResource::class),
         ]);
-    }
-
-    #[Authorize('bulkDestroy', Inquiry::class)]
-    public function bulkDestroy(InquiryBulkDestroyRequest $request): RedirectResponse
-    {
-        Inquiry::query()
-            ->whereIn('uuid', $request->safe()->array('uuids'))
-            ->delete();
-
-        return back();
     }
 
     #[Authorize('destroy', 'inquiry')]

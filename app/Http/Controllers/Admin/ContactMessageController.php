@@ -8,7 +8,6 @@ use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\Admin\ContactIndexRequest;
-use App\Http\Requests\Admin\ContactMessageBulkDestroyRequest;
 use App\Http\Resources\Admin\IndexContactMessageResource;
 use App\Http\Resources\Admin\ShowContactMessageResource;
 use App\Models\ContactMessage;
@@ -46,16 +45,6 @@ final class ContactMessageController
         return inertia()->render(PageEnum::AdminContactMessagesShow, [
             'contact_message' => fn (): JsonResource => $contactMessage->toResource(ShowContactMessageResource::class),
         ]);
-    }
-
-    #[Authorize('bulkDestroy', ContactMessage::class)]
-    public function bulkDestroy(ContactMessageBulkDestroyRequest $request): RedirectResponse
-    {
-        ContactMessage::query()
-            ->whereIn('uuid', $request->safe()->array('uuids'))
-            ->delete();
-
-        return back();
     }
 
     #[Authorize('destroy', 'contact_message')]

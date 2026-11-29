@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\PageEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
-use App\Http\Requests\Admin\PropertyMessageBulkDestroyRequest;
 use App\Http\Requests\Admin\PropertyMessageIndexRequest;
 use App\Http\Resources\Admin\IndexPropertyMessageResource;
 use App\Http\Resources\Admin\ShowPropertyMessageResource;
@@ -46,16 +45,6 @@ final class PropertyMessageController
         return inertia()->render(PageEnum::AdminPropertyMessagesShow, [
             'property_message' => fn (): JsonResource => $propertyMessage->toResource(ShowPropertyMessageResource::class),
         ]);
-    }
-
-    #[Authorize('bulkDestroy', PropertyMessage::class)]
-    public function bulkDestroy(PropertyMessageBulkDestroyRequest $request): RedirectResponse
-    {
-        PropertyMessage::query()
-            ->whereIn('uuid', $request->safe()->array('uuids'))
-            ->delete();
-
-        return back();
     }
 
     #[Authorize('destroy', 'property_message')]

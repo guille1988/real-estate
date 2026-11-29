@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import InquiryBulkDestroyController from '@/actions/App/Http/Controllers/Admin/InquiryBulkDestroyController';
 import InquiryController from '@/actions/App/Http/Controllers/Admin/InquiryController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import Badge from '@/components/shared/tables/fields/Badge.vue';
@@ -52,7 +53,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => inquiries.data,
     {
-        bulkDestroyUrl: InquiryController.bulkDestroy.url(),
+        bulkDestroyUrl: InquiryBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected inquiries?. This action cannot be undone.',
         success: 'Inquiries has been deleted successfully',

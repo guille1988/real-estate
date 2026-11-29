@@ -4,7 +4,9 @@ import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
 import { Link, router } from '@inertiajs/vue3';
 import { toast } from 'vue3-toastify';
 
+import ImageBulkDestroyController from '@/actions/App/Http/Controllers/Admin/ImageBulkDestroyController';
 import ImageController from '@/actions/App/Http/Controllers/Admin/ImageController';
+import ImageMarkAsDefaultController from '@/actions/App/Http/Controllers/Admin/ImageMarkAsDefaultController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
 import Text from '@/components/shared/tables/fields/Text.vue';
@@ -48,7 +50,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => images.data,
     {
-        bulkDestroyUrl: ImageController.bulkDestroy.url(),
+        bulkDestroyUrl: ImageBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected images?. This action cannot be undone.',
         success: 'Images has been deleted successfully',
@@ -57,7 +59,7 @@ const {
 
 const markAsDefault = (uuid: string): void => {
     router.patch(
-        ImageController.markAsDefault.url(uuid),
+        ImageMarkAsDefaultController.url(uuid),
         {},
         {
             preserveScroll: true,

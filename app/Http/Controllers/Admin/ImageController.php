@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Actions\BulkDestroyImages;
-use App\Actions\MarkImageAsDefault;
 use App\Actions\StoreImages;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
-use App\Http\Requests\Admin\ImageBulkDestroyRequest;
 use App\Http\Requests\Admin\ImageRequest;
 use App\Http\Requests\Admin\ImageStoreRequest;
 use App\Http\Resources\Admin\IndexImageResource;
@@ -64,27 +61,6 @@ final class ImageController
     public function store(ImageStoreRequest $request, StoreImages $action): RedirectResponse
     {
         $action->execute($request->toData());
-        cache()->flushTag(CacheTagEnum::Properties);
-
-        return back();
-    }
-
-    #[Authorize('bulkDestroy', Image::class)]
-    public function bulkDestroy(ImageBulkDestroyRequest $request, BulkDestroyImages $action): RedirectResponse
-    {
-        $action->execute($request->toData());
-        cache()->flushTag(CacheTagEnum::Properties);
-
-        return back();
-    }
-
-    /**
-     * @throws Throwable
-     */
-    #[Authorize('markAsDefault', 'image')]
-    public function markAsDefault(Image $image, MarkImageAsDefault $action): RedirectResponse
-    {
-        $action->execute($image);
         cache()->flushTag(CacheTagEnum::Properties);
 
         return back();

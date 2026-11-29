@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 
+import AmenityBulkDestroyController from '@/actions/App/Http/Controllers/Admin/AmenityBulkDestroyController';
 import AmenityController from '@/actions/App/Http/Controllers/Admin/AmenityController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
@@ -38,7 +39,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => amenities.data,
     {
-        bulkDestroyUrl: AmenityController.bulkDestroy.url(),
+        bulkDestroyUrl: AmenityBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected amenities?. This action cannot be undone.',
         success: 'Amenities has been deleted successfully',

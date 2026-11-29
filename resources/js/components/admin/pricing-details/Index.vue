@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 
+import PricingDetailBulkDestroyController from '@/actions/App/Http/Controllers/Admin/PricingDetailBulkDestroyController';
 import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import Badge from '@/components/shared/tables/fields/Badge.vue';
@@ -46,7 +47,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => pricingDetails.data,
     {
-        bulkDestroyUrl: PricingDetailController.bulkDestroy.url(),
+        bulkDestroyUrl: PricingDetailBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected pricing details?. This action cannot be undone.',
         success: 'Pricing Details has been deleted successfully',

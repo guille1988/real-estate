@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PropertyMessageBulkDestroyController from '@/actions/App/Http/Controllers/Admin/PropertyMessageBulkDestroyController';
 import PropertyMessageController from '@/actions/App/Http/Controllers/Admin/PropertyMessageController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import Badge from '@/components/shared/tables/fields/Badge.vue';
@@ -66,7 +67,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => propertyMessages.data,
     {
-        bulkDestroyUrl: PropertyMessageController.bulkDestroy.url(),
+        bulkDestroyUrl: PropertyMessageBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected property messages?. This action cannot be undone.',
         success: 'Property Messages has been deleted successfully',

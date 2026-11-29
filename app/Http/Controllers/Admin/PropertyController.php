@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Actions\BulkDestroyProperties;
 use App\Actions\DestroyProperty;
 use App\Actions\GetRangeOfMax;
 use App\Enums\CacheTagEnum;
@@ -12,7 +11,6 @@ use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
-use App\Http\Requests\Admin\PropertyBulkDestroyRequest;
 use App\Http\Requests\Admin\PropertyIndexRequest;
 use App\Http\Requests\Admin\PropertyStoreRequest;
 use App\Http\Requests\Admin\PropertyUpdateRequest;
@@ -97,19 +95,6 @@ final class PropertyController
     {
         Property::query()
             ->create($request->toData()->toArray());
-
-        cache()->flushTag(CacheTagEnum::Properties);
-
-        return back();
-    }
-
-    /**
-     * @throws Throwable
-     */
-    #[Authorize('bulkDestroy', Property::class)]
-    public function bulkDestroy(PropertyBulkDestroyRequest $request, BulkDestroyProperties $action): RedirectResponse
-    {
-        $action->execute($request->toData());
 
         cache()->flushTag(CacheTagEnum::Properties);
 

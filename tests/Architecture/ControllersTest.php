@@ -69,3 +69,15 @@ it('names the action a controller method receives $action, or after its class wh
 
     expect($misnamed->all())->toBeEmpty();
 });
+
+it('gives a controller only the methods of a resource, or a single __invoke', function (): void {
+    $resourceMethods = ['index', 'create', 'store', 'show', 'edit', 'update', 'destroy'];
+
+    $beyondAResource = everyControllerMethod()
+        ->groupBy(fn (ReflectionMethod $method): string => $method->class)
+        ->map(fn (Collection $methods): array => $methods->map(fn (ReflectionMethod $method): string => $method->getName())->all())
+        ->reject(fn (array $methods): bool => $methods === ['__invoke'] || collect($methods)->diff($resourceMethods)->isEmpty())
+        ->keys();
+
+    expect($beyondAResource->all())->toBeEmpty();
+});

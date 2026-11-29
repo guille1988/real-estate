@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ContactMessageBulkDestroyController from '@/actions/App/Http/Controllers/Admin/ContactMessageBulkDestroyController';
 import ContactMessageController from '@/actions/App/Http/Controllers/Admin/ContactMessageController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import Badge from '@/components/shared/tables/fields/Badge.vue';
@@ -63,7 +64,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => contactMessages.data,
     {
-        bulkDestroyUrl: ContactMessageController.bulkDestroy.url(),
+        bulkDestroyUrl: ContactMessageBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected contact messages?. This action cannot be undone.',
         success: 'Contact Messages has been deleted successfully',

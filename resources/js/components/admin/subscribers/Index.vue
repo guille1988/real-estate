@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SubscriberBulkDestroyController from '@/actions/App/Http/Controllers/Admin/SubscriberBulkDestroyController';
 import SubscriberController from '@/actions/App/Http/Controllers/Admin/SubscriberController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import Text from '@/components/shared/tables/fields/Text.vue';
@@ -31,7 +32,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => subscribers.data,
     {
-        bulkDestroyUrl: SubscriberController.bulkDestroy.url(),
+        bulkDestroyUrl: SubscriberBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected subscribers?. This action cannot be undone.',
         success: 'Subscribers has been deleted successfully',

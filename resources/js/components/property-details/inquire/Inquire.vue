@@ -4,7 +4,7 @@ import { useForm } from '@inertiajs/vue3';
 import { ref, type Ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
-import PropertyController from '@/actions/App/Http/Controllers/PropertyController';
+import PropertyInquiryController from '@/actions/App/Http/Controllers/PropertyInquiryController';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
 import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
@@ -46,7 +46,7 @@ const submit = (): void => {
         return;
     }
 
-    form.post(PropertyController.inquire.url(propertyUuid), {
+    form.post(PropertyInquiryController.url(propertyUuid), {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();

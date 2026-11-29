@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 
+import PropertyBulkDestroyController from '@/actions/App/Http/Controllers/Admin/PropertyBulkDestroyController';
 import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
 import Badge from '@/components/shared/tables/fields/Badge.vue';
@@ -68,7 +69,7 @@ const {
 }: TableSelectionInterface = useTableSelection(
     (): { uuid: string }[] => properties.data,
     {
-        bulkDestroyUrl: PropertyController.bulkDestroy.url(),
+        bulkDestroyUrl: PropertyBulkDestroyController.url(),
         confirmation:
             'Are you sure you want to delete the selected properties? This will also remove all images, amenities, pricing details and inquiries for each property. This action cannot be undone.',
         success: 'Properties has been deleted successfully',
