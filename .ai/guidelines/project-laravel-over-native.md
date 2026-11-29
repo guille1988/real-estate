@@ -1,0 +1,18 @@
+# Laravel Over Native PHP
+
+- When Laravel has its own version of something, use it instead of native PHP, because a test can fake it. The order is always: Laravel's global helper first (`str()`, `now()`, `collect()`, `e()`, `logger()`, `fake()`, `base_path()`), then its facade or class when no helper exists (`File::get()`, `Process::run()`, `Http`, `Sleep::for()`, `Js::encode()`, `Number::format()`), and native PHP only when Laravel has nothing.
+- `NoNativeFunctionRule` (PHPStan) reports the native functions that have a Laravel version and names the one to use. Array functions are not covered: they follow the collections and arrays convention below.
+- A string is built by interpolation, never with `sprintf()`, and a variable inside a string has no braces unless what follows it would be read as part of it (`"$name - $site"`, but `"{$name}s"`). `NoNeedlessInterpolationBracesRule` reports the needless ones.
+
+## Building objects
+
+- A Laravel object is never built by hand when a helper or a facade gives it. Look first for the facade method that already does the job: `Image::fromPath($path)->dimensions()`, not `new Illuminate\Http\File($path)`; `rescue()` turns its failure into a value.
+- When no helper or facade gives the object, resolve it through the container (`app(SomeClass::class)`, `app()->make(SomeClass::class, [...])`), so a test can swap it.
+- `new` stays only where it is essential: a data object building itself in `from()`, a thrown exception, a value object, a test double, Reflection, PHPStan's own types. This is a judgement call, not a PHPStan rule.
+- A validation rule of the application is written like Laravel's own and built by the container: `Rule::custom(IsValidPath::class)` next to `Rule::enum(...)`, never `new IsValidPath`. The second argument passes what its constructor asks for: `Rule::custom(MaxWords::class, ['limit' => 10])`.
+
+## Collections and arrays
+
+- Data that arrives as a collection stays a collection until the end; never switch back and forth between collection and array.
+- Data that is already an array and needs one simple step uses the native function (`in_array()`, one `array_filter()`); work of several steps (filter, map, group) becomes a collection.
+- `toArray()` and `all()`: when both give the same result (a request, a collection of strings or numbers) use the shorter `all()`; when they differ use the one the place needs. `toArray()` turns the objects inside into arrays and is the one for a paginator, a model, and a collection of data objects or resources that must arrive as arrays; `all()` keeps the objects inside as they are.

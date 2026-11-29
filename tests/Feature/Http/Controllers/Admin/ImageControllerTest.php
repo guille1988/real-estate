@@ -286,7 +286,7 @@ it('marks as the default the image the form sent as default when the booleans ar
         ->orderBy('id')
         ->get();
 
-    expect($images->pluck('is_default')->toArray())
+    expect($images->pluck('is_default')->all())
         ->toBe([false, true]);
 });
 
@@ -340,7 +340,7 @@ it('bulk deletes images and clears cache, removing files from storage.', functio
     $this->from(route('admin.images.index'))
         ->actingAs($user)
         ->post(route('admin.images.bulk-delete'), [
-            'uuids' => $images->pluck('uuid')->toArray(),
+            'uuids' => $images->pluck('uuid')->all(),
         ])->assertRedirect(route('admin.images.index'));
 
     $images->each(function (Image $image): void {
@@ -601,7 +601,7 @@ it('refuses more than thirty images in one upload.', function (): void {
             'file' => UploadedFile::fake()->image("photo-$number.jpg", 10, 10),
             'is_default' => $number === 1,
         ])
-        ->toArray();
+        ->all();
 
     $this->actingAs($user)
         ->post(route('admin.images.store'), [

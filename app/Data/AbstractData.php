@@ -6,7 +6,6 @@ namespace App\Data;
 
 use Closure;
 use Illuminate\Contracts\Support\Arrayable;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Stringable;
 
 /**
@@ -45,7 +44,7 @@ abstract readonly class AbstractData implements Arrayable
         return collect($values)
             ->mapWithKeys(function (mixed $value, string $key) use ($convertKey): array {
                 return [$convertKey(str($key))->toString() => $value];
-            })->pipe(fn (Collection $converted): array => iterator_to_array($converted));
+            })->all();
     }
 
     /**

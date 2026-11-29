@@ -7,7 +7,7 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
 it('writes one line comments with //, longer ones as a block and docblocks only for types', function (): void {
-    $root = dirname(__DIR__, 2);
+    $root = base_path();
 
     $files = Finder::create()
         ->files()
@@ -26,7 +26,7 @@ it('writes one line comments with //, longer ones as a block and docblocks only 
         return collect([
             "$name uses // for a comment of several lines" => $consecutiveLineComments->isNotEmpty(),
             "$name uses /** for a comment without type information" => $docblocks->contains(
-                fn (string $docblock): bool => ! str_contains($docblock, '@'),
+                fn (string $docblock): bool => str($docblock)->doesntContain('@'),
             ),
             "$name uses /* */ for a comment of one line" => $singleLineBlocks->isNotEmpty(),
         ])
@@ -38,7 +38,7 @@ it('writes one line comments with //, longer ones as a block and docblocks only 
 });
 
 it('never stacks a comment on top of another one', function (): void {
-    $root = dirname(__DIR__, 2);
+    $root = base_path();
 
     $files = Finder::create()
         ->files()
@@ -49,7 +49,7 @@ it('never stacks a comment on top of another one', function (): void {
     $stackedComment = '/(\*\/|^[ \t]*\/\/[^\n]*)[ \t]*\n(?:[ \t]*\n)+[ \t]*(?:\/\/|\/\*)|\*\/[ \t]*\n[ \t]*(?:\/\/|\/\*)/m';
 
     $violations = collect(iterator_to_array($files))
-        ->filter(fn (SplFileInfo $file): bool => preg_match($stackedComment, $file->getContents()) === 1)
+        ->filter(fn (SplFileInfo $file): bool => str($file->getContents())->test($stackedComment))
         ->map->getRelativePathname()
         ->values();
 

@@ -35,7 +35,7 @@ final class AmenitySeeder extends Seeder
                     'description' => $description,
                     'property_id' => $property->id,
                 ], self::AMENITIES);
-            })->values()->toArray();
+            })->values()->all();
 
         Amenity::query()
             ->fillAndInsert($amenities);

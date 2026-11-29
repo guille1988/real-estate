@@ -43,26 +43,32 @@ final class PropertyController
                 return $property->toResource(IndexPropertyResource::class)->resolve();
             });
 
+        $properties = fn (): LengthAwarePaginator => $data->isCacheable()
+            ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
+            : $listing();
+
+        $bathrooms = fn (): array => cache()->rememberUnlessEmpty(
+            'bathrooms_range',
+            fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
+            CacheTagEnum::Properties,
+        );
+
+        $bedrooms = fn (): array => cache()->rememberUnlessEmpty(
+            'bedrooms_range',
+            fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
+            CacheTagEnum::Properties,
+        );
+
         return inertia()->render(PageEnum::Properties, [
-            'properties' => inertia()->scroll(fn (): LengthAwarePaginator => $data->isCacheable()
-                ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
-                : $listing()),
+            'properties' => inertia()->scroll($properties),
             'filters' => $data->toFilters(...),
             'areas' => PropertyAreaRangeEnum::toResponse(...),
             'locations' => PropertyLocationEnum::toResponse(...),
             'prices' => PropertyPriceRangeEnum::toResponse(...),
             'types' => PropertyTypeEnum::toResponse(...),
             'budgets' => PropertyMessageBudgetEnum::toResponse(...),
-            'bathrooms' => fn (): array => cache()->rememberUnlessEmpty(
-                'bathrooms_range',
-                fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
-                CacheTagEnum::Properties,
-            ),
-            'bedrooms' => fn (): array => cache()->rememberUnlessEmpty(
-                'bedrooms_range',
-                fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
-                CacheTagEnum::Properties,
-            ),
+            'bathrooms' => $bathrooms,
+            'bedrooms' => $bedrooms,
         ]);
     }
 
@@ -84,19 +90,21 @@ final class PropertyController
             CacheTagEnum::Properties,
         );
 
+        $faq = fn (): ResourceCollection => cache()
+            ->rememberWithTtl('faq', function (): ResourceCollection {
+                return Faq::query()
+                    ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
+                    ->get([
+                        'id',
+                        'uuid',
+                        'title',
+                        'description',
+                    ])->toResourceCollection();
+            });
+
         return inertia()->render(PageEnum::PropertyDetails, [
             'property' => fn (): JsonResource => $cachedProperty,
-            'faq' => fn (): ResourceCollection => cache()
-                ->rememberWithTtl('faq', function (): ResourceCollection {
-                    return Faq::query()
-                        ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
-                        ->get([
-                            'id',
-                            'uuid',
-                            'title',
-                            'description',
-                        ])->toResourceCollection();
-                }),
+            'faq' => $faq,
         ]);
     }
 

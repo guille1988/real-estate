@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Enums\CacheTagEnum;
+use App\Exceptions\NotValidationRuleException;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Cache\Repository;
+use Illuminate\Contracts\Container\BindingResolutionException;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -19,7 +22,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use Throwable;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +39,7 @@ final class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
         $this->configureResources();
         $this->configureUrl();
+        $this->configureValidationRules();
         $this->configureVite();
     }
 
@@ -158,6 +164,30 @@ final class AppServiceProvider extends ServiceProvider
     private function configureUrl(): void
     {
         url()->forceHttps($this->app->isProduction());
+    }
+
+    private function configureValidationRules(): void
+    {
+        /*
+         * A rule of the application is built by the container, so a test can swap it, and written
+         * like Laravel's own: Rule::custom(IsValidPath::class) next to Rule::enum(...).
+         */
+        Rule::macro(
+            'custom',
+            /**
+             * @param  class-string<ValidationRule>  $rule
+             * @param  array<string, mixed>  $parameters
+             *
+             * @throws BindingResolutionException|Throwable
+             */
+            function (string $rule, array $parameters = []): ValidationRule {
+                $validationRule = app()->make($rule, $parameters);
+
+                throw_unless($validationRule instanceof ValidationRule, NotValidationRuleException::class);
+
+                return $validationRule;
+            },
+        );
     }
 
     private function configureVite(): void

@@ -12,6 +12,7 @@ use App\Http\Resources\Admin\ShowInquiryResource;
 use App\Models\Inquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
@@ -20,16 +21,14 @@ final class InquiryController
     #[Authorize('index', Inquiry::class)]
     public function index(InquiryIndexRequest $request): Response
     {
-        $inquiries = Inquiry::query()
+        $inquiries = fn (): LengthAwarePaginator => Inquiry::query()
             ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (Inquiry $inquiry): JsonResource {
-                return $inquiry->toResource(IndexInquiryResource::class);
-            })->toArray();
+            ->through(fn (Inquiry $inquiry): JsonResource => $inquiry->toResource(IndexInquiryResource::class));
 
         return inertia()->render(PageEnum::AdminInquiriesIndex, [
-            'inquiries' => fn (): array => $inquiries,
+            'inquiries' => $inquiries,
         ]);
     }
 

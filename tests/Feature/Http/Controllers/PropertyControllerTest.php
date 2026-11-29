@@ -162,7 +162,7 @@ it('leaves out the properties above the top of a closed price range.', function 
                 ->has('properties.data', 1)
                 ->where('properties.data.0.uuid', $property->uuid);
         });
-})->with(collect(PropertyPriceRangeEnum::cases())->filter(fn (PropertyPriceRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
+})->with(collect(PropertyPriceRangeEnum::cases())->filter(fn (PropertyPriceRangeEnum $range): bool => $range->collect()->count() > 1)->values()->all());
 
 it('rejects a price range that is written wrong.', function (string $price): void {
     $this->get(route('properties.index', ['price' => $price]))
@@ -210,7 +210,7 @@ it('leaves out the properties above the top of a closed area range.', function (
                 ->has('properties.data', 1)
                 ->where('properties.data.0.uuid', $property->uuid);
         });
-})->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->toArray());
+})->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->all());
 
 it('rejects an area range that is written wrong.', function (string $area): void {
     $this->get(route('properties.index', ['area' => $area]))

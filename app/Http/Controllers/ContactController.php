@@ -25,19 +25,20 @@ final class ContactController
     {
         $assets = cache()
             ->rememberWithTtl('contact_assets', function (): array {
+                $asset = [
+                    'office',
+                    'team',
+                    'working_team',
+                    'team_man_portrait',
+                    'team_woman_portrait',
+                    'handshake',
+                ];
 
                 /**
                  * @var array<string, string> $assets
                  */
                 $assets = app()->call(AssetHelper::class, [
-                    'asset' => [
-                        'office',
-                        'team',
-                        'working_team',
-                        'team_man_portrait',
-                        'team_woman_portrait',
-                        'handshake',
-                    ],
+                    'asset' => $asset,
                 ]);
 
                 return $assets;

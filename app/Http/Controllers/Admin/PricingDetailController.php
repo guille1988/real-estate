@@ -22,6 +22,7 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 use Throwable;
@@ -31,16 +32,14 @@ final class PricingDetailController
     #[Authorize('index', PricingDetail::class)]
     public function index(PricingDetailIndexRequest $request): Response
     {
-        $pricingDetails = PricingDetail::query()
+        $pricingDetails = fn (): LengthAwarePaginator => PricingDetail::query()
             ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (PricingDetail $pricingDetail): JsonResource {
-                return $pricingDetail->toResource(IndexPricingDetailResource::class);
-            })->toArray();
+            ->through(fn (PricingDetail $pricingDetail): JsonResource => $pricingDetail->toResource(IndexPricingDetailResource::class));
 
         return inertia()->render(PageEnum::AdminPricingDetailsIndex, [
-            'pricing_details' => fn (): array => $pricingDetails,
+            'pricing_details' => $pricingDetails,
             'categories' => PricingDetailCategoryEnum::toResponse(...),
         ]);
     }

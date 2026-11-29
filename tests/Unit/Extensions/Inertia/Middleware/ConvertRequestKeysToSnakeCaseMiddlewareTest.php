@@ -59,7 +59,7 @@ it('leaves out the props a partial reload excludes by their camelCase name.', fu
 
 it('leaves the keys as sent when the route is not handled by a controller of the application.', function (): void {
     Route::middleware('web')
-        ->post('keys-as-sent', fn (Request $request): JsonResponse => response()->json($request->toArray()));
+        ->post('keys-as-sent', fn (Request $request): JsonResponse => response()->json($request->all()));
 
     $this->post('keys-as-sent', ['firstName' => 'Ada'])
         ->assertOk()

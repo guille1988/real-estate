@@ -8,36 +8,40 @@ use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\Traits\TravelsToFrontend;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\Finder\Finder;
+use Symfony\Component\Finder\SplFileInfo;
 
 // The backend names the page components with it; the frontend names the links of its menus.
 const ENUMS_THAT_DO_NOT_TRAVEL = ['PageEnum'];
 
-it('mirrors in each frontend enum the cases of the backend enum of the same name, with the values the backend sends.', function (string $path): void {
-    $name = basename($path, '.ts');
-    $backendEnum = "App\\Enums\\$name";
+it('mirrors in every frontend enum the cases of the backend enum of the same name, with the values the backend sends.', function (): void {
+    $frontendEnums = collect(File::allFiles(base_path('resources/js/types')))
+        ->filter(fn (SplFileInfo $file): bool => str($file->getRelativePath())->endsWith('enums') && $file->getExtension() === 'ts')
+        ->mapWithKeys(fn (SplFileInfo $file): array => [$file->getFilenameWithoutExtension() => $file->getPathname()])
+        ->filter(fn (string $path, string $name): bool => File::isFile(base_path("app/Enums/$name.php")))
+        ->except(ENUMS_THAT_DO_NOT_TRAVEL);
 
-    $frontendValuesByCase = str(File::get($path))
-        ->matchAll("/(\\w+) = '[^']+',/")
-        ->combine(str(File::get($path))->matchAll("/\\w+ = '([^']+)',/"));
+    throw_if($frontendEnums->isEmpty(), 'No frontend enum was found.');
 
-    throw_unless(is_subclass_of($backendEnum, BackedEnum::class), "[$backendEnum] is not a backed enum.");
+    $different = $frontendEnums->reject(function (string $path, string $name): bool {
+        $backendEnum = "App\\Enums\\$name";
 
-    $backendValuesByCase = collect($backendEnum::cases())
-        ->mapWithKeys(function (BackedEnum $case): array {
-            throw_unless(method_exists($case, 'toFrontend'), "[$case->name] does not travel to the frontend.");
+        throw_unless(is_subclass_of($backendEnum, BackedEnum::class), "[$backendEnum] is not a backed enum.");
 
-            return [$case->name => $case->toFrontend()];
-        });
+        $frontendValuesByCase = str(File::get($path))
+            ->matchAll("/(\\w+) = '[^']+',/")
+            ->combine(str(File::get($path))->matchAll("/\\w+ = '([^']+)',/"));
 
-    expect($frontendValuesByCase->only($backendValuesByCase->keys())->toArray())->toEqualCanonicalizing($backendValuesByCase->toArray());
-})->with(function (): array {
-    $paths = glob(dirname(__DIR__, 2).'/resources/js/types/*/enums/*.ts') ?: [];
+        $backendValuesByCase = collect($backendEnum::cases())
+            ->mapWithKeys(function (BackedEnum $case): array {
+                throw_unless(method_exists($case, 'toFrontend'), "[$case->name] does not travel to the frontend.");
 
-    return array_values(array_filter($paths, function (string $path): bool {
-        $name = basename($path, '.ts');
+                return [$case->name => $case->toFrontend()];
+            });
 
-        return is_file(dirname(__DIR__, 2)."/app/Enums/$name.php") && ! in_array($name, ENUMS_THAT_DO_NOT_TRAVEL, true);
-    }));
+        return $frontendValuesByCase->only($backendValuesByCase->keys())->sortKeys()->all() === $backendValuesByCase->sortKeys()->all();
+    });
+
+    expect($different->keys()->all())->toBeEmpty();
 });
 
 /*
@@ -49,7 +53,7 @@ const ENUMS_THAT_NEVER_REACH_THE_FRONTEND = ['CacheTagEnum', 'ImageFormatEnum', 
 it('gives every enum that reaches the frontend the same way out and back: TravelsToFrontend.', function (): void {
     $enums = Finder::create()
         ->files()
-        ->in(dirname(__DIR__, 2).'/app/Enums')
+        ->in(base_path('app/Enums'))
         ->depth(0)
         ->name('*.php');
 
@@ -59,7 +63,7 @@ it('gives every enum that reaches the frontend the same way out and back: Travel
         ->reject(fn (string $name): bool => in_array(TravelsToFrontend::class, class_uses("App\\Enums\\$name") ?: [], true))
         ->values();
 
-    expect($withoutTheTrait->toArray())->toBeEmpty();
+    expect($withoutTheTrait->all())->toBeEmpty();
 });
 
 it('sends a range to the frontend, and reads it back, exactly as the backend writes it.', function (PropertyAreaRangeEnum|PropertyMessageBudgetEnum|PropertyPriceRangeEnum $case): void {

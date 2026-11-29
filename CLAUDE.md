@@ -29,6 +29,38 @@
 - This applies to PHP, TypeScript, Vue `<script>` blocks and CSS. `tests/Architecture/CommentsTest.php` fails when a file breaks it or when a comment sits on top of another one.
 - Commented-out lines of options in `config/*.php` are left as Laravel ships them.
 
+=== .ai/project-controllers rules ===
+
+# Project Controller Rules
+
+- In the props given to `inertia()->render()`, and in any other `key => value` array of a controller, every entry fits on one line, so the array reads straight through as a list of keys and their values.
+- A value that needs more than one line goes into a variable above the array, named after its key in camelCase (`'pricing_details'` becomes `$pricingDetails`), and the array uses the variable.
+- A lazy value stays lazy: the variable holds the closure, not its result (`$stats = fn (): array => ...;`, then `'stats' => $stats`), so Inertia still runs it only when the page asks for that prop.
+- What goes into the variable is the plain function that gets the data, never Inertia's wrapper: `inertia()->scroll()`, `defer()`, `optional()`, `merge()`, `once()` and the like describe the response, so they stay inline at their key (`$properties = fn (): LengthAwarePaginator => ...;`, then `'properties' => inertia()->scroll($properties)`).
+- A value that fits on one line stays in the array: `'types' => PropertyTypeEnum::toResponse(...)`, `'last_seven_days_messages' => $action->execute(...)`.
+- A prop is handed to Inertia as it comes: a paginator, a collection, a resource or a data object is not turned into an array first, because Inertia calls `toArray()` on whatever is `Arrayable` and resolves resources itself. An array is built before only when something else needs it, such as the cache.
+
+=== .ai/project-laravel-over-native rules ===
+
+# Laravel Over Native PHP
+
+- When Laravel has its own version of something, use it instead of native PHP, because a test can fake it. The order is always: Laravel's global helper first (`str()`, `now()`, `collect()`, `e()`, `logger()`, `fake()`, `base_path()`), then its facade or class when no helper exists (`File::get()`, `Process::run()`, `Http`, `Sleep::for()`, `Js::encode()`, `Number::format()`), and native PHP only when Laravel has nothing.
+- `NoNativeFunctionRule` (PHPStan) reports the native functions that have a Laravel version and names the one to use. Array functions are not covered: they follow the collections and arrays convention below.
+- A string is built by interpolation, never with `sprintf()`, and a variable inside a string has no braces unless what follows it would be read as part of it (`"$name - $site"`, but `"{$name}s"`). `NoNeedlessInterpolationBracesRule` reports the needless ones.
+
+## Building objects
+
+- A Laravel object is never built by hand when a helper or a facade gives it. Look first for the facade method that already does the job: `Image::fromPath($path)->dimensions()`, not `new Illuminate\Http\File($path)`; `rescue()` turns its failure into a value.
+- When no helper or facade gives the object, resolve it through the container (`app(SomeClass::class)`, `app()->make(SomeClass::class, [...])`), so a test can swap it.
+- `new` stays only where it is essential: a data object building itself in `from()`, a thrown exception, a value object, a test double, Reflection, PHPStan's own types. This is a judgement call, not a PHPStan rule.
+- A validation rule of the application is written like Laravel's own and built by the container: `Rule::custom(IsValidPath::class)` next to `Rule::enum(...)`, never `new IsValidPath`. The second argument passes what its constructor asks for: `Rule::custom(MaxWords::class, ['limit' => 10])`.
+
+## Collections and arrays
+
+- Data that arrives as a collection stays a collection until the end; never switch back and forth between collection and array.
+- Data that is already an array and needs one simple step uses the native function (`in_array()`, one `array_filter()`); work of several steps (filter, map, group) becomes a collection.
+- `toArray()` and `all()`: when both give the same result (a request, a collection of strings or numbers) use the shorter `all()`; when they differ use the one the place needs. `toArray()` turns the objects inside into arrays and is the one for a paginator, a model, and a collection of data objects or resources that must arrive as arrays; `all()` keeps the objects inside as they are.
+
 === foundation rules ===
 
 # Laravel Boost Guidelines

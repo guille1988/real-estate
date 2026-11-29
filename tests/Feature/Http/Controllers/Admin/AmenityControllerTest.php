@@ -391,7 +391,7 @@ it('stores an amenity.', function (string $description): void {
         ])
         ->assertRedirectBack();
 
-    expect(Amenity::query()->whereBelongsTo($property)->pluck('description')->toArray())
+    expect(Amenity::query()->whereBelongsTo($property)->pluck('description')->all())
         ->toEqualCanonicalizing($descriptions);
 
 })->with([
@@ -487,7 +487,7 @@ it('bulks delete amenities.', function (): void {
     $this->actingAs($user)
         ->post(
             route('admin.amenities.bulk-delete'),
-            ['uuids' => $amenities->pluck('uuid')->toArray()],
+            ['uuids' => $amenities->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $amenities->each(function (Amenity $amenity): void {
@@ -545,7 +545,7 @@ it('empties the cache of the site when several amenities are deleted at once.', 
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->post(route('admin.amenities.bulk-delete'), ['uuids' => $amenitys->pluck('uuid')->toArray()])
+        ->post(route('admin.amenities.bulk-delete'), ['uuids' => $amenitys->pluck('uuid')->all()])
         ->assertRedirect();
 
     expect(propertiesCache()->has('properties'))->toBeFalse()

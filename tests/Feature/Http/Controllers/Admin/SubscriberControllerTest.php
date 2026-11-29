@@ -217,7 +217,7 @@ it('bulks delete subscribers.', function (): void {
     $this->actingAs($user)
         ->post(
             route('admin.subscribers.bulk-delete'),
-            ['uuids' => $subscribers->pluck('uuid')->toArray()],
+            ['uuids' => $subscribers->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $subscribers->each(function (Subscriber $subscriber): void {
@@ -254,7 +254,7 @@ it('keeps the cache of the site when several subscribers are deleted at once.', 
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->post(route('admin.subscribers.bulk-delete'), ['uuids' => $subscribers->pluck('uuid')->toArray()])
+        ->post(route('admin.subscribers.bulk-delete'), ['uuids' => $subscribers->pluck('uuid')->all()])
         ->assertRedirect();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')

@@ -11,5 +11,5 @@ it('reports a foreach over a collection, never one over a native array', functio
         __DIR__.'/../../../Fixtures/PHPStan/foreach-over-collection.php',
     );
 
-    expect($lines->toArray())->toBe([10]);
+    expect($lines->all())->toBe([10]);
 });

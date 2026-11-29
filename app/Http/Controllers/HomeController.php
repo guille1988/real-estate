@@ -51,30 +51,34 @@ final class HomeController
                     ])->toResourceCollection();
             });
 
+        $properties = fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
+            ($data = $request->toData())->getCacheKey(),
+            fn (): LengthAwarePaginator => Property::query()
+                ->featured()
+                ->paginate(20, page: $data->page)
+                ->through(function (Property $property): array {
+                    return $property->toResource(IndexPropertyResource::class)->resolve();
+                }),
+            CacheTagEnum::Properties,
+        );
+
+        $faq = fn (): ResourceCollection => cache()
+            ->rememberWithTtl('faq', function (): ResourceCollection {
+                return Faq::query()
+                    ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
+                    ->get([
+                        'id',
+                        'uuid',
+                        'title',
+                        'description',
+                    ])->toResourceCollection();
+            });
+
         return inertia()->render(PageEnum::Home, [
             'assets' => fn (): array => $assets,
-            'properties' => inertia()->scroll(fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
-                ($data = $request->toData())->getCacheKey(),
-                fn (): LengthAwarePaginator => Property::query()
-                    ->featured()
-                    ->paginate(20, page: $data->page)
-                    ->through(function (Property $property): array {
-                        return $property->toResource(IndexPropertyResource::class)->resolve();
-                    }),
-                CacheTagEnum::Properties,
-            )),
+            'properties' => inertia()->scroll($properties),
             'testimonials' => fn (): ResourceCollection => $testimonials,
-            'faq' => fn (): ResourceCollection => cache()
-                ->rememberWithTtl('faq', function (): ResourceCollection {
-                    return Faq::query()
-                        ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
-                        ->get([
-                            'id',
-                            'uuid',
-                            'title',
-                            'description',
-                        ])->toResourceCollection();
-                }),
+            'faq' => $faq,
         ]);
     }
 }

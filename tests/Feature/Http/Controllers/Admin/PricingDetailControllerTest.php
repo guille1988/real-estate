@@ -343,7 +343,7 @@ it('bulks delete pricing details.', function (): void {
     $this->actingAs($user)
         ->post(
             route('admin.pricing-details.bulk-delete'),
-            ['uuids' => $pricingDetails->pluck('uuid')->toArray()],
+            ['uuids' => $pricingDetails->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $pricingDetails->each(function (PricingDetail $pricingDetail): void {
@@ -422,7 +422,7 @@ it('empties the cache of the site when several pricing details are deleted at on
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->post(route('admin.pricing-details.bulk-delete'), ['uuids' => $pricingDetails->pluck('uuid')->toArray()])
+        ->post(route('admin.pricing-details.bulk-delete'), ['uuids' => $pricingDetails->pluck('uuid')->all()])
         ->assertRedirect();
 
     expect(propertiesCache()->has('properties'))->toBeFalse()

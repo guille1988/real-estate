@@ -56,7 +56,7 @@ final class FormatImagesCommand extends Command
     {
         $validator = validator($options, [
             'format' => ['required', 'string', Rule::enum(ImageFormatEnum::class)],
-            'path' => ['required', 'string', new IsValidPath],
+            'path' => ['required', 'string', Rule::custom(IsValidPath::class)],
         ]);
 
         if ($validator->fails()) {
@@ -82,12 +82,16 @@ final class FormatImagesCommand extends Command
     private function startMessage(string $format): void
     {
         $this->newLine();
-        $this->info(sprintf('Formatting images to %s format...', $format));
+        $this->info("Formatting images to $format format...");
     }
 
     private function isImage(string $path): bool
     {
-        return @getimagesize($path) !== false;
+        return rescue(function () use ($path): bool {
+            Image::fromPath($path)->dimensions();
+
+            return true;
+        }, false, report: false);
     }
 
     /**

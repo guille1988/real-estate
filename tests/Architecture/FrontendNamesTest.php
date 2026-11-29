@@ -9,7 +9,7 @@ use Symfony\Component\Finder\SplFileInfo;
 it('names every prop, field, type key and enum value of the frontend in camelCase.', function (): void {
     $files = Finder::create()
         ->files()
-        ->in(dirname(__DIR__, 2).'/resources/js')
+        ->in(base_path('resources/js'))
         ->name(['*.vue', '*.ts'])
         ->notPath(['actions', 'routes/', 'wayfinder']);
 
@@ -20,5 +20,5 @@ it('names every prop, field, type key and enum value of the frontend in camelCas
             ->map(fn (string $name): string => $file->getRelativePathname().": $name");
     });
 
-    expect($violations->toArray())->toBeEmpty();
+    expect($violations->all())->toBeEmpty();
 });

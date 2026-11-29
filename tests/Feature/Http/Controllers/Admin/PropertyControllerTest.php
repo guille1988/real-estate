@@ -13,7 +13,6 @@ use App\Models\Inquiry;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use App\Models\User;
-use Illuminate\Support\Arr;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('shows the properties with the options of the filters.', function (): void {
@@ -326,7 +325,7 @@ it('updates a property.', function (): void {
     $property->refresh();
 
     expect($property->except(['id', 'uuid', 'created_at', 'updated_at', 'type', 'location']))
-        ->toEqual(Arr::except($data, ['type', 'location']))
+        ->toEqual(collect($data)->except(['type', 'location'])->all())
         ->and($property->type)
         ->toBe(PropertyTypeEnum::House)
         ->and($property->location)
@@ -562,11 +561,8 @@ it('keeps the filters in the links of the pages as the frontend writes them.', f
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
                 ->where('properties.nextPageUrl', function (string $nextPageUrl): bool {
-                    return str_contains($nextPageUrl, 'location=newYork')
-                        && str_contains($nextPageUrl, 'isFeatured=1')
-                        && str_contains($nextPageUrl, 'sort=title')
-                        && str_contains($nextPageUrl, 'direction=desc')
-                        && ! str_contains($nextPageUrl, 'is_featured');
+                    return str($nextPageUrl)->containsAll(['location=newYork', 'isFeatured=1', 'sort=title', 'direction=desc'])
+                        && str($nextPageUrl)->doesntContain('is_featured');
                 });
         });
 });
@@ -646,7 +642,7 @@ it('bulk destroys every property of the selection when some have no images yet.'
         ->create();
 
     $this->actingAs($user)
-        ->post(route('admin.properties.bulk-delete'), ['uuids' => $properties->pluck('uuid')->toArray()])
+        ->post(route('admin.properties.bulk-delete'), ['uuids' => $properties->pluck('uuid')->all()])
         ->assertRedirectBack();
 
     expect(Property::query()->count())->toBe(0);

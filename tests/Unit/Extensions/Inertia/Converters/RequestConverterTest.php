@@ -15,7 +15,7 @@ it('turns the keys the frontend sends into snake_case at every level.', function
 
     app(RequestConverter::class)->toSnakeCase($request);
 
-    expect($request->toArray())->toBe([
+    expect($request->all())->toBe([
         'is_admin' => true,
         'password_confirmation' => 'secret_word',
         'profile' => ['first_name' => 'Ada'],

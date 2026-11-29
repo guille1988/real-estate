@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Extensions\Inertia\Converters\Support\KeyCaseSupport;
+use Illuminate\Support\Js;
 
 it('turns every key into camelCase at every level and leaves the values as they are.', function (): void {
     $converted = app(KeyCaseSupport::class)->toCamelKeys([
@@ -45,7 +46,7 @@ it('keeps an object an object, also when it is empty.', function (): void {
     ]);
 
     expect(data_get($converted, 'errors'))->toEqual((object) ['currentPassword' => 'The password is incorrect.'])
-        ->and(json_encode(data_get($converted, 'noErrors')))->toBe('{}');
+        ->and(Js::encode(data_get($converted, 'noErrors')))->toBe('{}');
 });
 
 it('turns each segment of a prop name that is a path.', function (): void {

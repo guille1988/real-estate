@@ -126,10 +126,7 @@ final class PricingDetailSeeder extends Seeder
             ->lazy()
             ->chunk(100)
             ->each(function (LazyCollection $pricingDetailsChunk): void {
-                /**
-                 * @var array<int, array<string, mixed>> $pricingDetails
-                 */
-                $pricingDetails = $pricingDetailsChunk->toArray();
+                $pricingDetails = $pricingDetailsChunk->all();
 
                 PricingDetail::query()
                     ->fillAndInsert($pricingDetails);

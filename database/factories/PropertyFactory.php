@@ -23,8 +23,8 @@ final class PropertyFactory extends Factory
     public function definition(): array
     {
         return [
-            'caption' => $this->faker->words(random_int(3, 4), true),
-            'title' => $this->faker->unique()->words(random_int(2, 3), true),
+            'caption' => $this->faker->words($this->faker->numberBetween(3, 4), true),
+            'title' => $this->faker->unique()->words($this->faker->numberBetween(2, 3), true),
             'description' => $this->faker->realTextBetween(300, 500),
             'address' => $this->faker->address(),
             'type' => $this->faker->randomElement(PropertyTypeEnum::cases()),

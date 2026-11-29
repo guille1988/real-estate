@@ -11,7 +11,7 @@ it('takes the expired items off the tags of the cache every hour.', function ():
         ->run();
 
     $pruning = collect(app(Schedule::class)->events())
-        ->firstOrFail(fn (Event $event): bool => str_contains((string) $event->command, 'cache:prune-stale-tags'));
+        ->firstOrFail(fn (Event $event): bool => str($event->command)->contains('cache:prune-stale-tags'));
 
     expect($pruning->expression)->toBe('0 * * * *');
 });

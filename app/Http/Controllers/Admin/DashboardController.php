@@ -24,17 +24,19 @@ final class DashboardController
         GetMonthlyStats $getMonthlyStats,
         GetTotalUnreadMessagesStats $getTotalUnreadMessagesStats,
     ): Response {
+        $stats = fn (): array => array_map(
+            fn (StatsData $statsData): array => $statsData->toStat(),
+            [
+                $getMonthlyStats->execute(Subscriber::class, 'Total Subscribers From Last Month'),
+                $getMonthlyStats->execute(ContactMessage::class, 'Total Contact Messages From Last Month'),
+                $getTotalUnreadMessagesStats->execute(),
+            ],
+        );
+
         return inertia()->render(PageEnum::AdminDashboard, [
-            'last_twelve_months_messages' => fn (): array => $getLastTwelveMonthsMessages->execute()->toArray(),
-            'last_seven_days_messages' => fn (): array => $getLastSevenDaysMessages->execute()->toArray(),
-            'stats' => fn (): array => array_map(
-                fn (StatsData $stats): array => $stats->toStat(),
-                [
-                    $getMonthlyStats->execute(Subscriber::class, 'Total Subscribers From Last Month'),
-                    $getMonthlyStats->execute(ContactMessage::class, 'Total Contact Messages From Last Month'),
-                    $getTotalUnreadMessagesStats->execute(),
-                ],
-            ),
+            'last_twelve_months_messages' => $getLastTwelveMonthsMessages->execute(...),
+            'last_seven_days_messages' => $getLastSevenDaysMessages->execute(...),
+            'stats' => $stats,
         ]);
     }
 }

@@ -19,9 +19,9 @@ it('forbids every route of the panel, but the login and the profile, to a signed
         ->create();
 
     $panelRoutes = collect(Route::getRoutes()->getRoutes())
-        ->filter(fn (RoutingRoute $route): bool => str_starts_with($route->uri(), 'admin/'))
-        ->reject(fn (RoutingRoute $route): bool => str_starts_with($route->uri(), 'admin/login'))
-        ->reject(fn (RoutingRoute $route): bool => str_starts_with($route->uri(), 'admin/profile'));
+        ->filter(fn (RoutingRoute $route): bool => str($route->uri())->startsWith('admin/'))
+        ->reject(fn (RoutingRoute $route): bool => str($route->uri())->startsWith('admin/login'))
+        ->reject(fn (RoutingRoute $route): bool => str($route->uri())->startsWith('admin/profile'));
 
     expect($panelRoutes)->not->toBeEmpty();
 
@@ -47,7 +47,7 @@ it('forbids every route of the panel, but the login and the profile, to a signed
         throw_unless(is_string($method), "{$route->getName()} answers no method.");
 
         $response = $this->actingAs($user)
-            ->call($method, route((string) $route->getName(), $records->toArray()));
+            ->call($method, route((string) $route->getName(), $records->all()));
 
         expect($response->status())->toBe(403, "{$route->getName()} answered {$response->status()}");
     });

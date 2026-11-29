@@ -5,58 +5,74 @@ declare(strict_types=1);
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use Symfony\Component\Finder\SplFileInfo;
 
 /**
- * Every model of the application, by its short name.
+ * Every model of the application.
  *
- * @return array<string, array{string}>
+ * @return Collection<int, class-string<Model>>
  */
-function everyModel(): array
+function everyModel(): Collection
 {
-    return collect(glob(dirname(__DIR__, 2).'/app/Models/*.php') ?: [])
-        ->mapWithKeys(fn (string $path): array => [basename($path, '.php') => ['App\\Models\\'.basename($path, '.php')]])
-        ->toArray();
+    $models = collect(File::files(base_path('app/Models')))
+        ->map(
+            /** @return class-string<Model> */
+            function (SplFileInfo $file): string {
+                $model = str($file->getFilenameWithoutExtension())->prepend('App\\Models\\')->toString();
+
+                throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+                return $model;
+            },
+        );
+
+    throw_if($models->isEmpty(), 'No model was found.');
+
+    return $models;
 }
 
-it('resolves each model in a route by its uuid, which the model generates on its own.', function (string $model): void {
-    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+it('resolves every model in a route by its uuid, which the model generates on its own.', function (): void {
+    $withoutUuid = everyModel()->reject(function (string $model): bool {
+        $record = Factory::factoryForModel($model)
+            ->createOne();
 
-    $record = Factory::factoryForModel($model)
-        ->createOne();
+        $key = $record->getRouteKey();
 
-    expect($record->getRouteKeyName())
-        ->toBe('uuid')
-        ->and($record->getRouteKey())
-        ->toBeUuid();
-})->with(everyModel());
+        return $record->getRouteKeyName() === 'uuid' && is_string($key) && str($key)->isUuid();
+    });
 
-it('declares on each model its own factory.', function (string $model): void {
-    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+    expect($withoutUuid->all())->toBeEmpty();
+});
 
-    $name = new ReflectionClass($model)
-        ->getShortName();
+it('declares on every model its own factory.', function (): void {
+    $withoutItsFactory = everyModel()->reject(function (string $model): bool {
+        $reflection = new ReflectionClass($model);
 
-    $factories = array_map(
-        fn (ReflectionAttribute $attribute): array => $attribute->getArguments(),
-        new ReflectionClass($model)->getAttributes(UseFactory::class),
-    );
+        $factories = collect($reflection->getAttributes(UseFactory::class))
+            ->map(fn (ReflectionAttribute $attribute): array => $attribute->getArguments());
 
-    expect($factories)
-        ->toBe([["Database\\Factories\\{$name}Factory"]]);
-})->with(everyModel());
+        $name = $reflection->getShortName();
 
-it('keeps the secret columns of each model out of its array and its JSON.', function (string $model): void {
-    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+        return $factories->all() === [["Database\\Factories\\{$name}Factory"]];
+    });
 
-    $record = Factory::factoryForModel($model)
-        ->createOne();
+    expect($withoutItsFactory->all())->toBeEmpty();
+});
 
-    $secretColumns = collect(Schema::getColumnListing($record->getTable()))
-        ->filter(fn (string $column): bool => str($column)->contains(['password', 'token', 'secret']));
+it('keeps the secret columns of every model out of its array and its JSON.', function (): void {
+    $showingSecrets = everyModel()->filter(function (string $model): bool {
+        $record = Factory::factoryForModel($model)
+            ->createOne();
 
-    expect($secretColumns->intersect(array_keys($record->toArray())))
-        ->toBeEmpty()
-        ->and($secretColumns->intersect(array_keys((array) json_decode($record->toJson(), true))))
-        ->toBeEmpty();
-})->with(everyModel());
+        $json = str($record->toJson());
+
+        return collect(Schema::getColumnListing($record->getTable()))
+            ->filter(fn (string $column): bool => str($column)->contains(['password', 'token', 'secret']))
+            ->contains(fn (string $column): bool => array_key_exists($column, $record->toArray()) || $json->contains("\"$column\":"));
+    });
+
+    expect($showingSecrets->all())->toBeEmpty();
+});

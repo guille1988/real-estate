@@ -36,7 +36,7 @@ final class GetRangeOfMax
                 $label = Number::spell($number);
 
                 return OptionData::from([
-                    'label' => ucfirst($label),
+                    'label' => str($label)->ucfirst()->toString(),
                     'value' => $number,
                 ]);
             });

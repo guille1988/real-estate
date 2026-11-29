@@ -11,5 +11,5 @@ it('reports every read, write and append with brackets, and none through data_ge
         __DIR__.'/../../../Fixtures/PHPStan/array-bracket-access.php',
     );
 
-    expect($lines->toArray())->toBe([8, 9, 10, 11]);
+    expect($lines->all())->toBe([8, 9, 10, 11]);
 });

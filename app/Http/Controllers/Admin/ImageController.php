@@ -19,6 +19,7 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 use Throwable;
@@ -28,16 +29,14 @@ final class ImageController
     #[Authorize('index', Image::class)]
     public function index(ImageRequest $request): Response
     {
-        $images = Image::query()
+        $images = fn (): LengthAwarePaginator => Image::query()
             ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (Image $image): JsonResource {
-                return $image->toResource(IndexImageResource::class);
-            })->toArray();
+            ->through(fn (Image $image): JsonResource => $image->toResource(IndexImageResource::class));
 
         return inertia()->render(PageEnum::AdminImagesIndex, [
-            'images' => fn (): array => $images,
+            'images' => $images,
         ]);
     }
 

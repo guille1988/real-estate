@@ -28,7 +28,7 @@ final class AssetHelper
                 $url = Storage::disk('assets')->url($path);
 
                 return [$asset => $url];
-            })->toArray();
+            })->all();
 
         return $assets;
     }

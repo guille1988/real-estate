@@ -45,7 +45,7 @@ final readonly class PageConverter
                     ? $this->toCamelNames($content)
                     : $content;
             })
-            ->toArray();
+            ->all();
     }
 
     /**
@@ -64,6 +64,6 @@ final readonly class PageConverter
                     default => $name,
                 };
             })
-            ->toArray();
+            ->all();
     }
 }

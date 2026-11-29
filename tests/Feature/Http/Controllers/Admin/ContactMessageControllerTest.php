@@ -368,7 +368,7 @@ it('bulks delete contact messages.', function (): void {
     $this->actingAs($user)
         ->post(
             route('admin.contact-messages.bulk-delete'),
-            ['uuids' => $contactMessages->pluck('uuid')->toArray()],
+            ['uuids' => $contactMessages->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $contactMessages->each(function (ContactMessage $contactMessage): void {
@@ -423,7 +423,7 @@ it('keeps the cache of the site when several contact messages are deleted at onc
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->post(route('admin.contact-messages.bulk-delete'), ['uuids' => $contactMessages->pluck('uuid')->toArray()])
+        ->post(route('admin.contact-messages.bulk-delete'), ['uuids' => $contactMessages->pluck('uuid')->all()])
         ->assertRedirect();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')

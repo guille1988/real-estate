@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Session\TokenMismatchException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
+use Inertia\Testing\AssertableInertia as Assert;
+use Symfony\Component\HttpFoundation\Response;
 
 it('sends a form whose page expired back to where it was, with the reason among its errors.', function (): void {
     Route::middleware('web')
@@ -25,3 +28,24 @@ it('tells a form sent twice in a second to wait one second, in the singular.', f
         ->assertRedirect(route('contact.index'))
         ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 1 second.']);
 });
+
+it('names the error page in production after the error, the way HTTP names it.', function (int $status): void {
+    app()->detectEnvironment(fn (): string => 'production');
+
+    Route::middleware('web')
+        ->get('failing-page', fn (): never => abort($status));
+
+    $text = collect(Response::$statusTexts)->get($status);
+    $name = config()->string('app.name');
+
+    $this->get('failing-page')
+        ->assertStatus($status)
+        ->assertInertia(function (Assert $page) use ($text, $name): void {
+            $page->where('head', fn (Collection $head): bool => $head->contains("<title data-inertia=\"title\">$text - $name</title>"));
+        });
+})->with([
+    'forbidden' => [Response::HTTP_FORBIDDEN],
+    'not found' => [Response::HTTP_NOT_FOUND],
+    'server error' => [Response::HTTP_INTERNAL_SERVER_ERROR],
+    'service unavailable' => [Response::HTTP_SERVICE_UNAVAILABLE],
+]);

@@ -35,7 +35,7 @@ final class PropertySeeder extends Seeder
                     /**
                      * @var array<int, array<string, mixed>> $images
                      */
-                    $images = Image::factory(random_int(1, 30))
+                    $images = Image::factory(fake()->numberBetween(1, 30))
                         ->notDefault()
                         ->make(['property_id' => $property->id])
                         ->prepend($defaultImage)

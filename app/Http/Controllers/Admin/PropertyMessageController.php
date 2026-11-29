@@ -14,6 +14,7 @@ use App\Http\Resources\Admin\ShowPropertyMessageResource;
 use App\Models\PropertyMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
@@ -22,16 +23,14 @@ final class PropertyMessageController
     #[Authorize('index', PropertyMessage::class)]
     public function index(PropertyMessageIndexRequest $request): Response
     {
-        $propertyMessages = PropertyMessage::query()
+        $propertyMessages = fn (): LengthAwarePaginator => PropertyMessage::query()
             ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (PropertyMessage $propertyMessage): JsonResource {
-                return $propertyMessage->toResource(IndexPropertyMessageResource::class);
-            })->toArray();
+            ->through(fn (PropertyMessage $propertyMessage): JsonResource => $propertyMessage->toResource(IndexPropertyMessageResource::class));
 
         return inertia()->render(PageEnum::AdminPropertyMessagesIndex, [
-            'property_messages' => fn (): array => $propertyMessages,
+            'property_messages' => $propertyMessages,
             'property_types' => PropertyTypeEnum::toResponse(...),
             'budget' => PropertyMessageBudgetEnum::toResponse(...),
         ]);

@@ -9,7 +9,7 @@ use Symfony\Component\Finder\SplFileInfo;
 it('names every key of a resource in snake_case, as the page is converted to camelCase on its way out.', function (): void {
     $files = Finder::create()
         ->files()
-        ->in(dirname(__DIR__, 2).'/app/Http/Resources')
+        ->in(base_path('app/Http/Resources'))
         ->name('*.php');
 
     $violations = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file): Collection {
@@ -18,5 +18,5 @@ it('names every key of a resource in snake_case, as the page is converted to cam
             ->map(fn (string $key): string => $file->getRelativePathname().": $key");
     });
 
-    expect($violations->toArray())->toBeEmpty();
+    expect($violations->all())->toBeEmpty();
 });

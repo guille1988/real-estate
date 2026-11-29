@@ -63,7 +63,7 @@ enum PropertyPriceRangeEnum: string
             ->explode('-')
             ->reject(fn (string $value): bool => $value === 'plus')
             ->map(fn (string $value): int => (int) $value)
-            ->toArray();
+            ->all();
     }
 
     /**

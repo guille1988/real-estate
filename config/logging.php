@@ -56,7 +56,7 @@ return [
 
         'stack' => [
             'driver' => 'stack',
-            'channels' => explode(',', (string) env('LOG_STACK', 'single')),
+            'channels' => str((string) env('LOG_STACK', 'single'))->explode(',')->all(),
             'ignore_exceptions' => false,
         ],
 

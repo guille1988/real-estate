@@ -14,6 +14,7 @@ use App\Http\Resources\Admin\ShowContactMessageResource;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
@@ -22,16 +23,14 @@ final class ContactMessageController
     #[Authorize('index', ContactMessage::class)]
     public function index(ContactIndexRequest $request): Response
     {
-        $contactMessages = ContactMessage::query()
+        $contactMessages = fn (): LengthAwarePaginator => ContactMessage::query()
             ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (ContactMessage $contactMessage): JsonResource {
-                return $contactMessage->toResource(IndexContactMessageResource::class);
-            })->toArray();
+            ->through(fn (ContactMessage $contactMessage): JsonResource => $contactMessage->toResource(IndexContactMessageResource::class));
 
         return inertia()->render(PageEnum::AdminContactMessagesIndex, [
-            'contact_messages' => fn (): array => $contactMessages,
+            'contact_messages' => $contactMessages,
             'inquiry_types' => ContactMessageInquiryTypeEnum::toResponse(...),
             'sources' => ContactMessageSourceEnum::toResponse(...),
         ]);

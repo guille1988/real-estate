@@ -23,7 +23,7 @@ final class PricingDetailFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->words(random_int(1, 3), true),
+            'name' => $this->faker->words($this->faker->numberBetween(1, 3), true),
             'description' => $this->faker->randomElement([null, $this->faker->sentence()]),
             'category' => $this->faker->randomElement(PricingDetailCategoryEnum::cases()),
             'price' => $this->faker->numberBetween(1000, 100000),

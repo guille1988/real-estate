@@ -32,7 +32,7 @@ final readonly class ProfileData extends AbstractData
 
         return collect($this->toArray())
             ->except($fieldsStoredApart)
-            ->toArray();
+            ->all();
     }
 
     private function doesntHavePassword(): bool

@@ -26,6 +26,6 @@ final readonly class PricingDetailUpdateData extends AbstractData
     {
         return collect($this->toArray())
             ->except(['property'])
-            ->toArray();
+            ->all();
     }
 }

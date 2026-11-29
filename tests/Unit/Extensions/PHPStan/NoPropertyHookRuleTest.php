@@ -11,5 +11,5 @@ it('reports every get and set hook of a property, and none on a plain property o
         __DIR__.'/../../../Fixtures/PHPStan/property-hook.php',
     );
 
-    expect($lines->sort()->values()->toArray())->toBe([8, 9, 18]);
+    expect($lines->sort()->values()->all())->toBe([8, 9, 18]);
 });

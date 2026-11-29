@@ -21,7 +21,7 @@ final readonly class RequestConverter
 
     public function toSnakeCase(Request $request): void
     {
-        $request->replace($this->keyCaseSupport->toSnakeKeys($request->toArray()));
+        $request->replace($this->keyCaseSupport->toSnakeKeys($request->all()));
 
         collect(self::PARTIAL_RELOAD_HEADERS)
             ->filter(fn (string $header): bool => $request->headers->has($header))

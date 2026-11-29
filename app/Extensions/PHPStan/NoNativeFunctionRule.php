@@ -1,0 +1,151 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Extensions\PHPStan;
+
+use PhpParser\Node;
+use PhpParser\Node\Expr\FuncCall;
+use PhpParser\Node\Name;
+use PHPStan\Analyser\Scope;
+use PHPStan\Rules\IdentifierRuleError;
+use PHPStan\Rules\Rule;
+use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\ShouldNotHappenException;
+
+/**
+ * Laravel's version of a native function is used instead of it, because a test can fake it:
+ * its helper when it has one, its facade or class when it does not. Array functions are left
+ * to the convention of collections and arrays.
+ *
+ * @implements Rule<FuncCall>
+ */
+final class NoNativeFunctionRule implements Rule
+{
+    private const array REPLACEMENTS = [
+        'base64_decode' => 'str()->fromBase64()',
+        'base64_encode' => 'str()->toBase64()',
+        'basename' => 'str()->basename()',
+        'copy' => 'File::copy()',
+        'curl_exec' => 'Http',
+        'curl_init' => 'Http',
+        'date' => 'now()->format()',
+        'dirname' => 'str()->dirname()',
+        'error_log' => 'logger()',
+        'exec' => 'Process::run()',
+        'explode' => 'str()->explode()',
+        'file_exists' => 'File::exists()',
+        'file_get_contents' => 'File::get()',
+        'file_put_contents' => 'File::put()',
+        'filemtime' => 'File::lastModified()',
+        'filesize' => 'File::size()',
+        'getenv' => 'env()',
+        'getimagesize' => 'dimensions() of an HTTP File',
+        'glob' => 'File::glob()',
+        'htmlentities' => 'e()',
+        'htmlspecialchars' => 'e()',
+        'is_dir' => 'File::isDirectory()',
+        'is_file' => 'File::isFile()',
+        'is_readable' => 'File::isReadable()',
+        'is_writable' => 'File::isWritable()',
+        'json_decode' => 'Collection::fromJson()',
+        'json_encode' => 'Js::encode()',
+        'lcfirst' => 'str()->lcfirst()',
+        'ltrim' => 'str()->ltrim()',
+        'mb_strlen' => 'str()->length()',
+        'mb_strtolower' => 'str()->lower()',
+        'mb_strtoupper' => 'str()->upper()',
+        'mb_substr' => 'str()->substr()',
+        'mime_content_type' => 'File::mimeType()',
+        'mkdir' => 'File::makeDirectory()',
+        'mktime' => 'now()->setDateTime()',
+        'mt_rand' => 'fake()->numberBetween()',
+        'number_format' => 'Number::format()',
+        'passthru' => 'Process::run()',
+        'password_hash' => 'bcrypt()',
+        'password_verify' => 'Hash::check()',
+        'popen' => 'Process::start()',
+        'preg_match' => 'str()->test()',
+        'preg_match_all' => 'str()->matchAll()',
+        'preg_replace' => 'str()->replaceMatches()',
+        'preg_split' => 'str()->split()',
+        'print_r' => 'dump()',
+        'proc_open' => 'Process::start()',
+        'rand' => 'fake()->numberBetween()',
+        'random_bytes' => 'str()->random()',
+        'random_int' => 'fake()->numberBetween()',
+        'rename' => 'File::move()',
+        'rmdir' => 'File::deleteDirectory()',
+        'rtrim' => 'str()->rtrim()',
+        'scandir' => 'File::files()',
+        'shell_exec' => 'Process::run()',
+        'sleep' => 'Sleep::for()',
+        'str_contains' => 'str()->contains()',
+        'str_ends_with' => 'str()->endsWith()',
+        'str_ireplace' => 'str()->replace()',
+        'str_pad' => 'str()->padLeft()',
+        'str_repeat' => 'str()->repeat()',
+        'str_replace' => 'str()->replace()',
+        'str_split' => 'str()->split()',
+        'str_starts_with' => 'str()->startsWith()',
+        'str_word_count' => 'str()->wordCount()',
+        'strip_tags' => 'str()->stripTags()',
+        'strlen' => 'str()->length()',
+        'strrev' => 'str()->reverse()',
+        'strtolower' => 'str()->lower()',
+        'strtotime' => 'Date::parse()',
+        'strtoupper' => 'str()->upper()',
+        'substr' => 'str()->substr()',
+        'system' => 'Process::run()',
+        'time' => 'now()',
+        'trim' => 'str()->trim()',
+        'ucfirst' => 'str()->ucfirst()',
+        'ucwords' => 'str()->ucwords()',
+        'uniqid' => 'str()->uuid()',
+        'unlink' => 'File::delete()',
+        'usleep' => 'Sleep::usleep()',
+        'var_dump' => 'dump()',
+        'wordwrap' => 'str()->wordWrap()',
+    ];
+
+    private const array FORMATTING_FUNCTIONS = ['printf', 'sprintf', 'vsprintf'];
+
+    public function getNodeType(): string
+    {
+        return FuncCall::class;
+    }
+
+    /**
+     * @return list<IdentifierRuleError>
+     *
+     * @throws ShouldNotHappenException
+     */
+    public function processNode(Node $node, Scope $scope): array
+    {
+        if (! $node->name instanceof Name) {
+            return [];
+        }
+
+        $function = $node->name->toLowerString();
+
+        if (in_array($function, self::FORMATTING_FUNCTIONS, true)) {
+            return [
+                RuleErrorBuilder::message("A string is built by interpolation, never with $function().")
+                    ->identifier('realEstate.stringFormatting')
+                    ->build(),
+            ];
+        }
+
+        $replacement = data_get(self::REPLACEMENTS, $function);
+
+        if (! is_string($replacement)) {
+            return [];
+        }
+
+        return [
+            RuleErrorBuilder::message("Laravel's version is used, because it can be faked: $replacement, never $function().")
+                ->identifier('realEstate.nativeFunction')
+                ->build(),
+        ];
+    }
+}

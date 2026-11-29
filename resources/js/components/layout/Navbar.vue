@@ -143,7 +143,6 @@ const closeMobileMenu = (): void => {
     mobileMenuOpened.value = false;
 };
 
-// The layout stays mounted between pages, so the menu of small screens closes on every visit.
 watch((): string => usePage().url, closeMobileMenu);
 
 const isPage = (page: PageEnum): boolean => usePage().component === page;

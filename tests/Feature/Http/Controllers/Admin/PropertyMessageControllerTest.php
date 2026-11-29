@@ -402,7 +402,7 @@ it('bulks delete property messages.', function (): void {
     $this->actingAs($user)
         ->post(
             route('admin.property-messages.bulk-delete'),
-            ['uuids' => $propertyMessages->pluck('uuid')->toArray()],
+            ['uuids' => $propertyMessages->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $propertyMessages->each(function (PropertyMessage $propertyMessage): void {
@@ -457,7 +457,7 @@ it('keeps the cache of the site when several property messages are deleted at on
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->post(route('admin.property-messages.bulk-delete'), ['uuids' => $propertyMessages->pluck('uuid')->toArray()])
+        ->post(route('admin.property-messages.bulk-delete'), ['uuids' => $propertyMessages->pluck('uuid')->all()])
         ->assertRedirect();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')

@@ -282,7 +282,7 @@ it('bulks delete inquiries.', function (): void {
     $this->actingAs($user)
         ->post(
             route('admin.inquiries.bulk-delete'),
-            ['uuids' => $inquiries->pluck('uuid')->toArray()],
+            ['uuids' => $inquiries->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $inquiries->each(function (Inquiry $inquiry): void {
@@ -337,7 +337,7 @@ it('keeps the cache of the site when several inquiries are deleted at once.', fu
     cache()->put('faq', 'the questions the public site has cached');
 
     $this->actingAs($user)
-        ->post(route('admin.inquiries.bulk-delete'), ['uuids' => $inquirys->pluck('uuid')->toArray()])
+        ->post(route('admin.inquiries.bulk-delete'), ['uuids' => $inquirys->pluck('uuid')->all()])
         ->assertRedirect();
 
     expect(cache()->get('faq'))->toBe('the questions the public site has cached')

@@ -16,11 +16,6 @@ import { displayErrors } from '@/lib/errorHandling';
 
 const page = usePage();
 
-/*
- * Errors that arrive with a page, such as the ones a form left in the session
- * before a full page load or a redirect to another page, are shown when that
- * page appears. The layout stays mounted, so a new page is a new component.
- */
 onMounted((): void => {
     displayErrors(page.props.errors);
 });

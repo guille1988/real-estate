@@ -11,6 +11,7 @@ use App\Http\Resources\Admin\IndexSubscriberResource;
 use App\Models\Subscriber;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 
@@ -19,18 +20,14 @@ final class SubscriberController
     #[Authorize('index', Subscriber::class)]
     public function index(SubscriberIndexRequest $request): Response
     {
-        $data = $request->toData();
-
-        $subscriber = Subscriber::query()
-            ->forIndexing($data)
+        $subscribers = fn (): LengthAwarePaginator => Subscriber::query()
+            ->forIndexing($data = $request->toData())
             ->paginate(10, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (Subscriber $subscriber): JsonResource {
-                return $subscriber->toResource(IndexSubscriberResource::class);
-            })->toArray();
+            ->through(fn (Subscriber $subscriber): JsonResource => $subscriber->toResource(IndexSubscriberResource::class));
 
         return inertia()->render(PageEnum::AdminSubscribersIndex, [
-            'subscribers' => fn (): array => $subscriber,
+            'subscribers' => $subscribers,
         ]);
     }
 

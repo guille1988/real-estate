@@ -21,6 +21,7 @@ use App\Models\Property;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
 use Throwable;
@@ -30,16 +31,14 @@ final class AmenityController
     #[Authorize('index', Amenity::class)]
     public function index(AmenityIndexRequest $request): Response
     {
-        $amenities = Amenity::query()
+        $amenities = fn (): LengthAwarePaginator => Amenity::query()
             ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(function (Amenity $amenity): JsonResource {
-                return $amenity->toResource(IndexAmenityResource::class);
-            })->toArray();
+            ->through(fn (Amenity $amenity): JsonResource => $amenity->toResource(IndexAmenityResource::class));
 
         return inertia()->render(PageEnum::AdminAmenitiesIndex, [
-            'amenities' => fn (): array => $amenities,
+            'amenities' => $amenities,
         ]);
     }
 

@@ -6,7 +6,7 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
 it('converts between camelCase and snake_case only through KeyCaseSupport, the one level of a Data object, or the values of an enum.', function (): void {
-    $root = dirname(__DIR__, 2);
+    $root = base_path();
 
     $files = Finder::create()
         ->files()
@@ -17,9 +17,9 @@ it('converts between camelCase and snake_case only through KeyCaseSupport, the o
     $caseConversion = '/->(camel|snake)\(|Str::(camel|snake)\(|\b(camel_case|snake_case)\(/';
 
     $violations = collect(iterator_to_array($files))
-        ->filter(fn (SplFileInfo $file): bool => preg_match($caseConversion, $file->getContents()) === 1)
+        ->filter(fn (SplFileInfo $file): bool => str($file->getContents())->test($caseConversion))
         ->map->getRelativePathname()
         ->values();
 
-    expect($violations->toArray())->toBeEmpty();
+    expect($violations->all())->toBeEmpty();
 });

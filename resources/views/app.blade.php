@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>{{ config('app.name', 'Real estate') }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" />
 
     @fonts
     @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
-    @inertiaHead
+    @head
+    <x-inertia::head />
 </head>
 <body>
-    @inertia
+    <x-inertia::app />
     <div id="modal"></div>
 </body>
 </html>

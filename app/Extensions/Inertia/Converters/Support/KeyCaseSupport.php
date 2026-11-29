@@ -63,7 +63,7 @@ final readonly class KeyCaseSupport
                 };
 
                 return [$convertedKey => $convertedValue];
-            })->toArray();
+            })->all();
     }
 
     /**
