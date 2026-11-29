@@ -48,7 +48,7 @@ it('validates page query string.', function (): void {
         ->assertSessionHasErrors('page');
 });
 
-it('shows only the inquiries whose first name, last name or email has the searched text.', function (): void {
+it('shows only the inquiries whose first name, last name, email or phone has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -63,15 +63,38 @@ it('shows only the inquiries whose first name, last name or email has the search
         ->create(['email' => 'admintest@example.com']);
 
     Inquiry::factory()
+        ->create(['phone' => '1234567890-AdminTest']);
+
+    Inquiry::factory()
         ->create(['first_name' => 'Gamma']);
 
     $this->actingAs($user)
         ->get(route('admin.inquiries.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
-                ->has('inquiries.data', 3);
+                ->has('inquiries.data', 4);
         });
 });
+
+it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = Inquiry::factory()
+        ->create(['first_name' => 'Ann 100%_real', 'email' => 'ann@example.com']);
+
+    Inquiry::factory()
+        ->create(['first_name' => 'Gamma', 'email' => 'gamma@example.com']);
+
+    $this->actingAs($user)
+        ->get(route('admin.inquiries.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminInquiriesIndex->value)
+                ->has('inquiries.data', 1)
+                ->where('inquiries.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
 
 it('filters by read flag true.', function (): void {
     $user = User::factory()

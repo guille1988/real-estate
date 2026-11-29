@@ -74,6 +74,26 @@ it('shows only the properties whose title has the searched text.', function (): 
         });
 });
 
+it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = Property::factory()
+        ->create(['title' => 'A house 100%_new']);
+
+    Property::factory()
+        ->create(['title' => 'Gamma']);
+
+    $this->actingAs($user)
+        ->get(route('admin.properties.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminPropertiesIndex->value)
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('shows only the properties with the requested bathrooms.', function (int $bathrooms): void {
     $user = User::factory()
         ->admin()

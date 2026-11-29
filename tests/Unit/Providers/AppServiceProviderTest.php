@@ -79,6 +79,15 @@ it('empties the items of a tag and leaves the others where they are.', function 
         ->and(cache()->get('faq'))->toBe('the questions');
 });
 
+it('prepares a searched text for a LIKE that contains it, escaping its wildcards and its escape character.', function (string $searched, string $pattern): void {
+    expect(str($searched)->prepareForLikeClause())->toBe($pattern);
+})->with([
+    'a plain text' => ['sunny house', '%sunny house%'],
+    'a percent sign' => ['100%', '%100\\%%'],
+    'an underscore' => ['a_b', '%a\\_b%'],
+    'a backslash' => ['a\\b', '%a\\\\b%'],
+]);
+
 it('builds a rule of the application through the container, so a test can swap it.', function (): void {
     $swapped = new class implements ValidationRule
     {

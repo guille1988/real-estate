@@ -67,6 +67,26 @@ it('shows only the pricing details whose name has the searched text.', function 
         });
 });
 
+it('takes a wildcard of LIKE in the searched name as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = PricingDetail::factory()
+        ->create(['name' => 'Fee 100%_off']);
+
+    PricingDetail::factory()
+        ->create(['name' => 'Gamma']);
+
+    $this->actingAs($user)
+        ->get(route('admin.pricing-details.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
+                ->has('pricingDetails.data', 1)
+                ->where('pricingDetails.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('shows only the pricing details of the properties whose title has the searched text.', function (): void {
     $user = User::factory()
         ->admin()
@@ -86,6 +106,28 @@ it('shows only the pricing details of the properties whose title has the searche
                 ->has('pricingDetails.data', 2);
         });
 });
+
+it('takes a wildcard of LIKE in the searched property title as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = PricingDetail::factory()
+        ->for(Property::factory()->state(['title' => 'A house 100%_new']))
+        ->create(['name' => 'Gamma']);
+
+    PricingDetail::factory()
+        ->for(Property::factory()->state(['title' => 'Cozy Cabin']))
+        ->create(['name' => 'Delta']);
+
+    $this->actingAs($user)
+        ->get(route('admin.pricing-details.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminPricingDetailsIndex->value)
+                ->has('pricingDetails.data', 1)
+                ->where('pricingDetails.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
 
 it('shows only the pricing details of the requested category.', function (PricingDetailCategoryEnum $category): void {
     $user = User::factory()

@@ -30,7 +30,7 @@ final class ImageBuilder extends Builder
     {
         return $this->with('property:id,title')
             ->when(isset($data->search), function (self $query) use ($data): void {
-                $query->whereRelation('property', 'title', 'like', "%$data->search%");
+                $query->whereRelation('property', 'title', 'like', str($data->search)->prepareForLikeClause());
             })->when(isset($data->isDefault), function (self $query) use ($data): void {
                 $query->where('is_default', $data->isDefault);
             })->orderBy($data->getSort(), $data->getDirection());

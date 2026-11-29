@@ -20,3 +20,9 @@ function propertiesCache(): Illuminate\Cache\TaggedCache
 {
     return cache()->tags(App\Enums\CacheTagEnum::Properties->value);
 }
+
+// The wildcards of LIKE, which a search has to take as the characters themselves.
+dataset('likeWildcards', [
+    'a percent sign' => ['%'],
+    'an underscore' => ['_'],
+]);

@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Stringable;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Throwable;
@@ -38,6 +39,7 @@ final class AppServiceProvider extends ServiceProvider
         $this->configurePasswordValidation();
         $this->configureRateLimiting();
         $this->configureResources();
+        $this->configureStringables();
         $this->configureUrl();
         $this->configureValidationRules();
         $this->configureVite();
@@ -159,6 +161,20 @@ final class AppServiceProvider extends ServiceProvider
     private function configureResources(): void
     {
         JsonResource::withoutWrapping();
+    }
+
+    private function configureStringables(): void
+    {
+        /*
+         * A % or _ that the person types means itself, not a wildcard of LIKE; the \ is escaped
+         * too, because it is the escape character of LIKE and would undo the others.
+         */
+        Stringable::macro('prepareForLikeClause', function (): string {
+            /** @var Stringable $this */
+            return $this->replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'])
+                ->wrap('%')
+                ->toString();
+        });
     }
 
     private function configureUrl(): void

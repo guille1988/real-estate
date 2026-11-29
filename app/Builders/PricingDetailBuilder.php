@@ -35,7 +35,7 @@ final class PricingDetailBuilder extends Builder
                 ->with(['defaultImage:id,path,property_id']);
         })->select($columns)
             ->when(isset($data->search), function (self $query) use ($data): void {
-                $search = "%$data->search%";
+                $search = str($data->search)->prepareForLikeClause();
 
                 $query->where(function (Builder $subQuery) use ($search): void {
                     $subQuery->whereLike('name', $search)

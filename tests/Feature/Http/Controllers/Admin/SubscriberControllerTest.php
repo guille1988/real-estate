@@ -71,6 +71,26 @@ it('shows only the subscribers whose email has the searched text.', function ():
         });
 });
 
+it('takes a wildcard of LIKE in the searched email as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = Subscriber::factory()
+        ->create(['email' => 'ann%_real@example.com']);
+
+    Subscriber::factory()
+        ->create(['email' => 'other@example.com']);
+
+    $this->actingAs($user)
+        ->get(route('admin.subscribers.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminSubscribersIndex->value)
+                ->has('subscribers.data', 1)
+                ->where('subscribers.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('orders by default id asc when sort is not provided.', function (): void {
     $user = User::factory()
         ->admin()

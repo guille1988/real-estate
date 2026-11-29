@@ -36,13 +36,7 @@ final class PropertyMessageBuilder extends Builder
 
         return $this->select($columns)
             ->when(isset($data->search), function (self $query) use ($data): void {
-                $search = "%$data->search%";
-
-                $query->where(function (Builder $subQuery) use ($search): void {
-                    $subQuery->whereLike('first_name', $search)
-                        ->orWhereLike('last_name', $search)
-                        ->orWhereLike('email', $search);
-                });
+                $query->whereAny(['first_name', 'last_name', 'email'], 'like', str($data->search)->prepareForLikeClause());
             })->when(isset($data->propertyType), function (self $query) use ($data): void {
                 $query->where('property_type', $data->propertyType);
             })->when(isset($data->budget), function (self $query) use ($data): void {

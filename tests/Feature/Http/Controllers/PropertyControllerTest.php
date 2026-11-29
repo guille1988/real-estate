@@ -86,6 +86,23 @@ it('shows only the properties whose title or caption has the searched text.', fu
         });
 });
 
+it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+    $withWildcard = Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'A house 100%_new', 'caption' => 'Quiet place']);
+
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'Downtown loft', 'caption' => 'Near the station']);
+
+    $this->get(route('properties.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::Properties->value)
+                ->has('properties.data', 1)
+                ->where('properties.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('shows only the properties of the searched location.', function (PropertyLocationEnum $location): void {
     $otherLocation = collect(PropertyLocationEnum::cases())
         ->first(fn (PropertyLocationEnum $case): bool => $case !== $location);

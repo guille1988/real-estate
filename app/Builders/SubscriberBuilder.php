@@ -21,7 +21,7 @@ final class SubscriberBuilder extends Builder
     public function forIndexing(SubscriberIndexData $data): self
     {
         return $this->when(isset($data->search), function (self $query) use ($data): void {
-            $query->whereLike('email', "%$data->search%");
+            $query->whereLike('email', str($data->search)->prepareForLikeClause());
         })->orderBy($data->getSort(), $data->getDirection());
     }
 }

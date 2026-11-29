@@ -72,6 +72,28 @@ it('shows only the images of the properties whose title has the searched text.',
         });
 });
 
+it('takes a wildcard of LIKE in the searched property title as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = Image::factory()
+        ->for(Property::factory()->state(['title' => 'A house 100%_new']))
+        ->create();
+
+    Image::factory()
+        ->for(Property::factory()->state(['title' => 'Gamma']))
+        ->create();
+
+    $this->actingAs($user)
+        ->get(route('admin.images.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminImagesIndex->value)
+                ->has('images.data', 1)
+                ->where('images.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('shows only the default images when asked.', function (): void {
     $user = User::factory()
         ->admin()

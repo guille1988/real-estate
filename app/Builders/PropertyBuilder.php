@@ -69,12 +69,7 @@ final class PropertyBuilder extends Builder
             ->with('defaultImage:id,path,property_id')
             ->withCount(['amenities', 'images', 'pricingDetails'])
             ->when(isset($data->search), function (self $query) use ($data): void {
-                $search = "%$data->search%";
-
-                $query->where(function (self $subQuery) use ($search): void {
-                    $subQuery->whereLike('title', $search)
-                        ->orWhereLike('caption', $search);
-                });
+                $query->whereAny(['title', 'caption'], 'like', str($data->search)->prepareForLikeClause());
             })->when(isset($data->location), function (self $query) use ($data): void {
                 $query->where('location', $data->location);
             })->when(isset($data->type), function (self $query) use ($data): void {
@@ -130,7 +125,7 @@ final class PropertyBuilder extends Builder
         return $this->with('defaultImage:id,path,property_id')
             ->select($columns)
             ->when(isset($data->search), function (self $query) use ($data): void {
-                $query->whereLike('title', "%$data->search%");
+                $query->whereLike('title', str($data->search)->prepareForLikeClause());
             })->when(isset($data->bathrooms), function (self $query) use ($data): void {
                 $query->where('bathrooms', $data->bathrooms);
             })->when(isset($data->bedrooms), function (self $query) use ($data): void {

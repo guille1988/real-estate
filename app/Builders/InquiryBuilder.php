@@ -23,14 +23,7 @@ final class InquiryBuilder extends Builder
     {
         return $this->with('property:id,title')
             ->when(isset($data->search), function (self $query) use ($data): void {
-                $search = "%$data->search%";
-
-                $query->where(function (Builder $subQuery) use ($search): void {
-                    $subQuery->whereLike('first_name', $search)
-                        ->orWhereLike('last_name', $search)
-                        ->orWhereLike('email', $search)
-                        ->orWhereLike('phone', $search);
-                });
+                $query->whereAny(['first_name', 'last_name', 'email', 'phone'], 'like', str($data->search)->prepareForLikeClause());
             })->when(isset($data->read), function (self $query) use ($data): void {
                 $query->when(
                     $data->read,

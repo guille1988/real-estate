@@ -81,6 +81,26 @@ it('shows only the contact messages whose first name, last name, email or phone 
         });
 });
 
+it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = ContactMessage::factory()
+        ->create(['first_name' => 'Ann 100%_real', 'email' => 'ann@example.com']);
+
+    ContactMessage::factory()
+        ->create(['first_name' => 'Gamma', 'email' => 'gamma@example.com']);
+
+    $this->actingAs($user)
+        ->get(route('admin.contact-messages.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminContactMessagesIndex->value)
+                ->has('contactMessages.data', 1)
+                ->where('contactMessages.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('filters by read flag true.', function (): void {
     $user = User::factory()
         ->admin()

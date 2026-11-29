@@ -78,6 +78,26 @@ it('shows only the property messages whose first name, last name or email has th
         });
 });
 
+it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = PropertyMessage::factory()
+        ->create(['first_name' => 'Ann 100%_real', 'email' => 'ann@example.com']);
+
+    PropertyMessage::factory()
+        ->create(['first_name' => 'Gamma', 'email' => 'gamma@example.com']);
+
+    $this->actingAs($user)
+        ->get(route('admin.property-messages.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminPropertyMessagesIndex->value)
+                ->has('propertyMessages.data', 1)
+                ->where('propertyMessages.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('filters by read flag true.', function (): void {
     $user = User::factory()
         ->admin()

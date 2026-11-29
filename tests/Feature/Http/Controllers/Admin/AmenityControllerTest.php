@@ -70,6 +70,26 @@ it('shows only the amenities whose description has the searched text.', function
         });
 });
 
+it('takes a wildcard of LIKE in the searched description as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = Amenity::factory()
+        ->create(['description' => 'Pool 100%_heated']);
+
+    Amenity::factory()
+        ->create(['description' => 'Gamma']);
+
+    $this->actingAs($user)
+        ->get(route('admin.amenities.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
+                ->has('amenities.data', 1)
+                ->where('amenities.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
+
 it('orders by default id asc when sort is not provided.', function (): void {
     $user = User::factory()
         ->admin()
@@ -360,6 +380,28 @@ it('searches by property title when search matches related property.', function 
                 ->has('amenities.data', 1);
         });
 });
+
+it('takes a wildcard of LIKE in the searched property title as the character itself.', function (string $wildcard): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $withWildcard = Amenity::factory()
+        ->for(Property::factory()->state(['title' => 'A house 100%_new']))
+        ->create(['description' => 'Gamma']);
+
+    Amenity::factory()
+        ->for(Property::factory()->state(['title' => 'Cozy Cabin']))
+        ->create(['description' => 'Delta']);
+
+    $this->actingAs($user)
+        ->get(route('admin.amenities.index', ['search' => $wildcard]))
+        ->assertInertia(function (Assert $page) use ($withWildcard): void {
+            $page->component(PageEnum::AdminAmenitiesIndex->value)
+                ->has('amenities.data', 1)
+                ->where('amenities.data.0.uuid', $withWildcard->uuid);
+        });
+})->with('likeWildcards');
 
 it('shows create page of amenities.', function (): void {
     $user = User::factory()
