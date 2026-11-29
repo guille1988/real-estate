@@ -66,7 +66,7 @@ const sortDirLocal: ComputedRef<SortDirectionEnum> = computed(
 );
 
 const currentQuery = (): URLSearchParams => {
-    const url: string = usePage().url as string;
+    const url: string = usePage().url;
 
     return new URLSearchParams(url.includes('?') ? url.split('?')[1] : '');
 };

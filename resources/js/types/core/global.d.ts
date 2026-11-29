@@ -1,6 +1,5 @@
-import type { PageProps as InertiaPageProps } from '@inertiajs/core';
-
-import type { PageProps as AppPageProps } from './';
+import type { AuthInterface } from '@/types/app/interfaces/AuthInterface';
+import type { GlobalAssetsInterface } from '@/types/app/interfaces/GlobalAssetsInterface';
 
 declare global {
     interface ImportMetaEnv {
@@ -9,5 +8,11 @@ declare global {
 }
 
 declare module '@inertiajs/core' {
-    interface PageProps extends InertiaPageProps, AppPageProps {}
+    export interface InertiaConfig {
+        sharedPageProps: {
+            auth: AuthInterface;
+            globalAssets: GlobalAssetsInterface;
+            [key: string]: unknown;
+        };
+    }
 }

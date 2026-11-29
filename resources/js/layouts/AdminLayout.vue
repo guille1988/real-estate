@@ -15,7 +15,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { onMounted, ref, watch } from 'vue';
@@ -23,11 +22,10 @@ import { onMounted, ref, watch } from 'vue';
 import Sidebar from '@/components/admin/layout/sidebar/Sidebar.vue';
 import Topbar from '@/components/admin/layout/topbar/Topbar.vue';
 import { displayErrors } from '@/lib/errorHandling';
-import type { PageProps } from '@/types/core';
 
 const open: Ref<boolean> = ref<boolean>(false);
 
-const page: Page<PageProps> = usePage();
+const page = usePage();
 
 /*
  * Errors that arrive with a page, such as the ones a form left in the session

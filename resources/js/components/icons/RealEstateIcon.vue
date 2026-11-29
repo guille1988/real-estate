@@ -9,10 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
-
-import type { GlobalAssetsInterface } from '@/types/app/interfaces/GlobalAssetsInterface';
 
 withDefaults(
     defineProps<{
@@ -25,6 +22,6 @@ withDefaults(
     },
 );
 
-const page: Page<GlobalAssetsInterface> = usePage<GlobalAssetsInterface>();
-const realEstateLogo = page.props.globalAssets.realEstateLogo;
+const page = usePage();
+const realEstateLogo: string = page.props.globalAssets.realEstateLogo;
 </script>

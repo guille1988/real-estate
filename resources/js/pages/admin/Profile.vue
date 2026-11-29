@@ -195,7 +195,7 @@
 </template>
 <script setup lang="ts">
 import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm, usePage } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
 import { toast } from 'vue3-toastify';
@@ -203,13 +203,14 @@ import { toast } from 'vue3-toastify';
 import ProfileController from '@/actions/App/Http/Controllers/Admin/ProfileController';
 import ImageInput from '@/components/shared/inputs/ImageInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
+import { useAuthUser } from '@/composables/useAuthUser';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
 import { FormMethodEnum } from '@/types/admin/enums/FormMethodEnum';
 import type { ProfileFormInterface } from '@/types/admin/interfaces/ProfileFormInterface';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
 import type { UserInterface } from '@/types/app/interfaces/UserInterface';
 
-const user: UserInterface = usePage().props.auth.user;
+const user: UserInterface = useAuthUser().value;
 
 const successMessage: string = 'Profile saved successfully.';
 const name: Ref<string> = ref<string>(user.name || '');

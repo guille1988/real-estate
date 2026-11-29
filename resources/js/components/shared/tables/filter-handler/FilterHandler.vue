@@ -73,7 +73,6 @@
 
 <script setup lang="ts">
 import { FunnelIcon, XMarkIcon } from '@heroicons/vue/24/outline';
-import type { Page } from '@inertiajs/core';
 import { router, usePage } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
@@ -81,11 +80,10 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Filter from '@/components/shared/tables/filter-handler/Filter.vue';
 import type { FiltersInterface } from '@/types/admin/interfaces/FiltersInterface';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-import type { PageProps } from '@/types/core';
 
 const { filters } = defineProps<FiltersInterface>();
 
-const page: Page<PageProps> = usePage();
+const page = usePage();
 const label: string = 'Filters';
 const isOpen: Ref<boolean> = ref<boolean>(false);
 const container: Ref<HTMLElement | null> = ref<HTMLElement | null>(null);
@@ -129,7 +127,7 @@ const initializeSelectedFromQuery = (): void => {
 };
 
 const activeCount = computed<number>((): number => {
-    const url: string = page.url as unknown as string;
+    const url: string = page.url;
     const query: string = url.split('?').at(1) ?? '';
     const params: URLSearchParams = new URLSearchParams(query);
 
@@ -202,7 +200,7 @@ const apply = (): void => {
 const clear = (): void => {
     selected.value = {};
 
-    const url: string = page.url as unknown as string;
+    const url: string = page.url;
     const query: string = url.split('?').at(1) ?? '';
     const params: URLSearchParams = new URLSearchParams(query);
 

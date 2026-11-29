@@ -15,7 +15,6 @@ import {
     PhotoIcon,
     UserGroupIcon,
 } from '@heroicons/vue/24/outline';
-import type { Page } from '@inertiajs/core';
 import { usePage } from '@inertiajs/vue3';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
@@ -33,7 +32,6 @@ import DesktopSidebar from '@/components/admin/layout/sidebar/DesktopSidebar.vue
 import MobileSidebar from '@/components/admin/layout/sidebar/MobileSidebar.vue';
 import { PageEnum } from '@/types/admin/enums/PageEnum';
 import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
-import type { PageProps } from '@/types/core';
 
 const navigationItems: SidebarNavigationInterface[] = [
     {
@@ -105,7 +103,7 @@ const isOpen: ComputedRef<boolean> = computed({
 
 const items = computed<SidebarNavigationInterface[]>(
     (): SidebarNavigationInterface[] => {
-        const page: Page<PageProps> = usePage();
+        const page = usePage();
         const currentPath: string = (page.url ?? '').split('?')[0] || '/';
 
         let found: boolean = false;

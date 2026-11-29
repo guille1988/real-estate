@@ -29,12 +29,11 @@
 
 <script setup lang="ts">
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/vue/24/outline';
-import type { Page } from '@inertiajs/core';
 import { router, usePage } from '@inertiajs/vue3';
 import type { ComputedRef, Ref } from 'vue';
 import { computed, onMounted, ref, watch } from 'vue';
 
-const page: Page = usePage();
+const page = usePage();
 const placeholderText: string = 'Search...';
 const searchValue: Ref<string> = ref<string>('');
 const debounceId: Ref<number | null> = ref<number | null>(null);
@@ -51,7 +50,7 @@ const isTyping: ComputedRef<boolean> = computed(
 );
 
 const readFromQuery = (): void => {
-    const url: string = page.url as unknown as string;
+    const url: string = page.url;
     const query: string = url.split('?').at(1) ?? '';
     const params: URLSearchParams = new URLSearchParams(query);
     const raw: string | null = params.get('search');
