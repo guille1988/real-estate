@@ -1,10 +1,7 @@
 <template>
-    <Layout>
-        <Edit :types="types" :locations="locations" :property="property" />
-    </Layout>
+    <Edit :types="types" :locations="locations" :property="property" />
 </template>
 <script setup lang="ts">
-import Layout from '@/components/admin/layout/Layout.vue';
 import Edit from '@/components/admin/properties/Edit.vue';
 import type { EditPropertyInterface } from '@/types/admin/interfaces/EditPropertyInterface';
 import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';

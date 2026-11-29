@@ -22,10 +22,10 @@ final readonly class GetMonthlyStats
 
         $startOfMonth = $now->startOfMonth();
 
-        $startOfLastMonth = $now->subMonth()
+        $startOfLastMonth = $now->subMonthNoOverflow()
             ->startOfMonth();
 
-        $endOfLastMonth = $now->subMonth()
+        $endOfLastMonth = $now->subMonthNoOverflow()
             ->endOfMonth();
 
         $countOfLastMonth = $model::query()

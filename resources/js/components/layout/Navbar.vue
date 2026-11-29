@@ -98,7 +98,7 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 import AboutController from '@/actions/App/Http/Controllers/AboutController';
 import ContactController from '@/actions/App/Http/Controllers/ContactController';
@@ -142,6 +142,9 @@ const toggleMobileMenu = (): void => {
 const closeMobileMenu = (): void => {
     mobileMenuOpened.value = false;
 };
+
+// The layout stays mounted between pages, so the menu of small screens closes on every visit.
+watch((): string => usePage().url, closeMobileMenu);
 
 const isPage = (page: PageEnum): boolean => usePage().component === page;
 const isNotPage = (page: PageEnum): boolean => !isPage(page);

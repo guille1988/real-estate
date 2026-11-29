@@ -88,3 +88,19 @@ it('returns decrease when this month is less than the previous one.', function (
     'subscribers' => fn (): Factory => Subscriber::factory(),
     'contact messages' => fn (): Factory => ContactMessage::factory(),
 ]);
+
+it('compares with the month before on the last day of a month longer than it.', function (): void {
+    $this->travelTo('2026-03-31 12:00:00');
+
+    ContactMessage::factory()
+        ->create(['created_at' => '2026-02-15 10:00:00']);
+
+    ContactMessage::factory()
+        ->count(2)
+        ->create(['created_at' => '2026-03-10 10:00:00']);
+
+    $data = $this->app->make(GetMonthlyStats::class)->execute(ContactMessage::class, 'Contact messages');
+
+    expect($data->stat)->toBe(Number::format(2))
+        ->and($data->previousStat)->toBe(Number::format(1));
+});

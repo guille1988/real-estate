@@ -46,7 +46,7 @@ final class InquiryBuilder extends Builder
     public function lastTwelveMonths(CarbonImmutable $now): self
     {
         $end = $now->endOfMonth();
-        $start = $end->subMonths(11)->startOfMonth();
+        $start = $end->subMonthsNoOverflow(11)->startOfMonth();
 
         return $this->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as period, COUNT(*) as total")
             ->whereBetween('created_at', [$start, $end])

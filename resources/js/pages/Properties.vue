@@ -1,25 +1,22 @@
 <template>
-    <Layout>
-        <Search
-            :properties="properties"
-            :areas="areas"
-            :locations="locations"
-            :prices="prices"
-            :types="types"
-            :filters="filters"
-        />
-        <MakeItHappen
-            :locations="locations"
-            :types="types"
-            :budgets="budgets"
-            :bathrooms="bathrooms"
-            :bedrooms="bedrooms"
-        />
-    </Layout>
+    <Search
+        :properties="properties"
+        :areas="areas"
+        :locations="locations"
+        :prices="prices"
+        :types="types"
+        :filters="filters"
+    />
+    <MakeItHappen
+        :locations="locations"
+        :types="types"
+        :budgets="budgets"
+        :bathrooms="bathrooms"
+        :bedrooms="bedrooms"
+    />
 </template>
 
 <script setup lang="ts">
-import Layout from '@/components/layout/Layout.vue';
 import MakeItHappen from '@/components/properties/make-it-happen/MakeItHappen.vue';
 import Search from '@/components/properties/search/Search.vue';
 import type { PropertyAreaRangeEnum } from '@/types/app/enums/PropertyAreaRangeEnum';

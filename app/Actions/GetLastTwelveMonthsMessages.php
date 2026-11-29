@@ -19,7 +19,7 @@ final readonly class GetLastTwelveMonthsMessages
 
         $baseMonths = collect(range(0, 11))
             ->mapWithKeys(function (int $month) use ($now): array {
-                $yearMonth = $now->subMonths(11 - $month)->format('Y-m');
+                $yearMonth = $now->subMonthsNoOverflow(11 - $month)->format('Y-m');
 
                 return [$yearMonth => 0];
             });
@@ -45,7 +45,7 @@ final readonly class GetLastTwelveMonthsMessages
         /** @var Collection<int, string> $rawLabels */
         $rawLabels = $keys->map(function (string $yearMonth): string {
             /** @var CarbonImmutable $date */
-            $date = Date::createFromFormat('Y-m', $yearMonth);
+            $date = Date::createFromFormat('!Y-m', $yearMonth);
 
             return $date->format("M 'y");
         })->values();
