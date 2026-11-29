@@ -117,7 +117,7 @@ final class PropertyController
     }
 
     #[Authorize('update', 'property')]
-    public function update(Property $property, PropertyUpdateRequest $request): RedirectResponse
+    public function update(PropertyUpdateRequest $request, Property $property): RedirectResponse
     {
         $property->update($request->toData()->toArray());
 

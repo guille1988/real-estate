@@ -50,6 +50,8 @@
 - What goes into the variable is the plain function that gets the data, never Inertia's wrapper: `inertia()->scroll()`, `defer()`, `optional()`, `merge()`, `once()` and the like describe the response, so they stay inline at their key (`$properties = fn (): LengthAwarePaginator => ...;`, then `'properties' => inertia()->scroll($properties)`).
 - A value that fits on one line stays in the array: `'types' => PropertyTypeEnum::toResponse(...)`, `'last_seven_days_messages' => $action->execute(...)`.
 - A prop is handed to Inertia as it comes: a paginator, a collection, a resource or a data object is not turned into an array first, because Inertia calls `toArray()` on whatever is `Arrayable` and resolves resources itself. An array is built before only when something else needs it, such as the cache.
+- A controller method receives its parameters in this order: the Form Request first, then what the method works on (the model of the route, `#[CurrentUser] User $user`), and the actions last: `update(PropertyUpdateRequest $request, Property $property)`, `index(PropertyIndexRequest $request, GetRangeOfMax $action)`.
+- The parameter that receives an action is named `$action`; only when a method receives several does each take the name of its class in camelCase (`$getMonthlyStats`, `$getTotalUnreadMessagesStats`). `tests/Architecture/ControllersTest.php` fails when a method breaks either rule.
 
 === .ai/project-laravel-over-native rules ===
 
