@@ -1,12 +1,3 @@
-<template>
-    <Gallery :property="property" />
-    <Inquire :property-uuid="property.uuid" :title="property.title" />
-    <Pricing
-        :price="property.price"
-        :pricingDetails="property.pricingDetails"
-    />
-    <Faq :faq="faq" />
-</template>
 <script setup lang="ts">
 import Gallery from '@/components/property-details/gallery/Gallery.vue';
 import Inquire from '@/components/property-details/inquire/Inquire.vue';
@@ -20,3 +11,13 @@ defineProps<{
     faq: FaqInterface[];
 }>();
 </script>
+
+<template>
+    <Gallery :property="property" />
+    <Inquire :property-uuid="property.uuid" :title="property.title" />
+    <Pricing
+        :price="property.price"
+        :pricingDetails="property.pricingDetails"
+    />
+    <Faq :faq="faq" />
+</template>

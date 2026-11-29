@@ -1,10 +1,3 @@
-<template>
-    <HeroSection :blue-building="assets.blueBuilding" />
-    <FeaturedProperties :properties="properties" />
-    <ClientTestimonials :testimonials="testimonials" />
-    <Faq :faq="faq" />
-</template>
-
 <script setup lang="ts">
 import ClientTestimonials from '@/components/home/client-testimonials/ClientTestimonials.vue';
 import FeaturedProperties from '@/components/home/featured-properties/FeaturedProperties.vue';
@@ -22,3 +15,10 @@ defineProps<{
     faq: FaqInterface[];
 }>();
 </script>
+
+<template>
+    <HeroSection :blue-building="assets.blueBuilding" />
+    <FeaturedProperties :properties="properties" />
+    <ClientTestimonials :testimonials="testimonials" />
+    <Faq :faq="faq" />
+</template>

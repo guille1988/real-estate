@@ -1,9 +1,3 @@
-<template>
-    <td class="px-4 py-5 text-sm whitespace-nowrap text-gray-400">
-        <ColorBadge :color="getColor()">{{ getBadge() }}</ColorBadge>
-    </td>
-</template>
-
 <script setup lang="ts">
 import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
 const {
@@ -30,3 +24,9 @@ const getColor = (): string => {
 
 const getBadge = (): string => (label ?? badge).replace(/_/g, ' ');
 </script>
+
+<template>
+    <td class="px-4 py-5 text-sm whitespace-nowrap text-gray-400">
+        <ColorBadge :color="getColor()">{{ getBadge() }}</ColorBadge>
+    </td>
+</template>

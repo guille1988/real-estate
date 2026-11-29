@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { ref, type Ref } from 'vue';
+
+import Modal from '@/components/shared/modals/Modal.vue';
+
+defineProps<{
+    image: string;
+    text: string;
+}>();
+
+const isPreviewOpen: Ref<boolean> = ref<boolean>(false);
+const openPreview = (): void => {
+    isPreviewOpen.value = true;
+};
+</script>
+
 <template>
     <td class="px-4 py-5 text-sm whitespace-nowrap">
         <div class="flex items-center">
@@ -36,19 +52,3 @@
         </Modal>
     </td>
 </template>
-
-<script setup lang="ts">
-import { ref, type Ref } from 'vue';
-
-import Modal from '@/components/shared/modals/Modal.vue';
-
-defineProps<{
-    image: string;
-    text: string;
-}>();
-
-const isPreviewOpen: Ref<boolean> = ref<boolean>(false);
-const openPreview = (): void => {
-    isPreviewOpen.value = true;
-};
-</script>

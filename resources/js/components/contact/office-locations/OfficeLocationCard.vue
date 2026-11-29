@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import EmailIcon from '@/components/icons/EmailIcon.vue';
+import LocalizationIcon from '@/components/icons/LocalizationIcon.vue';
+import PhoneIcon from '@/components/icons/PhoneIcon.vue';
+import type { OfficeLocationInterface } from '@/types/app/interfaces/OfficeLocationInterface';
+
+const { card }: { card: OfficeLocationInterface } = defineProps<{
+    card: OfficeLocationInterface;
+}>();
+</script>
+
 <template>
     <div
         class="flex flex-col rounded-md border border-neutral-700 bg-neutral-900/20 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-purple-900/30 hover:shadow-lg hover:shadow-purple-900/20"
@@ -41,14 +52,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import EmailIcon from '@/components/icons/EmailIcon.vue';
-import LocalizationIcon from '@/components/icons/LocalizationIcon.vue';
-import PhoneIcon from '@/components/icons/PhoneIcon.vue';
-import type { OfficeLocationInterface } from '@/types/app/interfaces/OfficeLocationInterface';
-
-const { card }: { card: OfficeLocationInterface } = defineProps<{
-    card: OfficeLocationInterface;
-}>();
-</script>

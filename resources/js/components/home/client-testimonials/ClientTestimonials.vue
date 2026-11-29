@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import ClientTestimonialCard from '@/components/home/client-testimonials/ClientTestimonialCard.vue';
+import ChevronIcon from '@/components/icons/ChevronIcon.vue';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { useCarousel } from '@/composables/useCarousel';
+import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
+import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
+import type { TestimonialInterface } from '@/types/app/interfaces/TestimonialInterface';
+
+const { testimonials }: { testimonials: TestimonialInterface[] } = defineProps<{
+    testimonials: TestimonialInterface[];
+}>();
+
+const {
+    translateX,
+    canGoBack,
+    canGoForward,
+    nextSlide,
+    previousSlide,
+}: CarouselInterface = useCarousel({
+    itemCount: (): number => testimonials.length,
+    desktopVisibleCards: 3,
+});
+</script>
+
 <template>
     <section
         class="bg-black py-8 pb-4 text-white md:py-8 md:pb-4"
@@ -75,28 +100,3 @@
         </div>
     </section>
 </template>
-
-<script setup lang="ts">
-import ClientTestimonialCard from '@/components/home/client-testimonials/ClientTestimonialCard.vue';
-import ChevronIcon from '@/components/icons/ChevronIcon.vue';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import { useCarousel } from '@/composables/useCarousel';
-import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
-import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
-import type { TestimonialInterface } from '@/types/app/interfaces/TestimonialInterface';
-
-const { testimonials }: { testimonials: TestimonialInterface[] } = defineProps<{
-    testimonials: TestimonialInterface[];
-}>();
-
-const {
-    translateX,
-    canGoBack,
-    canGoForward,
-    nextSlide,
-    previousSlide,
-}: CarouselInterface = useCarousel({
-    itemCount: (): number => testimonials.length,
-    desktopVisibleCards: 3,
-});
-</script>

@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import type { PricingCardInterface } from '@/types/app/interfaces/PricingCardInterface';
+
+import PricingDetailCard from './PricingDetailCard.vue';
+
+const { card }: { card: PricingCardInterface } = defineProps<{
+    card: PricingCardInterface;
+}>();
+
+const hasBorder = (index: number): boolean => {
+    return index < card.details.length - 1;
+};
+</script>
+
 <template>
     <div class="border border-neutral-700 p-6">
         <div class="mb-6 flex items-center justify-between">
@@ -14,17 +28,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { PricingCardInterface } from '@/types/app/interfaces/PricingCardInterface';
-
-import PricingDetailCard from './PricingDetailCard.vue';
-
-const { card }: { card: PricingCardInterface } = defineProps<{
-    card: PricingCardInterface;
-}>();
-
-const hasBorder = (index: number): boolean => {
-    return index < card.details.length - 1;
-};
-</script>

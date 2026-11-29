@@ -1,9 +1,3 @@
-<template>
-    <div class="h-full">
-        <Line id="line-chart-id" :options="chartOptions" :data="chartData" />
-    </div>
-</template>
-
 <script setup lang="ts">
 import {
     CategoryScale,
@@ -78,3 +72,9 @@ const chartOptions: ChartOptions<'line'> = {
     },
 };
 </script>
+
+<template>
+    <div class="h-full">
+        <Line id="line-chart-id" :options="chartOptions" :data="chartData" />
+    </div>
+</template>

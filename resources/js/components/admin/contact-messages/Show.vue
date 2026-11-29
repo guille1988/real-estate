@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import ContactMessageController from '@/actions/App/Http/Controllers/Admin/ContactMessageController';
+import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import type { ShowContactMessageInterface } from '@/types/admin/interfaces/ShowContactMessageInterface';
+import { ContactMessageInquiryTypeColors } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
+import { ContactMessageSourceColors } from '@/types/app/enums/ContactMessageSourceEnum';
+
+const { contactMessage }: { contactMessage: ShowContactMessageInterface } =
+    defineProps<{
+        contactMessage: ShowContactMessageInterface;
+    }>();
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -142,17 +156,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import ContactMessageController from '@/actions/App/Http/Controllers/Admin/ContactMessageController';
-import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import type { ShowContactMessageInterface } from '@/types/admin/interfaces/ShowContactMessageInterface';
-import { ContactMessageInquiryTypeColors } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
-import { ContactMessageSourceColors } from '@/types/app/enums/ContactMessageSourceEnum';
-
-const { contactMessage }: { contactMessage: ShowContactMessageInterface } =
-    defineProps<{
-        contactMessage: ShowContactMessageInterface;
-    }>();
-</script>

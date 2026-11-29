@@ -1,3 +1,83 @@
+<script setup lang="ts">
+import type { ComputedRef, Ref } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
+
+import OfficeLocationCard from '@/components/contact/office-locations/OfficeLocationCard.vue';
+import ChevronIcon from '@/components/icons/ChevronIcon.vue';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { useCarousel } from '@/composables/useCarousel';
+import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
+import { OfficeLocationTypeEnum } from '@/types/app/enums/OfficeLocationTypeEnum';
+import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
+import type { OfficeLocationInterface } from '@/types/app/interfaces/OfficeLocationInterface';
+
+const { officeLocations }: { officeLocations: OfficeLocationInterface[] } =
+    defineProps<{
+        officeLocations: OfficeLocationInterface[];
+    }>();
+
+const activeTab: Ref<string> = ref<OfficeLocationTypeEnum>(
+    OfficeLocationTypeEnum.All,
+);
+
+const activeTabEqualsTo = (tab: OfficeLocationTypeEnum): boolean =>
+    activeTab.value === tab;
+
+const setActiveTab = (tab: OfficeLocationTypeEnum): void => {
+    activeTab.value = tab;
+};
+
+const filteredCards: ComputedRef<OfficeLocationInterface[]> = computed(
+    (): OfficeLocationInterface[] =>
+        activeTabEqualsTo(OfficeLocationTypeEnum.All)
+            ? officeLocations
+            : officeLocations.filter(
+                  (officeLocation: OfficeLocationInterface): boolean =>
+                      activeTabEqualsTo(officeLocation.type),
+              ),
+);
+
+const {
+    currentIndex,
+    translateX,
+    visibleCards,
+    maxIndex,
+    canGoBack,
+    canGoForward,
+    nextSlide,
+    previousSlide,
+    setCurrentSlide,
+    updateTranslateX,
+}: CarouselInterface = useCarousel({
+    itemCount: (): number => filteredCards.value.length,
+    desktopVisibleCards: 2,
+});
+
+const totalSlidesAreGreaterThan = (slide: number): boolean =>
+    maxIndex.value >= slide;
+
+const filteredCardsAreGreaterThan = (quantity: number): boolean =>
+    filteredCards.value.length > quantity;
+
+const shouldShowArrows: ComputedRef<boolean> = computed((): boolean =>
+    filteredCardsAreGreaterThan(visibleCards.value),
+);
+
+watch(activeTab, (): void => {
+    currentIndex.value = 0;
+    nextTick(() => {
+        updateTranslateX();
+    });
+});
+
+watch(filteredCards, (): void => {
+    currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
+    nextTick((): void => {
+        updateTranslateX();
+    });
+});
+</script>
+
 <template>
     <section class="w-full bg-black py-8 text-white" id="office-locations">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -132,83 +212,3 @@
         </div>
     </section>
 </template>
-
-<script setup lang="ts">
-import type { ComputedRef, Ref } from 'vue';
-import { computed, nextTick, ref, watch } from 'vue';
-
-import OfficeLocationCard from '@/components/contact/office-locations/OfficeLocationCard.vue';
-import ChevronIcon from '@/components/icons/ChevronIcon.vue';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import { useCarousel } from '@/composables/useCarousel';
-import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
-import { OfficeLocationTypeEnum } from '@/types/app/enums/OfficeLocationTypeEnum';
-import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
-import type { OfficeLocationInterface } from '@/types/app/interfaces/OfficeLocationInterface';
-
-const { officeLocations }: { officeLocations: OfficeLocationInterface[] } =
-    defineProps<{
-        officeLocations: OfficeLocationInterface[];
-    }>();
-
-const activeTab: Ref<string> = ref<OfficeLocationTypeEnum>(
-    OfficeLocationTypeEnum.All,
-);
-
-const activeTabEqualsTo = (tab: OfficeLocationTypeEnum): boolean =>
-    activeTab.value === tab;
-
-const setActiveTab = (tab: OfficeLocationTypeEnum): void => {
-    activeTab.value = tab;
-};
-
-const filteredCards: ComputedRef<OfficeLocationInterface[]> = computed(
-    (): OfficeLocationInterface[] =>
-        activeTabEqualsTo(OfficeLocationTypeEnum.All)
-            ? officeLocations
-            : officeLocations.filter(
-                  (officeLocation: OfficeLocationInterface): boolean =>
-                      activeTabEqualsTo(officeLocation.type),
-              ),
-);
-
-const {
-    currentIndex,
-    translateX,
-    visibleCards,
-    maxIndex,
-    canGoBack,
-    canGoForward,
-    nextSlide,
-    previousSlide,
-    setCurrentSlide,
-    updateTranslateX,
-}: CarouselInterface = useCarousel({
-    itemCount: (): number => filteredCards.value.length,
-    desktopVisibleCards: 2,
-});
-
-const totalSlidesAreGreaterThan = (slide: number): boolean =>
-    maxIndex.value >= slide;
-
-const filteredCardsAreGreaterThan = (quantity: number): boolean =>
-    filteredCards.value.length > quantity;
-
-const shouldShowArrows: ComputedRef<boolean> = computed((): boolean =>
-    filteredCardsAreGreaterThan(visibleCards.value),
-);
-
-watch(activeTab, (): void => {
-    currentIndex.value = 0;
-    nextTick(() => {
-        updateTranslateX();
-    });
-});
-
-watch(filteredCards, (): void => {
-    currentIndex.value = Math.min(currentIndex.value, maxIndex.value);
-    nextTick((): void => {
-        updateTranslateX();
-    });
-});
-</script>

@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/vue/20/solid';
+
+import { ChangeTypeEnum } from '@/types/admin/enums/ChangeTypeEnum';
+import type { StatsInterface } from '@/types/admin/interfaces/StatsInterface';
+
+defineProps<{
+    stats: StatsInterface[];
+}>();
+
+const hasIncreased = (stat: StatsInterface): boolean =>
+    stat.changeType === ChangeTypeEnum.Increase;
+</script>
+
 <template>
     <div>
         <h3 class="ml-2 text-base font-semibold text-white">Last 30 days</h3>
@@ -54,17 +68,3 @@
         </dl>
     </div>
 </template>
-
-<script setup lang="ts">
-import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/vue/20/solid';
-
-import { ChangeTypeEnum } from '@/types/admin/enums/ChangeTypeEnum';
-import type { StatsInterface } from '@/types/admin/interfaces/StatsInterface';
-
-defineProps<{
-    stats: StatsInterface[];
-}>();
-
-const hasIncreased = (stat: StatsInterface): boolean =>
-    stat.changeType === ChangeTypeEnum.Increase;
-</script>

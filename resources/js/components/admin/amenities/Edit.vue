@@ -1,3 +1,58 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import AmenityController from '@/actions/App/Http/Controllers/Admin/AmenityController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import type { EditAmenityInterface } from '@/types/admin/interfaces/EditAmenityInterface';
+import type { UpdateAmenityInterface } from '@/types/admin/interfaces/UpdateAmenityInterface';
+import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const { amenity }: { amenity: EditAmenityInterface } = defineProps<{
+    amenity: EditAmenityInterface;
+    properties: OptionInterface<number | string>[];
+}>();
+
+const disabled: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<UpdateAmenityInterface> =
+    useForm<UpdateAmenityInterface>({
+        description: amenity.description,
+        property: amenity.property,
+    });
+
+const submit = (): void => {
+    if (form.processing || disabled.value) {
+        return;
+    }
+
+    disabled.value = true;
+
+    form.patch(AmenityController.update.url(amenity.uuid), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            toast.success('Amenity updated successfully.');
+        },
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+            clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            setTimeout(() => {
+                disabled.value = false;
+            }, 4000);
+        },
+    });
+};
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -69,58 +124,3 @@
         </form>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import AmenityController from '@/actions/App/Http/Controllers/Admin/AmenityController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
-import type { EditAmenityInterface } from '@/types/admin/interfaces/EditAmenityInterface';
-import type { UpdateAmenityInterface } from '@/types/admin/interfaces/UpdateAmenityInterface';
-import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const { amenity }: { amenity: EditAmenityInterface } = defineProps<{
-    amenity: EditAmenityInterface;
-    properties: OptionInterface<number | string>[];
-}>();
-
-const disabled: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<UpdateAmenityInterface> =
-    useForm<UpdateAmenityInterface>({
-        description: amenity.description,
-        property: amenity.property,
-    });
-
-const submit = (): void => {
-    if (form.processing || disabled.value) {
-        return;
-    }
-
-    disabled.value = true;
-
-    form.patch(AmenityController.update.url(amenity.uuid), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            toast.success('Amenity updated successfully.');
-        },
-        onError: (errors: ErrorInterface): void => {
-            displayFormErrors(errors);
-            clearErrorsLater(form);
-        },
-        onFinish: (): void => {
-            setTimeout(() => {
-                disabled.value = false;
-            }, 4000);
-        },
-    });
-};
-</script>

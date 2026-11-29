@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import StarIcon from '@/components/icons/StarIcon.vue';
+import type { TestimonialInterface } from '@/types/app/interfaces/TestimonialInterface';
+
+const { card }: { card: TestimonialInterface } = defineProps<{
+    card: TestimonialInterface;
+}>();
+</script>
+
 <template>
     <div
         class="rounded-xl border border-gray-800 bg-gray-900/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-purple-900/30 hover:shadow-lg hover:shadow-purple-900/20"
@@ -30,11 +39,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-import StarIcon from '@/components/icons/StarIcon.vue';
-import type { TestimonialInterface } from '@/types/app/interfaces/TestimonialInterface';
-
-const { card }: { card: TestimonialInterface } = defineProps<{
-    card: TestimonialInterface;
-}>();
-</script>

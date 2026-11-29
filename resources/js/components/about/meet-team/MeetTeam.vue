@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import MemberCard from '@/components/about/meet-team/MemberCard.vue';
+import ChevronIcon from '@/components/icons/ChevronIcon.vue';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { useCarousel } from '@/composables/useCarousel';
+import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
+import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
+import type { TeamInterface } from '@/types/app/interfaces/TeamInterface';
+
+const { team }: { team: TeamInterface[] } = defineProps<{
+    team: TeamInterface[];
+}>();
+
+const {
+    translateX,
+    canGoBack,
+    canGoForward,
+    nextSlide,
+    previousSlide,
+}: CarouselInterface = useCarousel({
+    itemCount: (): number => team.length,
+    desktopVisibleCards: 4,
+});
+</script>
+
 <template>
     <section
         class="w-full max-w-full overflow-x-hidden bg-black py-8 text-white"
@@ -66,27 +91,3 @@
         </div>
     </section>
 </template>
-<script setup lang="ts">
-import MemberCard from '@/components/about/meet-team/MemberCard.vue';
-import ChevronIcon from '@/components/icons/ChevronIcon.vue';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import { useCarousel } from '@/composables/useCarousel';
-import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
-import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
-import type { TeamInterface } from '@/types/app/interfaces/TeamInterface';
-
-const { team }: { team: TeamInterface[] } = defineProps<{
-    team: TeamInterface[];
-}>();
-
-const {
-    translateX,
-    canGoBack,
-    canGoForward,
-    nextSlide,
-    previousSlide,
-}: CarouselInterface = useCarousel({
-    itemCount: (): number => team.length,
-    desktopVisibleCards: 4,
-});
-</script>

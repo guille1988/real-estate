@@ -1,3 +1,74 @@
+<script setup lang="ts">
+import { StarIcon } from '@heroicons/vue/24/outline';
+import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
+import { Link, router } from '@inertiajs/vue3';
+import { toast } from 'vue3-toastify';
+
+import ImageController from '@/actions/App/Http/Controllers/Admin/ImageController';
+import Actions from '@/components/shared/tables/fields/Actions.vue';
+import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
+import Text from '@/components/shared/tables/fields/Text.vue';
+import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
+import Pagination from '@/components/shared/tables/Pagination.vue';
+import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
+import SearchBar from '@/components/shared/tables/SearchBar.vue';
+import TableHeader from '@/components/shared/tables/TableHeader.vue';
+import { useTableSelection } from '@/composables/useTableSelection';
+import type { IndexImageInterface } from '@/types/admin/interfaces/IndexImageInterface';
+import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const {
+    images,
+}: {
+    images: PaginatedInterface<IndexImageInterface>;
+} = defineProps<{
+    images: PaginatedInterface<IndexImageInterface>;
+}>();
+
+const isDefault: OptionInterface<number | string>[] = [
+    { label: 'Yes', value: '1' },
+    { label: 'No', value: '0' },
+];
+
+const filters: Record<string, OptionInterface<number | string>[]> = {
+    isDefault: isDefault,
+};
+
+const showPagination = (): boolean => images.lastPage > 1;
+
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => images.data,
+    {
+        bulkDestroyUrl: ImageController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected images?. This action cannot be undone.',
+        success: 'Images has been deleted successfully',
+    },
+);
+
+const markAsDefault = (uuid: string): void => {
+    router.patch(
+        ImageController.markAsDefault.url(uuid),
+        {},
+        {
+            preserveScroll: true,
+            onSuccess: (): void => {
+                toast.success('Image has been marked as default successfully');
+            },
+        },
+    );
+};
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
@@ -151,74 +222,3 @@
         />
     </div>
 </template>
-
-<script setup lang="ts">
-import { StarIcon } from '@heroicons/vue/24/outline';
-import { StarIcon as StarIconSolid } from '@heroicons/vue/24/solid';
-import { Link, router } from '@inertiajs/vue3';
-import { toast } from 'vue3-toastify';
-
-import ImageController from '@/actions/App/Http/Controllers/Admin/ImageController';
-import Actions from '@/components/shared/tables/fields/Actions.vue';
-import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
-import Text from '@/components/shared/tables/fields/Text.vue';
-import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
-import Pagination from '@/components/shared/tables/Pagination.vue';
-import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
-import SearchBar from '@/components/shared/tables/SearchBar.vue';
-import TableHeader from '@/components/shared/tables/TableHeader.vue';
-import { useTableSelection } from '@/composables/useTableSelection';
-import type { IndexImageInterface } from '@/types/admin/interfaces/IndexImageInterface';
-import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
-import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const {
-    images,
-}: {
-    images: PaginatedInterface<IndexImageInterface>;
-} = defineProps<{
-    images: PaginatedInterface<IndexImageInterface>;
-}>();
-
-const isDefault: OptionInterface<number | string>[] = [
-    { label: 'Yes', value: '1' },
-    { label: 'No', value: '0' },
-];
-
-const filters: Record<string, OptionInterface<number | string>[]> = {
-    isDefault: isDefault,
-};
-
-const showPagination = (): boolean => images.lastPage > 1;
-
-const {
-    selected,
-    isSelected,
-    toggleSelection,
-    allOnPageSelected,
-    toggleSelectAll,
-    bulkDelete,
-}: TableSelectionInterface = useTableSelection(
-    (): { uuid: string }[] => images.data,
-    {
-        bulkDestroyUrl: ImageController.bulkDestroy.url(),
-        confirmation:
-            'Are you sure you want to delete the selected images?. This action cannot be undone.',
-        success: 'Images has been deleted successfully',
-    },
-);
-
-const markAsDefault = (uuid: string): void => {
-    router.patch(
-        ImageController.markAsDefault.url(uuid),
-        {},
-        {
-            preserveScroll: true,
-            onSuccess: (): void => {
-                toast.success('Image has been marked as default successfully');
-            },
-        },
-    );
-};
-</script>

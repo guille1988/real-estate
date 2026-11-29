@@ -1,15 +1,3 @@
-<template>
-    <p class="text-xs text-gray-400 md:text-sm">
-        <span
-            v-for="screen in screens"
-            :key="screen.cards"
-            :class="screen.visibility"
-        >
-            {{ `${lastVisibleCard(screen.cards)} of ${padded(total)}` }}
-        </span>
-    </p>
-</template>
-
 <script setup lang="ts">
 import type { CarouselCounterScreenInterface } from '@/types/app/interfaces/CarouselCounterScreenInterface';
 
@@ -38,3 +26,15 @@ const padded = (number: number): string => number.toString().padStart(2, '0');
 const lastVisibleCard = (cards: number): string =>
     padded(Math.min(currentIndex + cards, total));
 </script>
+
+<template>
+    <p class="text-xs text-gray-400 md:text-sm">
+        <span
+            v-for="screen in screens"
+            :key="screen.cards"
+            :class="screen.visibility"
+        >
+            {{ `${lastVisibleCard(screen.cards)} of ${padded(total)}` }}
+        </span>
+    </p>
+</template>

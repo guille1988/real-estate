@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
+import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import type { ShowPropertyInterface } from '@/types/admin/interfaces/ShowPropertyInterface';
+import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
+
+const { property }: { property: ShowPropertyInterface } = defineProps<{
+    property: ShowPropertyInterface;
+}>();
+</script>
+
 <template>
     <div
         class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
@@ -177,15 +189,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
-import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import type { ShowPropertyInterface } from '@/types/admin/interfaces/ShowPropertyInterface';
-import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
-
-const { property }: { property: ShowPropertyInterface } = defineProps<{
-    property: ShowPropertyInterface;
-}>();
-</script>

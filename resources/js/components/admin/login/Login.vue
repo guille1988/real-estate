@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+
+import LoginController from '@/actions/App/Http/Controllers/Admin/LoginController';
+import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import { clearErrorsLater } from '@/lib/errorHandling';
+import type { LoginFormInterface } from '@/types/admin/interfaces/LoginFormInterface';
+
+const form: InertiaForm<LoginFormInterface> = useForm<LoginFormInterface>({
+    email: '',
+    password: '',
+});
+
+const submit = (): void => {
+    form.post(LoginController.store.url(), {
+        preserveScroll: true,
+        onError: (): void => {
+            clearErrorsLater(form);
+        },
+    });
+};
+</script>
+
 <template>
     <div
         class="flex min-h-screen w-full flex-col items-center justify-center bg-black px-6 pb-64 lg:px-8"
@@ -59,27 +84,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-
-import LoginController from '@/actions/App/Http/Controllers/Admin/LoginController';
-import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import { clearErrorsLater } from '@/lib/errorHandling';
-import type { LoginFormInterface } from '@/types/admin/interfaces/LoginFormInterface';
-
-const form: InertiaForm<LoginFormInterface> = useForm<LoginFormInterface>({
-    email: '',
-    password: '',
-});
-
-const submit = (): void => {
-    form.post(LoginController.store.url(), {
-        preserveScroll: true,
-        onError: (): void => {
-            clearErrorsLater(form);
-        },
-    });
-};
-</script>

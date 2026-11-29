@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import ThunderIcon from '@/components/icons/ThunderIcon.vue';
+import type { PropertyAmenityInterface } from '@/types/app/interfaces/PropertyAmenityInterface';
+
+const { card }: { card: PropertyAmenityInterface } = defineProps<{
+    card: PropertyAmenityInterface;
+}>();
+</script>
+
 <template>
     <li class="relative bg-gray-900/40 py-3 pl-12">
         <div class="absolute top-0 bottom-0 left-0 w-1 bg-purple-600"></div>
@@ -7,12 +16,3 @@
         </div>
     </li>
 </template>
-
-<script setup lang="ts">
-import ThunderIcon from '@/components/icons/ThunderIcon.vue';
-import type { PropertyAmenityInterface } from '@/types/app/interfaces/PropertyAmenityInterface';
-
-const { card }: { card: PropertyAmenityInterface } = defineProps<{
-    card: PropertyAmenityInterface;
-}>();
-</script>

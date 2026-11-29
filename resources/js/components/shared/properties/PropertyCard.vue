@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
+import { show } from '@/actions/App/Http/Controllers/PropertyController';
+import BathroomIcon from '@/components/icons/BathroomIcon.vue';
+import BedroomIcon from '@/components/icons/BedroomIcon.vue';
+import BuildingIcon from '@/components/icons/BuildingIcon.vue';
+import { title } from '@/lib/titleCase';
+import type { IndexPropertyInterface } from '@/types/app/interfaces/IndexPropertyInterface';
+
+const { card }: { card: IndexPropertyInterface } = defineProps<{
+    card: IndexPropertyInterface;
+}>();
+
+const showFullDescription: Ref<boolean> = ref<boolean>(false);
+
+const toggleShowFullDescription = (): void => {
+    showFullDescription.value = !showFullDescription.value;
+};
+
+const getTitle = (): string =>
+    card.canShowProperty
+        ? card.title
+        : 'This property has been disabled by the administrator.';
+</script>
+
 <template>
     <div
         class="overflow-hidden rounded-xl border border-gray-800 bg-gray-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-purple-900/30 hover:shadow-lg hover:shadow-purple-900/20"
@@ -89,31 +117,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-
-import { show } from '@/actions/App/Http/Controllers/PropertyController';
-import BathroomIcon from '@/components/icons/BathroomIcon.vue';
-import BedroomIcon from '@/components/icons/BedroomIcon.vue';
-import BuildingIcon from '@/components/icons/BuildingIcon.vue';
-import { title } from '@/lib/titleCase';
-import type { IndexPropertyInterface } from '@/types/app/interfaces/IndexPropertyInterface';
-
-const { card }: { card: IndexPropertyInterface } = defineProps<{
-    card: IndexPropertyInterface;
-}>();
-
-const showFullDescription: Ref<boolean> = ref<boolean>(false);
-
-const toggleShowFullDescription = (): void => {
-    showFullDescription.value = !showFullDescription.value;
-};
-
-const getTitle = (): string =>
-    card.canShowProperty
-        ? card.title
-        : 'This property has been disabled by the administrator.';
-</script>

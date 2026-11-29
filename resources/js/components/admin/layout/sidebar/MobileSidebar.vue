@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import {
+    Dialog,
+    DialogPanel,
+    TransitionChild,
+    TransitionRoot,
+} from '@headlessui/vue';
+import { XMarkIcon } from '@heroicons/vue/24/outline';
+
+import RealEstateSidebarTitle from '@/components/admin/layout/sidebar/RealEstateSidebarTitle.vue';
+import SidebarNav from '@/components/admin/layout/sidebar/SidebarNav.vue';
+import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
+
+defineProps<{
+    open: boolean;
+    items: SidebarNavigationInterface[];
+}>();
+
+const emit = defineEmits<{ (e: 'update:open', value: boolean): void }>();
+
+function emitClose(): void {
+    emit('update:open', false);
+}
+</script>
+
 <template>
     <TransitionRoot as="template" :show="open">
         <Dialog class="relative z-50 lg:hidden" @close="emitClose()">
@@ -64,28 +89,3 @@
         </Dialog>
     </TransitionRoot>
 </template>
-
-<script setup lang="ts">
-import {
-    Dialog,
-    DialogPanel,
-    TransitionChild,
-    TransitionRoot,
-} from '@headlessui/vue';
-import { XMarkIcon } from '@heroicons/vue/24/outline';
-
-import RealEstateSidebarTitle from '@/components/admin/layout/sidebar/RealEstateSidebarTitle.vue';
-import SidebarNav from '@/components/admin/layout/sidebar/SidebarNav.vue';
-import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
-
-defineProps<{
-    open: boolean;
-    items: SidebarNavigationInterface[];
-}>();
-
-const emit = defineEmits<{ (e: 'update:open', value: boolean): void }>();
-
-function emitClose(): void {
-    emit('update:open', false);
-}
-</script>

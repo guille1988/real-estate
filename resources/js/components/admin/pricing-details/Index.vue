@@ -1,3 +1,59 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
+import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
+import Actions from '@/components/shared/tables/fields/Actions.vue';
+import Badge from '@/components/shared/tables/fields/Badge.vue';
+import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
+import Text from '@/components/shared/tables/fields/Text.vue';
+import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
+import Pagination from '@/components/shared/tables/Pagination.vue';
+import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
+import SearchBar from '@/components/shared/tables/SearchBar.vue';
+import TableHeader from '@/components/shared/tables/TableHeader.vue';
+import { useTableSelection } from '@/composables/useTableSelection';
+import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
+import { PricingDetailCategoryColors } from '@/types/admin/enums/PricingDetailCategoryEnum';
+import type { IndexPricingDetailInterface } from '@/types/admin/interfaces/IndexPricingDetailInterface';
+import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const {
+    pricingDetails,
+    categories,
+}: {
+    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
+} = defineProps<{
+    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
+}>();
+
+const filters: Record<string, OptionInterface<number | string>[]> = {
+    category: categories,
+};
+
+const showPagination = (): boolean => pricingDetails.lastPage > 1;
+
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => pricingDetails.data,
+    {
+        bulkDestroyUrl: PricingDetailController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected pricing details?. This action cannot be undone.',
+        success: 'Pricing Details has been deleted successfully',
+    },
+);
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
@@ -142,59 +198,3 @@
         />
     </div>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-
-import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
-import Actions from '@/components/shared/tables/fields/Actions.vue';
-import Badge from '@/components/shared/tables/fields/Badge.vue';
-import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
-import Text from '@/components/shared/tables/fields/Text.vue';
-import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
-import Pagination from '@/components/shared/tables/Pagination.vue';
-import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
-import SearchBar from '@/components/shared/tables/SearchBar.vue';
-import TableHeader from '@/components/shared/tables/TableHeader.vue';
-import { useTableSelection } from '@/composables/useTableSelection';
-import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
-import { PricingDetailCategoryColors } from '@/types/admin/enums/PricingDetailCategoryEnum';
-import type { IndexPricingDetailInterface } from '@/types/admin/interfaces/IndexPricingDetailInterface';
-import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
-import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const {
-    pricingDetails,
-    categories,
-}: {
-    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
-    categories: OptionInterface<PricingDetailCategoryEnum>[];
-} = defineProps<{
-    pricingDetails: PaginatedInterface<IndexPricingDetailInterface>;
-    categories: OptionInterface<PricingDetailCategoryEnum>[];
-}>();
-
-const filters: Record<string, OptionInterface<number | string>[]> = {
-    category: categories,
-};
-
-const showPagination = (): boolean => pricingDetails.lastPage > 1;
-
-const {
-    selected,
-    isSelected,
-    toggleSelection,
-    allOnPageSelected,
-    toggleSelectAll,
-    bulkDelete,
-}: TableSelectionInterface = useTableSelection(
-    (): { uuid: string }[] => pricingDetails.data,
-    {
-        bulkDestroyUrl: PricingDetailController.bulkDestroy.url(),
-        confirmation:
-            'Are you sure you want to delete the selected pricing details?. This action cannot be undone.',
-        success: 'Pricing Details has been deleted successfully',
-    },
-);
-</script>

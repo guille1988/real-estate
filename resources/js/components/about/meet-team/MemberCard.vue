@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import type { TeamInterface } from '@/types/app/interfaces/TeamInterface';
+
+defineProps<{
+    card: TeamInterface;
+}>();
+</script>
+
 <template>
     <div
         class="overflow-hidden rounded-lg border border-gray-800 bg-gray-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-purple-900/30 hover:shadow-lg hover:shadow-purple-900/20"
@@ -19,10 +27,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-import type { TeamInterface } from '@/types/app/interfaces/TeamInterface';
-
-defineProps<{
-    card: TeamInterface;
-}>();
-</script>

@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
+defineProps<{
+    url: string;
+}>();
+</script>
+
 <template>
     <div class="mt-4 sm:mt-0 sm:flex-none">
         <Link
@@ -9,11 +17,3 @@
         </Link>
     </div>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-
-defineProps<{
-    url: string;
-}>();
-</script>

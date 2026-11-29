@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { Bars3Icon } from '@heroicons/vue/24/outline';
+
+import UserMenu from '@/components/admin/layout/topbar/user-menu/UserMenu.vue';
+
+defineProps<{
+    open: boolean;
+}>();
+
+const emit = defineEmits<{ (e: 'update:open', value: boolean): void }>();
+const emitOpen = (): void => emit('update:open', true);
+</script>
+
 <template>
     <div
         class="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-white/10 bg-gray-900 px-4 sm:gap-x-6 sm:px-6 lg:px-8"
@@ -24,16 +37,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import { Bars3Icon } from '@heroicons/vue/24/outline';
-
-import UserMenu from '@/components/admin/layout/topbar/user-menu/UserMenu.vue';
-
-defineProps<{
-    open: boolean;
-}>();
-
-const emit = defineEmits<{ (e: 'update:open', value: boolean): void }>();
-const emitOpen = (): void => emit('update:open', true);
-</script>

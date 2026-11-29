@@ -1,3 +1,67 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
+import NumericInput from '@/components/shared/inputs/NumericInput.vue';
+import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
+import type { EditPricingDetailInterface } from '@/types/admin/interfaces/EditPricingDetailInterface';
+import type { UpdatePricingDetailInterface } from '@/types/admin/interfaces/UpdatePricingDetailInterface';
+import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const { pricingDetail }: { pricingDetail: EditPricingDetailInterface } =
+    defineProps<{
+        pricingDetail: EditPricingDetailInterface;
+        categories: OptionInterface<PricingDetailCategoryEnum>[];
+        properties: OptionInterface<number | string>[];
+    }>();
+
+const disabled: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<UpdatePricingDetailInterface> =
+    useForm<UpdatePricingDetailInterface>({
+        name: pricingDetail.name,
+        category: pricingDetail.category,
+        description: pricingDetail.description,
+        price: pricingDetail.price,
+        property: pricingDetail.property,
+    });
+
+const submit = (): void => {
+    if (form.processing || disabled.value) {
+        return;
+    }
+
+    disabled.value = true;
+
+    form.patch(PricingDetailController.update.url(pricingDetail.uuid), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            toast.success('Pricing detail updated successfully.');
+        },
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+            clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            setTimeout(() => {
+                disabled.value = false;
+            }, 4000);
+        },
+    });
+};
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -118,67 +182,3 @@
         </form>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
-import NumericInput from '@/components/shared/inputs/NumericInput.vue';
-import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
-import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
-import type { EditPricingDetailInterface } from '@/types/admin/interfaces/EditPricingDetailInterface';
-import type { UpdatePricingDetailInterface } from '@/types/admin/interfaces/UpdatePricingDetailInterface';
-import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const { pricingDetail }: { pricingDetail: EditPricingDetailInterface } =
-    defineProps<{
-        pricingDetail: EditPricingDetailInterface;
-        categories: OptionInterface<PricingDetailCategoryEnum>[];
-        properties: OptionInterface<number | string>[];
-    }>();
-
-const disabled: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<UpdatePricingDetailInterface> =
-    useForm<UpdatePricingDetailInterface>({
-        name: pricingDetail.name,
-        category: pricingDetail.category,
-        description: pricingDetail.description,
-        price: pricingDetail.price,
-        property: pricingDetail.property,
-    });
-
-const submit = (): void => {
-    if (form.processing || disabled.value) {
-        return;
-    }
-
-    disabled.value = true;
-
-    form.patch(PricingDetailController.update.url(pricingDetail.uuid), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            toast.success('Pricing detail updated successfully.');
-        },
-        onError: (errors: ErrorInterface): void => {
-            displayFormErrors(errors);
-            clearErrorsLater(form);
-        },
-        onFinish: (): void => {
-            setTimeout(() => {
-                disabled.value = false;
-            }, 4000);
-        },
-    });
-};
-</script>

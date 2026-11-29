@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { type Component } from 'vue';
+
+import { iconComponent } from '@/lib/icon';
+import type { ValueCardInterface } from '@/types/app/interfaces/ValueCardInterface';
+
+const { card }: { card: ValueCardInterface } = defineProps<{
+    card: ValueCardInterface;
+}>();
+
+const icon: Component = iconComponent(card.icon);
+</script>
+
 <template>
     <div
         class="rounded-lg border border-neutral-800 bg-gray-900/50 p-6 transition-all duration-300 hover:border-purple-500/50"
@@ -15,16 +28,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import { type Component } from 'vue';
-
-import { iconComponent } from '@/lib/icon';
-import type { ValueCardInterface } from '@/types/app/interfaces/ValueCardInterface';
-
-const { card }: { card: ValueCardInterface } = defineProps<{
-    card: ValueCardInterface;
-}>();
-
-const icon: Component = iconComponent(card.icon);
-</script>

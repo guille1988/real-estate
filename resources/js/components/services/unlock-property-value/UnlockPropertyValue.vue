@@ -1,3 +1,51 @@
+<script setup lang="ts">
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import UnlockPropertyModal from '@/components/services/unlock-property-value/unlock-property-value-modal/UnlockPropertyModal.vue';
+import UnlockPropertyCard from '@/components/services/unlock-property-value/UnlockPropertyCard.vue';
+import type { UnlockPropertyCardInterface } from '@/types/app/interfaces/UnlockPropertyCardInterface';
+
+const firstThreeCards: UnlockPropertyCardInterface[] = [
+    {
+        id: 1,
+        icon: 'ChartIcon',
+        title: 'Valuation Mastery',
+        description:
+            'Discover the true worth of your property with our expert valuation services.',
+    },
+    {
+        id: 2,
+        icon: 'PieChartIcon',
+        title: 'Strategic Marketing',
+        description:
+            'Selling a property requires more than just a listing, it demands a strategic marketing approach.',
+    },
+    {
+        id: 3,
+        icon: 'StackedPlatesIcon',
+        title: 'Negotiation Wizardry',
+        description:
+            'Negotiating the best deal is an art, and our negotiation experts are masters of it.',
+    },
+];
+
+const lastCard: UnlockPropertyCardInterface = {
+    id: 4,
+    icon: 'HornIcon',
+    title: 'Closing Success',
+    description:
+        'A successful sale is not complete until the closing. We guide you through the intricate closing process.',
+};
+
+const showModal: Ref<boolean> = ref<boolean>(false);
+
+const openModal = (): void => {
+    showModal.value = true;
+};
+</script>
+
 <template>
     <section class="w-full bg-black py-8 text-white" id="unlock-property-value">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -59,50 +107,3 @@
         <UnlockPropertyModal v-model="showModal" />
     </section>
 </template>
-<script setup lang="ts">
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import UnlockPropertyModal from '@/components/services/unlock-property-value/unlock-property-value-modal/UnlockPropertyModal.vue';
-import UnlockPropertyCard from '@/components/services/unlock-property-value/UnlockPropertyCard.vue';
-import type { UnlockPropertyCardInterface } from '@/types/app/interfaces/UnlockPropertyCardInterface';
-
-const firstThreeCards: UnlockPropertyCardInterface[] = [
-    {
-        id: 1,
-        icon: 'ChartIcon',
-        title: 'Valuation Mastery',
-        description:
-            'Discover the true worth of your property with our expert valuation services.',
-    },
-    {
-        id: 2,
-        icon: 'PieChartIcon',
-        title: 'Strategic Marketing',
-        description:
-            'Selling a property requires more than just a listing, it demands a strategic marketing approach.',
-    },
-    {
-        id: 3,
-        icon: 'StackedPlatesIcon',
-        title: 'Negotiation Wizardry',
-        description:
-            'Negotiating the best deal is an art, and our negotiation experts are masters of it.',
-    },
-];
-
-const lastCard: UnlockPropertyCardInterface = {
-    id: 4,
-    icon: 'HornIcon',
-    title: 'Closing Success',
-    description:
-        'A successful sale is not complete until the closing. We guide you through the intricate closing process.',
-};
-
-const showModal: Ref<boolean> = ref<boolean>(false);
-
-const openModal = (): void => {
-    showModal.value = true;
-};
-</script>

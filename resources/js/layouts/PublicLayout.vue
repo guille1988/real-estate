@@ -1,11 +1,3 @@
-<template>
-    <div class="flex min-h-screen flex-col bg-gray-900 text-white">
-        <Navbar />
-        <slot />
-        <Footer />
-    </div>
-</template>
-
 <script lang="ts" setup>
 import { usePage } from '@inertiajs/vue3';
 import { onMounted, watch } from 'vue';
@@ -25,3 +17,11 @@ watch(
     (): void => displayErrors(page.props.errors),
 );
 </script>
+
+<template>
+    <div class="flex min-h-screen flex-col bg-gray-900 text-white">
+        <Navbar />
+        <slot />
+        <Footer />
+    </div>
+</template>

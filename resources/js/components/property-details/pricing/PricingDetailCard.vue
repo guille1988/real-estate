@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import type { PricingDetailInterface } from '@/types/app/interfaces/PricingDetailInterface';
+
+defineProps<{
+    detail: PricingDetailInterface;
+    hasBorder: boolean;
+}>();
+</script>
+
 <template>
     <div
         class="flex items-start justify-between"
@@ -19,12 +28,3 @@
         </p>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { PricingDetailInterface } from '@/types/app/interfaces/PricingDetailInterface';
-
-defineProps<{
-    detail: PricingDetailInterface;
-    hasBorder: boolean;
-}>();
-</script>

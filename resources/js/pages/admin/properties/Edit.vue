@@ -1,6 +1,3 @@
-<template>
-    <Edit :types="types" :locations="locations" :property="property" />
-</template>
 <script setup lang="ts">
 import Edit from '@/components/admin/properties/Edit.vue';
 import type { EditPropertyInterface } from '@/types/admin/interfaces/EditPropertyInterface';
@@ -14,3 +11,7 @@ defineProps<{
     types: OptionInterface<PropertyTypeEnum>[];
 }>();
 </script>
+
+<template>
+    <Edit :types="types" :locations="locations" :property="property" />
+</template>

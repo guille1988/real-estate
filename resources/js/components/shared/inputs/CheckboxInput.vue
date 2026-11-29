@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import type { CheckboxInputInterface } from '@/types/app/interfaces/CheckboxInputInterface';
+import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
+
+const {
+    id,
+    label,
+    modelValue,
+    textClass,
+    icon = false,
+} = defineProps<CheckboxInputInterface>();
+
+const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
+
+const handleInput = (event: Event): void => {
+    emit('update:modelValue', (event.target as HTMLInputElement).checked);
+};
+</script>
+
 <template>
     <div>
         <label v-if="!icon" class="flex items-center">
@@ -36,22 +55,3 @@
         </label>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { CheckboxInputInterface } from '@/types/app/interfaces/CheckboxInputInterface';
-import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
-
-const {
-    id,
-    label,
-    modelValue,
-    textClass,
-    icon = false,
-} = defineProps<CheckboxInputInterface>();
-
-const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
-
-const handleInput = (event: Event): void => {
-    emit('update:modelValue', (event.target as HTMLInputElement).checked);
-};
-</script>

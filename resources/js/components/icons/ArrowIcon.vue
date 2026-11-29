@@ -1,19 +1,3 @@
-<template>
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-    >
-        <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            :d="getDirection()"
-        />
-    </svg>
-</template>
-
 <script setup lang="ts">
 import { ArrowDirectionEnum } from '@/types/app/enums/ArrowDirectionEnum';
 
@@ -30,3 +14,19 @@ const getDirection = (): string => {
     return directions[direction];
 };
 </script>
+
+<template>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+    >
+        <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            :d="getDirection()"
+        />
+    </svg>
+</template>

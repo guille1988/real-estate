@@ -1,3 +1,44 @@
+<script setup lang="ts">
+import SubscriberController from '@/actions/App/Http/Controllers/Admin/SubscriberController';
+import Actions from '@/components/shared/tables/fields/Actions.vue';
+import Text from '@/components/shared/tables/fields/Text.vue';
+import Pagination from '@/components/shared/tables/Pagination.vue';
+import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
+import SearchBar from '@/components/shared/tables/SearchBar.vue';
+import TableHeader from '@/components/shared/tables/TableHeader.vue';
+import { useTableSelection } from '@/composables/useTableSelection';
+import type { IndexSubscriberInterface } from '@/types/admin/interfaces/IndexSubscriberInterface';
+import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
+
+const {
+    subscribers,
+}: {
+    subscribers: PaginatedInterface<IndexSubscriberInterface>;
+} = defineProps<{
+    subscribers: PaginatedInterface<IndexSubscriberInterface>;
+}>();
+
+const showPagination = (): boolean => subscribers.lastPage > 1;
+
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => subscribers.data,
+    {
+        bulkDestroyUrl: SubscriberController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected subscribers?. This action cannot be undone.',
+        success: 'Subscribers has been deleted successfully',
+    },
+);
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
@@ -110,44 +151,3 @@
         />
     </div>
 </template>
-
-<script setup lang="ts">
-import SubscriberController from '@/actions/App/Http/Controllers/Admin/SubscriberController';
-import Actions from '@/components/shared/tables/fields/Actions.vue';
-import Text from '@/components/shared/tables/fields/Text.vue';
-import Pagination from '@/components/shared/tables/Pagination.vue';
-import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
-import SearchBar from '@/components/shared/tables/SearchBar.vue';
-import TableHeader from '@/components/shared/tables/TableHeader.vue';
-import { useTableSelection } from '@/composables/useTableSelection';
-import type { IndexSubscriberInterface } from '@/types/admin/interfaces/IndexSubscriberInterface';
-import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
-import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
-
-const {
-    subscribers,
-}: {
-    subscribers: PaginatedInterface<IndexSubscriberInterface>;
-} = defineProps<{
-    subscribers: PaginatedInterface<IndexSubscriberInterface>;
-}>();
-
-const showPagination = (): boolean => subscribers.lastPage > 1;
-
-const {
-    selected,
-    isSelected,
-    toggleSelection,
-    allOnPageSelected,
-    toggleSelectAll,
-    bulkDelete,
-}: TableSelectionInterface = useTableSelection(
-    (): { uuid: string }[] => subscribers.data,
-    {
-        bulkDestroyUrl: SubscriberController.bulkDestroy.url(),
-        confirmation:
-            'Are you sure you want to delete the selected subscribers?. This action cannot be undone.',
-        success: 'Subscribers has been deleted successfully',
-    },
-);
-</script>

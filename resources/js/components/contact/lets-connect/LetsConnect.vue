@@ -1,3 +1,74 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import ContactController from '@/actions/App/Http/Controllers/ContactController';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
+import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
+import { clearErrorsLater } from '@/lib/errorHandling';
+import type { ContactMessageInquiryTypeEnum } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
+import type { ContactMessageSourceEnum } from '@/types/app/enums/ContactMessageSourceEnum';
+import type { LetsConnectFormInterface } from '@/types/app/interfaces/LetsConnectFormInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const {
+    inquiryTypes,
+    sources,
+}: {
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
+} = defineProps<{
+    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
+    sources: OptionInterface<ContactMessageSourceEnum>[];
+}>();
+
+const successMessage: string =
+    'Thank you for contacting us. We will get back to you as soon as possible.';
+
+const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
+const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
+
+const openTermsOfUseModal = (): void => {
+    showTermsOfUseModal.value = true;
+};
+
+const openPrivacyPolicyModal = (): void => {
+    showPrivacyPolicyModal.value = true;
+};
+
+const form: InertiaForm<LetsConnectFormInterface> =
+    useForm<LetsConnectFormInterface>({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        inquiryType: null,
+        source: null,
+        message: '',
+        termsAgreed: false,
+    });
+
+const submit = (): void => {
+    form.post(ContactController.store.url(), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset();
+            toast.success(successMessage);
+        },
+        onError: (): void => {
+            clearErrorsLater(form);
+        },
+    });
+};
+</script>
+
 <template>
     <section class="w-full bg-black py-8 text-white" id="lets-connect">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -182,74 +253,3 @@
     <TermsOfUseModal v-model="showTermsOfUseModal" />
     <PrivacyPolicyModal v-model="showPrivacyPolicyModal" />
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import ContactController from '@/actions/App/Http/Controllers/ContactController';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
-import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
-import { clearErrorsLater } from '@/lib/errorHandling';
-import type { ContactMessageInquiryTypeEnum } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
-import type { ContactMessageSourceEnum } from '@/types/app/enums/ContactMessageSourceEnum';
-import type { LetsConnectFormInterface } from '@/types/app/interfaces/LetsConnectFormInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const {
-    inquiryTypes,
-    sources,
-}: {
-    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
-    sources: OptionInterface<ContactMessageSourceEnum>[];
-} = defineProps<{
-    inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
-    sources: OptionInterface<ContactMessageSourceEnum>[];
-}>();
-
-const successMessage: string =
-    'Thank you for contacting us. We will get back to you as soon as possible.';
-
-const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
-const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
-
-const openTermsOfUseModal = (): void => {
-    showTermsOfUseModal.value = true;
-};
-
-const openPrivacyPolicyModal = (): void => {
-    showPrivacyPolicyModal.value = true;
-};
-
-const form: InertiaForm<LetsConnectFormInterface> =
-    useForm<LetsConnectFormInterface>({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        inquiryType: null,
-        source: null,
-        message: '',
-        termsAgreed: false,
-    });
-
-const submit = (): void => {
-    form.post(ContactController.store.url(), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset();
-            toast.success(successMessage);
-        },
-        onError: (): void => {
-            clearErrorsLater(form);
-        },
-    });
-};
-</script>

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import StarIcon from '@/components/icons/StarIcon.vue';
+</script>
+
 <template>
     <div class="mb-4 flex items-center gap-2">
         <div class="h-5 w-5 text-gray-400">
@@ -11,6 +15,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-import StarIcon from '@/components/icons/StarIcon.vue';
-</script>

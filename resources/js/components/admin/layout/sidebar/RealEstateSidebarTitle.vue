@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
+import DashboardController from '@/actions/App/Http/Controllers/Admin/DashboardController';
+import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
+
+const appName: string = import.meta.env.VITE_APP_NAME || 'Laravel';
+</script>
+
 <template>
     <Link
         :href="DashboardController.url()"
@@ -7,12 +16,3 @@
         <b class="text-lg font-black text-white"> {{ appName }} </b>
     </Link>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-
-import DashboardController from '@/actions/App/Http/Controllers/Admin/DashboardController';
-import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
-
-const appName: string = import.meta.env.VITE_APP_NAME || 'Laravel';
-</script>

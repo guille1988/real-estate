@@ -1,3 +1,32 @@
+<script setup lang="ts">
+import House from '@/components/about/journey/House.vue';
+import JourneyCard from '@/components/about/journey/JourneyCard.vue';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import type { JourneyCardInterface } from '@/types/app/interfaces/JourneyCardInterface';
+
+const { house }: { house: string } = defineProps<{
+    house: string;
+}>();
+
+const cards: JourneyCardInterface[] = [
+    {
+        id: 1,
+        title: '200+',
+        subtitle: 'Happy Customers',
+    },
+    {
+        id: 2,
+        title: '10K+',
+        subtitle: 'Properties For Clients',
+    },
+    {
+        id: 3,
+        title: '16+',
+        subtitle: 'Years of Experience',
+    },
+];
+</script>
+
 <template>
     <section
         class="w-full max-w-full overflow-x-hidden bg-black py-8 text-white"
@@ -37,31 +66,3 @@
         </div>
     </section>
 </template>
-<script setup lang="ts">
-import House from '@/components/about/journey/House.vue';
-import JourneyCard from '@/components/about/journey/JourneyCard.vue';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import type { JourneyCardInterface } from '@/types/app/interfaces/JourneyCardInterface';
-
-const { house }: { house: string } = defineProps<{
-    house: string;
-}>();
-
-const cards: JourneyCardInterface[] = [
-    {
-        id: 1,
-        title: '200+',
-        subtitle: 'Happy Customers',
-    },
-    {
-        id: 2,
-        title: '10K+',
-        subtitle: 'Properties For Clients',
-    },
-    {
-        id: 3,
-        title: '16+',
-        subtitle: 'Years of Experience',
-    },
-];
-</script>

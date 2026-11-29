@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import { type Component } from 'vue';
+
+import ArrowIcon from '@/components/icons/ArrowIcon.vue';
+import { iconComponent } from '@/lib/icon';
+import { ArrowDirectionEnum } from '@/types/app/enums/ArrowDirectionEnum';
+import type { GetInTouchCardInterface } from '@/types/app/interfaces/GetInTouchCardInterface';
+
+const { card }: { card: GetInTouchCardInterface } = defineProps<{
+    card: GetInTouchCardInterface;
+}>();
+
+const icon: Component = iconComponent(card.icon);
+</script>
+
 <template>
     <a
         :href="card.link"
@@ -21,17 +36,3 @@
         </div>
     </a>
 </template>
-<script setup lang="ts">
-import { type Component } from 'vue';
-
-import ArrowIcon from '@/components/icons/ArrowIcon.vue';
-import { iconComponent } from '@/lib/icon';
-import { ArrowDirectionEnum } from '@/types/app/enums/ArrowDirectionEnum';
-import type { GetInTouchCardInterface } from '@/types/app/interfaces/GetInTouchCardInterface';
-
-const { card }: { card: GetInTouchCardInterface } = defineProps<{
-    card: GetInTouchCardInterface;
-}>();
-
-const icon: Component = iconComponent(card.icon);
-</script>

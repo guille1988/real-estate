@@ -1,82 +1,3 @@
-<template>
-    <section class="bg-black px-4 py-8" id="search-property">
-        <div class="container mx-auto px-4">
-            <div class="mb-12 pl-4 text-left md:pl-36">
-                <h1 class="mb-4 text-2xl font-bold text-white md:text-3xl">
-                    Find Your Dream Property
-                </h1>
-                <p class="ml-0 max-w-6xl text-gray-400">
-                    Welcome to Real estate, where your dream property awaits in
-                    every corner of our beautiful world. Explore our curated
-                    selection of properties, each offering a unique story and a
-                    chance to redefine your life. With categories to suit every
-                    dreamer, your journey.
-                </p>
-            </div>
-
-            <div class="mx-auto mb-6 max-w-4xl py-8">
-                <div class="relative">
-                    <input
-                        type="text"
-                        v-model="search"
-                        placeholder="Search For A Property"
-                        class="w-full truncate rounded-lg bg-[#111] py-4 pr-16 pl-16 text-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-600 focus:outline-hidden sm:pr-40"
-                        @keyup.enter="applyFilters()"
-                    />
-                    <button
-                        @click="clearFilters()"
-                        type="button"
-                        :disabled="doesntHaveActiveFilters"
-                        class="pointer-events-auto absolute top-1/2 left-2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg bg-purple-500 text-white shadow-lg ring-1 ring-purple-300/60 hover:bg-purple-600 hover:ring-purple-400 focus:ring-2 focus:ring-purple-400 focus:outline-hidden"
-                        :class="{
-                            'cursor-not-allowed hover:bg-purple-600 hover:ring-purple-300/60':
-                                doesntHaveActiveFilters,
-                            'cursor-pointer': hasActiveFilters,
-                        }"
-                        aria-label="Clear filters"
-                        :aria-disabled="doesntHaveActiveFilters"
-                        title="Clear filters"
-                    >
-                        <TrashIcon class="h-5 w-5 text-white" />
-                    </button>
-                    <button
-                        @click="applyFilters()"
-                        type="button"
-                        :disabled="isSearching"
-                        class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-2 rounded-lg bg-purple-600 px-3 py-3 text-xs font-medium text-white hover:bg-purple-700 sm:px-6 sm:text-sm"
-                        :class="{
-                            'cursor-not-allowed opacity-70': isSearching,
-                            'cursor-pointer': !isSearching,
-                        }"
-                        :aria-busy="isSearching ? 'true' : 'false'"
-                    >
-                        <SearchIcon class="text-white" />
-                        <span class="hidden sm:inline">{{
-                            isSearching ? 'Searching....' : 'Find Property'
-                        }}</span>
-                    </button>
-                </div>
-            </div>
-
-            <div>
-                <div
-                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-                >
-                    <SearchFilterCard
-                        v-for="filterCard in filterCards"
-                        :key="filterCard.id"
-                        :card="filterCard"
-                        :selected-value="getSelectedValue(filterCard)"
-                        @option-selected="handleOptionSelected"
-                    />
-                </div>
-
-                <Properties :properties="properties" :filters="filters" />
-            </div>
-        </div>
-    </section>
-</template>
-
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
@@ -314,3 +235,82 @@ const clearFilters = (): void => {
     applyFilters(true);
 };
 </script>
+
+<template>
+    <section class="bg-black px-4 py-8" id="search-property">
+        <div class="container mx-auto px-4">
+            <div class="mb-12 pl-4 text-left md:pl-36">
+                <h1 class="mb-4 text-2xl font-bold text-white md:text-3xl">
+                    Find Your Dream Property
+                </h1>
+                <p class="ml-0 max-w-6xl text-gray-400">
+                    Welcome to Real estate, where your dream property awaits in
+                    every corner of our beautiful world. Explore our curated
+                    selection of properties, each offering a unique story and a
+                    chance to redefine your life. With categories to suit every
+                    dreamer, your journey.
+                </p>
+            </div>
+
+            <div class="mx-auto mb-6 max-w-4xl py-8">
+                <div class="relative">
+                    <input
+                        type="text"
+                        v-model="search"
+                        placeholder="Search For A Property"
+                        class="w-full truncate rounded-lg bg-[#111] py-4 pr-16 pl-16 text-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-600 focus:outline-hidden sm:pr-40"
+                        @keyup.enter="applyFilters()"
+                    />
+                    <button
+                        @click="clearFilters()"
+                        type="button"
+                        :disabled="doesntHaveActiveFilters"
+                        class="pointer-events-auto absolute top-1/2 left-2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg bg-purple-500 text-white shadow-lg ring-1 ring-purple-300/60 hover:bg-purple-600 hover:ring-purple-400 focus:ring-2 focus:ring-purple-400 focus:outline-hidden"
+                        :class="{
+                            'cursor-not-allowed hover:bg-purple-600 hover:ring-purple-300/60':
+                                doesntHaveActiveFilters,
+                            'cursor-pointer': hasActiveFilters,
+                        }"
+                        aria-label="Clear filters"
+                        :aria-disabled="doesntHaveActiveFilters"
+                        title="Clear filters"
+                    >
+                        <TrashIcon class="h-5 w-5 text-white" />
+                    </button>
+                    <button
+                        @click="applyFilters()"
+                        type="button"
+                        :disabled="isSearching"
+                        class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-2 rounded-lg bg-purple-600 px-3 py-3 text-xs font-medium text-white hover:bg-purple-700 sm:px-6 sm:text-sm"
+                        :class="{
+                            'cursor-not-allowed opacity-70': isSearching,
+                            'cursor-pointer': !isSearching,
+                        }"
+                        :aria-busy="isSearching ? 'true' : 'false'"
+                    >
+                        <SearchIcon class="text-white" />
+                        <span class="hidden sm:inline">{{
+                            isSearching ? 'Searching....' : 'Find Property'
+                        }}</span>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <div
+                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+                >
+                    <SearchFilterCard
+                        v-for="filterCard in filterCards"
+                        :key="filterCard.id"
+                        :card="filterCard"
+                        :selected-value="getSelectedValue(filterCard)"
+                        @option-selected="handleOptionSelected"
+                    />
+                </div>
+
+                <Properties :properties="properties" :filters="filters" />
+            </div>
+        </div>
+    </section>
+</template>

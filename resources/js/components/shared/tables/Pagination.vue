@@ -1,3 +1,56 @@
+<script setup lang="ts">
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/20/solid';
+import { Link } from '@inertiajs/vue3';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
+
+import type { PaginationLinksInterface } from '@/types/admin/interfaces/PaginationLinksInterface';
+
+const {
+    total,
+    from,
+    to,
+    links,
+    prevPageUrl,
+    nextPageUrl,
+}: {
+    total: number;
+    from: number | null;
+    to: number | null;
+    links: PaginationLinksInterface[];
+    prevPageUrl: string | null;
+    nextPageUrl: string | null;
+} = defineProps<{
+    total: number;
+    from: number | null;
+    to: number | null;
+    links: PaginationLinksInterface[];
+    prevPageUrl: string | null;
+    nextPageUrl: string | null;
+}>();
+
+const numberClass: string =
+    'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-200 hover:bg-white/5 hover:text-purple-500 focus:z-20 focus:outline-offset-0';
+
+const separatorClass: string =
+    'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-400 cursor-default select-none';
+
+const allLinks: ComputedRef<PaginationLinksInterface[]> = computed(
+    (): PaginationLinksInterface[] => {
+        return links.slice(1, links.length - 1);
+    },
+);
+
+const isSeparator = (page?: null | number): boolean =>
+    page === null || page === undefined;
+
+const getClass = (active: boolean): string => {
+    return active
+        ? 'relative z-10 inline-flex items-center bg-purple-500 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500'
+        : numberClass;
+};
+</script>
+
 <template>
     <div
         class="flex items-center justify-between border-t border-white/10 px-4 py-3 sm:px-6"
@@ -79,56 +132,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/20/solid';
-import { Link } from '@inertiajs/vue3';
-import type { ComputedRef } from 'vue';
-import { computed } from 'vue';
-
-import type { PaginationLinksInterface } from '@/types/admin/interfaces/PaginationLinksInterface';
-
-const {
-    total,
-    from,
-    to,
-    links,
-    prevPageUrl,
-    nextPageUrl,
-}: {
-    total: number;
-    from: number | null;
-    to: number | null;
-    links: PaginationLinksInterface[];
-    prevPageUrl: string | null;
-    nextPageUrl: string | null;
-} = defineProps<{
-    total: number;
-    from: number | null;
-    to: number | null;
-    links: PaginationLinksInterface[];
-    prevPageUrl: string | null;
-    nextPageUrl: string | null;
-}>();
-
-const numberClass: string =
-    'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-200 hover:bg-white/5 hover:text-purple-500 focus:z-20 focus:outline-offset-0';
-
-const separatorClass: string =
-    'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-400 cursor-default select-none';
-
-const allLinks: ComputedRef<PaginationLinksInterface[]> = computed(
-    (): PaginationLinksInterface[] => {
-        return links.slice(1, links.length - 1);
-    },
-);
-
-const isSeparator = (page?: null | number): boolean =>
-    page === null || page === undefined;
-
-const getClass = (active: boolean): string => {
-    return active
-        ? 'relative z-10 inline-flex items-center bg-purple-500 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500'
-        : numberClass;
-};
-</script>

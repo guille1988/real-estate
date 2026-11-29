@@ -1,8 +1,3 @@
-<template>
-    <MobileSidebar v-model:open="isOpen" :items="items" />
-    <DesktopSidebar :items="items" />
-</template>
-
 <script setup lang="ts">
 import {
     ChartPieIcon,
@@ -135,3 +130,8 @@ const items = computed<SidebarNavigationInterface[]>(
     },
 );
 </script>
+
+<template>
+    <MobileSidebar v-model:open="isOpen" :items="items" />
+    <DesktopSidebar :items="items" />
+</template>

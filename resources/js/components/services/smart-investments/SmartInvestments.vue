@@ -1,3 +1,50 @@
+<script setup lang="ts">
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import SmartInvestmentsModal from '@/components/services/smart-investments/smart-investments-modal/SmartInvestmentsModal.vue';
+import SmartInvestmentsCard from '@/components/services/smart-investments/SmartInvestmentsCard.vue';
+import type { SmartInvestmentsCardInterface } from '@/types/app/interfaces/SmartInvestmentsCardInterface';
+
+const cards: SmartInvestmentsCardInterface[] = [
+    {
+        id: 1,
+        icon: 'ChartIcon',
+        title: 'Market Insight',
+        description:
+            'Stay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions.',
+    },
+    {
+        id: 2,
+        icon: 'FlameIcon',
+        title: 'ROI Assessment',
+        description:
+            'Make investment decisions with confidence. Our ROI Assessment services evaluate the potential returns on your investments.',
+    },
+    {
+        id: 3,
+        icon: 'LampIcon',
+        title: 'Customized Strategies',
+        description:
+            'Every investor is unique and so are their goals. We develop Customized Investment Strategies tailored to your specific needs.',
+    },
+    {
+        id: 4,
+        icon: 'SunIcon',
+        title: 'Diversification Mastery',
+        description:
+            'Diversify your real estate portfolio effectively. Our experts guide you in spreading your investments across various property types and locations.',
+    },
+];
+
+const showModal: Ref<boolean> = ref<boolean>(false);
+
+const openModal = (): void => {
+    showModal.value = true;
+};
+</script>
+
 <template>
     <section class="w-full bg-black py-8 text-white" id="smart-investments">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -52,49 +99,3 @@
         <SmartInvestmentsModal v-model="showModal" />
     </section>
 </template>
-<script setup lang="ts">
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import SmartInvestmentsModal from '@/components/services/smart-investments/smart-investments-modal/SmartInvestmentsModal.vue';
-import SmartInvestmentsCard from '@/components/services/smart-investments/SmartInvestmentsCard.vue';
-import type { SmartInvestmentsCardInterface } from '@/types/app/interfaces/SmartInvestmentsCardInterface';
-
-const cards: SmartInvestmentsCardInterface[] = [
-    {
-        id: 1,
-        icon: 'ChartIcon',
-        title: 'Market Insight',
-        description:
-            'Stay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions.',
-    },
-    {
-        id: 2,
-        icon: 'FlameIcon',
-        title: 'ROI Assessment',
-        description:
-            'Make investment decisions with confidence. Our ROI Assessment services evaluate the potential returns on your investments.',
-    },
-    {
-        id: 3,
-        icon: 'LampIcon',
-        title: 'Customized Strategies',
-        description:
-            'Every investor is unique and so are their goals. We develop Customized Investment Strategies tailored to your specific needs.',
-    },
-    {
-        id: 4,
-        icon: 'SunIcon',
-        title: 'Diversification Mastery',
-        description:
-            'Diversify your real estate portfolio effectively. Our experts guide you in spreading your investments across various property types and locations.',
-    },
-];
-
-const showModal: Ref<boolean> = ref<boolean>(false);
-
-const openModal = (): void => {
-    showModal.value = true;
-};
-</script>

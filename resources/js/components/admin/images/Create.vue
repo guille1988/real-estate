@@ -1,3 +1,175 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import ImageController from '@/actions/App/Http/Controllers/Admin/ImageController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
+import ImageInput from '@/components/shared/inputs/ImageInput.vue';
+import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
+import Modal from '@/components/shared/modals/Modal.vue';
+import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import type { StoreImageInterface } from '@/types/admin/interfaces/StoreImageInterface';
+import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+defineProps<{
+    properties: OptionInterface<number | string>[];
+}>();
+
+const disabled: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<StoreImageInterface> = useForm<StoreImageInterface>({
+    property: null,
+    images: [],
+});
+
+const multiFileInput: Ref<HTMLInputElement | null> = ref(null);
+
+const openMultiImagePicker = (): void => {
+    multiFileInput.value?.click();
+};
+
+const onMultiFiles = (event: Event): void => {
+    const input = event.target as HTMLInputElement;
+
+    if (!input.files || input.files.length === 0) {
+        return;
+    }
+
+    Array.from(input.files).forEach((file: File) => {
+        form.images.push({ file, isDefault: false });
+    });
+
+    input.value = '';
+};
+
+const removeImage = (index: number): void => {
+    if (form.processing) {
+        return;
+    }
+
+    const confirmed: boolean = confirm(
+        'Are you sure you want to remove this image?',
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    form.images.splice(index, 1);
+};
+
+const removeAllImages = (): void => {
+    if (form.processing || form.images.length === 0) {
+        return;
+    }
+
+    const confirmed: boolean = confirm(
+        'Are you sure you want to remove all images? This action cannot be undone.',
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    if (isPreviewOpen.value) {
+        isPreviewOpen.value = false;
+    }
+    if (previewObjectUrl.value) {
+        URL.revokeObjectURL(previewObjectUrl.value);
+        previewObjectUrl.value = null;
+    }
+    previewSrc.value = null;
+
+    form.images.splice(0, form.images.length);
+
+    if (multiFileInput.value) {
+        multiFileInput.value.value = '';
+    }
+
+    form.clearErrors();
+};
+
+const isPreviewOpen: Ref<boolean> = ref<boolean>(false);
+const previewSrc: Ref<string | null> = ref<string | null>(null);
+const previewObjectUrl: Ref<string | null> = ref<string | null>(null);
+
+const openPreviewFromIndex = (index: number): void => {
+    const image:
+        | {
+              file: File | string | null;
+          }
+        | undefined = form.images[index] as
+        | { file: File | string | null }
+        | undefined;
+
+    if (!image || !image.file) {
+        return;
+    }
+
+    if (previewObjectUrl.value) {
+        URL.revokeObjectURL(previewObjectUrl.value);
+        previewObjectUrl.value = null;
+    }
+
+    if (image.file instanceof File) {
+        previewObjectUrl.value = URL.createObjectURL(image.file);
+        previewSrc.value = previewObjectUrl.value;
+    } else {
+        previewSrc.value = image.file;
+    }
+
+    isPreviewOpen.value = !!previewSrc.value;
+};
+
+const submit = (): void => {
+    if (form.processing || disabled.value) {
+        return;
+    }
+
+    disabled.value = true;
+
+    form.post(ImageController.store.url(), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset();
+            toast.success('Images were created successfully.');
+        },
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+
+            clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            setTimeout(() => {
+                disabled.value = false;
+            }, 4000);
+        },
+    });
+};
+
+watch(
+    (): boolean => isPreviewOpen.value,
+    (open: boolean): void => {
+        if (!open && previewObjectUrl.value) {
+            URL.revokeObjectURL(previewObjectUrl.value);
+            previewObjectUrl.value = null;
+        }
+    },
+);
+
+onBeforeUnmount((): void => {
+    if (previewObjectUrl.value) {
+        URL.revokeObjectURL(previewObjectUrl.value);
+        previewObjectUrl.value = null;
+    }
+});
+</script>
+
 <template>
     <div
         class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
@@ -208,175 +380,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { onBeforeUnmount, ref, watch } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import ImageController from '@/actions/App/Http/Controllers/Admin/ImageController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
-import ImageInput from '@/components/shared/inputs/ImageInput.vue';
-import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
-import Modal from '@/components/shared/modals/Modal.vue';
-import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
-import type { StoreImageInterface } from '@/types/admin/interfaces/StoreImageInterface';
-import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-defineProps<{
-    properties: OptionInterface<number | string>[];
-}>();
-
-const disabled: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<StoreImageInterface> = useForm<StoreImageInterface>({
-    property: null,
-    images: [],
-});
-
-const multiFileInput: Ref<HTMLInputElement | null> = ref(null);
-
-const openMultiImagePicker = (): void => {
-    multiFileInput.value?.click();
-};
-
-const onMultiFiles = (event: Event): void => {
-    const input = event.target as HTMLInputElement;
-
-    if (!input.files || input.files.length === 0) {
-        return;
-    }
-
-    Array.from(input.files).forEach((file: File) => {
-        form.images.push({ file, isDefault: false });
-    });
-
-    input.value = '';
-};
-
-const removeImage = (index: number): void => {
-    if (form.processing) {
-        return;
-    }
-
-    const confirmed: boolean = confirm(
-        'Are you sure you want to remove this image?',
-    );
-
-    if (!confirmed) {
-        return;
-    }
-
-    form.images.splice(index, 1);
-};
-
-const removeAllImages = (): void => {
-    if (form.processing || form.images.length === 0) {
-        return;
-    }
-
-    const confirmed: boolean = confirm(
-        'Are you sure you want to remove all images? This action cannot be undone.',
-    );
-
-    if (!confirmed) {
-        return;
-    }
-
-    if (isPreviewOpen.value) {
-        isPreviewOpen.value = false;
-    }
-    if (previewObjectUrl.value) {
-        URL.revokeObjectURL(previewObjectUrl.value);
-        previewObjectUrl.value = null;
-    }
-    previewSrc.value = null;
-
-    form.images.splice(0, form.images.length);
-
-    if (multiFileInput.value) {
-        multiFileInput.value.value = '';
-    }
-
-    form.clearErrors();
-};
-
-const isPreviewOpen: Ref<boolean> = ref<boolean>(false);
-const previewSrc: Ref<string | null> = ref<string | null>(null);
-const previewObjectUrl: Ref<string | null> = ref<string | null>(null);
-
-const openPreviewFromIndex = (index: number): void => {
-    const image:
-        | {
-              file: File | string | null;
-          }
-        | undefined = form.images[index] as
-        | { file: File | string | null }
-        | undefined;
-
-    if (!image || !image.file) {
-        return;
-    }
-
-    if (previewObjectUrl.value) {
-        URL.revokeObjectURL(previewObjectUrl.value);
-        previewObjectUrl.value = null;
-    }
-
-    if (image.file instanceof File) {
-        previewObjectUrl.value = URL.createObjectURL(image.file);
-        previewSrc.value = previewObjectUrl.value;
-    } else {
-        previewSrc.value = image.file;
-    }
-
-    isPreviewOpen.value = !!previewSrc.value;
-};
-
-const submit = (): void => {
-    if (form.processing || disabled.value) {
-        return;
-    }
-
-    disabled.value = true;
-
-    form.post(ImageController.store.url(), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset();
-            toast.success('Images were created successfully.');
-        },
-        onError: (errors: ErrorInterface): void => {
-            displayFormErrors(errors);
-
-            clearErrorsLater(form);
-        },
-        onFinish: (): void => {
-            setTimeout(() => {
-                disabled.value = false;
-            }, 4000);
-        },
-    });
-};
-
-watch(
-    (): boolean => isPreviewOpen.value,
-    (open: boolean): void => {
-        if (!open && previewObjectUrl.value) {
-            URL.revokeObjectURL(previewObjectUrl.value);
-            previewObjectUrl.value = null;
-        }
-    },
-);
-
-onBeforeUnmount((): void => {
-    if (previewObjectUrl.value) {
-        URL.revokeObjectURL(previewObjectUrl.value);
-        previewObjectUrl.value = null;
-    }
-});
-</script>

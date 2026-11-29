@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import FaceIcon from '@/components/icons/FaceIcon.vue';
+import GridIcon from '@/components/icons/GridIcon.vue';
+import ThunderIcon from '@/components/icons/ThunderIcon.vue';
+import type { ClientInterface } from '@/types/app/interfaces/ClientInterface';
+
+const { card }: { card: ClientInterface } = defineProps<{
+    card: ClientInterface;
+}>();
+
+const visitWebsite = (): void => {
+    window.open(card.url, '_blank');
+};
+</script>
+
 <template>
     <div
         class="rounded-lg border border-gray-800 bg-gray-900/50 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-purple-900/30 hover:shadow-lg hover:shadow-purple-900/20"
@@ -41,17 +56,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-import FaceIcon from '@/components/icons/FaceIcon.vue';
-import GridIcon from '@/components/icons/GridIcon.vue';
-import ThunderIcon from '@/components/icons/ThunderIcon.vue';
-import type { ClientInterface } from '@/types/app/interfaces/ClientInterface';
-
-const { card }: { card: ClientInterface } = defineProps<{
-    card: ClientInterface;
-}>();
-
-const visitWebsite = (): void => {
-    window.open(card.url, '_blank');
-};
-</script>

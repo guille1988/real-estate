@@ -1,38 +1,3 @@
-<template>
-    <td class="w-0 px-4 py-5 text-left text-sm font-medium whitespace-nowrap">
-        <div class="flex items-center gap-3">
-            <Link
-                v-if="showUrl"
-                prefetch
-                :title="getTitle(ActionEnum.Show)"
-                :href="showUrl"
-                class="text-purple-400 hover:text-purple-300"
-            >
-                <EyeIcon class="size-6" aria-hidden="true" />
-            </Link>
-            <Link
-                v-if="editUrl"
-                prefetch
-                :href="editUrl"
-                :title="getTitle(ActionEnum.Edit)"
-                class="text-purple-400 hover:text-purple-300"
-            >
-                <PencilSquareIcon class="size-6" aria-hidden="true" />
-            </Link>
-            <slot />
-            <button
-                v-if="deleteUrl"
-                :title="getTitle(ActionEnum.Delete)"
-                type="button"
-                class="text-purple-400 hover:text-purple-300"
-                @click="deleteRecord()"
-            >
-                <TrashIcon class="size-5" aria-hidden="true" />
-            </button>
-        </div>
-    </td>
-</template>
-
 <script setup lang="ts">
 import {
     EyeIcon,
@@ -84,3 +49,38 @@ const deleteRecord = (): void => {
     });
 };
 </script>
+
+<template>
+    <td class="w-0 px-4 py-5 text-left text-sm font-medium whitespace-nowrap">
+        <div class="flex items-center gap-3">
+            <Link
+                v-if="showUrl"
+                prefetch
+                :title="getTitle(ActionEnum.Show)"
+                :href="showUrl"
+                class="text-purple-400 hover:text-purple-300"
+            >
+                <EyeIcon class="size-6" aria-hidden="true" />
+            </Link>
+            <Link
+                v-if="editUrl"
+                prefetch
+                :href="editUrl"
+                :title="getTitle(ActionEnum.Edit)"
+                class="text-purple-400 hover:text-purple-300"
+            >
+                <PencilSquareIcon class="size-6" aria-hidden="true" />
+            </Link>
+            <slot />
+            <button
+                v-if="deleteUrl"
+                :title="getTitle(ActionEnum.Delete)"
+                type="button"
+                class="text-purple-400 hover:text-purple-300"
+                @click="deleteRecord()"
+            >
+                <TrashIcon class="size-5" aria-hidden="true" />
+            </button>
+        </div>
+    </td>
+</template>

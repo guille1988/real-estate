@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import BarChart from '@/components/admin/dashboard/BarChart.vue';
+import LineChart from '@/components/admin/dashboard/LineChart.vue';
+import Stats from '@/components/admin/dashboard/Stats.vue';
+import type { StatsInterface } from '@/types/admin/interfaces/StatsInterface';
+import type { LastSevenDaysMessagesInterface } from '@/types/app/interfaces/LastSevenDaysMessagesInterface';
+import type { LastTwelveMonthsMessagesInterface } from '@/types/app/interfaces/LastTwelveMonthsMessagesInterface';
+
+defineProps<{
+    lastTwelveMonthsMessages: LastTwelveMonthsMessagesInterface;
+    lastSevenDaysMessages: LastSevenDaysMessagesInterface;
+    stats: StatsInterface[];
+}>();
+</script>
+
 <template>
     <div
         class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
@@ -25,17 +40,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-import BarChart from '@/components/admin/dashboard/BarChart.vue';
-import LineChart from '@/components/admin/dashboard/LineChart.vue';
-import Stats from '@/components/admin/dashboard/Stats.vue';
-import type { StatsInterface } from '@/types/admin/interfaces/StatsInterface';
-import type { LastSevenDaysMessagesInterface } from '@/types/app/interfaces/LastSevenDaysMessagesInterface';
-import type { LastTwelveMonthsMessagesInterface } from '@/types/app/interfaces/LastTwelveMonthsMessagesInterface';
-
-defineProps<{
-    lastTwelveMonthsMessages: LastTwelveMonthsMessagesInterface;
-    lastSevenDaysMessages: LastSevenDaysMessagesInterface;
-    stats: StatsInterface[];
-}>();
-</script>

@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
+import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import { PricingDetailCategoryColors } from '@/types/admin/enums/PricingDetailCategoryEnum';
+import type { ShowPricingDetailInterface } from '@/types/admin/interfaces/ShowPricingDetailInterface';
+
+const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
+    defineProps<{
+        pricingDetail: ShowPricingDetailInterface;
+    }>();
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -102,16 +115,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
-import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import { PricingDetailCategoryColors } from '@/types/admin/enums/PricingDetailCategoryEnum';
-import type { ShowPricingDetailInterface } from '@/types/admin/interfaces/ShowPricingDetailInterface';
-
-const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
-    defineProps<{
-        pricingDetail: ShowPricingDetailInterface;
-    }>();
-</script>

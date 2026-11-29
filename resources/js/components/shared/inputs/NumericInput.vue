@@ -1,22 +1,3 @@
-<template>
-    <div>
-        <label :for="id" class="mb-2 block text-sm">{{ label }}</label>
-        <div class="relative">
-            <input
-                :id="id"
-                :value="modelValue"
-                @input="handleInput($event)"
-                type="number"
-                :min="minValue"
-                :placeholder="placeholder"
-                :class="[
-                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden',
-                ]"
-            />
-        </div>
-    </div>
-</template>
-
 <script setup lang="ts">
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
@@ -73,3 +54,22 @@ const handleInput = (event: Event): void => {
     emit('update:modelValue', 0);
 };
 </script>
+
+<template>
+    <div>
+        <label :for="id" class="mb-2 block text-sm">{{ label }}</label>
+        <div class="relative">
+            <input
+                :id="id"
+                :value="modelValue"
+                @input="handleInput($event)"
+                type="number"
+                :min="minValue"
+                :placeholder="placeholder"
+                :class="[
+                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden',
+                ]"
+            />
+        </div>
+    </div>
+</template>

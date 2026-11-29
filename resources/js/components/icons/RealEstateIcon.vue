@@ -1,13 +1,3 @@
-<template>
-    <img
-        :src="realEstateLogo"
-        :width="width"
-        :height="height"
-        alt="Real estate logo"
-        class="object-contain"
-    />
-</template>
-
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 
@@ -25,3 +15,13 @@ withDefaults(
 const page = usePage();
 const realEstateLogo: string = page.props.globalAssets.realEstateLogo;
 </script>
+
+<template>
+    <img
+        :src="realEstateLogo"
+        :width="width"
+        :height="height"
+        alt="Real estate logo"
+        class="object-contain"
+    />
+</template>

@@ -1,3 +1,23 @@
+<script setup lang="ts">
+import PropertyMessageController from '@/actions/App/Http/Controllers/Admin/PropertyMessageController';
+import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import type { ShowPropertyMessageInterface } from '@/types/admin/interfaces/ShowPropertyMessageInterface';
+import {
+    PropertyMessageBudgetColors,
+    PropertyMessageBudgetLabels,
+} from '@/types/app/enums/PropertyMessageBudgetEnum';
+import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
+
+const { propertyMessage }: { propertyMessage: ShowPropertyMessageInterface } =
+    defineProps<{
+        propertyMessage: ShowPropertyMessageInterface;
+    }>();
+
+const getBudgetLabel = (): string =>
+    PropertyMessageBudgetLabels[propertyMessage.budget];
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -178,23 +198,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import PropertyMessageController from '@/actions/App/Http/Controllers/Admin/PropertyMessageController';
-import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import type { ShowPropertyMessageInterface } from '@/types/admin/interfaces/ShowPropertyMessageInterface';
-import {
-    PropertyMessageBudgetColors,
-    PropertyMessageBudgetLabels,
-} from '@/types/app/enums/PropertyMessageBudgetEnum';
-import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
-
-const { propertyMessage }: { propertyMessage: ShowPropertyMessageInterface } =
-    defineProps<{
-        propertyMessage: ShowPropertyMessageInterface;
-    }>();
-
-const getBudgetLabel = (): string =>
-    PropertyMessageBudgetLabels[propertyMessage.budget];
-</script>

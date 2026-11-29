@@ -1,3 +1,61 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import ProfileController from '@/actions/App/Http/Controllers/Admin/ProfileController';
+import ImageInput from '@/components/shared/inputs/ImageInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import { useAuthUser } from '@/composables/useAuthUser';
+import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { FormMethodEnum } from '@/types/admin/enums/FormMethodEnum';
+import type { ProfileFormInterface } from '@/types/admin/interfaces/ProfileFormInterface';
+import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
+import type { UserInterface } from '@/types/app/interfaces/UserInterface';
+
+const user: UserInterface = useAuthUser().value;
+
+const successMessage: string = 'Profile saved successfully.';
+const name: Ref<string> = ref<string>(user.name || '');
+const thumbnail: Ref<string> = ref<string>(user.thumbnail || '');
+
+const form: InertiaForm<ProfileFormInterface> = useForm<ProfileFormInterface>({
+    name: '',
+    currentPassword: '',
+    password: '',
+    passwordConfirmation: '',
+    thumbnail: null,
+});
+
+const submit = (): void => {
+    form.transform((data: ProfileFormInterface): ProfileFormInterface => {
+        return {
+            ...data,
+            name: name.value,
+            _method: FormMethodEnum.Patch,
+        };
+    });
+
+    // A file only travels in a POST, so the form is posted and spoofs the PATCH with _method.
+    form.post(ProfileController.update.url(), {
+        forceFormData: true,
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset('currentPassword', 'password', 'passwordConfirmation');
+
+            toast.success(successMessage);
+        },
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+
+            clearErrorsLater(form);
+        },
+    });
+};
+</script>
+
 <template>
     <div
         class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
@@ -193,60 +251,3 @@
         </form>
     </div>
 </template>
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import ProfileController from '@/actions/App/Http/Controllers/Admin/ProfileController';
-import ImageInput from '@/components/shared/inputs/ImageInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import { useAuthUser } from '@/composables/useAuthUser';
-import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
-import { FormMethodEnum } from '@/types/admin/enums/FormMethodEnum';
-import type { ProfileFormInterface } from '@/types/admin/interfaces/ProfileFormInterface';
-import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-import type { UserInterface } from '@/types/app/interfaces/UserInterface';
-
-const user: UserInterface = useAuthUser().value;
-
-const successMessage: string = 'Profile saved successfully.';
-const name: Ref<string> = ref<string>(user.name || '');
-const thumbnail: Ref<string> = ref<string>(user.thumbnail || '');
-
-const form: InertiaForm<ProfileFormInterface> = useForm<ProfileFormInterface>({
-    name: '',
-    currentPassword: '',
-    password: '',
-    passwordConfirmation: '',
-    thumbnail: null,
-});
-
-const submit = (): void => {
-    form.transform((data: ProfileFormInterface): ProfileFormInterface => {
-        return {
-            ...data,
-            name: name.value,
-            _method: FormMethodEnum.Patch,
-        };
-    });
-
-    // A file only travels in a POST, so the form is posted and spoofs the PATCH with _method.
-    form.post(ProfileController.update.url(), {
-        forceFormData: true,
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset('currentPassword', 'password', 'passwordConfirmation');
-
-            toast.success(successMessage);
-        },
-        onError: (errors: ErrorInterface): void => {
-            displayFormErrors(errors);
-
-            clearErrorsLater(form);
-        },
-    });
-};
-</script>

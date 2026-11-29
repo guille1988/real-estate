@@ -1,76 +1,3 @@
-<template>
-    <div class="relative inline-flex" ref="container">
-        <button
-            type="button"
-            class="inline-flex items-center gap-2 rounded-md bg-gray-600 px-3 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-white/10 ring-inset hover:bg-purple-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
-            @click="toggle"
-            :aria-expanded="isOpen ? 'true' : 'false'"
-        >
-            <FunnelIcon class="size-5" />
-            <span>{{ label }}</span>
-            <span
-                v-if="activeCount > 0"
-                class="ml-1 inline-flex items-center rounded-full bg-purple-500/20 px-2 py-0.5 text-xs font-medium text-purple-200 ring-1 ring-purple-300/30 ring-inset"
-            >
-                {{ activeCount }}
-            </span>
-        </button>
-
-        <div
-            v-if="isOpen"
-            class="fixed inset-x-4 top-20 z-20 rounded-lg border border-white/10 bg-gray-800/90 p-3 text-sm text-gray-200 shadow-xl backdrop-blur supports-backdrop-filter:bg-gray-800/70 sm:absolute sm:inset-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-72 sm:origin-top-right"
-        >
-            <div class="flex items-center justify-between pb-2">
-                <p class="text-xs tracking-wide text-gray-400 uppercase">
-                    {{ label }}
-                </p>
-                <div class="flex items-center gap-2">
-                    <button
-                        type="button"
-                        class="rounded-md p-1 text-gray-300 hover:bg-white/10 hover:text-white"
-                        aria-label="Close filters"
-                        title="Close"
-                        @click="closeDropdown"
-                    >
-                        <XMarkIcon class="size-4" />
-                    </button>
-                    <button
-                        type="button"
-                        class="text-xs font-medium text-purple-300 hover:text-purple-200"
-                        @click="clear"
-                    >
-                        Clear
-                    </button>
-                    <button
-                        type="button"
-                        class="rounded-md bg-purple-600 px-2 py-1 text-xs font-semibold text-white hover:bg-purple-500"
-                        @click="apply"
-                    >
-                        Apply
-                    </button>
-                </div>
-            </div>
-
-            <div
-                class="max-h-[60vh] space-y-3 overflow-y-auto pr-1 sm:max-h-80"
-            >
-                <div v-if="filtersAreEmpty()">
-                    <p class="text-gray-400">No filters configured.</p>
-                </div>
-
-                <div v-else v-for="(options, name) in filters" :key="name">
-                    <Filter
-                        :modelValue="getSelected(name)"
-                        @update:modelValue="onUpdate(name, $event)"
-                        :label="formatLabel(name)"
-                        :options="options"
-                    />
-                </div>
-            </div>
-        </div>
-    </div>
-</template>
-
 <script setup lang="ts">
 import { FunnelIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import { router, usePage } from '@inertiajs/vue3';
@@ -243,3 +170,76 @@ onBeforeUnmount((): void => {
     document.removeEventListener('click', handleClickOutside);
 });
 </script>
+
+<template>
+    <div class="relative inline-flex" ref="container">
+        <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-md bg-gray-600 px-3 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-white/10 ring-inset hover:bg-purple-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
+            @click="toggle"
+            :aria-expanded="isOpen ? 'true' : 'false'"
+        >
+            <FunnelIcon class="size-5" />
+            <span>{{ label }}</span>
+            <span
+                v-if="activeCount > 0"
+                class="ml-1 inline-flex items-center rounded-full bg-purple-500/20 px-2 py-0.5 text-xs font-medium text-purple-200 ring-1 ring-purple-300/30 ring-inset"
+            >
+                {{ activeCount }}
+            </span>
+        </button>
+
+        <div
+            v-if="isOpen"
+            class="fixed inset-x-4 top-20 z-20 rounded-lg border border-white/10 bg-gray-800/90 p-3 text-sm text-gray-200 shadow-xl backdrop-blur supports-backdrop-filter:bg-gray-800/70 sm:absolute sm:inset-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-72 sm:origin-top-right"
+        >
+            <div class="flex items-center justify-between pb-2">
+                <p class="text-xs tracking-wide text-gray-400 uppercase">
+                    {{ label }}
+                </p>
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        class="rounded-md p-1 text-gray-300 hover:bg-white/10 hover:text-white"
+                        aria-label="Close filters"
+                        title="Close"
+                        @click="closeDropdown"
+                    >
+                        <XMarkIcon class="size-4" />
+                    </button>
+                    <button
+                        type="button"
+                        class="text-xs font-medium text-purple-300 hover:text-purple-200"
+                        @click="clear"
+                    >
+                        Clear
+                    </button>
+                    <button
+                        type="button"
+                        class="rounded-md bg-purple-600 px-2 py-1 text-xs font-semibold text-white hover:bg-purple-500"
+                        @click="apply"
+                    >
+                        Apply
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="max-h-[60vh] space-y-3 overflow-y-auto pr-1 sm:max-h-80"
+            >
+                <div v-if="filtersAreEmpty()">
+                    <p class="text-gray-400">No filters configured.</p>
+                </div>
+
+                <div v-else v-for="(options, name) in filters" :key="name">
+                    <Filter
+                        :modelValue="getSelected(name)"
+                        @update:modelValue="onUpdate(name, $event)"
+                        :label="formatLabel(name)"
+                        :options="options"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

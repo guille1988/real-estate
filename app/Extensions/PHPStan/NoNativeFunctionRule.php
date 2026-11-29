@@ -48,7 +48,7 @@ final class NoNativeFunctionRule implements Rule
         'is_file' => 'File::isFile()',
         'is_readable' => 'File::isReadable()',
         'is_writable' => 'File::isWritable()',
-        'json_decode' => 'Collection::fromJson()',
+        'json_decode' => 'collect()->fromJson()',
         'json_encode' => 'Js::encode()',
         'lcfirst' => 'str()->lcfirst()',
         'ltrim' => 'str()->ltrim()',

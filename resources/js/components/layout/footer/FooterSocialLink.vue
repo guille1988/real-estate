@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import SocialLinkIcon from '@/components/icons/SocialLinkIcon.vue';
+import type { SocialLinkInterface } from '@/types/app/interfaces/SocialLinkInterface';
+
+const { socialLink }: { socialLink: SocialLinkInterface } = defineProps<{
+    socialLink: SocialLinkInterface;
+}>();
+</script>
+
 <template>
     <a
         :href="socialLink.url"
@@ -8,12 +17,3 @@
         <SocialLinkIcon :icon="socialLink.icon" />
     </a>
 </template>
-
-<script setup lang="ts">
-import SocialLinkIcon from '@/components/icons/SocialLinkIcon.vue';
-import type { SocialLinkInterface } from '@/types/app/interfaces/SocialLinkInterface';
-
-const { socialLink }: { socialLink: SocialLinkInterface } = defineProps<{
-    socialLink: SocialLinkInterface;
-}>();
-</script>

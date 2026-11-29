@@ -1,19 +1,3 @@
-<template>
-    <div class="min-h-screen bg-gray-900 text-white">
-        <Sidebar v-model:open="open" />
-
-        <div class="lg:pl-72">
-            <Topbar v-model:open="open" />
-
-            <main class="h-[calc(100vh-4rem)] overflow-auto py-6" scroll-region>
-                <div class="h-full min-h-0 px-4 sm:px-6 lg:px-8">
-                    <slot />
-                </div>
-            </main>
-        </div>
-    </div>
-</template>
-
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
@@ -43,3 +27,19 @@ watch(
     },
 );
 </script>
+
+<template>
+    <div class="min-h-screen bg-gray-900 text-white">
+        <Sidebar v-model:open="open" />
+
+        <div class="lg:pl-72">
+            <Topbar v-model:open="open" />
+
+            <main class="h-[calc(100vh-4rem)] overflow-auto py-6" scroll-region>
+                <div class="h-full min-h-0 px-4 sm:px-6 lg:px-8">
+                    <slot />
+                </div>
+            </main>
+        </div>
+    </div>
+</template>

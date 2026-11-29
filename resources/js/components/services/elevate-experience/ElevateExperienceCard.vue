@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import { type Component } from 'vue';
+
+import ArrowIcon from '@/components/icons/ArrowIcon.vue';
+import { iconComponent } from '@/lib/icon';
+import { ArrowDirectionEnum } from '@/types/app/enums/ArrowDirectionEnum';
+import type { HeroSectionCardInterface } from '@/types/app/interfaces/HeroSectionCardInterface';
+
+const { card }: { card: HeroSectionCardInterface } = defineProps<{
+    card: HeroSectionCardInterface;
+}>();
+
+const icon: Component = iconComponent(card.icon);
+</script>
+
 <template>
     <Link prefetch :href="card.url">
         <div
@@ -23,19 +39,3 @@
         </div>
     </Link>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { type Component } from 'vue';
-
-import ArrowIcon from '@/components/icons/ArrowIcon.vue';
-import { iconComponent } from '@/lib/icon';
-import { ArrowDirectionEnum } from '@/types/app/enums/ArrowDirectionEnum';
-import type { HeroSectionCardInterface } from '@/types/app/interfaces/HeroSectionCardInterface';
-
-const { card }: { card: HeroSectionCardInterface } = defineProps<{
-    card: HeroSectionCardInterface;
-}>();
-
-const icon: Component = iconComponent(card.icon);
-</script>

@@ -1,3 +1,51 @@
+<script setup lang="ts">
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import EffortlessPropertyManagementModal from '@/components/services/effortless-property-management/effortless-property-management-modal/EffortlessPropertyManagementModal.vue';
+import EffortlessPropertyManagementCard from '@/components/services/effortless-property-management/EffortlessPropertyManagementCard.vue';
+import type { EffortlessPropertyCardInterface } from '@/types/app/interfaces/EffortlessPropertyCardInterface';
+
+const firstThreeCards: EffortlessPropertyCardInterface[] = [
+    {
+        id: 1,
+        icon: 'GridIcon',
+        title: 'Tenant Harmony',
+        description:
+            'Our Tenant Management services ensure that your tenants have a smooth and reducing vacancies.',
+    },
+    {
+        id: 2,
+        icon: 'ChartIcon',
+        title: 'Maintenance Ease',
+        description:
+            'Say goodbye to property maintenance headaches. We handle all aspects of property upkeep.',
+    },
+    {
+        id: 3,
+        icon: 'StarIcon',
+        title: 'Financial Peace of Mind',
+        description:
+            'Managing property finances can be complex. Our financial experts take care of rent collection.',
+    },
+];
+
+const lastCard: EffortlessPropertyCardInterface = {
+    id: 4,
+    icon: 'SunIcon',
+    title: 'Legal Guardian',
+    description:
+        'Stay compliant with property laws and regulations effortlessly.',
+};
+
+const showModal: Ref<boolean> = ref<boolean>(false);
+
+const openModal = (): void => {
+    showModal.value = true;
+};
+</script>
+
 <template>
     <section
         class="w-full bg-black py-8 text-white"
@@ -63,50 +111,3 @@
         <EffortlessPropertyManagementModal v-model="showModal" />
     </section>
 </template>
-<script setup lang="ts">
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import EffortlessPropertyManagementModal from '@/components/services/effortless-property-management/effortless-property-management-modal/EffortlessPropertyManagementModal.vue';
-import EffortlessPropertyManagementCard from '@/components/services/effortless-property-management/EffortlessPropertyManagementCard.vue';
-import type { EffortlessPropertyCardInterface } from '@/types/app/interfaces/EffortlessPropertyCardInterface';
-
-const firstThreeCards: EffortlessPropertyCardInterface[] = [
-    {
-        id: 1,
-        icon: 'GridIcon',
-        title: 'Tenant Harmony',
-        description:
-            'Our Tenant Management services ensure that your tenants have a smooth and reducing vacancies.',
-    },
-    {
-        id: 2,
-        icon: 'ChartIcon',
-        title: 'Maintenance Ease',
-        description:
-            'Say goodbye to property maintenance headaches. We handle all aspects of property upkeep.',
-    },
-    {
-        id: 3,
-        icon: 'StarIcon',
-        title: 'Financial Peace of Mind',
-        description:
-            'Managing property finances can be complex. Our financial experts take care of rent collection.',
-    },
-];
-
-const lastCard: EffortlessPropertyCardInterface = {
-    id: 4,
-    icon: 'SunIcon',
-    title: 'Legal Guardian',
-    description:
-        'Stay compliant with property laws and regulations effortlessly.',
-};
-
-const showModal: Ref<boolean> = ref<boolean>(false);
-
-const openModal = (): void => {
-    showModal.value = true;
-};
-</script>

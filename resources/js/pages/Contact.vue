@@ -1,10 +1,3 @@
-<template>
-    <GetInTouch />
-    <LetsConnect :inquiry-types="inquiryTypes" :sources="sources" />
-    <OfficeLocations :office-locations="officeLocations" />
-    <Explore :assets="assets" />
-</template>
-
 <script setup lang="ts">
 import Explore from '@/components/contact/explore/Explore.vue';
 import GetInTouch from '@/components/contact/get-in-touch/GetInTouch.vue';
@@ -23,3 +16,10 @@ defineProps<{
     sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
 </script>
+
+<template>
+    <GetInTouch />
+    <LetsConnect :inquiry-types="inquiryTypes" :sources="sources" />
+    <OfficeLocations :office-locations="officeLocations" />
+    <Explore :assets="assets" />
+</template>

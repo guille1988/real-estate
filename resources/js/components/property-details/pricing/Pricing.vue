@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import type { PricingCardInterface } from '@/types/app/interfaces/PricingCardInterface';
+
+import PricingCard from './PricingCard.vue';
+
+defineProps<{
+    price: string;
+    pricingDetails: PricingCardInterface[];
+}>();
+</script>
+
 <template>
     <section class="w-full bg-black py-8 text-white">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -45,14 +57,3 @@
         </div>
     </section>
 </template>
-<script setup lang="ts">
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import type { PricingCardInterface } from '@/types/app/interfaces/PricingCardInterface';
-
-import PricingCard from './PricingCard.vue';
-
-defineProps<{
-    price: string;
-    pricingDetails: PricingCardInterface[];
-}>();
-</script>

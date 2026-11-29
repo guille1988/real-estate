@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import ChevronIcon from '@/components/icons/ChevronIcon.vue';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import FaqCard from '@/components/shared/faq/FaqCard.vue';
+import { useCarousel } from '@/composables/useCarousel';
+import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
+import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
+import type { FaqInterface } from '@/types/app/interfaces/FaqInterface';
+
+const { faq }: { faq: FaqInterface[] } = defineProps<{
+    faq: FaqInterface[];
+}>();
+
+const {
+    translateX,
+    canGoBack,
+    canGoForward,
+    nextSlide,
+    previousSlide,
+}: CarouselInterface = useCarousel({
+    itemCount: (): number => faq.length,
+    desktopVisibleCards: 3,
+});
+</script>
+
 <template>
     <section class="bg-black py-8 pb-2 text-white md:py-8 md:pb-2" id="faq">
         <div class="container mx-auto px-4">
@@ -66,27 +91,3 @@
         </div>
     </section>
 </template>
-<script setup lang="ts">
-import ChevronIcon from '@/components/icons/ChevronIcon.vue';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import FaqCard from '@/components/shared/faq/FaqCard.vue';
-import { useCarousel } from '@/composables/useCarousel';
-import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
-import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
-import type { FaqInterface } from '@/types/app/interfaces/FaqInterface';
-
-const { faq }: { faq: FaqInterface[] } = defineProps<{
-    faq: FaqInterface[];
-}>();
-
-const {
-    translateX,
-    canGoBack,
-    canGoForward,
-    nextSlide,
-    previousSlide,
-}: CarouselInterface = useCarousel({
-    itemCount: (): number => faq.length,
-    desktopVisibleCards: 3,
-});
-</script>

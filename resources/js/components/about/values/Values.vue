@@ -1,37 +1,3 @@
-<template>
-    <section
-        class="w-full max-w-full overflow-x-hidden bg-black py-8 pb-4 text-white"
-        id="values"
-    >
-        <div class="container mx-auto px-4 md:px-6 lg:px-8">
-            <div class="flex flex-col gap-8 lg:flex-row lg:gap-16">
-                <div class="lg:w-1/3">
-                    <ThreeStars />
-                    <h2 class="mb-6 text-2xl font-bold md:text-3xl">
-                        Our Values
-                    </h2>
-                    <p class="leading-relaxed text-gray-400">
-                        Our story is one of continuous growth and evolution. We
-                        started as a small team with big dreams, determined to
-                        create a real estate platform that transcended the
-                        ordinary.
-                    </p>
-                </div>
-
-                <div class="lg:w-2/3">
-                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                        <ValueCard
-                            v-for="card in cards"
-                            :key="card.id"
-                            :card="card"
-                        />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</template>
-
 <script setup lang="ts">
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
 import type { ValueCardInterface } from '@/types/app/interfaces/ValueCardInterface';
@@ -68,3 +34,37 @@ const cards: ValueCardInterface[] = [
     },
 ];
 </script>
+
+<template>
+    <section
+        class="w-full max-w-full overflow-x-hidden bg-black py-8 pb-4 text-white"
+        id="values"
+    >
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex flex-col gap-8 lg:flex-row lg:gap-16">
+                <div class="lg:w-1/3">
+                    <ThreeStars />
+                    <h2 class="mb-6 text-2xl font-bold md:text-3xl">
+                        Our Values
+                    </h2>
+                    <p class="leading-relaxed text-gray-400">
+                        Our story is one of continuous growth and evolution. We
+                        started as a small team with big dreams, determined to
+                        create a real estate platform that transcended the
+                        ordinary.
+                    </p>
+                </div>
+
+                <div class="lg:w-2/3">
+                    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                        <ValueCard
+                            v-for="card in cards"
+                            :key="card.id"
+                            :card="card"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

@@ -1,3 +1,73 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
+import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
+import NumericInput from '@/components/shared/inputs/NumericInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import type { StorePropertyInterface } from '@/types/admin/interfaces/StorePropertyInterface';
+import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
+import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
+import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+defineProps<{
+    locations: OptionInterface<PropertyLocationEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
+}>();
+
+const disabled: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<StorePropertyInterface> =
+    useForm<StorePropertyInterface>({
+        caption: '',
+        title: '',
+        description: '',
+        address: '',
+        type: null,
+        location: null,
+        bathrooms: 0,
+        bedrooms: 0,
+        area: 0,
+        price: 0,
+        isFeatured: false,
+    });
+
+const submit = (): void => {
+    if (form.processing || disabled.value) {
+        return;
+    }
+
+    disabled.value = true;
+
+    form.post(PropertyController.store.url(), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset();
+            toast.success('Property created successfully.');
+        },
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+
+            clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            setTimeout(() => {
+                disabled.value = false;
+            }, 4000);
+        },
+    });
+};
+</script>
+
 <template>
     <div
         class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
@@ -212,73 +282,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
-import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
-import NumericInput from '@/components/shared/inputs/NumericInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
-import type { StorePropertyInterface } from '@/types/admin/interfaces/StorePropertyInterface';
-import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
-import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
-import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-defineProps<{
-    locations: OptionInterface<PropertyLocationEnum>[];
-    types: OptionInterface<PropertyTypeEnum>[];
-}>();
-
-const disabled: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<StorePropertyInterface> =
-    useForm<StorePropertyInterface>({
-        caption: '',
-        title: '',
-        description: '',
-        address: '',
-        type: null,
-        location: null,
-        bathrooms: 0,
-        bedrooms: 0,
-        area: 0,
-        price: 0,
-        isFeatured: false,
-    });
-
-const submit = (): void => {
-    if (form.processing || disabled.value) {
-        return;
-    }
-
-    disabled.value = true;
-
-    form.post(PropertyController.store.url(), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset();
-            toast.success('Property created successfully.');
-        },
-        onError: (errors: ErrorInterface): void => {
-            displayFormErrors(errors);
-
-            clearErrorsLater(form);
-        },
-        onFinish: (): void => {
-            setTimeout(() => {
-                disabled.value = false;
-            }, 4000);
-        },
-    });
-};
-</script>

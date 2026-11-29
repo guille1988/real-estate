@@ -1,15 +1,3 @@
-<template>
-    <button
-        type="button"
-        title="Reset filters"
-        aria-label="Reset filters"
-        @click="resetFilters"
-        class="block rounded-md bg-indigo-600 p-2 text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-    >
-        <ArrowPathIcon class="size-5" aria-hidden="true" />
-    </button>
-</template>
-
 <script setup lang="ts">
 import { ArrowPathIcon } from '@heroicons/vue/24/outline';
 import { router } from '@inertiajs/vue3';
@@ -26,3 +14,15 @@ const resetFilters = (): void => {
     router.visit(window.location.pathname, { replace: true });
 };
 </script>
+
+<template>
+    <button
+        type="button"
+        title="Reset filters"
+        aria-label="Reset filters"
+        @click="resetFilters"
+        class="block rounded-md bg-indigo-600 p-2 text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    >
+        <ArrowPathIcon class="size-5" aria-hidden="true" />
+    </button>
+</template>

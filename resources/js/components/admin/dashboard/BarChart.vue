@@ -1,9 +1,3 @@
-<template>
-    <div class="h-full">
-        <Bar id="my-chart-id" :options="chartOptions" :data="chartData" />
-    </div>
-</template>
-
 <script setup lang="ts">
 import {
     BarElement,
@@ -74,3 +68,9 @@ const chartOptions: ChartOptions<'bar'> = {
     },
 };
 </script>
+
+<template>
+    <div class="h-full">
+        <Bar id="my-chart-id" :options="chartOptions" :data="chartData" />
+    </div>
+</template>

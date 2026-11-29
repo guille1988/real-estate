@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import type { PropertyDescriptionInterface } from '@/types/app/interfaces/PropertyDescriptionInterface';
+
+const { card }: { card: PropertyDescriptionInterface } = defineProps<{
+    card: PropertyDescriptionInterface;
+}>();
+</script>
+
 <template>
     <div class="rounded-lg bg-gray-900/50 p-4 text-center">
         <div class="mb-2 flex items-center justify-center">
@@ -7,10 +15,3 @@
         <div class="font-semibold">{{ card.description }}</div>
     </div>
 </template>
-<script setup lang="ts">
-import type { PropertyDescriptionInterface } from '@/types/app/interfaces/PropertyDescriptionInterface';
-
-const { card }: { card: PropertyDescriptionInterface } = defineProps<{
-    card: PropertyDescriptionInterface;
-}>();
-</script>

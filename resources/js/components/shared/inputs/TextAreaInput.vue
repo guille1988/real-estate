@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import type { TextAreaInputInterface } from '@/types/app/interfaces/TextAreaInputInterface';
+import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
+
+defineProps<TextAreaInputInterface>();
+
+const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
+
+const handleInput = (event: Event): void => {
+    emit('update:modelValue', (event.target as HTMLTextAreaElement).value);
+};
+</script>
+
 <template>
     <div>
         <label :for="id" class="mb-2 block text-sm">{{ label }}</label>
@@ -11,16 +24,3 @@
         ></textarea>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { TextAreaInputInterface } from '@/types/app/interfaces/TextAreaInputInterface';
-import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
-
-defineProps<TextAreaInputInterface>();
-
-const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
-
-const handleInput = (event: Event): void => {
-    emit('update:modelValue', (event.target as HTMLTextAreaElement).value);
-};
-</script>

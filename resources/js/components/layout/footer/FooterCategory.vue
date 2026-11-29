@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
+import type { FooterCategoryInterface } from '@/types/app/interfaces/FooterCategoryInterface';
+
+const { category }: { category: FooterCategoryInterface } = defineProps<{
+    category: FooterCategoryInterface;
+}>();
+</script>
+
 <template>
     <div class="mt-4 md:mt-0">
         <h3 class="mb-4 text-sm font-semibold text-white">
@@ -12,13 +22,3 @@
         </ul>
     </div>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-
-import type { FooterCategoryInterface } from '@/types/app/interfaces/FooterCategoryInterface';
-
-const { category }: { category: FooterCategoryInterface } = defineProps<{
-    category: FooterCategoryInterface;
-}>();
-</script>

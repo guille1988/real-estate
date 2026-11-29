@@ -1,3 +1,85 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import { type Ref, ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import PropertyMessageController from '@/actions/App/Http/Controllers/PropertyMessageController';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
+import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
+import { clearErrorsLater } from '@/lib/errorHandling';
+import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
+import type { PropertyMessageBudgetEnum } from '@/types/app/enums/PropertyMessageBudgetEnum';
+import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
+import type { MakeItHappenFormInterface } from '@/types/app/interfaces/MakeItHappenFormInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const {
+    locations,
+    types,
+    budgets,
+}: {
+    locations: OptionInterface<PropertyLocationEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
+    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
+} = defineProps<{
+    locations: OptionInterface<PropertyLocationEnum>[];
+    types: OptionInterface<PropertyTypeEnum>[];
+    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
+}>();
+
+const successMessage: string =
+    'Thank you for contacting us. We will get back to you as soon as possible.';
+const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
+const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<MakeItHappenFormInterface> =
+    useForm<MakeItHappenFormInterface>({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        location: null,
+        propertyType: null,
+        bathrooms: null,
+        bedrooms: null,
+        budget: '',
+        message: '',
+        termsAgreed: false,
+    });
+
+const openTermsOfUseModal = (): void => {
+    showTermsOfUseModal.value = true;
+};
+
+const openPrivacyPolicyModal = (): void => {
+    showPrivacyPolicyModal.value = true;
+};
+
+const submit = (): void => {
+    if (!form.termsAgreed) {
+        return;
+    }
+
+    form.post(PropertyMessageController.url(), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset();
+            toast.success(successMessage);
+        },
+        onError: (): void => {
+            clearErrorsLater(form);
+        },
+    });
+};
+</script>
+
 <template>
     <section id="make-it-happen">
         <div class="bg-black text-white">
@@ -249,85 +331,3 @@
     <TermsOfUseModal v-model="showTermsOfUseModal" />
     <PrivacyPolicyModal v-model="showPrivacyPolicyModal" />
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import { type Ref, ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import PropertyMessageController from '@/actions/App/Http/Controllers/PropertyMessageController';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
-import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
-import { clearErrorsLater } from '@/lib/errorHandling';
-import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
-import type { PropertyMessageBudgetEnum } from '@/types/app/enums/PropertyMessageBudgetEnum';
-import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
-import type { MakeItHappenFormInterface } from '@/types/app/interfaces/MakeItHappenFormInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const {
-    locations,
-    types,
-    budgets,
-}: {
-    locations: OptionInterface<PropertyLocationEnum>[];
-    types: OptionInterface<PropertyTypeEnum>[];
-    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
-} = defineProps<{
-    locations: OptionInterface<PropertyLocationEnum>[];
-    types: OptionInterface<PropertyTypeEnum>[];
-    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
-    bathrooms: OptionInterface<number>[];
-    bedrooms: OptionInterface<number>[];
-}>();
-
-const successMessage: string =
-    'Thank you for contacting us. We will get back to you as soon as possible.';
-const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
-const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<MakeItHappenFormInterface> =
-    useForm<MakeItHappenFormInterface>({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        location: null,
-        propertyType: null,
-        bathrooms: null,
-        bedrooms: null,
-        budget: '',
-        message: '',
-        termsAgreed: false,
-    });
-
-const openTermsOfUseModal = (): void => {
-    showTermsOfUseModal.value = true;
-};
-
-const openPrivacyPolicyModal = (): void => {
-    showPrivacyPolicyModal.value = true;
-};
-
-const submit = (): void => {
-    if (!form.termsAgreed) {
-        return;
-    }
-
-    form.post(PropertyMessageController.url(), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset();
-            toast.success(successMessage);
-        },
-        onError: (): void => {
-            clearErrorsLater(form);
-        },
-    });
-};
-</script>

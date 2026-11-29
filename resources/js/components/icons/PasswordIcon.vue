@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+    showPassword: boolean;
+}>();
+</script>
+
 <template>
     <svg
         v-if="showPassword"
@@ -33,9 +39,3 @@
         />
     </svg>
 </template>
-
-<script setup lang="ts">
-defineProps<{
-    showPassword: boolean;
-}>();
-</script>

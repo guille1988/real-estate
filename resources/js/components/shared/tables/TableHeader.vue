@@ -1,27 +1,3 @@
-<template>
-    <th
-        scope="col"
-        class="px-4 py-3.5 text-left text-sm font-semibold text-white"
-    >
-        <button
-            type="button"
-            class="group inline-flex items-center gap-1 text-left"
-            @click="onClick"
-        >
-            <span>{{ label }}</span>
-            <ChevronDownIcon
-                v-if="sort"
-                class="size-4 text-purple-500 transition-transform group-hover:text-white"
-                :class="{
-                    'text-white': isActive,
-                    'rotate-180': isActive && sortDirLocal === 'asc',
-                }"
-                aria-hidden="true"
-            />
-        </button>
-    </th>
-</template>
-
 <script setup lang="ts">
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
 import { router, usePage } from '@inertiajs/vue3';
@@ -102,3 +78,27 @@ const onClick = (): void => {
     });
 };
 </script>
+
+<template>
+    <th
+        scope="col"
+        class="px-4 py-3.5 text-left text-sm font-semibold text-white"
+    >
+        <button
+            type="button"
+            class="group inline-flex items-center gap-1 text-left"
+            @click="onClick"
+        >
+            <span>{{ label }}</span>
+            <ChevronDownIcon
+                v-if="sort"
+                class="size-4 text-purple-500 transition-transform group-hover:text-white"
+                :class="{
+                    'text-white': isActive,
+                    'rotate-180': isActive && sortDirLocal === 'asc',
+                }"
+                aria-hidden="true"
+            />
+        </button>
+    </th>
+</template>

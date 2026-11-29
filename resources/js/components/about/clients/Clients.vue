@@ -1,3 +1,28 @@
+<script setup lang="ts">
+import ClientCard from '@/components/about/clients/ClientCard.vue';
+import ChevronIcon from '@/components/icons/ChevronIcon.vue';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { useCarousel } from '@/composables/useCarousel';
+import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
+import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
+import type { ClientInterface } from '@/types/app/interfaces/ClientInterface';
+
+const { clients }: { clients: ClientInterface[] } = defineProps<{
+    clients: ClientInterface[];
+}>();
+
+const {
+    translateX,
+    canGoBack,
+    canGoForward,
+    nextSlide,
+    previousSlide,
+}: CarouselInterface = useCarousel({
+    itemCount: (): number => clients.length,
+    desktopVisibleCards: 2,
+});
+</script>
+
 <template>
     <section
         class="w-full max-w-full overflow-x-hidden bg-black py-8 text-white"
@@ -66,28 +91,3 @@
         </div>
     </section>
 </template>
-
-<script setup lang="ts">
-import ClientCard from '@/components/about/clients/ClientCard.vue';
-import ChevronIcon from '@/components/icons/ChevronIcon.vue';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import { useCarousel } from '@/composables/useCarousel';
-import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
-import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
-import type { ClientInterface } from '@/types/app/interfaces/ClientInterface';
-
-const { clients }: { clients: ClientInterface[] } = defineProps<{
-    clients: ClientInterface[];
-}>();
-
-const {
-    translateX,
-    canGoBack,
-    canGoForward,
-    nextSlide,
-    previousSlide,
-}: CarouselInterface = useCarousel({
-    itemCount: (): number => clients.length,
-    desktopVisibleCards: 2,
-});
-</script>

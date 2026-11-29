@@ -1,32 +1,3 @@
-<template>
-    <div class="relative w-full">
-        <span
-            class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400"
-        >
-            <MagnifyingGlassIcon class="size-5" />
-        </span>
-        <input
-            :value="searchValue"
-            @input="onInput"
-            @keydown.enter.prevent="onSubmit"
-            :placeholder="placeholderText"
-            type="search"
-            class="w-full rounded-md border border-white/10 bg-gray-900/60 py-2 pr-9 pl-10 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 focus:outline-hidden"
-            aria-label="Search"
-        />
-        <button
-            v-if="isTyping"
-            type="button"
-            class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:bg-white/10 hover:text-white"
-            aria-label="Clear search"
-            title="Clear"
-            @click="onClear"
-        >
-            <XMarkIcon class="size-4" />
-        </button>
-    </div>
-</template>
-
 <script setup lang="ts">
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import { router, usePage } from '@inertiajs/vue3';
@@ -128,3 +99,32 @@ onMounted((): void => {
     readFromQuery();
 });
 </script>
+
+<template>
+    <div class="relative w-full">
+        <span
+            class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400"
+        >
+            <MagnifyingGlassIcon class="size-5" />
+        </span>
+        <input
+            :value="searchValue"
+            @input="onInput"
+            @keydown.enter.prevent="onSubmit"
+            :placeholder="placeholderText"
+            type="search"
+            class="w-full rounded-md border border-white/10 bg-gray-900/60 py-2 pr-9 pl-10 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 focus:outline-hidden"
+            aria-label="Search"
+        />
+        <button
+            v-if="isTyping"
+            type="button"
+            class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:bg-white/10 hover:text-white"
+            aria-label="Clear search"
+            title="Clear"
+            @click="onClear"
+        >
+            <XMarkIcon class="size-4" />
+        </button>
+    </div>
+</template>

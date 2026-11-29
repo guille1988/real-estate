@@ -1,3 +1,98 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import type { Ref } from 'vue';
+import { ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
+import NumericInput from '@/components/shared/inputs/NumericInput.vue';
+import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
+import type { StorePricingDetailInterface } from '@/types/admin/interfaces/StorePricingDetailInterface';
+import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+defineProps<{
+    properties: OptionInterface<number | string>[];
+    categories: OptionInterface<PricingDetailCategoryEnum>[];
+}>();
+
+const disabled: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<StorePricingDetailInterface> =
+    useForm<StorePricingDetailInterface>({
+        property: null,
+        category: null,
+        pricingDetails: [],
+    });
+
+const addPricingDetail = (): void => {
+    if (form.processing) {
+        return;
+    }
+    form.pricingDetails.push({ name: '', description: '', price: 0 });
+};
+
+const removePricingDetail = (index: number): void => {
+    if (form.processing) {
+        return;
+    }
+    const confirmed: boolean = confirm(
+        'Are you sure you want to remove this pricing detail?',
+    );
+    if (!confirmed) {
+        return;
+    }
+    form.pricingDetails.splice(index, 1);
+};
+
+const removeAllPricingDetails = (): void => {
+    if (form.processing || form.pricingDetails.length === 0) {
+        return;
+    }
+    const confirmed: boolean = confirm(
+        'Are you sure you want to remove all pricing details? This action cannot be undone.',
+    );
+    if (!confirmed) {
+        return;
+    }
+    form.pricingDetails.splice(0, form.pricingDetails.length);
+    form.clearErrors();
+};
+
+const submit = (): void => {
+    if (form.processing || disabled.value) {
+        return;
+    }
+
+    disabled.value = true;
+
+    form.post(PricingDetailController.store.url(), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset();
+            toast.success('Pricing details were created successfully.');
+        },
+        onError: (errors: ErrorInterface): void => {
+            displayFormErrors(errors);
+
+            clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            setTimeout(() => {
+                disabled.value = false;
+            }, 4000);
+        },
+    });
+};
+</script>
+
 <template>
     <div
         class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
@@ -225,98 +320,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
-import NumericInput from '@/components/shared/inputs/NumericInput.vue';
-import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
-import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
-import type { StorePricingDetailInterface } from '@/types/admin/interfaces/StorePricingDetailInterface';
-import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-defineProps<{
-    properties: OptionInterface<number | string>[];
-    categories: OptionInterface<PricingDetailCategoryEnum>[];
-}>();
-
-const disabled: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<StorePricingDetailInterface> =
-    useForm<StorePricingDetailInterface>({
-        property: null,
-        category: null,
-        pricingDetails: [],
-    });
-
-const addPricingDetail = (): void => {
-    if (form.processing) {
-        return;
-    }
-    form.pricingDetails.push({ name: '', description: '', price: 0 });
-};
-
-const removePricingDetail = (index: number): void => {
-    if (form.processing) {
-        return;
-    }
-    const confirmed: boolean = confirm(
-        'Are you sure you want to remove this pricing detail?',
-    );
-    if (!confirmed) {
-        return;
-    }
-    form.pricingDetails.splice(index, 1);
-};
-
-const removeAllPricingDetails = (): void => {
-    if (form.processing || form.pricingDetails.length === 0) {
-        return;
-    }
-    const confirmed: boolean = confirm(
-        'Are you sure you want to remove all pricing details? This action cannot be undone.',
-    );
-    if (!confirmed) {
-        return;
-    }
-    form.pricingDetails.splice(0, form.pricingDetails.length);
-    form.clearErrors();
-};
-
-const submit = (): void => {
-    if (form.processing || disabled.value) {
-        return;
-    }
-
-    disabled.value = true;
-
-    form.post(PricingDetailController.store.url(), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset();
-            toast.success('Pricing details were created successfully.');
-        },
-        onError: (errors: ErrorInterface): void => {
-            displayFormErrors(errors);
-
-            clearErrorsLater(form);
-        },
-        onFinish: (): void => {
-            setTimeout(() => {
-                disabled.value = false;
-            }, 4000);
-        },
-    });
-};
-</script>

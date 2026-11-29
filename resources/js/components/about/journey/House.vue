@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+    house: string;
+}>();
+</script>
+
 <template>
     <div class="lg:col-span-5">
         <div
@@ -11,8 +17,3 @@
         </div>
     </div>
 </template>
-<script setup lang="ts">
-defineProps<{
-    house: string;
-}>();
-</script>

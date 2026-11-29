@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import type { ExploreCardInterface } from '@/types/app/interfaces/ExploreCardInterface';
+
+const { card }: { card: ExploreCardInterface } = defineProps<{
+    card: ExploreCardInterface;
+}>();
+
+const getClass = (): string =>
+    'overflow-hidden rounded-lg ' + (card.isSplit ? 'h-64 sm:h-72' : 'flex-1');
+</script>
+
 <template>
     <div :class="getClass()">
         <img
@@ -9,14 +20,3 @@
         />
     </div>
 </template>
-
-<script setup lang="ts">
-import type { ExploreCardInterface } from '@/types/app/interfaces/ExploreCardInterface';
-
-const { card }: { card: ExploreCardInterface } = defineProps<{
-    card: ExploreCardInterface;
-}>();
-
-const getClass = (): string =>
-    'overflow-hidden rounded-lg ' + (card.isSplit ? 'h-64 sm:h-72' : 'flex-1');
-</script>

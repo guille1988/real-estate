@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { MenuButton } from '@headlessui/vue';
+import { ChevronDownIcon } from '@heroicons/vue/20/solid';
+import type { ComputedRef } from 'vue';
+
+import { useAuthUser } from '@/composables/useAuthUser';
+import type { UserInterface } from '@/types/app/interfaces/UserInterface';
+
+const user: ComputedRef<UserInterface> = useAuthUser();
+</script>
+
 <template>
     <MenuButton class="relative flex items-center">
         <span class="absolute -inset-1.5" />
@@ -19,14 +30,3 @@
         </span>
     </MenuButton>
 </template>
-
-<script setup lang="ts">
-import { MenuButton } from '@headlessui/vue';
-import { ChevronDownIcon } from '@heroicons/vue/20/solid';
-import type { ComputedRef } from 'vue';
-
-import { useAuthUser } from '@/composables/useAuthUser';
-import type { UserInterface } from '@/types/app/interfaces/UserInterface';
-
-const user: ComputedRef<UserInterface> = useAuthUser();
-</script>

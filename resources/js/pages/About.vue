@@ -1,12 +1,3 @@
-<template>
-    <Journey :house="assets.house" />
-    <Values />
-    <Achievements />
-    <NavigatingExperience />
-    <MeetTeam :team="team" />
-    <Clients :clients="clients" />
-</template>
-
 <script setup lang="ts">
 import Achievements from '@/components/about/achievements/Achievements.vue';
 import Clients from '@/components/about/clients/Clients.vue';
@@ -24,3 +15,12 @@ defineProps<{
     clients: ClientInterface[];
 }>();
 </script>
+
+<template>
+    <Journey :house="assets.house" />
+    <Values />
+    <Achievements />
+    <NavigatingExperience />
+    <MeetTeam :team="team" />
+    <Clients :clients="clients" />
+</template>

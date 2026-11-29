@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import InquiryController from '@/actions/App/Http/Controllers/Admin/InquiryController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import type { ShowInquiryInterface } from '@/types/admin/interfaces/ShowInquiryInterface';
+
+const { inquiry }: { inquiry: ShowInquiryInterface } = defineProps<{
+    inquiry: ShowInquiryInterface;
+}>();
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -110,13 +120,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import InquiryController from '@/actions/App/Http/Controllers/Admin/InquiryController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import type { ShowInquiryInterface } from '@/types/admin/interfaces/ShowInquiryInterface';
-
-const { inquiry }: { inquiry: ShowInquiryInterface } = defineProps<{
-    inquiry: ShowInquiryInterface;
-}>();
-</script>

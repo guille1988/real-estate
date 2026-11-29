@@ -1,11 +1,3 @@
-<template>
-    <ContentModal
-        v-model="isOpen"
-        title="Unlock Property Value"
-        :items="unlockPropertyItems"
-    />
-</template>
-
 <script setup lang="ts">
 import type { ComputedRef, EmitFn } from 'vue';
 import { computed } from 'vue';
@@ -85,3 +77,11 @@ const isOpen: ComputedRef<boolean> = computed({
     set: (value: boolean): void => emit('update:modelValue', value),
 });
 </script>
+
+<template>
+    <ContentModal
+        v-model="isOpen"
+        title="Unlock Property Value"
+        :items="unlockPropertyItems"
+    />
+</template>

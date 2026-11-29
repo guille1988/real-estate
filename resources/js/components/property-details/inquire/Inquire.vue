@@ -1,3 +1,64 @@
+<script setup lang="ts">
+import type { InertiaForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
+import { ref, type Ref } from 'vue';
+import { toast } from 'vue3-toastify';
+
+import PropertyController from '@/actions/App/Http/Controllers/PropertyController';
+import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
+import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
+import TextInput from '@/components/shared/inputs/TextInput.vue';
+import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
+import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
+import { clearErrorsLater } from '@/lib/errorHandling';
+import type { InquireFormInterface } from '@/types/app/interfaces/InquireFormInterface';
+
+const { propertyUuid }: { propertyUuid: string } = defineProps<{
+    propertyUuid: string;
+    title: string;
+}>();
+
+const successMessage: string =
+    'Thank you for contacting us. We will get back to you as soon as possible.';
+const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
+const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
+
+const form: InertiaForm<InquireFormInterface> = useForm<InquireFormInterface>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    message: '',
+    termsAgreed: false,
+});
+
+const openTermsOfUseModal = (): void => {
+    showTermsOfUseModal.value = true;
+};
+
+const openPrivacyPolicyModal = (): void => {
+    showPrivacyPolicyModal.value = true;
+};
+
+const submit = (): void => {
+    if (!form.termsAgreed) {
+        return;
+    }
+
+    form.post(PropertyController.inquire.url(propertyUuid), {
+        preserveScroll: true,
+        onSuccess: (): void => {
+            form.reset();
+            toast.success(successMessage);
+        },
+        onError: (): void => {
+            clearErrorsLater(form);
+        },
+    });
+};
+</script>
+
 <template>
     <section class="w-full bg-black py-8 text-white">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -155,64 +216,3 @@
     <TermsOfUseModal v-model="showTermsOfUseModal" />
     <PrivacyPolicyModal v-model="showPrivacyPolicyModal" />
 </template>
-
-<script setup lang="ts">
-import type { InertiaForm } from '@inertiajs/vue3';
-import { useForm } from '@inertiajs/vue3';
-import { ref, type Ref } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import PropertyController from '@/actions/App/Http/Controllers/PropertyController';
-import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
-import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
-import TextInput from '@/components/shared/inputs/TextInput.vue';
-import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
-import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
-import { clearErrorsLater } from '@/lib/errorHandling';
-import type { InquireFormInterface } from '@/types/app/interfaces/InquireFormInterface';
-
-const { propertyUuid }: { propertyUuid: string } = defineProps<{
-    propertyUuid: string;
-    title: string;
-}>();
-
-const successMessage: string =
-    'Thank you for contacting us. We will get back to you as soon as possible.';
-const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
-const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
-
-const form: InertiaForm<InquireFormInterface> = useForm<InquireFormInterface>({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    message: '',
-    termsAgreed: false,
-});
-
-const openTermsOfUseModal = (): void => {
-    showTermsOfUseModal.value = true;
-};
-
-const openPrivacyPolicyModal = (): void => {
-    showPrivacyPolicyModal.value = true;
-};
-
-const submit = (): void => {
-    if (!form.termsAgreed) {
-        return;
-    }
-
-    form.post(PropertyController.inquire.url(propertyUuid), {
-        preserveScroll: true,
-        onSuccess: (): void => {
-            form.reset();
-            toast.success(successMessage);
-        },
-        onError: (): void => {
-            clearErrorsLater(form);
-        },
-    });
-};
-</script>

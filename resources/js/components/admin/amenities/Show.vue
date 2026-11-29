@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import AmenityController from '@/actions/App/Http/Controllers/Admin/AmenityController';
+import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import type { ShowAmenityInterface } from '@/types/admin/interfaces/ShowAmenityInterface';
+
+const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
+    amenity: ShowAmenityInterface;
+}>();
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
@@ -62,13 +72,3 @@
         </div>
     </div>
 </template>
-
-<script setup lang="ts">
-import AmenityController from '@/actions/App/Http/Controllers/Admin/AmenityController';
-import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
-import type { ShowAmenityInterface } from '@/types/admin/interfaces/ShowAmenityInterface';
-
-const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
-    amenity: ShowAmenityInterface;
-}>();
-</script>

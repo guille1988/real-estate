@@ -1,80 +1,3 @@
-<template>
-    <section class="bg-black py-10 text-white md:py-10" id="properties">
-        <div class="container mx-auto px-4">
-            <div v-if="properties.total === 0" class="py-16 text-center">
-                <p class="text-purple-500">No results found.</p>
-            </div>
-
-            <template v-else>
-                <InfiniteScroll
-                    ref="infiniteScroll"
-                    data="properties"
-                    :items-element="sliderTrackElement"
-                    manual
-                    only-next
-                    preserve-url
-                >
-                    <div class="mb-8 overflow-hidden">
-                        <div
-                            ref="sliderTrack"
-                            class="flex transition-transform duration-500 ease-in-out"
-                            :style="{
-                                transform: `translateX(-${translateX}px)`,
-                            }"
-                        >
-                            <div
-                                v-for="property in properties.data"
-                                :key="property.uuid"
-                                class="w-full shrink-0 pr-4 md:w-1/2 md:pr-6 lg:w-1/3 3xl:w-1/4 4xl:w-1/5"
-                                ref="slideItems"
-                            >
-                                <PropertyCard :card="property" />
-                            </div>
-                        </div>
-                    </div>
-                </InfiniteScroll>
-
-                <div class="flex items-center justify-between">
-                    <CarouselCounter
-                        :current-index="currentIndex"
-                        :total="properties.total"
-                    />
-                    <div class="flex gap-2">
-                        <button
-                            class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
-                            :class="{
-                                'hover:bg-gray-800': canGoBack,
-                                'cursor-not-allowed opacity-50': !canGoBack,
-                            }"
-                            @click="previousSlide"
-                            :disabled="!canGoBack"
-                            aria-label="Previous slide"
-                        >
-                            <ChevronIcon
-                                :direction="ChevronDirectionEnum.Left"
-                            />
-                        </button>
-                        <button
-                            class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
-                            :class="{
-                                'hover:bg-gray-800': canGoForward,
-                                'cursor-not-allowed opacity-50': !canGoForward,
-                            }"
-                            @click="nextSlide"
-                            :disabled="!canGoForward"
-                            aria-label="Next slide"
-                        >
-                            <ChevronIcon
-                                :direction="ChevronDirectionEnum.Right"
-                            />
-                        </button>
-                    </div>
-                </div>
-            </template>
-        </div>
-    </section>
-</template>
-
 <script setup lang="ts">
 import type { InfiniteScrollRef } from '@inertiajs/core';
 import { InfiniteScroll, router, usePage } from '@inertiajs/vue3';
@@ -151,3 +74,80 @@ onMounted((): void => {
     }
 });
 </script>
+
+<template>
+    <section class="bg-black py-10 text-white md:py-10" id="properties">
+        <div class="container mx-auto px-4">
+            <div v-if="properties.total === 0" class="py-16 text-center">
+                <p class="text-purple-500">No results found.</p>
+            </div>
+
+            <template v-else>
+                <InfiniteScroll
+                    ref="infiniteScroll"
+                    data="properties"
+                    :items-element="sliderTrackElement"
+                    manual
+                    only-next
+                    preserve-url
+                >
+                    <div class="mb-8 overflow-hidden">
+                        <div
+                            ref="sliderTrack"
+                            class="flex transition-transform duration-500 ease-in-out"
+                            :style="{
+                                transform: `translateX(-${translateX}px)`,
+                            }"
+                        >
+                            <div
+                                v-for="property in properties.data"
+                                :key="property.uuid"
+                                class="w-full shrink-0 pr-4 md:w-1/2 md:pr-6 lg:w-1/3 3xl:w-1/4 4xl:w-1/5"
+                                ref="slideItems"
+                            >
+                                <PropertyCard :card="property" />
+                            </div>
+                        </div>
+                    </div>
+                </InfiniteScroll>
+
+                <div class="flex items-center justify-between">
+                    <CarouselCounter
+                        :current-index="currentIndex"
+                        :total="properties.total"
+                    />
+                    <div class="flex gap-2">
+                        <button
+                            class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
+                            :class="{
+                                'hover:bg-gray-800': canGoBack,
+                                'cursor-not-allowed opacity-50': !canGoBack,
+                            }"
+                            @click="previousSlide"
+                            :disabled="!canGoBack"
+                            aria-label="Previous slide"
+                        >
+                            <ChevronIcon
+                                :direction="ChevronDirectionEnum.Left"
+                            />
+                        </button>
+                        <button
+                            class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
+                            :class="{
+                                'hover:bg-gray-800': canGoForward,
+                                'cursor-not-allowed opacity-50': !canGoForward,
+                            }"
+                            @click="nextSlide"
+                            :disabled="!canGoForward"
+                            aria-label="Next slide"
+                        >
+                            <ChevronIcon
+                                :direction="ChevronDirectionEnum.Right"
+                            />
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+</template>

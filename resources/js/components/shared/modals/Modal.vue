@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { WhenMounted } from '@inertiajs/vue3';
+import type { EmitFn } from 'vue';
+
+import CloseModalIcon from '@/components/icons/CloseModalIcon.vue';
+import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
+
+defineProps({
+    modelValue: {
+        type: Boolean,
+        required: true,
+    },
+});
+
+const emit: EmitFn<'update:modelValue'[]> =
+    defineEmits<EmitInputFunctionType>();
+
+const closeModal = (): void => {
+    emit('update:modelValue', false);
+};
+</script>
+
 <template>
     <!--
         The server never renders the content of a Teleport into #modal, so the
@@ -35,28 +57,6 @@
         </Teleport>
     </WhenMounted>
 </template>
-
-<script setup lang="ts">
-import { WhenMounted } from '@inertiajs/vue3';
-import type { EmitFn } from 'vue';
-
-import CloseModalIcon from '@/components/icons/CloseModalIcon.vue';
-import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
-
-defineProps({
-    modelValue: {
-        type: Boolean,
-        required: true,
-    },
-});
-
-const emit: EmitFn<'update:modelValue'[]> =
-    defineEmits<EmitInputFunctionType>();
-
-const closeModal = (): void => {
-    emit('update:modelValue', false);
-};
-</script>
 
 <style scoped>
 .v-enter-active,

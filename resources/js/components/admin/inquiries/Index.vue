@@ -1,3 +1,65 @@
+<script setup lang="ts">
+import InquiryController from '@/actions/App/Http/Controllers/Admin/InquiryController';
+import Actions from '@/components/shared/tables/fields/Actions.vue';
+import Badge from '@/components/shared/tables/fields/Badge.vue';
+import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
+import Text from '@/components/shared/tables/fields/Text.vue';
+import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
+import Pagination from '@/components/shared/tables/Pagination.vue';
+import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
+import SearchBar from '@/components/shared/tables/SearchBar.vue';
+import TableHeader from '@/components/shared/tables/TableHeader.vue';
+import { useTableSelection } from '@/composables/useTableSelection';
+import type { IndexInquiryInterface } from '@/types/admin/interfaces/IndexInquiryInterface';
+import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const {
+    inquiries,
+}: {
+    inquiries: PaginatedInterface<IndexInquiryInterface>;
+} = defineProps<{
+    inquiries: PaginatedInterface<IndexInquiryInterface>;
+}>();
+
+const read: OptionInterface<number | string>[] = [
+    { label: 'Yes', value: '1' },
+    { label: 'No', value: '0' },
+];
+
+const filters: Record<string, OptionInterface<number | string>[]> = {
+    read: read,
+};
+
+const badgeColorMapping: Record<string, string> = {
+    read: 'green',
+    unread: 'red',
+};
+
+const getReadBadge = (read: undefined | null | string): string =>
+    read === undefined || read === null ? 'unread' : 'read';
+
+const showPagination = (): boolean => inquiries.lastPage > 1;
+
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => inquiries.data,
+    {
+        bulkDestroyUrl: InquiryController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected inquiries?. This action cannot be undone.',
+        success: 'Inquiries has been deleted successfully',
+    },
+);
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
@@ -136,65 +198,3 @@
         />
     </div>
 </template>
-
-<script setup lang="ts">
-import InquiryController from '@/actions/App/Http/Controllers/Admin/InquiryController';
-import Actions from '@/components/shared/tables/fields/Actions.vue';
-import Badge from '@/components/shared/tables/fields/Badge.vue';
-import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
-import Text from '@/components/shared/tables/fields/Text.vue';
-import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
-import Pagination from '@/components/shared/tables/Pagination.vue';
-import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
-import SearchBar from '@/components/shared/tables/SearchBar.vue';
-import TableHeader from '@/components/shared/tables/TableHeader.vue';
-import { useTableSelection } from '@/composables/useTableSelection';
-import type { IndexInquiryInterface } from '@/types/admin/interfaces/IndexInquiryInterface';
-import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
-import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const {
-    inquiries,
-}: {
-    inquiries: PaginatedInterface<IndexInquiryInterface>;
-} = defineProps<{
-    inquiries: PaginatedInterface<IndexInquiryInterface>;
-}>();
-
-const read: OptionInterface<number | string>[] = [
-    { label: 'Yes', value: '1' },
-    { label: 'No', value: '0' },
-];
-
-const filters: Record<string, OptionInterface<number | string>[]> = {
-    read: read,
-};
-
-const badgeColorMapping: Record<string, string> = {
-    read: 'green',
-    unread: 'red',
-};
-
-const getReadBadge = (read: undefined | null | string): string =>
-    read === undefined || read === null ? 'unread' : 'read';
-
-const showPagination = (): boolean => inquiries.lastPage > 1;
-
-const {
-    selected,
-    isSelected,
-    toggleSelection,
-    allOnPageSelected,
-    toggleSelectAll,
-    bulkDelete,
-}: TableSelectionInterface = useTableSelection(
-    (): { uuid: string }[] => inquiries.data,
-    {
-        bulkDestroyUrl: InquiryController.bulkDestroy.url(),
-        confirmation:
-            'Are you sure you want to delete the selected inquiries?. This action cannot be undone.',
-        success: 'Inquiries has been deleted successfully',
-    },
-);
-</script>

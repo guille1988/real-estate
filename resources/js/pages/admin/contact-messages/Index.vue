@@ -1,14 +1,3 @@
-<template>
-    <div
-        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
-    >
-        <Index
-            :contactMessages="contactMessages"
-            :inquiry-types="inquiryTypes"
-            :sources="sources"
-        />
-    </div>
-</template>
 <script setup lang="ts">
 import Index from '@/components/admin/contact-messages/Index.vue';
 import type { IndexContactMessageInterface } from '@/types/admin/interfaces/IndexContactMessageInterface';
@@ -23,3 +12,15 @@ defineProps<{
     sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
 </script>
+
+<template>
+    <div
+        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
+    >
+        <Index
+            :contactMessages="contactMessages"
+            :inquiry-types="inquiryTypes"
+            :sources="sources"
+        />
+    </div>
+</template>

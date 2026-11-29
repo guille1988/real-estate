@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { QueueListIcon } from '@heroicons/vue/24/outline';
+import { Link } from '@inertiajs/vue3';
+
+import HomeController from '@/actions/Laravel/Horizon/Http/Controllers/HomeController';
+import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
+
+defineProps<{ items: SidebarNavigationInterface[] }>();
+</script>
+
 <template>
     <nav class="flex flex-1 flex-col">
         <ul role="list" class="flex flex-1 flex-col gap-y-7">
@@ -50,13 +60,3 @@
         </ul>
     </nav>
 </template>
-
-<script setup lang="ts">
-import { QueueListIcon } from '@heroicons/vue/24/outline';
-import { Link } from '@inertiajs/vue3';
-
-import HomeController from '@/actions/Laravel/Horizon/Http/Controllers/HomeController';
-import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
-
-defineProps<{ items: SidebarNavigationInterface[] }>();
-</script>

@@ -1,60 +1,3 @@
-<template>
-    <div class="relative">
-        <label :for="id" class="mb-2 block text-sm">{{ label }}</label>
-        <div class="relative">
-            <input
-                ref="inputRef"
-                :id="id"
-                v-model="searchText"
-                type="text"
-                :placeholder="placeholder"
-                class="w-full rounded border border-gray-700 bg-black/70 p-3 pr-10 text-sm focus:border-purple-500 focus:outline-hidden"
-                @focus="open = true"
-                @blur="onBlur"
-                @keydown.down.prevent="highlightNext()"
-                @keydown.up.prevent="highlightPrev()"
-                @keydown.enter.prevent="selectHighlighted()"
-                @keydown.esc.prevent="open = false"
-            />
-            <button
-                v-if="hasText"
-                type="button"
-                class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-white focus:outline-hidden"
-                @mousedown.prevent
-                @click="clearSearch"
-                aria-label="Clear search"
-                :title="'Clear'"
-            >
-                <CancelSearchIcon />
-            </button>
-            <div
-                v-if="open"
-                class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-white/10 bg-black/95 py-1 shadow-lg"
-            >
-                <template v-if="filteredOptions.length > 0">
-                    <button
-                        v-for="(option, idx) in filteredOptions"
-                        :key="`${id}-option-${option.value}`"
-                        type="button"
-                        @mousedown.prevent="selectOption(option)"
-                        :class="[
-                            'flex w-full items-center px-3 py-2 text-left text-sm',
-                            highlightedIndex === idx
-                                ? 'bg-white/10 text-white'
-                                : 'text-gray-200 hover:bg-white/10 hover:text-white',
-                        ]"
-                    >
-                        {{ option.label }}
-                    </button>
-                </template>
-                <div v-else class="px-3 py-2 text-sm text-gray-400">
-                    No results found
-                </div>
-            </div>
-        </div>
-    </div>
-</template>
-
 <script setup lang="ts">
 import type { ComputedRef, Ref } from 'vue';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
@@ -233,3 +176,60 @@ onMounted((): void => {
     });
 });
 </script>
+
+<template>
+    <div class="relative">
+        <label :for="id" class="mb-2 block text-sm">{{ label }}</label>
+        <div class="relative">
+            <input
+                ref="inputRef"
+                :id="id"
+                v-model="searchText"
+                type="text"
+                :placeholder="placeholder"
+                class="w-full rounded border border-gray-700 bg-black/70 p-3 pr-10 text-sm focus:border-purple-500 focus:outline-hidden"
+                @focus="open = true"
+                @blur="onBlur"
+                @keydown.down.prevent="highlightNext()"
+                @keydown.up.prevent="highlightPrev()"
+                @keydown.enter.prevent="selectHighlighted()"
+                @keydown.esc.prevent="open = false"
+            />
+            <button
+                v-if="hasText"
+                type="button"
+                class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-white focus:outline-hidden"
+                @mousedown.prevent
+                @click="clearSearch"
+                aria-label="Clear search"
+                :title="'Clear'"
+            >
+                <CancelSearchIcon />
+            </button>
+            <div
+                v-if="open"
+                class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-white/10 bg-black/95 py-1 shadow-lg"
+            >
+                <template v-if="filteredOptions.length > 0">
+                    <button
+                        v-for="(option, idx) in filteredOptions"
+                        :key="`${id}-option-${option.value}`"
+                        type="button"
+                        @mousedown.prevent="selectOption(option)"
+                        :class="[
+                            'flex w-full items-center px-3 py-2 text-left text-sm',
+                            highlightedIndex === idx
+                                ? 'bg-white/10 text-white'
+                                : 'text-gray-200 hover:bg-white/10 hover:text-white',
+                        ]"
+                    >
+                        {{ option.label }}
+                    </button>
+                </template>
+                <div v-else class="px-3 py-2 text-sm text-gray-400">
+                    No results found
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

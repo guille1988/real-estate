@@ -1,3 +1,81 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
+import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
+import Actions from '@/components/shared/tables/fields/Actions.vue';
+import Badge from '@/components/shared/tables/fields/Badge.vue';
+import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
+import Text from '@/components/shared/tables/fields/Text.vue';
+import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
+import Pagination from '@/components/shared/tables/Pagination.vue';
+import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
+import SearchBar from '@/components/shared/tables/SearchBar.vue';
+import TableHeader from '@/components/shared/tables/TableHeader.vue';
+import { useTableSelection } from '@/composables/useTableSelection';
+import type { IndexPropertyInterface } from '@/types/admin/interfaces/IndexPropertyInterface';
+import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
+import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
+import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
+import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
+import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
+import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
+
+const {
+    properties,
+    types,
+    bathrooms,
+    bedrooms,
+    locations,
+}: {
+    properties: PaginatedInterface<IndexPropertyInterface>;
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
+    types: OptionInterface<PropertyTypeEnum>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
+} = defineProps<{
+    properties: PaginatedInterface<IndexPropertyInterface>;
+    types: OptionInterface<PropertyTypeEnum>[];
+    bathrooms: OptionInterface<number>[];
+    bedrooms: OptionInterface<number>[];
+    locations: OptionInterface<PropertyLocationEnum>[];
+}>();
+
+const deleteConfirmationMessage: string =
+    'If you continue, you will delete all images, amenities, pricing details and inquiries related to this property. This action cannot be undone. Are you sure you want to continue?.';
+
+const isFeatured: OptionInterface<number | string>[] = [
+    { label: 'Yes', value: '1' },
+    { label: 'No', value: '0' },
+];
+
+const filters: Record<string, OptionInterface<number | string>[]> = {
+    bathrooms: bathrooms,
+    bedrooms: bedrooms,
+    type: types,
+    location: locations,
+    isFeatured: isFeatured,
+};
+
+const showPagination = (): boolean => properties.lastPage > 1;
+
+const {
+    selected,
+    isSelected,
+    toggleSelection,
+    allOnPageSelected,
+    toggleSelectAll,
+    bulkDelete,
+}: TableSelectionInterface = useTableSelection(
+    (): { uuid: string }[] => properties.data,
+    {
+        bulkDestroyUrl: PropertyController.bulkDestroy.url(),
+        confirmation:
+            'Are you sure you want to delete the selected properties? This will also remove all images, amenities, pricing details and inquiries for each property. This action cannot be undone.',
+        success: 'Properties has been deleted successfully',
+    },
+);
+</script>
+
 <template>
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
@@ -149,81 +227,3 @@
         />
     </div>
 </template>
-
-<script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-
-import PropertyController from '@/actions/App/Http/Controllers/Admin/PropertyController';
-import Actions from '@/components/shared/tables/fields/Actions.vue';
-import Badge from '@/components/shared/tables/fields/Badge.vue';
-import ImageWithText from '@/components/shared/tables/fields/ImageWithText.vue';
-import Text from '@/components/shared/tables/fields/Text.vue';
-import FilterHandler from '@/components/shared/tables/filter-handler/FilterHandler.vue';
-import Pagination from '@/components/shared/tables/Pagination.vue';
-import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
-import SearchBar from '@/components/shared/tables/SearchBar.vue';
-import TableHeader from '@/components/shared/tables/TableHeader.vue';
-import { useTableSelection } from '@/composables/useTableSelection';
-import type { IndexPropertyInterface } from '@/types/admin/interfaces/IndexPropertyInterface';
-import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
-import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
-import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
-import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
-import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
-import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-
-const {
-    properties,
-    types,
-    bathrooms,
-    bedrooms,
-    locations,
-}: {
-    properties: PaginatedInterface<IndexPropertyInterface>;
-    bathrooms: OptionInterface<number>[];
-    bedrooms: OptionInterface<number>[];
-    types: OptionInterface<PropertyTypeEnum>[];
-    locations: OptionInterface<PropertyLocationEnum>[];
-} = defineProps<{
-    properties: PaginatedInterface<IndexPropertyInterface>;
-    types: OptionInterface<PropertyTypeEnum>[];
-    bathrooms: OptionInterface<number>[];
-    bedrooms: OptionInterface<number>[];
-    locations: OptionInterface<PropertyLocationEnum>[];
-}>();
-
-const deleteConfirmationMessage: string =
-    'If you continue, you will delete all images, amenities, pricing details and inquiries related to this property. This action cannot be undone. Are you sure you want to continue?.';
-
-const isFeatured: OptionInterface<number | string>[] = [
-    { label: 'Yes', value: '1' },
-    { label: 'No', value: '0' },
-];
-
-const filters: Record<string, OptionInterface<number | string>[]> = {
-    bathrooms: bathrooms,
-    bedrooms: bedrooms,
-    type: types,
-    location: locations,
-    isFeatured: isFeatured,
-};
-
-const showPagination = (): boolean => properties.lastPage > 1;
-
-const {
-    selected,
-    isSelected,
-    toggleSelection,
-    allOnPageSelected,
-    toggleSelectAll,
-    bulkDelete,
-}: TableSelectionInterface = useTableSelection(
-    (): { uuid: string }[] => properties.data,
-    {
-        bulkDestroyUrl: PropertyController.bulkDestroy.url(),
-        confirmation:
-            'Are you sure you want to delete the selected properties? This will also remove all images, amenities, pricing details and inquiries for each property. This action cannot be undone.',
-        success: 'Properties has been deleted successfully',
-    },
-);
-</script>

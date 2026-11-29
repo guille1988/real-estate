@@ -1,32 +1,3 @@
-<template>
-    <section
-        class="w-full max-w-full overflow-x-hidden bg-black py-8 text-white"
-        id="navigating-experience"
-    >
-        <div class="container mx-auto px-4 md:px-6 lg:px-8">
-            <div class="mb-12 max-w-3xl md:mb-16">
-                <ThreeStars />
-                <h2 class="mb-6 text-2xl font-bold md:text-3xl">
-                    Navigating the Real estate Experience
-                </h2>
-                <p class="leading-relaxed text-gray-400">
-                    At Real estate, we've designed a straightforward process to
-                    help you find and purchase your dream property with ease.
-                    Here's a step-by-step guide to how it all works.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <NavigatingExperienceCard
-                    v-for="card in cards"
-                    :key="card.id"
-                    :card="card"
-                />
-            </div>
-        </div>
-    </section>
-</template>
-
 <script setup lang="ts">
 import NavigatingExperienceCard from '@/components/about/navigating-experience/NavigatingExperienceCard.vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
@@ -71,3 +42,32 @@ const cards: NavigatingExperienceCardInterface[] = [
     },
 ];
 </script>
+
+<template>
+    <section
+        class="w-full max-w-full overflow-x-hidden bg-black py-8 text-white"
+        id="navigating-experience"
+    >
+        <div class="container mx-auto px-4 md:px-6 lg:px-8">
+            <div class="mb-12 max-w-3xl md:mb-16">
+                <ThreeStars />
+                <h2 class="mb-6 text-2xl font-bold md:text-3xl">
+                    Navigating the Real estate Experience
+                </h2>
+                <p class="leading-relaxed text-gray-400">
+                    At Real estate, we've designed a straightforward process to
+                    help you find and purchase your dream property with ease.
+                    Here's a step-by-step guide to how it all works.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <NavigatingExperienceCard
+                    v-for="card in cards"
+                    :key="card.id"
+                    :card="card"
+                />
+            </div>
+        </div>
+    </section>
+</template>

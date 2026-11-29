@@ -1,3 +1,10 @@
+<script setup lang="ts">
+import { Menu } from '@headlessui/vue';
+
+import UserDropdown from '@/components/admin/layout/topbar/user-menu/UserDropdown.vue';
+import UserMenuButton from '@/components/admin/layout/topbar/user-menu/UserMenuButton.vue';
+</script>
+
 <template>
     <Menu as="div" class="relative">
         <UserMenuButton />
@@ -13,10 +20,3 @@
         </transition>
     </Menu>
 </template>
-
-<script setup lang="ts">
-import { Menu } from '@headlessui/vue';
-
-import UserDropdown from '@/components/admin/layout/topbar/user-menu/UserDropdown.vue';
-import UserMenuButton from '@/components/admin/layout/topbar/user-menu/UserMenuButton.vue';
-</script>

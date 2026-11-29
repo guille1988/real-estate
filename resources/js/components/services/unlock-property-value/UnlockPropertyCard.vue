@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { type Component } from 'vue';
+
+import { iconComponent } from '@/lib/icon';
+import type { UnlockPropertyCardInterface } from '@/types/app/interfaces/UnlockPropertyCardInterface';
+
+const { card }: { card: UnlockPropertyCardInterface } = defineProps<{
+    card: UnlockPropertyCardInterface;
+}>();
+
+const icon: Component = iconComponent(card.icon);
+</script>
+
 <template>
     <div
         class="border border-neutral-800 bg-neutral-900/30 p-6 transition-all duration-300 hover:border-purple-500/50"
@@ -15,16 +28,3 @@
         </p>
     </div>
 </template>
-
-<script setup lang="ts">
-import { type Component } from 'vue';
-
-import { iconComponent } from '@/lib/icon';
-import type { UnlockPropertyCardInterface } from '@/types/app/interfaces/UnlockPropertyCardInterface';
-
-const { card }: { card: UnlockPropertyCardInterface } = defineProps<{
-    card: UnlockPropertyCardInterface;
-}>();
-
-const icon: Component = iconComponent(card.icon);
-</script>
