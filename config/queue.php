@@ -34,6 +34,7 @@ return [
 
         'sync' => [
             'driver' => 'sync',
+            'after_commit' => true,
         ],
 
         'database' => [
@@ -71,6 +72,26 @@ return [
             'queue' => env('REDIS_QUEUE', 'default'),
             'retry_after' => (int) env('REDIS_QUEUE_RETRY_AFTER', 90),
             'block_for' => null,
+            'after_commit' => true,
+        ],
+
+        'deferred' => [
+            'driver' => 'deferred',
+            'after_commit' => true,
+        ],
+
+        'background' => [
+            'driver' => 'background',
+            'after_commit' => true,
+        ],
+
+        'failover' => [
+            'driver' => 'failover',
+            // The application has no jobs table, so the fallback is Redis, never the database connection.
+            'connections' => [
+                'redis',
+                'deferred',
+            ],
             'after_commit' => true,
         ],
 
