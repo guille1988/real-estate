@@ -534,6 +534,37 @@ it('keeps the images stored before and removes only the new ones when an upload 
         ->and($property->images()->count())->toBe(0);
 });
 
+it('keeps the default image of the property as the default when an upload that brings a new one fails.', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $defaultImage = Image::factory()
+        ->default()
+        ->create(['property_id' => $property->id]);
+
+    Image::creating(function (Image $image): void {
+        throw_if($image->is_default, RuntimeException::class, 'The new default image could not be saved.');
+    });
+
+    $this->actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('new-default.jpg'), 'is_default' => true],
+            ],
+        ])
+        ->assertServerError();
+
+    expect($defaultImage->refresh()->is_default)->toBeTrue()
+        ->and($property->images()->count())->toBe(1);
+});
+
 it('rejects an image wider or taller than six thousand pixels.', function (int $width, int $height): void {
     Storage::fake('images');
 

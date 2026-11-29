@@ -31,21 +31,17 @@ final readonly class StoreImages
         $filesBeforeTheUpload = $disk->files($folder);
 
         try {
-            DB::beginTransaction();
+            DB::transaction(function () use ($data, $property): void {
+                // Maintains one default image per property.
+                if ($data->containsDefaultImage()) {
+                    $property->setAllImagesAsNonDefault();
+                }
 
-            // Maintains one default image per property.
-            if ($data->containsDefaultImage()) {
-                $property->setAllImagesAsNonDefault();
-            }
-
-            $data->images->each(function (UploadedImageData $image) use ($property): void {
-                $this->action->execute($property, $image);
+                $data->images->each(function (UploadedImageData $image) use ($property): void {
+                    $this->action->execute($property, $image);
+                });
             });
-
-            DB::commit();
         } catch (Throwable $throwable) {
-            DB::rollBack();
-
             $disk->delete(array_diff($disk->files($folder), $filesBeforeTheUpload));
 
             throw $throwable;
