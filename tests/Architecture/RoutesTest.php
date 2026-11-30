@@ -3,8 +3,9 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Stringable;
 
-function routesFile(): Illuminate\Support\Stringable
+function routesFile(): Stringable
 {
     return str(File::get(base_path('routes/web.php')));
 }

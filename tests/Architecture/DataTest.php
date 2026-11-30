@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Data\AbstractData;
+use Illuminate\Foundation\Http\FormRequest;
 
 arch('every data object extends AbstractData, which gives it from() and toArray().')
     ->expect('App\Data')
@@ -16,5 +17,5 @@ arch('neither a data object nor a form request authorizes.')
 
 arch('a form request only validates and builds its data object.')
     ->expect('App\Http\Requests')
-    ->toExtend(Illuminate\Foundation\Http\FormRequest::class)
+    ->toExtend(FormRequest::class)
     ->toHaveSuffix('Request');

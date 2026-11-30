@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
+use Symfony\Component\HttpFoundation\Response;
 
 /*
  * The login is for guests and the profile belongs to whoever is signed in: neither asks for
@@ -49,6 +50,6 @@ it('forbids every route of the panel, but the login and the profile, to a signed
         $response = $this->actingAs($user)
             ->call($method, route((string) $route->getName(), $records->all()));
 
-        expect($response->status())->toBe(403, "{$route->getName()} answered {$response->status()}");
+        expect($response->status())->toBe(Response::HTTP_FORBIDDEN, "{$route->getName()} answered {$response->status()}");
     });
 });

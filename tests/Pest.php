@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\CacheTagEnum;
+use Illuminate\Cache\TaggedCache;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithCachedConfig;
 use Illuminate\Foundation\Testing\WithCachedRoutes;
@@ -16,9 +18,9 @@ pest()->extend(TestCase::class)
     });
 
 // The part of the cache that holds what depends on the properties, which the panel empties when one changes.
-function propertiesCache(): Illuminate\Cache\TaggedCache
+function propertiesCache(): TaggedCache
 {
-    return cache()->tags(App\Enums\CacheTagEnum::Properties->value);
+    return cache()->tags(CacheTagEnum::Properties->value);
 }
 
 // The wildcards of LIKE, which a search has to take as the characters themselves.

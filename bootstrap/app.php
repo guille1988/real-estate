@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use App\Enums\PageEnum;
 use App\Http\Middleware\HandleInertiaRequestMiddleware;
-use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Session\TokenMismatchException;
 use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: str(__DIR__)->dirname()->toString())
@@ -26,10 +26,6 @@ return Application::configure(basePath: str(__DIR__)->dirname()->toString())
             ThrottleRequests::using('app'),
             HandleInertiaRequestMiddleware::class,
         ]);
-    })
-    ->withSchedule(function (Schedule $schedule): void {
-        // The tags of the cache keep a list of their items; the ones that expired are taken off it.
-        $schedule->command('cache:prune-stale-tags')->hourly();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request): Response {
@@ -66,8 +62,7 @@ return Application::configure(basePath: str(__DIR__)->dirname()->toString())
                 ]);
             }
 
-            // 419 is not present inside Symfony HTTP error codes.
-            if ($statusCode === 419) {
+            if ($exception->getPrevious() instanceof TokenMismatchException) {
                 return back()->withErrors([
                     'email' => 'The page expired, please try again.',
                 ]);

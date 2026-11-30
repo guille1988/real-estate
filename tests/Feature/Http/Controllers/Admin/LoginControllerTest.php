@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\ContactMessage;
 use App\Models\User;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
@@ -150,7 +151,7 @@ it('keeps refusing the attempts of an email after the administrator opens an unr
         ->admin()
         ->create();
 
-    $message = App\Models\ContactMessage::factory()
+    $message = ContactMessage::factory()
         ->create(['read_at' => null]);
 
     collect(range(1, 5))
