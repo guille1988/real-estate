@@ -6,9 +6,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\PageEnum;
 use App\Http\Requests\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Response;
-use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
+use Throwable;
 
 final class LoginController
 {
@@ -17,29 +18,36 @@ final class LoginController
         return inertia()->render(PageEnum::AdminLogin);
     }
 
-    public function store(LoginRequest $request): SymfonyResponse
+    /**
+     * @throws Throwable
+     */
+    public function store(LoginRequest $request): RedirectResponse
     {
         $credentials = $request->toData()->toUser();
 
-        if (! auth()->attempt($credentials)) {
+        $guard = auth()->guard('web');
+
+        if (! $guard->validate($credentials)) {
             return back()->withErrors([
                 'email' => 'The provided credentials do not match our records.',
             ])->onlyInput('email');
         }
 
+        $user = $guard->getLastAttempted();
+
+        throw_unless($user instanceof User, 'A valid password always belongs to a user of the panel.');
+
+        if ($user->hasEnabledTwoFactorAuthentication()) {
+            session()->put(['login.id' => $user->getKey(), 'login.remember' => false]);
+
+            return to_route('two-factor.login');
+        }
+
+        $guard->login($user);
+
         session()->regenerate();
 
-        $intended = redirect()->intended(route('admin.dashboard'));
-
-        /*
-         * Horizon is not an Inertia page: Inertia would show it inside a modal over the login, so
-         * the browser is told to visit it as a whole page.
-         */
-        $wantsHorizon = str($intended->getTargetUrl())->startsWith(route('horizon.index'));
-
-        return $wantsHorizon
-            ? inertia()->location($intended)
-            : $intended;
+        return redirect()->intended(route('admin.dashboard'));
     }
 
     public function destroy(): RedirectResponse

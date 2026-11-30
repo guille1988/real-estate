@@ -55,15 +55,17 @@ return Application::configure(basePath: $basePath)
 
             /*
              * A form that is sent too often gets its answer where it shows its errors, with the time
-             * left to wait. A page that is only read keeps the plain answer of the throttle.
+             * left to wait. A page that is only read keeps the plain answer of the throttle. A form sent
+             * as JSON gets the same error as JSON: a redirect would be followed and read as a success.
              */
             if ($isTooManyAttempts) {
                 $seconds = max(1, (int) $response->headers->get('Retry-After'));
                 $unit = str('second')->plural($seconds);
+                $message = "Too many attempts. Please try again in $seconds $unit.";
 
-                return back()->withErrors([
-                    'email' => "Too many attempts. Please try again in $seconds $unit.",
-                ]);
+                return $request->expectsJson()
+                    ? response()->json(['message' => $message, 'errors' => ['email' => [$message]]], Response::HTTP_UNPROCESSABLE_ENTITY)
+                    : back()->withErrors(['email' => $message]);
             }
 
             if ($exception->getPrevious() instanceof TokenMismatchException) {

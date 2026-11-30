@@ -14,9 +14,11 @@ use Inertia\Response;
 
 final class ProfileController
 {
-    public function edit(): Response
+    public function edit(#[CurrentUser] User $user): Response
     {
-        return inertia()->render(PageEnum::AdminProfile);
+        return inertia()->render(PageEnum::AdminProfile, [
+            'two_factor_enabled' => $user->hasEnabledTwoFactorAuthentication(...),
+        ]);
     }
 
     public function update(ProfileRequest $request, #[CurrentUser] User $user, UpdateProfile $action): RedirectResponse

@@ -11,6 +11,15 @@
 - When Cloudflare does not answer (a failed connection or a server error), the form is refused, never let through, with its own message (`captcha.unavailable`) so the person knows to try again later; the widget shows the same message when its script cannot load. The rule catches only `ConnectionException`, so any other failure, such as a test that forgets to fake Cloudflare, is never hidden as a refused captcha.
 - `.env.example` and `.env.testing` carry Cloudflare's test keys, which always pass on any domain; production uses the keys of its own widget.
 
+## Two-factor authentication
+
+- The panel keeps its own login (`Admin\LoginController`) and takes from Laravel Fortify only the second step: the codes of an authenticator app, the QR code, the recovery codes and the confirmation of the password. Fortify registers no route of its own (`Fortify::ignoreRoutes()`), so it opens no second door to sign in; `routes/web.php` registers the routes of the second step it uses, under `/admin`. The second step is optional: each administrator turns it on from their profile.
+- With the second step on, the right password signs nobody in: the login keeps the person in the session (`login.id`, the key Fortify reads) and sends them to the page of the code, which Fortify checks. The page of the code sends whoever arrives without the right password to the login.
+- Turning the second step on or off, or reading its secrets, asks again for the password (`RequirePassword`). The profile asks for it in a modal, after checking whether it was confirmed lately; `/admin/confirm-password` is the page the middleware falls back to.
+- Fortify's controllers read snake_case like the application's, so `ConvertRequestKeysToSnakeCaseMiddleware` converts their keys too: the page of the code sends `recoveryCode` and Fortify reads `recovery_code`.
+- Horizon is not an Inertia page, so `HandleInertiaRequestMiddleware` turns any Inertia redirect to it into a whole visit of the browser, whether it comes from the login or from the page of the code.
+- A form sent too often gets its error under `email` (`bootstrap/app.php`); a form sent as JSON, like the confirmation of the password in the profile, gets the same error as JSON, because a redirect would be followed and read as a success.
+
 ## Configuration
 
 - Nothing read back from storage rebuilds a PHP object an attacker could have shaped if the `APP_KEY` leaked: the session is stored as JSON (`'serialization' => 'json'` in `config/session.php`), and the cache unserializes only the classes of a cached listing (`'serializable_classes'` in `config/cache.php`: the paginator and its Eloquent collection of arrays). A resource is cached as the array it sends, which the cache macros do on their own; a model or any other object is never cached.

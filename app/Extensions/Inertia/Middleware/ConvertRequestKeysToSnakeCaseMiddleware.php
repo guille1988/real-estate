@@ -19,12 +19,13 @@ final readonly class ConvertRequestKeysToSnakeCaseMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         /*
-         * The application's controllers read snake_case. The controllers of the packages are left
-         * alone: their payloads must arrive exactly as sent.
+         * The application's controllers and Fortify's read snake_case (Fortify reads recovery_code). The
+         * controllers of the other packages are left alone: their payloads must arrive exactly as sent.
          */
         $controller = $request->route()?->getControllerClass();
 
-        $readsSnakeCase = str($controller)->startsWith('App\\');
+        $readsSnakeCase = str($controller)
+            ->startsWith(['App\\', 'Laravel\\Fortify\\']);
 
         if ($readsSnakeCase) {
             $this->requestConverter->toSnakeCase($request);

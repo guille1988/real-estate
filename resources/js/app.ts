@@ -17,6 +17,7 @@ void createInertiaApp({
     layout: (name: string): Component | null => {
         switch (true) {
             case name === 'admin/Login':
+            case name === 'admin/TwoFactorChallenge':
             case name === 'Error':
                 return null;
             case name.startsWith('admin/'):

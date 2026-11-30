@@ -16,6 +16,8 @@ enum PageEnum: string
 
     case AdminDashboard = 'admin/Dashboard';
     case AdminLogin = 'admin/Login';
+    case AdminTwoFactorChallenge = 'admin/TwoFactorChallenge';
+    case AdminConfirmPassword = 'admin/ConfirmPassword';
     case AdminProfile = 'admin/Profile';
 
     case AdminPropertiesIndex = 'admin/properties/Index';

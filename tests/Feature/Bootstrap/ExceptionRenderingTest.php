@@ -12,6 +12,7 @@ use function Pest\Laravel\freezeTime;
 use function Pest\Laravel\from;
 use function Pest\Laravel\get;
 use function Pest\Laravel\post;
+use function Pest\Laravel\postJson;
 
 it('sends a form whose page expired back to where it was, with the reason among its errors', function (): void {
     Route::middleware('web')
@@ -32,6 +33,16 @@ it('tells a form sent twice in a second to wait one second, in the singular', fu
         ->post(route('contact.store'))
         ->assertRedirect(route('contact.index'))
         ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 1 second.']);
+});
+
+it('answers a form sent too often as JSON with the same error, as JSON, instead of a redirect read as a success', function (): void {
+    freezeTime();
+
+    postJson(route('contact.store'));
+
+    postJson(route('contact.store'))
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.email.0', 'Too many attempts. Please try again in 1 second.');
 });
 
 it('names the error page in production after the error, the way HTTP names it', function (int $status): void {

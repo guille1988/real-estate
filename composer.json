@@ -13,6 +13,7 @@
         "ext-pdo": "*",
         "inertiajs/inertia-laravel": "^3.0",
         "intervention/image": "^4.2",
+        "laravel/fortify": "^1.44",
         "laravel/framework": "^13.0",
         "laravel/head": "^0.3.0",
         "laravel/horizon": "^5.30",

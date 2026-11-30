@@ -165,6 +165,12 @@ final class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(5)->by($throttleKey);
         });
+
+        // The code of the second step is tried against the person whose password was already right.
+        RateLimiter::for('two-factor', function (Request $request): Limit {
+            return Limit::perMinute(5)
+                ->by($request->session()->get('login.id'));
+        });
     }
 
     private function configureResources(): void

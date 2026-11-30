@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\PropertyMessageBulkDestroyController;
 use App\Http\Controllers\Admin\PropertyMessageController as AdminPropertyMessageController;
 use App\Http\Controllers\Admin\SubscriberBulkDestroyController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
+use App\Http\Controllers\Admin\TwoFactorChallengeController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PropertyController;
@@ -33,9 +34,18 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Middleware\ClearHistoryMiddleware;
 use Illuminate\Auth\Middleware\Authenticate;
+use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Route;
 use Inertia\Middleware\EncryptHistory;
+use Laravel\Fortify\Http\Controllers\ConfirmablePasswordController;
+use Laravel\Fortify\Http\Controllers\ConfirmedPasswordStatusController;
+use Laravel\Fortify\Http\Controllers\ConfirmedTwoFactorAuthenticationController;
+use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
+use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticatedSessionController;
+use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
+use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
+use Laravel\Fortify\Http\Controllers\TwoFactorSecretKeyController;
 
 Route::get('', HomeController::class)
     ->name('home');
@@ -98,6 +108,25 @@ Route::controller(LoginController::class)
 
         Route::delete('', 'destroy')
             ->name('destroy');
+    });
+
+// Fortify names these two routes itself and redirects to them by these names.
+Route::controller(TwoFactorChallengeController::class)
+    ->prefix('admin/two-factor-challenge')
+    ->name('two-factor.')
+    ->group(function (): void {
+        Route::get('', 'create')
+            ->name('login')
+            ->middleware(ClearHistoryMiddleware::class);
+    });
+
+Route::controller(TwoFactorAuthenticatedSessionController::class)
+    ->prefix('admin/two-factor-challenge')
+    ->name('two-factor.login.')
+    ->group(function (): void {
+        Route::post('', 'store')
+            ->name('store')
+            ->middleware(ThrottleRequests::using('two-factor'));
     });
 
 Route::middleware([Authenticate::using('web'), EncryptHistory::class])
@@ -165,4 +194,80 @@ Route::middleware([Authenticate::using('web'), EncryptHistory::class])
 
         Route::post('subscribers/bulk-delete', SubscriberBulkDestroyController::class)
             ->name('subscribers.bulk-delete');
+
+        Route::controller(ConfirmablePasswordController::class)
+            ->prefix('confirm-password')
+            ->name('password-confirmation.')
+            ->group(function (): void {
+                Route::get('', 'show')
+                    ->name('show');
+
+                Route::post('', 'store')
+                    ->name('store')
+                    ->middleware(ThrottleRequests::using('login'));
+            });
+
+        Route::controller(ConfirmedPasswordStatusController::class)
+            ->prefix('confirmed-password-status')
+            ->name('password-confirmation-status.')
+            ->group(function (): void {
+                Route::get('', 'show')
+                    ->name('show');
+            });
+    });
+
+// Turning the second step on or off, or reading its secrets, asks again for the password first.
+Route::middleware([
+    Authenticate::using('web'),
+    EncryptHistory::class,
+    RequirePassword::using('admin.password-confirmation.show'),
+])
+    ->prefix('admin/two-factor')
+    ->name('admin.two-factor.')
+    ->group(function (): void {
+        Route::controller(TwoFactorAuthenticationController::class)
+            ->prefix('authentication')
+            ->name('authentication.')
+            ->group(function (): void {
+                Route::post('', 'store')
+                    ->name('store');
+
+                Route::delete('', 'destroy')
+                    ->name('destroy');
+            });
+
+        Route::controller(ConfirmedTwoFactorAuthenticationController::class)
+            ->prefix('confirmation')
+            ->name('confirmation.')
+            ->group(function (): void {
+                Route::post('', 'store')
+                    ->name('store');
+            });
+
+        Route::controller(TwoFactorQrCodeController::class)
+            ->prefix('qr-code')
+            ->name('qr-code.')
+            ->group(function (): void {
+                Route::get('', 'show')
+                    ->name('show');
+            });
+
+        Route::controller(TwoFactorSecretKeyController::class)
+            ->prefix('secret-key')
+            ->name('secret-key.')
+            ->group(function (): void {
+                Route::get('', 'show')
+                    ->name('show');
+            });
+
+        Route::controller(RecoveryCodeController::class)
+            ->prefix('recovery-codes')
+            ->name('recovery-codes.')
+            ->group(function (): void {
+                Route::get('', 'index')
+                    ->name('index');
+
+                Route::post('', 'store')
+                    ->name('store');
+            });
     });

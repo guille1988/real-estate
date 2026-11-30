@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 
 /**
  * @property-read int $id
@@ -23,6 +24,9 @@ use Illuminate\Support\Facades\Storage;
  * @property-read string $name
  * @property-read string $email
  * @property-read string $password
+ * @property-read string|null $two_factor_secret
+ * @property-read string|null $two_factor_recovery_codes
+ * @property-read CarbonImmutable|null $two_factor_confirmed_at
  * @property-read string|null $thumbnail
  * @property-read bool $is_admin
  * @property-read CarbonImmutable|null $created_at
@@ -30,13 +34,13 @@ use Illuminate\Support\Facades\Storage;
  */
 #[Table('users')]
 #[Unguarded]
-#[Hidden(['id', 'password'])]
+#[Hidden(['id', 'password', 'two_factor_secret', 'two_factor_recovery_codes'])]
 #[RouteKey('uuid')]
 #[UseFactory(UserFactory::class)]
 final class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, TwoFactorAuthenticatable;
 
     /**
      * @return array<string, string>
@@ -49,6 +53,9 @@ final class User extends Authenticatable
             'name' => 'string',
             'email' => 'string',
             'password' => 'hashed',
+            'two_factor_secret' => 'string',
+            'two_factor_recovery_codes' => 'string',
+            'two_factor_confirmed_at' => 'datetime',
             'thumbnail' => 'string',
             'is_admin' => 'boolean',
             'created_at' => 'datetime',

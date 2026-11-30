@@ -7,6 +7,8 @@ namespace Database\Factories;
 use App\Data\AdminCredentialsData;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Laravel\Fortify\RecoveryCode;
+use Laravel\Fortify\TwoFactorAuthenticationProvider;
 
 /**
  * @extends Factory<User>
@@ -26,6 +28,9 @@ final class UserFactory extends Factory
                 ->unique()
                 ->safeEmail(),
             'password' => self::$password ??= bcrypt('password'),
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
             'thumbnail' => null,
             'is_admin' => false,
         ];
@@ -37,5 +42,23 @@ final class UserFactory extends Factory
             ...AdminCredentialsData::fromConfig()->toArray(),
             'is_admin' => true,
         ]);
+    }
+
+    // The second step of the login on and confirmed, as Fortify leaves it once the person turns it on.
+    public function withTwoFactor(): self
+    {
+        return $this->state(function (): array {
+            $secret = app(TwoFactorAuthenticationProvider::class)->generateSecretKey();
+
+            $recoveryCodes = collect()
+                ->times(8, fn (): string => RecoveryCode::generate())
+                ->toJson();
+
+            return [
+                'two_factor_secret' => encrypt($secret),
+                'two_factor_recovery_codes' => encrypt($recoveryCodes),
+                'two_factor_confirmed_at' => now(),
+            ];
+        });
     }
 }

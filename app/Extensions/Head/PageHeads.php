@@ -25,6 +25,8 @@ final class PageHeads
 
             PageEnum::AdminDashboard => 'Dashboard',
             PageEnum::AdminLogin => 'Log in',
+            PageEnum::AdminTwoFactorChallenge => 'Two-factor authentication',
+            PageEnum::AdminConfirmPassword => 'Confirm your password',
             PageEnum::AdminProfile => 'Profile',
 
             PageEnum::AdminPropertiesIndex => 'Properties',

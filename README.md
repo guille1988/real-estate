@@ -32,16 +32,16 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 
 ### Backend
 
-| Component             | Detail                                                                                                                      |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Language / Framework  | PHP ^8.5, Laravel ^13.0                                                                                                     |
-| Frontend bridge       | Inertia.js v2 (`inertiajs/inertia-laravel`)                                                                                 |
-| Queues / monitoring   | Laravel Horizon (Redis)                                                                                                     |
-| Auth                  | Custom session auth for the admin panel + Laravel Sanctum installed                                                         |
-| Validation / DTOs     | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class |
-| Authorization         | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method                                             |
-| Images                | `intervention/image` (configurable Imagick/GD driver)                                                                       |
-| Typed frontend routes | `laravel/wayfinder`                                                                                                         |
+| Component             | Detail                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Language / Framework  | PHP ^8.5, Laravel ^13.0                                                                                                        |
+| Frontend bridge       | Inertia.js v2 (`inertiajs/inertia-laravel`)                                                                                    |
+| Queues / monitoring   | Laravel Horizon (Redis)                                                                                                        |
+| Auth                  | Custom session auth for the admin panel, optional two-factor authentication through Laravel Fortify, Laravel Sanctum installed |
+| Validation / DTOs     | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class    |
+| Authorization         | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method                                                |
+| Images                | `intervention/image` (configurable Imagick/GD driver)                                                                          |
+| Typed frontend routes | `laravel/wayfinder`                                                                                                            |
 
 ### Frontend
 
@@ -130,7 +130,7 @@ Manageable from the admin panel (CRUD + bulk delete where applicable):
 - **Property Messages / Inquiries / Contact Messages** — lead inboxes, with a detail view, read tracking, and deletion (single and bulk).
 - **Subscribers** — list and delete newsletter subscribers.
 - **Dashboard** — stats (last 7 days and 12 months of messages, month-over-month change, unread counts) rendered with Chart.js.
-- **Profile** — the logged-in admin's own data and avatar.
+- **Profile** — the logged-in admin's own data and avatar, and the optional two-factor authentication: an authenticator app code after the password, with recovery codes.
 
 Team, Clients, Testimonials, FAQ, and Office Locations currently have **no screen in the admin panel**: they're "brand"/institutional content meant to be seeded when adapting the template to a new project.
 

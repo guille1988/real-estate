@@ -14,18 +14,20 @@ use function Pest\Laravel\actingAs;
 use function Pest\Laravel\withoutMiddleware;
 
 /*
- * The login is for guests and the profile belongs to whoever is signed in: neither asks for
- * an administrator. Every other route of the panel does, so a new one without #[Authorize]
- * fails here.
+ * The login and the page of its code are for guests, and the profile, the second step and the
+ * confirmation of the password belong to whoever is signed in: none asks for an administrator.
+ * Every other route of the panel does, so a new one without #[Authorize] fails here.
  */
-it('forbids every route of the panel, but the login and the profile, to a signed-in user who is not an administrator', function (): void {
+it('forbids every route of the panel, but the login and the account of the user, to a signed-in user who is not an administrator', function (): void {
     $user = User::factory()
         ->create();
 
     $panelRoutes = collect(Route::getRoutes()->getRoutes())
         ->filter(fn (RoutingRoute $route): bool => str($route->uri())->startsWith('admin/'))
         ->reject(fn (RoutingRoute $route): bool => str($route->uri())->startsWith('admin/login'))
-        ->reject(fn (RoutingRoute $route): bool => str($route->uri())->startsWith('admin/profile'));
+        ->reject(function (RoutingRoute $route): bool {
+            return str($route->uri())->startsWith(['admin/profile', 'admin/two-factor', 'admin/confirm']);
+        });
 
     expect($panelRoutes)->not->toBeEmpty();
 
