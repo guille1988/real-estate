@@ -42,7 +42,7 @@ pest()->in('Browser')
                     ->replaceMatches('#^https?://[^/]+#', '')
                     ->toString();
 
-                config(["filesystems.disks.$name.url" => $path]);
+                config()->set("filesystems.disks.$name.url", $path);
 
                 // A disk the application already used keeps the address it was built with.
                 Storage::forgetDisk($name);

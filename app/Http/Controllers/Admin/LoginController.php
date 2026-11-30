@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\PageEnum;
+use App\Exceptions\UnexpectedAuthenticatableException;
 use App\Http\Requests\LoginRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -23,9 +24,8 @@ final class LoginController
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->toData()->toUser();
-
         $guard = auth()->guard('web');
+        $credentials = $request->toData()->toUser();
 
         if (! $guard->validate($credentials)) {
             return back()->withErrors([
@@ -35,7 +35,7 @@ final class LoginController
 
         $user = $guard->getLastAttempted();
 
-        throw_unless($user instanceof User, 'A valid password always belongs to a user of the panel.');
+        throw_unless($user instanceof User, UnexpectedAuthenticatableException::class);
 
         if ($user->hasEnabledTwoFactorAuthentication()) {
             session()->put(['login.id' => $user->getKey(), 'login.remember' => false]);
@@ -54,8 +54,8 @@ final class LoginController
     {
         auth('web')->logout();
 
-        ($request = request())->session()->invalidate();
-        $request->session()->regenerateToken();
+        session()->invalidate();
+        session()->regenerateToken();
 
         return to_route('admin.login.create');
     }

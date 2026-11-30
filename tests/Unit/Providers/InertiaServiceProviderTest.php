@@ -17,7 +17,7 @@ it('converts the requests and the pages of the web group while camelCase is on',
         ->getDispatcher()
         ->hasListeners('composing: app');
 
-    expect(config('inertia.camel_case'))->toBeTrue()
+    expect(config()->boolean('inertia.camel_case'))->toBeTrue()
         ->and($webMiddleware)->toContain(ConvertRequestKeysToSnakeCaseMiddleware::class, ConvertPageToCamelCaseMiddleware::class)
         ->and($composesTheRootView)->toBeTrue();
 });

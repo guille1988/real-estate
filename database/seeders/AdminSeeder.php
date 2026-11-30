@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Data\AdminCredentialsData;
+use App\Exceptions\AdministratorEmailTakenException;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -59,10 +60,7 @@ final class AdminSeeder extends Seeder
             ->where('email', $credentials->email)
             ->exists();
 
-        throw_if(
-            $emailBelongsToAnotherUser,
-            "There is no administrator, and $credentials->email belongs to a user who is not one.",
-        );
+        throw_if($emailBelongsToAnotherUser, AdministratorEmailTakenException::class);
 
         User::query()
             ->create([

@@ -32,3 +32,4 @@ rules:
     - App\Extensions\PHPStan\NoNativeFunctionRule
     - App\Extensions\PHPStan\NoNeedlessInterpolationBracesRule
     - App\Extensions\PHPStan\NoPropertyHookRule
+    - App\Extensions\PHPStan\NoUntypedConfigRule

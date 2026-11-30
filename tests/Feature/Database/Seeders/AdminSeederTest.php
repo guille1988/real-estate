@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Exceptions\AdministratorEmailTakenException;
 use App\Models\User;
 use Database\Seeders\AdminSeeder;
 use Illuminate\Support\Facades\File;
@@ -51,7 +52,7 @@ it('refuses to create the administrator in production when its email belongs to 
     app()->detectEnvironment(fn (): string => 'production');
 
     app()->call(AdminSeeder::class);
-})->throws(RuntimeException::class, 'belongs to a user who is not one');
+})->throws(AdministratorEmailTakenException::class);
 
 it('deletes the thumbnails of the users outside production, before making the users again', function (): void {
     File::partialMock()

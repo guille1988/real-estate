@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Exceptions\UnexpectedAuthenticatableException;
 use App\Models\ContactMessage;
 use App\Models\User;
+use Illuminate\Auth\GenericUser;
+use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Contracts\Auth\UserProvider;
 use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
+use SensitiveParameter;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;
@@ -15,6 +21,7 @@ use function Pest\Laravel\freezeTime;
 use function Pest\Laravel\from;
 use function Pest\Laravel\get;
 use function Pest\Laravel\post;
+use function Pest\Laravel\withoutExceptionHandling;
 use function Pest\Laravel\withSession;
 
 it('shows the login page', function (): void {
@@ -182,3 +189,57 @@ it('keeps refusing the attempts of an email after the administrator opens an unr
         ->post(route('admin.login.store'), ['email' => 'intruder@example.com', 'password' => 'a-wrong-password'])
         ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 60 seconds.']);
 });
+
+it('refuses to sign in an account the guard finds with the right password but that is not a user of the panel', function (): void {
+    // A provider of accounts that are not the users of the panel, which no configuration of the application uses.
+    Auth::provider('accounts', function (): UserProvider {
+        return new class implements UserProvider
+        {
+            public function retrieveById($identifier): ?Authenticatable
+            {
+                return null;
+            }
+
+            public function retrieveByToken($identifier, #[SensitiveParameter] $token): ?Authenticatable
+            {
+                return null;
+            }
+
+            public function updateRememberToken(Authenticatable $user, #[SensitiveParameter] $token): void {}
+
+            /**
+             * @param  array<mixed>  $credentials
+             */
+            public function retrieveByCredentials(#[SensitiveParameter] array $credentials): Authenticatable
+            {
+                return new GenericUser(['id' => 1, 'password' => 'hashed']);
+            }
+
+            /**
+             * @param  array<mixed>  $credentials
+             */
+            public function validateCredentials(Authenticatable $user, #[SensitiveParameter] array $credentials): bool
+            {
+                return true;
+            }
+
+            /**
+             * @param  array<mixed>  $credentials
+             */
+            public function rehashPasswordIfRequired(
+                Authenticatable $user,
+                #[SensitiveParameter] array $credentials,
+                bool $force = false,
+            ): void {}
+        };
+    });
+
+    config()->set('auth.providers.users.driver', 'accounts');
+    Auth::forgetGuards();
+
+    withoutExceptionHandling()
+        ->post(route('admin.login.store'), [
+            'email' => 'ada@example.com',
+            'password' => 'a-password',
+        ]);
+})->throws(UnexpectedAuthenticatableException::class);
