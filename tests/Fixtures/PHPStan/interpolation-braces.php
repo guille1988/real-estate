@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class Greeting
+$greeting = new class
 {
     public string $title = 'Home';
 
@@ -29,4 +29,4 @@ final class Greeting
     {
         return str($text)->upper()->toString();
     }
-}
+};

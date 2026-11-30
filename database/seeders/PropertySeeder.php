@@ -39,7 +39,8 @@ final class PropertySeeder extends Seeder
                         ->notDefault()
                         ->make(['property_id' => $property->id])
                         ->prepend($defaultImage)
-                        ->toArray();
+                        ->map->getAttributes()
+                        ->all();
 
                     Image::query()
                         ->fillAndInsert($images);

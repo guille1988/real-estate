@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Exceptions\NotFoundPropertyTypeException;
 use App\Models\Amenity;
 use App\Models\ContactMessage;
+use App\Models\Image;
 use App\Models\Inquiry;
 use App\Models\PricingDetail;
 use App\Models\Property;
@@ -65,6 +66,27 @@ it('seeds the made-up records outside production', function (string $seeder, str
     'contact messages' => [ContactMessageSeeder::class, ContactMessage::class],
     'subscribers' => [SubscriberSeeder::class, Subscriber::class],
 ]);
+
+it('seeds made-up properties, each with its photos and one of them the default', function (): void {
+    app(PropertySeeder::class)->seedFillingFactories(2);
+
+    $properties = Property::query()
+        ->withCount('images')
+        ->get();
+
+    $defaultImages = Image::query()
+        ->where('is_default', true)
+        ->get();
+
+    expect($properties)->toHaveCount(2);
+
+    $properties->each(function (Property $property) use ($defaultImages): void {
+        $defaultImagesOfTheProperty = $defaultImages->where('property_id', $property->id);
+
+        expect($property->images_count)->toBeGreaterThan(1)
+            ->and($defaultImagesOfTheProperty)->toHaveCount(1);
+    });
+});
 
 it('refuses to seed the photos of a folder whose property type does not exist, and creates no property', function (): void {
     $castles = storage_path('app/public/images/castles');

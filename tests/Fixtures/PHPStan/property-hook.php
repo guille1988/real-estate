@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class Settings
+$settings = new class('ana@example.com')
 {
     public string $name = 'Ana' {
         get => $this->name;
@@ -18,4 +18,4 @@ final class Settings
             get => $this->email;
         },
     ) {}
-}
+};
