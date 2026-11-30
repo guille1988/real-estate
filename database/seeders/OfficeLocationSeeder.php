@@ -48,8 +48,10 @@ final class OfficeLocationSeeder extends Seeder
 
     public function run(): void
     {
+        $hasContent = OfficeLocation::query()->exists();
+
         // Production keeps the content it already has.
-        if (app()->isProduction() && OfficeLocation::query()->exists()) {
+        if (app()->isProduction() && $hasContent) {
             return;
         }
 

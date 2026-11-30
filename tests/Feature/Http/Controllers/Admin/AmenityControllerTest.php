@@ -9,19 +9,22 @@ use App\Models\Property;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shows the amenities.', function (): void {
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertModelMissing;
+
+it('shows the amenities', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value);
         });
 });
 
-it('shows the requested page of amenities.', function (): void {
+it('shows the requested page of amenities', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -30,7 +33,7 @@ it('shows the requested page of amenities.', function (): void {
 
     Amenity::factory($perPage + 1)->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -38,17 +41,17 @@ it('shows the requested page of amenities.', function (): void {
         });
 });
 
-it('validates page query string.', function (): void {
+it('validates page query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['page' => 'abc']))
         ->assertSessionHasErrors('page');
 });
 
-it('shows only the amenities whose description has the searched text.', function (): void {
+it('shows only the amenities whose description has the searched text', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -62,7 +65,7 @@ it('shows only the amenities whose description has the searched text.', function
     Amenity::factory()
         ->create(['description' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -70,7 +73,7 @@ it('shows only the amenities whose description has the searched text.', function
         });
 });
 
-it('takes a wildcard of LIKE in the searched description as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched description as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -81,7 +84,7 @@ it('takes a wildcard of LIKE in the searched description as the character itself
     Amenity::factory()
         ->create(['description' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -90,7 +93,7 @@ it('takes a wildcard of LIKE in the searched description as the character itself
         });
 })->with('likeWildcards');
 
-it('orders by default id asc when sort is not provided.', function (): void {
+it('orders by default id asc when sort is not provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -101,7 +104,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $second = Amenity::factory()
         ->create(['description' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -111,7 +114,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
         });
 });
 
-it('orders by id desc when direction is provided.', function (): void {
+it('orders by id desc when direction is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -122,7 +125,7 @@ it('orders by id desc when direction is provided.', function (): void {
     $second = Amenity::factory()
         ->create(['description' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -132,27 +135,27 @@ it('orders by id desc when direction is provided.', function (): void {
         });
 });
 
-it('validates direction query string.', function (): void {
+it('validates direction query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['direction' => 'down']))
         ->assertSessionHasErrors('direction');
 });
 
-it('validates sort query string.', function (): void {
+it('validates sort query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'id']))
         ->assertSessionHasErrors('sort');
 });
 
-it('orders by description asc when sort is provided.', function (): void {
+it('orders by description asc when sort is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -163,7 +166,7 @@ it('orders by description asc when sort is provided.', function (): void {
     $alpha = Amenity::factory()
         ->create(['description' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'description']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -173,7 +176,7 @@ it('orders by description asc when sort is provided.', function (): void {
         });
 });
 
-it('orders by description desc when sort and direction are provided.', function (): void {
+it('orders by description desc when sort and direction are provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -184,7 +187,7 @@ it('orders by description desc when sort and direction are provided.', function 
     $alpha = Amenity::factory()
         ->create(['description' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'description',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -197,7 +200,7 @@ it('orders by description desc when sort and direction are provided.', function 
         });
 });
 
-it('searches, orders and pages the amenities at the same time.', function (): void {
+it('searches, orders and pages the amenities at the same time', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -213,7 +216,7 @@ it('searches, orders and pages the amenities at the same time.', function (): vo
     Amenity::factory($perPage)
         ->create(['description' => 'Other']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', [
             'search' => 'AdminTest',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -224,7 +227,7 @@ it('searches, orders and pages the amenities at the same time.', function (): vo
         });
 });
 
-it('orders by createdAt asc when sort is provided.', function (): void {
+it('orders by createdAt asc when sort is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -243,7 +246,7 @@ it('orders by createdAt asc when sort is provided.', function (): void {
             'updated_at' => now()->subDays(2),
         ]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'createdAt']))
         ->assertInertia(function (Assert $page) use ($older, $newer): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -253,7 +256,7 @@ it('orders by createdAt asc when sort is provided.', function (): void {
         });
 });
 
-it('orders by createdAt desc when sort and direction are provided.', function (): void {
+it('orders by createdAt desc when sort and direction are provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -272,7 +275,7 @@ it('orders by createdAt desc when sort and direction are provided.', function ()
             'updated_at' => now()->subDays(2),
         ]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'createdAt',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -285,7 +288,7 @@ it('orders by createdAt desc when sort and direction are provided.', function ()
         });
 });
 
-it('orders by updatedAt asc when sort is provided.', function (): void {
+it('orders by updatedAt asc when sort is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -304,7 +307,7 @@ it('orders by updatedAt asc when sort is provided.', function (): void {
             'updated_at' => now()->subDays(2),
         ]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['sort' => 'updatedAt']))
         ->assertInertia(function (Assert $page) use ($lessRecentUpdate, $moreRecentUpdate): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -314,7 +317,7 @@ it('orders by updatedAt asc when sort is provided.', function (): void {
         });
 });
 
-it('orders by updatedAt desc when sort and direction are provided.', function (): void {
+it('orders by updatedAt desc when sort and direction are provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -333,7 +336,7 @@ it('orders by updatedAt desc when sort and direction are provided.', function ()
             'updated_at' => now()->subDays(3),
         ]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', [
             'sort' => 'updatedAt',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -346,7 +349,7 @@ it('orders by updatedAt desc when sort and direction are provided.', function ()
         });
 });
 
-it('searches by property title when search matches related property.', function (): void {
+it('searches by property title when search matches related property', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -373,7 +376,7 @@ it('searches by property title when search matches related property.', function 
             'property_id' => $otherProperty->id,
         ]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -381,7 +384,7 @@ it('searches by property title when search matches related property.', function 
         });
 });
 
-it('takes a wildcard of LIKE in the searched property title as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched property title as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -394,7 +397,7 @@ it('takes a wildcard of LIKE in the searched property title as the character its
         ->for(Property::factory()->state(['title' => 'Cozy Cabin']))
         ->create(['description' => 'Delta']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminAmenitiesIndex->value)
@@ -403,12 +406,12 @@ it('takes a wildcard of LIKE in the searched property title as the character its
         });
 })->with('likeWildcards');
 
-it('shows create page of amenities.', function (): void {
+it('shows create page of amenities', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.create'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesCreate->value)
@@ -416,7 +419,7 @@ it('shows create page of amenities.', function (): void {
         });
 });
 
-it('stores an amenity.', function (string $description): void {
+it('stores an amenity', function (string $description): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -426,14 +429,18 @@ it('stores an amenity.', function (string $description): void {
 
     $descriptions = ["$description A", "$description B", "$description C"];
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.amenities.store'), [
             'property' => $property->uuid,
             'amenities' => array_map(fn (string $text): array => ['description' => $text], $descriptions),
         ])
         ->assertRedirectBack();
 
-    expect(Amenity::query()->whereBelongsTo($property)->pluck('description')->all())
+    $saved = Amenity::query()
+        ->whereBelongsTo($property)
+        ->pluck('description');
+
+    expect($saved->all())
         ->toEqualCanonicalizing($descriptions);
 
 })->with([
@@ -442,7 +449,7 @@ it('stores an amenity.', function (string $description): void {
     'Test description three',
 ]);
 
-it('shows an amenity.', function (): void {
+it('shows an amenity', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -450,7 +457,7 @@ it('shows an amenity.', function (): void {
     $amenity = Amenity::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.show', $amenity->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesShow->value)
@@ -458,7 +465,7 @@ it('shows an amenity.', function (): void {
         });
 });
 
-it('edits an amenity.', function (): void {
+it('edits an amenity', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -466,7 +473,7 @@ it('edits an amenity.', function (): void {
     $amenity = Amenity::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.amenities.edit', $amenity->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminAmenitiesEdit->value)
@@ -475,7 +482,7 @@ it('edits an amenity.', function (): void {
         });
 });
 
-it('updates an amenity.', function (string $description): void {
+it('updates an amenity', function (string $description): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -491,7 +498,7 @@ it('updates an amenity.', function (string $description): void {
         'description' => $description,
     ];
 
-    $this->actingAs($user)
+    actingAs($user)
         ->put(route('admin.amenities.update', $amenity->uuid), $data)
         ->assertRedirectBack();
 
@@ -503,7 +510,7 @@ it('updates an amenity.', function (string $description): void {
         ->toBe($property->id);
 })->with(['Test description one', 'Test description two', 'Test description three']);
 
-it('deletes an amenity.', function (): void {
+it('deletes an amenity', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -511,14 +518,14 @@ it('deletes an amenity.', function (): void {
     $amenity = Amenity::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.amenities.destroy', $amenity->uuid))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($amenity);
+    assertModelMissing($amenity);
 });
 
-it('bulks delete amenities.', function (): void {
+it('bulks delete amenities', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -526,18 +533,18 @@ it('bulks delete amenities.', function (): void {
     $amenities = Amenity::factory(2)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(
             route('admin.amenities.bulk-delete'),
             ['uuids' => $amenities->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $amenities->each(function (Amenity $amenity): void {
-        $this->assertModelMissing($amenity);
+        assertModelMissing($amenity);
     });
 });
 
-it('says which amenity of the list each error is about.', function (): void {
+it('says which amenity of the list each error is about', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -545,7 +552,7 @@ it('says which amenity of the list each error is about.', function (): void {
     $property = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.amenities.store'), [
             'property' => $property->uuid,
             'amenities' => [
@@ -556,7 +563,7 @@ it('says which amenity of the list each error is about.', function (): void {
         ->assertSessionHasErrors(['amenities.1.description' => 'The description of the 2nd amenity field is required.']);
 });
 
-it('empties the cache of the site when an amenity is deleted.', function (): void {
+it('empties the cache of the site when an amenity is deleted', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -567,7 +574,7 @@ it('empties the cache of the site when an amenity is deleted.', function (): voi
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.amenities.destroy', $amenity->uuid))
         ->assertRedirect();
 
@@ -575,7 +582,7 @@ it('empties the cache of the site when an amenity is deleted.', function (): voi
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
 
-it('empties the cache of the site when several amenities are deleted at once.', function (): void {
+it('empties the cache of the site when several amenities are deleted at once', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -586,7 +593,7 @@ it('empties the cache of the site when several amenities are deleted at once.', 
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.amenities.bulk-delete'), ['uuids' => $amenitys->pluck('uuid')->all()])
         ->assertRedirect();
 

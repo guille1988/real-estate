@@ -9,8 +9,10 @@ use App\Models\Subscriber;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Number;
 
-it('returns increase when this month exceeds the previous one.', function (Factory $factory): void {
-    $this->travelTo('2025-01-15 12:00:00');
+use function Pest\Laravel\travelTo;
+
+it('returns increase when this month exceeds the previous one', function (Factory $factory): void {
+    travelTo('2025-01-15 12:00:00');
 
     $now = now()->toImmutable();
 
@@ -32,7 +34,7 @@ it('returns increase when this month exceeds the previous one.', function (Facto
             'updated_at' => $now->startOfMonth()->addDays(2),
         ]);
 
-    $data = $this->app->make(GetMonthlyStats::class)->execute($factory->modelName(), 'The name of the card');
+    $data = app(GetMonthlyStats::class)->execute($factory->modelName(), 'The name of the card');
 
     expect($data->name)
         ->toBe('The name of the card')
@@ -49,8 +51,8 @@ it('returns increase when this month exceeds the previous one.', function (Facto
     'contact messages' => fn (): Factory => ContactMessage::factory(),
 ]);
 
-it('returns decrease when this month is less than the previous one.', function (Factory $factory): void {
-    $this->travelTo('2025-02-15 12:00:00');
+it('returns decrease when this month is less than the previous one', function (Factory $factory): void {
+    travelTo('2025-02-15 12:00:00');
 
     $now = now()->toImmutable();
 
@@ -72,7 +74,7 @@ it('returns decrease when this month is less than the previous one.', function (
             'updated_at' => $now->startOfMonth()->addDays(7),
         ]);
 
-    $data = $this->app->make(GetMonthlyStats::class)->execute($factory->modelName(), 'The name of the card');
+    $data = app(GetMonthlyStats::class)->execute($factory->modelName(), 'The name of the card');
 
     expect($data->name)
         ->toBe('The name of the card')
@@ -89,8 +91,8 @@ it('returns decrease when this month is less than the previous one.', function (
     'contact messages' => fn (): Factory => ContactMessage::factory(),
 ]);
 
-it('compares with the month before on the last day of a month longer than it.', function (): void {
-    $this->travelTo('2026-03-31 12:00:00');
+it('compares with the month before on the last day of a month longer than it', function (): void {
+    travelTo('2026-03-31 12:00:00');
 
     ContactMessage::factory()
         ->create(['created_at' => '2026-02-15 10:00:00']);
@@ -99,7 +101,7 @@ it('compares with the month before on the last day of a month longer than it.', 
         ->count(2)
         ->create(['created_at' => '2026-03-10 10:00:00']);
 
-    $data = $this->app->make(GetMonthlyStats::class)->execute(ContactMessage::class, 'Contact messages');
+    $data = app(GetMonthlyStats::class)->execute(ContactMessage::class, 'Contact messages');
 
     expect($data->stat)->toBe(Number::format(2))
         ->and($data->previousStat)->toBe(Number::format(1));

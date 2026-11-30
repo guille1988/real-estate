@@ -18,7 +18,11 @@ use App\Models\Property;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('indexes properties.', function (): void {
+use function Pest\Laravel\get;
+use function Pest\Laravel\post;
+use function Pest\Laravel\travel;
+
+it('indexes properties', function (): void {
     Property::factory($propertyCount = 10)
         ->create()
         ->each(function (Property $property): void {
@@ -36,7 +40,7 @@ it('indexes properties.', function (): void {
         'budgets' => PropertyMessageBudgetEnum::toResponse()->count(),
     ];
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertInertia(function (Assert $page) use ($propertyPageResponse): void {
             $component = $page->component(PageEnum::Properties->value);
 
@@ -46,7 +50,7 @@ it('indexes properties.', function (): void {
         });
 });
 
-it('shows twenty properties per page.', function (): void {
+it('shows twenty properties per page', function (): void {
     $perPage = 20;
 
     Property::factory($perPage + 10)
@@ -57,14 +61,14 @@ it('shows twenty properties per page.', function (): void {
                 ->create(['property_id' => $property->id]);
         });
 
-    $this->get(route('properties.index', ['page' => 1]))
+    get(route('properties.index', ['page' => 1]))
         ->assertInertia(function (Assert $page) use ($perPage): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', $perPage);
         });
 });
 
-it('shows only the properties whose title or caption has the searched text.', function (): void {
+it('shows only the properties whose title or caption has the searched text', function (): void {
     $byTitle = Property::factory()
         ->has(Image::factory()->default())
         ->create(['title' => 'A house in the Hills', 'caption' => 'Quiet place']);
@@ -77,7 +81,7 @@ it('shows only the properties whose title or caption has the searched text.', fu
         ->has(Image::factory()->default())
         ->create(['title' => 'Downtown loft', 'caption' => 'Near the station']);
 
-    $this->get(route('properties.index', ['search' => 'hills']))
+    get(route('properties.index', ['search' => 'hills']))
         ->assertInertia(function (Assert $page) use ($byTitle, $byCaption): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 2)
@@ -86,7 +90,7 @@ it('shows only the properties whose title or caption has the searched text.', fu
         });
 });
 
-it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched text as the character itself', function (string $wildcard): void {
     $withWildcard = Property::factory()
         ->has(Image::factory()->default())
         ->create(['title' => 'A house 100%_new', 'caption' => 'Quiet place']);
@@ -95,7 +99,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
         ->has(Image::factory()->default())
         ->create(['title' => 'Downtown loft', 'caption' => 'Near the station']);
 
-    $this->get(route('properties.index', ['search' => $wildcard]))
+    get(route('properties.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
@@ -103,7 +107,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
         });
 })->with('likeWildcards');
 
-it('shows only the properties of the searched location.', function (PropertyLocationEnum $location): void {
+it('shows only the properties of the searched location', function (PropertyLocationEnum $location): void {
     $otherLocation = collect(PropertyLocationEnum::cases())
         ->first(fn (PropertyLocationEnum $case): bool => $case !== $location);
 
@@ -115,7 +119,7 @@ it('shows only the properties of the searched location.', function (PropertyLoca
         ->has(Image::factory()->default())
         ->create(['location' => $otherLocation]);
 
-    $this->get(route('properties.index', ['location' => $location->toFrontend()]))
+    get(route('properties.index', ['location' => $location->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
@@ -123,7 +127,7 @@ it('shows only the properties of the searched location.', function (PropertyLoca
         });
 })->with(PropertyLocationEnum::cases());
 
-it('shows only the properties of the searched type.', function (PropertyTypeEnum $type): void {
+it('shows only the properties of the searched type', function (PropertyTypeEnum $type): void {
     $otherType = collect(PropertyTypeEnum::cases())
         ->first(fn (PropertyTypeEnum $case): bool => $case !== $type);
 
@@ -135,7 +139,7 @@ it('shows only the properties of the searched type.', function (PropertyTypeEnum
         ->has(Image::factory()->default())
         ->create(['type' => $otherType]);
 
-    $this->get(route('properties.index', ['type' => $type->toFrontend()]))
+    get(route('properties.index', ['type' => $type->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
@@ -143,7 +147,7 @@ it('shows only the properties of the searched type.', function (PropertyTypeEnum
         });
 })->with(PropertyTypeEnum::cases());
 
-it('shows only the properties inside the searched price range.', function (PropertyPriceRangeEnum $range): void {
+it('shows only the properties inside the searched price range', function (PropertyPriceRangeEnum $range): void {
     $lowestPrice = $range->collect()->firstOrFail();
 
     $property = Property::factory()
@@ -154,7 +158,7 @@ it('shows only the properties inside the searched price range.', function (Prope
         ->has(Image::factory()->default())
         ->create(['price' => $lowestPrice - 1]);
 
-    $this->get(route('properties.index', ['price' => $range->value]))
+    get(route('properties.index', ['price' => $range->value]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
@@ -162,8 +166,11 @@ it('shows only the properties inside the searched price range.', function (Prope
         });
 })->with(PropertyPriceRangeEnum::cases());
 
-it('leaves out the properties above the top of a closed price range.', function (PropertyPriceRangeEnum $range): void {
-    $highestPrice = $range->collect()->reverse()->firstOrFail();
+it('leaves out the properties above the top of a closed price range', function (PropertyPriceRangeEnum $range): void {
+    $highestPrice = $range
+        ->collect()
+        ->reverse()
+        ->firstOrFail();
 
     $property = Property::factory()
         ->has(Image::factory()->default())
@@ -173,16 +180,21 @@ it('leaves out the properties above the top of a closed price range.', function 
         ->has(Image::factory()->default())
         ->create(['price' => $highestPrice + 1]);
 
-    $this->get(route('properties.index', ['price' => $range->value]))
+    get(route('properties.index', ['price' => $range->value]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
                 ->where('properties.data.0.uuid', $property->uuid);
         });
-})->with(collect(PropertyPriceRangeEnum::cases())->filter(fn (PropertyPriceRangeEnum $range): bool => $range->collect()->count() > 1)->values()->all());
+})->with(function (): array {
+    return collect(PropertyPriceRangeEnum::cases())
+        ->filter(fn (PropertyPriceRangeEnum $range): bool => $range->collect()->count() > 1)
+        ->values()
+        ->all();
+});
 
-it('rejects a price range that is written wrong.', function (string $price): void {
-    $this->get(route('properties.index', ['price' => $price]))
+it('rejects a price range that is written wrong', function (string $price): void {
+    get(route('properties.index', ['price' => $price]))
         ->assertSessionHasErrors('price');
 })->with([
     '100000/300000',
@@ -191,7 +203,7 @@ it('rejects a price range that is written wrong.', function (string $price): voi
     'plus-plus',
 ]);
 
-it('shows only the properties inside the searched area range.', function (PropertyAreaRangeEnum $range): void {
+it('shows only the properties inside the searched area range', function (PropertyAreaRangeEnum $range): void {
     $smallestArea = $range->collect()->firstOrFail();
 
     $property = Property::factory()
@@ -202,7 +214,7 @@ it('shows only the properties inside the searched area range.', function (Proper
         ->has(Image::factory()->default())
         ->create(['area' => $smallestArea - 1]);
 
-    $this->get(route('properties.index', ['area' => $range->value]))
+    get(route('properties.index', ['area' => $range->value]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
@@ -210,8 +222,11 @@ it('shows only the properties inside the searched area range.', function (Proper
         });
 })->with(PropertyAreaRangeEnum::cases());
 
-it('leaves out the properties above the top of a closed area range.', function (PropertyAreaRangeEnum $range): void {
-    $largestArea = $range->collect()->reverse()->firstOrFail();
+it('leaves out the properties above the top of a closed area range', function (PropertyAreaRangeEnum $range): void {
+    $largestArea = $range
+        ->collect()
+        ->reverse()
+        ->firstOrFail();
 
     $property = Property::factory()
         ->has(Image::factory()->default())
@@ -221,16 +236,21 @@ it('leaves out the properties above the top of a closed area range.', function (
         ->has(Image::factory()->default())
         ->create(['area' => $largestArea + 1]);
 
-    $this->get(route('properties.index', ['area' => $range->value]))
+    get(route('properties.index', ['area' => $range->value]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
                 ->where('properties.data.0.uuid', $property->uuid);
         });
-})->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->all());
+})->with(function (): array {
+    return collect(PropertyAreaRangeEnum::cases())
+        ->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)
+        ->values()
+        ->all();
+});
 
-it('rejects an area range that is written wrong.', function (string $area): void {
-    $this->get(route('properties.index', ['area' => $area]))
+it('rejects an area range that is written wrong', function (string $area): void {
+    get(route('properties.index', ['area' => $area]))
         ->assertSessionHasErrors('area');
 })->with([
     '500/1000',
@@ -239,7 +259,7 @@ it('rejects an area range that is written wrong.', function (string $area): void
     'plus-plus',
 ]);
 
-it('shows only the featured or only the not featured properties, as searched.', function (bool $isFeatured): void {
+it('shows only the featured or only the not featured properties, as searched', function (bool $isFeatured): void {
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->create(['is_featured' => $isFeatured]);
@@ -248,7 +268,7 @@ it('shows only the featured or only the not featured properties, as searched.', 
         ->has(Image::factory()->default())
         ->create(['is_featured' => ! $isFeatured]);
 
-    $this->get(route('properties.index', ['is_featured' => $isFeatured]))
+    get(route('properties.index', ['is_featured' => $isFeatured]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::Properties->value)
                 ->has('properties.data', 1)
@@ -256,7 +276,7 @@ it('shows only the featured or only the not featured properties, as searched.', 
         });
 })->with([true, false]);
 
-it('shows a property with its frequently asked questions.', function (): void {
+it('shows a property with its frequently asked questions', function (): void {
     $property = Property::factory()
         ->create();
 
@@ -286,7 +306,7 @@ it('shows a property with its frequently asked questions.', function (): void {
                 ->create(['faq_id' => $faq->id]);
         });
 
-    $this->get(route('properties.show', $property->uuid))
+    get(route('properties.show', $property->uuid))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::PropertyDetails->value)
                 ->has('property');
@@ -299,7 +319,7 @@ it('shows a property with its frequently asked questions.', function (): void {
         });
 });
 
-it("doesn't show a property if the property doesn't have images.", function (): void {
+it("doesn't show a property if the property doesn't have images", function (): void {
     $property = Property::factory()
         ->create();
 
@@ -315,11 +335,11 @@ it("doesn't show a property if the property doesn't have images.", function (): 
                 ]);
         });
 
-    $this->get(route('properties.show', $property->uuid))
+    get(route('properties.show', $property->uuid))
         ->assertForbidden();
 });
 
-it("doesn't show a property if the property doesn't have amenities.", function (): void {
+it("doesn't show a property if the property doesn't have amenities", function (): void {
     $property = Property::factory()
         ->create();
 
@@ -339,11 +359,11 @@ it("doesn't show a property if the property doesn't have amenities.", function (
                 ]);
         });
 
-    $this->get(route('properties.show', $property->uuid))
+    get(route('properties.show', $property->uuid))
         ->assertForbidden();
 });
 
-it("doesn't show a property if the property doesn't have pricing details.", function (): void {
+it("doesn't show a property if the property doesn't have pricing details", function (): void {
     $property = Property::factory()
         ->create();
 
@@ -357,18 +377,18 @@ it("doesn't show a property if the property doesn't have pricing details.", func
     Amenity::factory(8)
         ->create(['property_id' => $property->id]);
 
-    $this->get(route('properties.show', $property->uuid))
+    get(route('properties.show', $property->uuid))
         ->assertForbidden();
 });
 
-it('submits an inquiry.', function (array $data): void {
+it('submits an inquiry', function (array $data): void {
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
         ->has(PricingDetail::factory(), 'pricingDetails')
         ->create();
 
-    $this->post(route('properties.inquiries', $property), $data)
+    post(route('properties.inquiries', $property), $data)
         ->assertRedirect();
 
     expect($property->refresh()->inquiries->count())
@@ -378,7 +398,9 @@ it('submits an inquiry.', function (array $data): void {
         [
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
-            'email' => fake()->unique()->safeEmail(),
+            'email' => fake()
+                ->unique()
+                ->safeEmail(),
             'phone' => fake()->phoneNumber(),
             'message' => fake()->realText(),
             'terms_agreed' => true,
@@ -386,11 +408,11 @@ it('submits an inquiry.', function (array $data): void {
     ],
 ]);
 
-it('sends the filters back as the frontend writes them.', function (): void {
+it('sends the filters back as the frontend writes them', function (): void {
     Property::factory()
         ->create(['location' => PropertyLocationEnum::NewYork, 'is_featured' => true]);
 
-    $this->get(route('properties.index', ['location' => 'newYork', 'isFeatured' => 1]))
+    get(route('properties.index', ['location' => 'newYork', 'isFeatured' => 1]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::Properties->value)
                 ->where('filters.location', 'newYork')
@@ -398,8 +420,8 @@ it('sends the filters back as the frontend writes them.', function (): void {
         });
 });
 
-it('renders the properties page without filters of rooms when there are no properties.', function (): void {
-    $this->get(route('properties.index'))
+it('renders the properties page without filters of rooms when there are no properties', function (): void {
+    get(route('properties.index'))
         ->assertOk()
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::Properties->value)
@@ -409,43 +431,43 @@ it('renders the properties page without filters of rooms when there are no prope
         });
 });
 
-it('keeps in the cache a page of properties that exists.', function (): void {
+it('keeps in the cache a page of properties that exists', function (): void {
     Property::factory()
         ->create();
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertOk();
 
     expect(propertiesCache()->has('properties'))->toBeTrue();
 });
 
-it('keeps nothing in the cache for a search by text.', function (): void {
+it('keeps nothing in the cache for a search by text', function (): void {
     Property::factory()
         ->create(['title' => 'Alpha House']);
 
-    $this->get(route('properties.index', ['search' => 'Alpha']))
+    get(route('properties.index', ['search' => 'Alpha']))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 1));
 
     expect(propertiesCache()->has('properties_search:Alpha'))->toBeFalse();
 });
 
-it('keeps nothing in the cache for a page of properties that does not exist.', function (): void {
+it('keeps nothing in the cache for a page of properties that does not exist', function (): void {
     Property::factory()
         ->create();
 
-    $this->get(route('properties.index', ['page' => 999]))
+    get(route('properties.index', ['page' => 999]))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 0));
 
     expect(propertiesCache()->has('properties_page:999'))->toBeFalse();
 });
 
-it('rejects a page beyond the hundred thousand.', function (): void {
-    $this->get(route('properties.index', ['page' => 100001]))
+it('rejects a page beyond the hundred thousand', function (): void {
+    get(route('properties.index', ['page' => 100001]))
         ->assertSessionHasErrors('page');
 });
 
-it('keeps the options of the rooms in the cache only once a property exists.', function (): void {
-    $this->get(route('properties.index'))
+it('keeps the options of the rooms in the cache only once a property exists', function (): void {
+    get(route('properties.index'))
         ->assertOk();
 
     expect(propertiesCache()->has('bedrooms_range'))->toBeFalse();
@@ -453,17 +475,17 @@ it('keeps the options of the rooms in the cache only once a property exists.', f
     Property::factory()
         ->create(['bedrooms' => 2]);
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('bedrooms', 2));
 
     expect(propertiesCache()->has('bedrooms_range'))->toBeTrue();
 });
 
-it('keeps the resolved records in the cache, not the models.', function (): void {
+it('keeps the resolved records in the cache, not the models', function (): void {
     Property::factory()
         ->create();
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertOk();
 
     $cachedProperties = propertiesCache()->get('properties');
@@ -473,27 +495,27 @@ it('keeps the resolved records in the cache, not the models.', function (): void
     expect($cachedProperties->items())->each->toBeArray();
 });
 
-it('answers a page of properties from the cache until it expires, four hours later.', function (): void {
+it('answers a page of properties from the cache until it expires, four hours later', function (): void {
     $property = Property::factory()
         ->create();
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 1));
 
     // Deleted without going through the panel, which is what empties the cache.
     $property->delete();
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 1));
 
-    $this->travel(4)->hours();
-    $this->travel(1)->seconds();
+    travel(4)->hours();
+    travel(1)->seconds();
 
-    $this->get(route('properties.index'))
+    get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties.data', 0));
 });
 
-it('rejects an inquiry whose email is longer than two hundred characters.', function (): void {
+it('rejects an inquiry whose email is longer than two hundred characters', function (): void {
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
@@ -505,7 +527,7 @@ it('rejects an inquiry whose email is longer than two hundred characters.', func
         ->append('@example.com')
         ->toString();
 
-    $this->post(route('properties.inquiries', $property), [
+    post(route('properties.inquiries', $property), [
         'first_name' => 'Ada',
         'last_name' => 'Lovelace',
         'email' => $email,
@@ -516,11 +538,11 @@ it('rejects an inquiry whose email is longer than two hundred characters.', func
     expect($property->inquiries()->count())->toBe(0);
 });
 
-it('refuses an inquiry for a property the public site does not show.', function (): void {
+it('refuses an inquiry for a property the public site does not show', function (): void {
     $property = Property::factory()
         ->create();
 
-    $this->post(route('properties.inquiries', $property), [
+    post(route('properties.inquiries', $property), [
         'first_name' => 'Ada',
         'last_name' => 'Lovelace',
         'email' => 'ada@example.com',
@@ -531,14 +553,14 @@ it('refuses an inquiry for a property the public site does not show.', function 
     expect($property->inquiries()->count())->toBe(0);
 });
 
-it('refuses an inquiry whose terms are not accepted.', function (): void {
+it('refuses an inquiry whose terms are not accepted', function (): void {
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
         ->has(PricingDetail::factory(), 'pricingDetails')
         ->create();
 
-    $this->post(route('properties.inquiries', $property), [
+    post(route('properties.inquiries', $property), [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
         'email' => fake()->safeEmail(),
@@ -551,12 +573,12 @@ it('refuses an inquiry whose terms are not accepted.', function (): void {
         ->toBe(0);
 });
 
-it('sends the properties so the carousel can load them one page after another.', function (): void {
+it('sends the properties so the carousel can load them one page after another', function (): void {
     Property::factory(21)
         ->has(Image::factory()->default())
         ->create();
 
-    $page = $this->get(route('properties.index'))
+    $page = get(route('properties.index'))
         ->viewData('page');
 
     expect(data_get($page, 'scrollProps.properties'))

@@ -215,6 +215,7 @@ onMounted((): void => {
             <div class="flex items-center justify-center gap-4 py-4">
                 <button
                     class="rounded-full bg-gray-800 p-2 transition-colors hover:bg-gray-700"
+                    aria-label="Previous image"
                     @click="previousImage"
                 >
                     <ChevronIcon :direction="ChevronDirectionEnum.Left" />
@@ -224,8 +225,9 @@ onMounted((): void => {
                     class="flex max-w-[60vw] justify-center gap-1 overflow-x-auto py-1"
                 >
                     <button
-                        v-for="image in property.images"
+                        v-for="(image, index) in property.images"
                         :key="image.uuid"
+                        :aria-label="`Show image ${index + 1}`"
                         class="h-2 w-2 shrink-0 rounded-full"
                         :class="{
                             'bg-white': currentImage === image.uuid,
@@ -236,6 +238,7 @@ onMounted((): void => {
                 </div>
                 <button
                     class="rounded-full bg-gray-800 p-2 transition-colors hover:bg-gray-700"
+                    aria-label="Next image"
                     @click="nextImage"
                 >
                     <ChevronIcon :direction="ChevronDirectionEnum.Right" />

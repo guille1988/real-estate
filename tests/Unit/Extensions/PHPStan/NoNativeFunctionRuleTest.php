@@ -11,5 +11,9 @@ it('reports every native function that Laravel replaces and every sprintf, and n
         __DIR__.'/../../../Fixtures/PHPStan/native-function.php',
     );
 
-    expect($lines->sort()->values()->all())->toBe([7, 8, 9, 10, 11, 12]);
+    $sorted = $lines
+        ->sort()
+        ->values();
+
+    expect($sorted->all())->toBe([7, 8, 9, 10, 11, 12]);
 });

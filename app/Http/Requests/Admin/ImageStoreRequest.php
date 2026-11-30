@@ -49,7 +49,9 @@ final class ImageStoreRequest extends FormRequest
             'images.*.file' => [
                 'required',
                 File::types(ImageFormatEnum::values())->max('2mb'),
-                Rule::dimensions()->maxWidth(6000)->maxHeight(6000),
+                Rule::dimensions()
+                    ->maxWidth(6000)
+                    ->maxHeight(6000),
             ],
             'images.*.is_default' => ['required', 'boolean'],
         ];

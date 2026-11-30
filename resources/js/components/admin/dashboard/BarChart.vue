@@ -71,6 +71,11 @@ const chartOptions: ChartOptions<'bar'> = {
 
 <template>
     <div class="h-full">
-        <Bar id="my-chart-id" :options="chartOptions" :data="chartData" />
+        <Bar
+            id="my-chart-id"
+            aria-label="Messages of the last twelve months"
+            :options="chartOptions"
+            :data="chartData"
+        />
     </div>
 </template>

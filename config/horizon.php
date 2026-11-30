@@ -58,7 +58,10 @@ return [
 
     'prefix' => env(
         'HORIZON_PREFIX',
-        str((string) env('APP_NAME', 'laravel'))->slug('_')->append('_horizon:')->toString()
+        str((string) env('APP_NAME', 'laravel'))
+            ->slug('_')
+            ->append('_horizon:')
+            ->toString(),
     ),
 
     /*

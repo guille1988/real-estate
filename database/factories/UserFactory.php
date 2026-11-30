@@ -22,7 +22,9 @@ final class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'email' => fake()
+                ->unique()
+                ->safeEmail(),
             'password' => self::$password ??= bcrypt('password'),
             'thumbnail' => null,
             'is_admin' => false,

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Extensions\Head;
 
 use App\Enums\PageEnum;
-use App\Extensions\Head\Heads\PageHeadContract;
+use App\Extensions\Head\Contracts\PageHeadContract;
 use App\Extensions\Head\Heads\PricingDetailHead;
 use App\Extensions\Head\Heads\PropertyHead;
 

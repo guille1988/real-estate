@@ -41,8 +41,10 @@ final class FaqSeeder extends Seeder
 
     public function run(): void
     {
+        $hasContent = Faq::query()->exists();
+
         // Production keeps the content it already has.
-        if (app()->isProduction() && Faq::query()->exists()) {
+        if (app()->isProduction() && $hasContent) {
             return;
         }
 

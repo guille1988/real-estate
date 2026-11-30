@@ -4,16 +4,12 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Database\Seeders\AdminSeeder;
+use Illuminate\Support\Facades\Hash;
 
-function seedAdministratorInProduction(): void
-{
-    app()->detectEnvironment(fn (): string => 'production');
+use function Pest\Laravel\seed;
 
-    app(AdminSeeder::class)->__invoke();
-}
-
-it('creates the administrator from the configured credentials.', function (): void {
-    $this->seed(AdminSeeder::class);
+it('creates the administrator from the configured credentials', function (): void {
+    seed(AdminSeeder::class);
 
     $administrator = User::query()->sole();
 
@@ -21,8 +17,10 @@ it('creates the administrator from the configured credentials.', function (): vo
         ->and($administrator->isAdmin())->toBeTrue();
 });
 
-it('creates the administrator in production when the application has none.', function (): void {
-    seedAdministratorInProduction();
+it('creates the administrator in production when the application has none', function (): void {
+    app()->detectEnvironment(fn (): string => 'production');
+
+    app(AdminSeeder::class)->__invoke();
 
     $administrator = User::query()->sole();
 
@@ -31,19 +29,25 @@ it('creates the administrator in production when the application has none.', fun
         ->and(Hash::check('a-password-only-for-tests', $administrator->password))->toBeTrue();
 });
 
-it('keeps the administrator production already has, whatever its email.', function (): void {
+it('keeps the administrator production already has, whatever its email', function (): void {
     $existing = User::factory()
         ->admin()
         ->create(['email' => 'owner@example.com']);
 
-    seedAdministratorInProduction();
+    app()->detectEnvironment(fn (): string => 'production');
 
-    expect(User::query()->sole()->is($existing))->toBeTrue();
+    app(AdminSeeder::class)->__invoke();
+
+    $administrator = User::query()->sole();
+
+    expect($administrator->is($existing))->toBeTrue();
 });
 
-it('refuses to create the administrator in production when its email belongs to a user who is not one.', function (): void {
+it('refuses to create the administrator in production when its email belongs to a user who is not one', function (): void {
     User::factory()
         ->create(['email' => 'admin@example.com']);
 
-    seedAdministratorInProduction();
+    app()->detectEnvironment(fn (): string => 'production');
+
+    app(AdminSeeder::class)->__invoke();
 })->throws(RuntimeException::class, 'belongs to a user who is not one');

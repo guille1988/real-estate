@@ -10,7 +10,12 @@ use App\Models\Property;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shows the pricing details.', function (): void {
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertModelMissing;
+use function Pest\Laravel\from;
+use function Pest\Laravel\post;
+
+it('shows the pricing details', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -18,7 +23,7 @@ it('shows the pricing details.', function (): void {
     PricingDetail::factory($perPage = 7)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index'))
         ->assertInertia(function (Assert $page) use ($perPage): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -27,7 +32,7 @@ it('shows the pricing details.', function (): void {
         });
 });
 
-it('shows the requested page of pricing details.', function (): void {
+it('shows the requested page of pricing details', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -37,7 +42,7 @@ it('shows the requested page of pricing details.', function (): void {
     PricingDetail::factory($perPage + 1)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -45,7 +50,7 @@ it('shows the requested page of pricing details.', function (): void {
         });
 });
 
-it('shows only the pricing details whose name has the searched text.', function (): void {
+it('shows only the pricing details whose name has the searched text', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -59,7 +64,7 @@ it('shows only the pricing details whose name has the searched text.', function 
     PricingDetail::factory()
         ->create(['name' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -67,7 +72,7 @@ it('shows only the pricing details whose name has the searched text.', function 
         });
 });
 
-it('takes a wildcard of LIKE in the searched name as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched name as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -78,7 +83,7 @@ it('takes a wildcard of LIKE in the searched name as the character itself.', fun
     PricingDetail::factory()
         ->create(['name' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -87,7 +92,7 @@ it('takes a wildcard of LIKE in the searched name as the character itself.', fun
         });
 })->with('likeWildcards');
 
-it('shows only the pricing details of the properties whose title has the searched text.', function (): void {
+it('shows only the pricing details of the properties whose title has the searched text', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -99,7 +104,7 @@ it('shows only the pricing details of the properties whose title has the searche
         ->for($property)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['search' => 'Admin']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -107,7 +112,7 @@ it('shows only the pricing details of the properties whose title has the searche
         });
 });
 
-it('takes a wildcard of LIKE in the searched property title as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched property title as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -120,7 +125,7 @@ it('takes a wildcard of LIKE in the searched property title as the character its
         ->for(Property::factory()->state(['title' => 'Cozy Cabin']))
         ->create(['name' => 'Delta']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -129,7 +134,7 @@ it('takes a wildcard of LIKE in the searched property title as the character its
         });
 })->with('likeWildcards');
 
-it('shows only the pricing details of the requested category.', function (PricingDetailCategoryEnum $category): void {
+it('shows only the pricing details of the requested category', function (PricingDetailCategoryEnum $category): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -143,7 +148,7 @@ it('shows only the pricing details of the requested category.', function (Pricin
     PricingDetail::factory()
         ->create(['category' => $oppositeCategory]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['category' => $category->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -153,7 +158,7 @@ it('shows only the pricing details of the requested category.', function (Pricin
     return PricingDetailCategoryEnum::cases();
 });
 
-it('orders the pricing details by price ascending.', function (): void {
+it('orders the pricing details by price ascending', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -167,7 +172,7 @@ it('orders the pricing details by price ascending.', function (): void {
     PricingDetail::factory()
         ->create(['price' => 200]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => SortDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -177,7 +182,7 @@ it('orders the pricing details by price ascending.', function (): void {
         });
 });
 
-it('orders the pricing details by price descending.', function (): void {
+it('orders the pricing details by price descending', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -191,7 +196,7 @@ it('orders the pricing details by price descending.', function (): void {
     PricingDetail::factory()
         ->create(['price' => 200]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index', ['sort' => 'price', 'direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -201,12 +206,12 @@ it('orders the pricing details by price descending.', function (): void {
         });
 });
 
-it('shows the create page with the categories and the properties.', function (): void {
+it('shows the create page with the categories and the properties', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.create'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsCreate->value)
@@ -215,7 +220,7 @@ it('shows the create page with the categories and the properties.', function ():
         });
 });
 
-it('shows a pricing detail.', function (): void {
+it('shows a pricing detail', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -223,7 +228,7 @@ it('shows a pricing detail.', function (): void {
     $pricingDetail = PricingDetail::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.show', $pricingDetail->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsShow->value)
@@ -231,7 +236,7 @@ it('shows a pricing detail.', function (): void {
         });
 });
 
-it('shows, instead of a price of zero, the special price of the category of the pricing detail.', function (PricingDetailCategoryEnum $category): void {
+it('shows, instead of a price of zero, the special price of the category of the pricing detail', function (PricingDetailCategoryEnum $category): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -240,7 +245,7 @@ it('shows, instead of a price of zero, the special price of the category of the 
         ->withoutPrice()
         ->create(['category' => $category]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.show', $pricingDetail->uuid))
         ->assertInertia(function (Assert $page) use ($category): void {
             $page->component(PageEnum::AdminPricingDetailsShow->value)
@@ -248,7 +253,7 @@ it('shows, instead of a price of zero, the special price of the category of the 
         });
 })->with(PricingDetailCategoryEnum::cases());
 
-it('edits a pricing detail.', function (): void {
+it('edits a pricing detail', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -256,7 +261,7 @@ it('edits a pricing detail.', function (): void {
     $pricingDetail = PricingDetail::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.edit', $pricingDetail->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsEdit->value)
@@ -266,7 +271,7 @@ it('edits a pricing detail.', function (): void {
         });
 });
 
-it('stores pricing details successfully and clears cache.', function (): void {
+it('stores pricing details successfully and clears cache', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -291,20 +296,24 @@ it('stores pricing details successfully and clears cache.', function (): void {
         ],
     ];
 
-    $this->from(route('admin.pricing-details.create'))
+    from(route('admin.pricing-details.create'))
         ->actingAs($user)
         ->post(route('admin.pricing-details.store'), $payload)
         ->assertRedirect(route('admin.pricing-details.create'));
 
     $details = $property->pricingDetails()->get();
 
+    $categories = $details
+        ->pluck('category')
+        ->unique();
+
     expect($details)
         ->toHaveCount(2)
-        ->and($details->pluck('category')->unique()->first())
+        ->and($categories->first())
         ->toBe(PricingDetailCategoryEnum::MonthlyCosts);
 });
 
-it('requires authentication to store pricing details.', function (): void {
+it('requires authentication to store pricing details', function (): void {
     $property = Property::factory()
         ->create();
 
@@ -320,11 +329,11 @@ it('requires authentication to store pricing details.', function (): void {
         ],
     ];
 
-    $this->post(route('admin.pricing-details.store'), $payload)
+    post(route('admin.pricing-details.store'), $payload)
         ->assertRedirect(route('admin.login.create'));
 });
 
-it('updates a pricing detail.', function (): void {
+it('updates a pricing detail', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -335,7 +344,7 @@ it('updates a pricing detail.', function (): void {
     $pricingDetail = PricingDetail::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->put(route('admin.pricing-details.update', $pricingDetail->uuid), [
             'property' => $property->uuid,
             'name' => 'Test name.',
@@ -359,7 +368,7 @@ it('updates a pricing detail.', function (): void {
         ->toBe('Test description.');
 });
 
-it('deletes a pricing detail.', function (): void {
+it('deletes a pricing detail', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -367,14 +376,14 @@ it('deletes a pricing detail.', function (): void {
     $pricingDetail = PricingDetail::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.pricing-details.destroy', $pricingDetail->uuid))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($pricingDetail);
+    assertModelMissing($pricingDetail);
 });
 
-it('bulks delete pricing details.', function (): void {
+it('bulks delete pricing details', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -382,18 +391,18 @@ it('bulks delete pricing details.', function (): void {
     $pricingDetails = PricingDetail::factory(2)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(
             route('admin.pricing-details.bulk-delete'),
             ['uuids' => $pricingDetails->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $pricingDetails->each(function (PricingDetail $pricingDetail): void {
-        $this->assertModelMissing($pricingDetail);
+        assertModelMissing($pricingDetail);
     });
 });
 
-it('sends the category of a pricing detail as the frontend writes it.', function (): void {
+it('sends the category of a pricing detail as the frontend writes it', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -401,7 +410,7 @@ it('sends the category of a pricing detail as the frontend writes it.', function
     PricingDetail::factory()
         ->create(['category' => PricingDetailCategoryEnum::MonthlyCosts]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.pricing-details.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPricingDetailsIndex->value)
@@ -410,7 +419,7 @@ it('sends the category of a pricing detail as the frontend writes it.', function
         });
 });
 
-it('says which pricing detail of the list each error is about.', function (): void {
+it('says which pricing detail of the list each error is about', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -418,7 +427,7 @@ it('says which pricing detail of the list each error is about.', function (): vo
     $property = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.pricing-details.store'), [
             'property' => $property->uuid,
             'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
@@ -433,7 +442,7 @@ it('says which pricing detail of the list each error is about.', function (): vo
         ]);
 });
 
-it('empties the cache of the site when a pricing detail is deleted.', function (): void {
+it('empties the cache of the site when a pricing detail is deleted', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -444,7 +453,7 @@ it('empties the cache of the site when a pricing detail is deleted.', function (
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.pricing-details.destroy', $pricingDetail->uuid))
         ->assertRedirect();
 
@@ -452,7 +461,7 @@ it('empties the cache of the site when a pricing detail is deleted.', function (
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
 
-it('empties the cache of the site when several pricing details are deleted at once.', function (): void {
+it('empties the cache of the site when several pricing details are deleted at once', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -463,7 +472,7 @@ it('empties the cache of the site when several pricing details are deleted at on
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.pricing-details.bulk-delete'), ['uuids' => $pricingDetails->pluck('uuid')->all()])
         ->assertRedirect();
 
@@ -471,7 +480,7 @@ it('empties the cache of the site when several pricing details are deleted at on
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
 
-it('refuses to store a pricing detail whose price is outside the range the edition accepts.', function (int $price): void {
+it('refuses to store a pricing detail whose price is outside the range the edition accepts', function (int $price): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -479,7 +488,7 @@ it('refuses to store a pricing detail whose price is outside the range the editi
     $property = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.pricing-details.store'), [
             'property' => $property->uuid,
             'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),

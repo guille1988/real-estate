@@ -6,7 +6,7 @@ use App\Actions\GetRangeOfMax;
 use App\Enums\PropertyRoomEnum;
 use App\Models\Property;
 
-it('get ranges with bedrooms and bathrooms.', function (PropertyRoomEnum $room): void {
+it('get ranges with bedrooms and bathrooms', function (PropertyRoomEnum $room): void {
     Property::factory(3)
         ->create();
 
@@ -14,7 +14,7 @@ it('get ranges with bedrooms and bathrooms.', function (PropertyRoomEnum $room):
         ->featured()
         ->create([$room->value => 8]);
 
-    $result = $this->app->make(GetRangeOfMax::class)->execute($room);
+    $result = app(GetRangeOfMax::class)->execute($room);
 
     $highest = $result->reverse()->firstOrFail();
 
@@ -24,14 +24,14 @@ it('get ranges with bedrooms and bathrooms.', function (PropertyRoomEnum $room):
 
 })->with(PropertyRoomEnum::cases());
 
-it('returns no options when there are no properties.', function (PropertyRoomEnum $room): void {
-    $result = $this->app->make(GetRangeOfMax::class)->execute($room);
+it('returns no options when there are no properties', function (PropertyRoomEnum $room): void {
+    $result = app(GetRangeOfMax::class)->execute($room);
 
     expect($result)->toBeEmpty();
 })->with(PropertyRoomEnum::cases());
 
-it('offers the options again once the first property exists.', function (): void {
-    $action = $this->app->make(GetRangeOfMax::class);
+it('offers the options again once the first property exists', function (): void {
+    $action = app(GetRangeOfMax::class);
 
     $action->execute(PropertyRoomEnum::Bedrooms);
 

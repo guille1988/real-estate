@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Enums\PageEnum;
 use App\Extensions\Inertia\Converters\PageConverter;
 
-it('turns the props into camelCase and leaves the rest of the page as Inertia built it.', function (): void {
+it('turns the props into camelCase and leaves the rest of the page as Inertia built it', function (): void {
     $page = app(PageConverter::class)->toCamelCase([
         'component' => PageEnum::AdminPropertiesIndex->value,
         'props' => ['global_assets' => ['real_estate_logo' => '/logo.webp']],
@@ -19,7 +19,7 @@ it('turns the props into camelCase and leaves the rest of the page as Inertia bu
     ]);
 });
 
-it('names the deferred props in camelCase, as the client looks them up among the props.', function (): void {
+it('names the deferred props in camelCase, as the client looks them up among the props', function (): void {
     $page = app(PageConverter::class)->toCamelCase([
         'props' => ['is_featured' => true],
         'deferredProps' => ['default' => ['properties', 'office_locations']],
@@ -32,7 +32,7 @@ it('names the deferred props in camelCase, as the client looks them up among the
         ->and(data_get($page, 'onceProps'))->toBe(['inquiryTypes' => ['prop' => 'inquiryTypes', 'expiresAt' => null]]);
 });
 
-it('leaves the texts of the props alone when their names are only keys.', function (): void {
+it('leaves the texts of the props alone when their names are only keys', function (): void {
     $page = app(PageConverter::class)->toCamelCase([
         'scrollProps' => ['property_messages' => ['pageName' => 'messages_page']],
     ]);

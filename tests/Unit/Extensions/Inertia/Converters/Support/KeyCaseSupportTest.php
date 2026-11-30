@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Extensions\Inertia\Converters\Support\KeyCaseSupport;
 use Illuminate\Support\Js;
 
-it('turns every key into camelCase at every level and leaves the values as they are.', function (): void {
+it('turns every key into camelCase at every level and leaves the values as they are', function (): void {
     $converted = app(KeyCaseSupport::class)->toCamelKeys([
         'password_rules' => 'minlength: 8;',
         'users' => [
@@ -27,7 +27,7 @@ it('turns every key into camelCase at every level and leaves the values as they 
     ]);
 });
 
-it('turns every key into snake_case at every level and leaves the values as they are.', function (): void {
+it('turns every key into snake_case at every level and leaves the values as they are', function (): void {
     $converted = app(KeyCaseSupport::class)->toSnakeKeys([
         'passwordConfirmation' => 'secret_word',
         'filters' => ['isAdmin' => true, 'tags' => ['firstTag']],
@@ -39,7 +39,7 @@ it('turns every key into snake_case at every level and leaves the values as they
     ]);
 });
 
-it('keeps an object an object, also when it is empty.', function (): void {
+it('keeps an object an object, also when it is empty', function (): void {
     $converted = app(KeyCaseSupport::class)->toCamelKeys([
         'errors' => (object) ['current_password' => 'The password is incorrect.'],
         'no_errors' => (object) [],
@@ -49,7 +49,7 @@ it('keeps an object an object, also when it is empty.', function (): void {
         ->and(Js::encode(data_get($converted, 'noErrors')))->toBe('{}');
 });
 
-it('turns each segment of a prop name that is a path.', function (): void {
+it('turns each segment of a prop name that is a path', function (): void {
     $keyCaseSupport = app(KeyCaseSupport::class);
 
     expect($keyCaseSupport->toCamelPath('user_rows.next_page'))->toBe('userRows.nextPage')

@@ -52,7 +52,9 @@ final readonly class CacheMacroTypeExtension implements DynamicMethodReturnTypeE
 
         $callbackType = $scope->getType($callback->value);
 
-        if (! $callbackType->isCallable()->yes()) {
+        $isCallable = $callbackType->isCallable();
+
+        if (! $isCallable->yes()) {
             return null;
         }
 
@@ -60,7 +62,9 @@ final readonly class CacheMacroTypeExtension implements DynamicMethodReturnTypeE
             ->first()
             ?->getReturnType();
 
-        return isset($returnType) && new ObjectType(JsonResource::class)->isSuperTypeOf($returnType)->yes()
+        $resource = new ObjectType(JsonResource::class);
+
+        return isset($returnType) && $resource->isSuperTypeOf($returnType)->yes()
             ? new ArrayType(new MixedType, new MixedType)
             : $returnType;
     }

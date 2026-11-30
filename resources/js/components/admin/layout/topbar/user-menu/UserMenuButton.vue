@@ -12,6 +12,7 @@ const user: ComputedRef<UserInterface> = useAuthUser();
 <template>
     <MenuButton class="relative flex items-center">
         <span class="absolute -inset-1.5" />
+        <span class="sr-only">Open the user menu</span>
         <img
             class="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
             :src="user.thumbnail ?? ''"

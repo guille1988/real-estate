@@ -18,7 +18,7 @@ $exampleData = new readonly class('a-uuid', false) extends AbstractData
     ) {}
 }::class;
 
-it('reads snake_case keys into the camelCase properties.', function () use ($exampleData): void {
+it('reads snake_case keys into the camelCase properties', function () use ($exampleData): void {
     $data = $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
@@ -28,7 +28,7 @@ it('reads snake_case keys into the camelCase properties.', function () use ($exa
         ->and($data->isDefault)->toBeTrue();
 });
 
-it('gives the properties back with snake_case keys.', function () use ($exampleData): void {
+it('gives the properties back with snake_case keys', function () use ($exampleData): void {
     $data = $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
@@ -40,7 +40,7 @@ it('gives the properties back with snake_case keys.', function () use ($exampleD
     ]);
 });
 
-it('refuses a key that is not one of its properties.', function () use ($exampleData): void {
+it('refuses a key that is not one of its properties', function () use ($exampleData): void {
     $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => true,
@@ -48,18 +48,18 @@ it('refuses a key that is not one of its properties.', function () use ($example
     ]);
 })->throws(Error::class, 'Unknown named parameter $isAdmin');
 
-it('refuses input that is missing a property.', function () use ($exampleData): void {
+it('refuses input that is missing a property', function () use ($exampleData): void {
     $exampleData::from(['property' => 'a-uuid']);
 })->throws(ArgumentCountError::class);
 
-it('refuses a value of the wrong type.', function () use ($exampleData): void {
+it('refuses a value of the wrong type', function () use ($exampleData): void {
     $exampleData::from([
         'property' => 'a-uuid',
         'is_default' => 'yes',
     ]);
 })->throws(TypeError::class);
 
-it('keeps a collection as it is, on the way in and on the way out.', function (): void {
+it('keeps a collection as it is, on the way in and on the way out', function (): void {
     $labels = collect(['Mon 23', 'Tue 24']);
     $counts = collect([3, 0]);
 
@@ -70,7 +70,7 @@ it('keeps a collection as it is, on the way in and on the way out.', function ()
         ->and($data->toArray())->toBe(['labels' => $labels, 'counts' => $counts]);
 });
 
-it('keeps a model as it is, on the way in and on the way out.', function (): void {
+it('keeps a model as it is, on the way in and on the way out', function (): void {
     $property = Property::factory()
         ->create();
 

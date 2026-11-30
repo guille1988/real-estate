@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Extensions\Head\Heads;
 
+use App\Extensions\Head\Contracts\PageHeadContract;
 use App\Models\Property;
 use Laravel\Head\HeadManager;
 
@@ -14,8 +15,13 @@ final class PropertyHead implements PageHeadContract
 
     public function __invoke(HeadManager $head, Property $property): void
     {
+        $description = str($property->description)
+            ->squish()
+            ->limit(self::DESCRIPTION_LENGTH)
+            ->toString();
+
         $head->title($property->title)
-            ->description(str($property->description)->squish()->limit(self::DESCRIPTION_LENGTH)->toString())
+            ->description($description)
             ->ogImage($property->getDefaultImage(), alt: $property->title);
     }
 }

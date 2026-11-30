@@ -129,7 +129,10 @@ return [
 
     'cookie' => env(
         'SESSION_COOKIE',
-        str((string) env('APP_NAME', 'laravel'))->slug()->append('-session')->toString()
+        str((string) env('APP_NAME', 'laravel'))
+            ->slug()
+            ->append('-session')
+            ->toString(),
     ),
 
     /*

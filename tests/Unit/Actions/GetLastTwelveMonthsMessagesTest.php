@@ -5,10 +5,12 @@ declare(strict_types=1);
 use App\Actions\GetLastTwelveMonthsMessages;
 use App\Models\PropertyMessage;
 
-it('labels each of the last twelve months once, even on a day the earlier months do not have.', function (string $today, string $firstMonth): void {
-    $this->travelTo($today);
+use function Pest\Laravel\travelTo;
 
-    $labels = $this->app->make(GetLastTwelveMonthsMessages::class)
+it('labels each of the last twelve months once, even on a day the earlier months do not have', function (string $today, string $firstMonth): void {
+    travelTo($today);
+
+    $labels = app(GetLastTwelveMonthsMessages::class)
         ->execute()
         ->labels;
 
@@ -22,13 +24,13 @@ it('labels each of the last twelve months once, even on a day the earlier months
     'the 31st of December' => ['2026-12-31 12:00:00', "Jan '26"],
 ]);
 
-it('counts the messages of the oldest of the twelve months on the last day of a month.', function (): void {
-    $this->travelTo('2026-03-31 12:00:00');
+it('counts the messages of the oldest of the twelve months on the last day of a month', function (): void {
+    travelTo('2026-03-31 12:00:00');
 
     PropertyMessage::factory()
         ->create(['created_at' => '2025-04-15 10:00:00']);
 
-    $counts = $this->app->make(GetLastTwelveMonthsMessages::class)
+    $counts = app(GetLastTwelveMonthsMessages::class)
         ->execute()
         ->counts;
 

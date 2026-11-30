@@ -7,14 +7,16 @@ use App\Models\Client;
 use App\Models\Team;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('renders team on about page.', function (): void {
+use function Pest\Laravel\get;
+
+it('renders team on about page', function (): void {
     Team::factory($count = 4)
         ->create();
 
     Client::factory($count)
         ->create();
 
-    $this->get(route('about'))
+    get(route('about'))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::About->value)
                 ->has('team', $count)

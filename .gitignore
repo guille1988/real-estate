@@ -26,3 +26,5 @@ yarn-error.log
 /resources/js/actions
 /resources/js/routes
 /resources/js/wayfinder
+/.pest
+/tests/Browser/Screenshots

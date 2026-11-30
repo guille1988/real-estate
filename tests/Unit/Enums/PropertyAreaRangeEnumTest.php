@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Enums\PropertyAreaRangeEnum;
 use Illuminate\Support\Collection;
 
-it('closes every range but the last one, which has no top.', function (): void {
+it('closes every range but the last one, which has no top', function (): void {
     $ranges = collect(PropertyAreaRangeEnum::cases());
 
     $ranges->each(function (PropertyAreaRangeEnum $range) use ($ranges): void {
@@ -14,19 +14,28 @@ it('closes every range but the last one, which has no top.', function (): void {
     });
 });
 
-it('starts every closed range below where it ends.', function (PropertyAreaRangeEnum $range): void {
-    expect($range->collect()->firstOrFail())
-        ->toBeLessThan($range->collect()->reverse()->firstOrFail());
-})->with(collect(PropertyAreaRangeEnum::cases())->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)->values()->all());
+it('starts every closed range below where it ends', function (PropertyAreaRangeEnum $range): void {
+    $values = $range->collect();
 
-it('starts every range where the one before it ends, leaving no gap and no overlap.', function (): void {
+    expect($values->firstOrFail())
+        ->toBeLessThan($values->reverse()->firstOrFail());
+})->with(function (): array {
+    return collect(PropertyAreaRangeEnum::cases())
+        ->filter(fn (PropertyAreaRangeEnum $range): bool => $range->collect()->count() > 1)
+        ->values()
+        ->all();
+});
+
+it('starts every range where the one before it ends, leaving no gap and no overlap', function (): void {
     collect(PropertyAreaRangeEnum::cases())
         ->sliding()
         ->each(function (Collection $pair): void {
             $previous = $pair->firstOrFail();
             $next = $pair->reverse()->firstOrFail();
 
+            $previousValues = $previous->collect();
+
             expect($next->collect()->firstOrFail())
-                ->toBe($previous->collect()->reverse()->firstOrFail());
+                ->toBe($previousValues->reverse()->firstOrFail());
         });
 });

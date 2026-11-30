@@ -19,11 +19,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 
-/**
- * @param  class-string<Seeder>  $seeder
- */
-function seedInProduction(string $seeder): void
-{
+use function Pest\Laravel\seed;
+
+it('seeds the content in production while its table is empty', function (string $seeder, string $model): void {
+    throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
+    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
     app()->detectEnvironment(fn (): string => 'production');
 
     $instance = app($seeder);
@@ -31,13 +32,6 @@ function seedInProduction(string $seeder): void
     throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
 
     $instance->__invoke();
-}
-
-it('seeds the content in production while its table is empty.', function (string $seeder, string $model): void {
-    throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
-    throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
-
-    seedInProduction($seeder);
 
     expect($model::query()->count())->toBeGreaterThan(0);
 })->with([
@@ -46,23 +40,31 @@ it('seeds the content in production while its table is empty.', function (string
     'the office locations' => [OfficeLocationSeeder::class, OfficeLocation::class],
 ]);
 
-it('seeds the answers of every question in production while there are none.', function (): void {
+it('seeds the answers of every question in production while there are none', function (): void {
     Faq::factory()
         ->create();
 
-    seedInProduction(FaqItemSeeder::class);
+    app()->detectEnvironment(fn (): string => 'production');
+
+    app(FaqItemSeeder::class)->__invoke();
 
     expect(FaqItem::query()->count())->toBeGreaterThan(0);
 });
 
-it('keeps in production the content that already exists.', function (string $seeder, string $model): void {
+it('keeps in production the content that already exists', function (string $seeder, string $model): void {
     throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
     throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
     Factory::factoryForModel($model)
         ->create();
 
-    seedInProduction($seeder);
+    app()->detectEnvironment(fn (): string => 'production');
+
+    $instance = app($seeder);
+
+    throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
+
+    $instance->__invoke();
 
     expect($model::query()->count())->toBe(1);
 })->with([
@@ -74,7 +76,7 @@ it('keeps in production the content that already exists.', function (string $see
     'the testimonials' => [TestimonialSeeder::class, Testimonial::class],
 ]);
 
-it('copies the images and seeds the content in production while its table is empty, without deleting any image.', function (string $seeder, string $model): void {
+it('copies the images and seeds the content in production while its table is empty, without deleting any image', function (string $seeder, string $model): void {
     throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
     throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
@@ -86,7 +88,13 @@ it('copies the images and seeds the content in production while its table is emp
     File::shouldReceive('deleteDirectory')
         ->never();
 
-    seedInProduction($seeder);
+    app()->detectEnvironment(fn (): string => 'production');
+
+    $instance = app($seeder);
+
+    throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
+
+    $instance->__invoke();
 
     expect($model::query()->count())->toBeGreaterThan(0);
 })->with([
@@ -94,7 +102,7 @@ it('copies the images and seeds the content in production while its table is emp
     'the testimonials' => [TestimonialSeeder::class, Testimonial::class],
 ]);
 
-it('seeds the content again outside production, replacing its images.', function (string $seeder, string $model): void {
+it('seeds the content again outside production, replacing its images', function (string $seeder, string $model): void {
     throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
     throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
@@ -107,7 +115,7 @@ it('seeds the content again outside production, replacing its images.', function
         ->once()
         ->andReturnTrue();
 
-    $this->seed($seeder);
+    seed($seeder);
 
     expect($model::query()->count())->toBeGreaterThan(0);
 })->with([
@@ -115,14 +123,14 @@ it('seeds the content again outside production, replacing its images.', function
     'the testimonials' => [TestimonialSeeder::class, Testimonial::class],
 ]);
 
-it('seeds the content outside production.', function (string $seeder, string $model): void {
+it('seeds the content outside production', function (string $seeder, string $model): void {
     throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
     throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
     Faq::factory()
         ->create();
 
-    $this->seed($seeder);
+    seed($seeder);
 
     expect($model::query()->count())->toBeGreaterThan(1);
 })->with([

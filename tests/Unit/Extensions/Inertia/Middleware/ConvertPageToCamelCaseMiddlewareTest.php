@@ -6,11 +6,14 @@ use App\Extensions\Inertia\Middleware\ConvertPageToCamelCaseMiddleware;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-it('sends a visit its props in camelCase.', function (): void {
-    $firstVisit = $this->get(route('contact.index'))
+use function Pest\Laravel\get;
+use function Pest\Laravel\withHeaders;
+
+it('sends a visit its props in camelCase', function (): void {
+    $firstVisit = get(route('contact.index'))
         ->viewData('page');
 
-    $response = $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => data_get($firstVisit, 'version')])
+    $response = withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => data_get($firstVisit, 'version')])
         ->get(route('contact.index'))
         ->assertOk()
         ->assertJsonStructure(['props' => ['officeLocations', 'inquiryTypes', 'globalAssets']]);
@@ -19,7 +22,7 @@ it('sends a visit its props in camelCase.', function (): void {
         ->not->toContain('office_locations');
 });
 
-it('leaves alone a JSON answer that is not an Inertia visit.', function (): void {
+it('leaves alone a JSON answer that is not an Inertia visit', function (): void {
     $request = Request::create('/up');
     $jsonAnswer = response()->json(['props' => ['office_locations' => []]]);
 

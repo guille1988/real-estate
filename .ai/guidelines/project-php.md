@@ -13,4 +13,21 @@
 
 ## Scheduled tasks
 
-- Every scheduled task lives in `routes/console.php` (`Schedule::command('horizon:snapshot')->everyFiveMinutes();`), never in `withSchedule()` of `bootstrap/app.php`. `tests/Feature/Console/ScheduleTest.php` lists each command with how often it runs.
+- Every scheduled task lives in `routes/console.php` (`Schedule::command('horizon:snapshot')->everyFiveMinutes();`), never in `withSchedule()` of `bootstrap/app.php`. `tests/Feature/Routes/ConsoleTest.php` lists each command with how often it runs.
+
+## Chained calls
+
+- A chain of three or more calls is written with one call per line: the first one on the line of the variable, the class or the function, and each of the others on its own line below, indented one level. It applies to every fluent API: Eloquent, factories, collections, `str()`, `Finder`, test requests.
+- A chain is never built inside the header of an `if`, `foreach`, `while` or `for`, nor as the argument of another call: it goes into a variable with a descriptive name first (`$hasImages = $property->images()->exists();`).
+- An arrow function that would push its line past 120 characters becomes a regular closure with a body, and a signature longer than 120 characters puts each parameter on its own line.
+- `tests/Architecture/ReadabilityTest.php` fails when one of these breaks, naming the file and the line.
+
+## Other architecture rules
+
+- A public method of a builder returns the builder, and one of a collection class returns a collection; a closure that only reads a property or calls a method of each item is written with the higher order proxy (`->map->getName()`, `->groupBy->categoryTitle()`).
+- A value is compared with null through `isset()` or `is_null()`, never `=== null`.
+- Every middleware ends in `Middleware`, and every class of a folder of `app/Extensions/<Tool>/` ends like its folder (`Heads/PropertyHead`, `Contracts/PageHeadContract`).
+- `.env.example` and `.env.testing` list the same keys in the same order.
+- The backend never flashes a message for the user; the frontend writes it.
+- A union of strings in TypeScript lives in its own file of `resources/js/types/app/types`.
+- Pest's `php`, `security`, `laravel` and `strict` presets run over `app`.

@@ -10,12 +10,15 @@ use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\withoutMiddleware;
+
 /*
  * The login is for guests and the profile belongs to whoever is signed in: neither asks for
  * an administrator. Every other route of the panel does, so a new one without #[Authorize]
  * fails here.
  */
-it('forbids every route of the panel, but the login and the profile, to a signed-in user who is not an administrator.', function (): void {
+it('forbids every route of the panel, but the login and the profile, to a signed-in user who is not an administrator', function (): void {
     $user = User::factory()
         ->create();
 
@@ -27,7 +30,7 @@ it('forbids every route of the panel, but the login and the profile, to a signed
     expect($panelRoutes)->not->toBeEmpty();
 
     // More routes are visited at once than the throttle of the application lets a browser visit.
-    $this->withoutMiddleware(ThrottleRequests::class);
+    withoutMiddleware(ThrottleRequests::class);
 
     $panelRoutes->each(function (RoutingRoute $route) use ($user): void {
         $records = str($route->uri())
@@ -40,14 +43,18 @@ it('forbids every route of the panel, but the login and the profile, to a signed
 
                 throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
-                return [$parameter => Factory::factoryForModel($model)->createOne()->getRouteKey()];
+                $routeKey = Factory::factoryForModel($model)
+                    ->createOne()
+                    ->getRouteKey();
+
+                return [$parameter => $routeKey];
             });
 
         $method = data_get($route->methods(), 0);
 
         throw_unless(is_string($method), "{$route->getName()} answers no method.");
 
-        $response = $this->actingAs($user)
+        $response = actingAs($user)
             ->call($method, route((string) $route->getName(), $records->all()));
 
         expect($response->status())->toBe(Response::HTTP_FORBIDDEN, "{$route->getName()} answered {$response->status()}");

@@ -13,9 +13,15 @@ use App\Models\Inquiry;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shows the properties with the options of the filters.', function (): void {
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\assertModelExists;
+use function Pest\Laravel\assertModelMissing;
+
+it('shows the properties with the options of the filters', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -23,7 +29,7 @@ it('shows the properties with the options of the filters.', function (): void {
     Property::factory($count = 7)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index'))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -34,7 +40,7 @@ it('shows the properties with the options of the filters.', function (): void {
         });
 });
 
-it('shows the requested page of properties.', function (): void {
+it('shows the requested page of properties', function (): void {
     $perPage = 7;
 
     $user = User::factory()
@@ -43,7 +49,7 @@ it('shows the requested page of properties.', function (): void {
 
     Property::factory($perPage + 1)->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -51,7 +57,7 @@ it('shows the requested page of properties.', function (): void {
         });
 });
 
-it('shows only the properties whose title has the searched text.', function (): void {
+it('shows only the properties whose title has the searched text', function (): void {
     $cases = ['alpha, beta'];
 
     $user = User::factory()
@@ -66,7 +72,7 @@ it('shows only the properties whose title has the searched text.', function (): 
     Property::factory()
         ->create(['title' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page) use ($cases): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -74,7 +80,7 @@ it('shows only the properties whose title has the searched text.', function (): 
         });
 });
 
-it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched text as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -85,7 +91,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
     Property::factory()
         ->create(['title' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -94,7 +100,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
         });
 })->with('likeWildcards');
 
-it('shows only the properties with the requested bathrooms.', function (int $bathrooms): void {
+it('shows only the properties with the requested bathrooms', function (int $bathrooms): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -105,7 +111,7 @@ it('shows only the properties with the requested bathrooms.', function (int $bat
     Property::factory()
         ->create(['bathrooms' => $bathrooms + 1]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['bathrooms' => $bathrooms]))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -113,7 +119,7 @@ it('shows only the properties with the requested bathrooms.', function (int $bat
         });
 })->with([1, 2]);
 
-it('shows only the properties with the requested bedrooms.', function (int $bedrooms): void {
+it('shows only the properties with the requested bedrooms', function (int $bedrooms): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -124,7 +130,7 @@ it('shows only the properties with the requested bedrooms.', function (int $bedr
     Property::factory()
         ->create(['bedrooms' => $bedrooms + 1]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['bedrooms' => $bedrooms]))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -132,7 +138,7 @@ it('shows only the properties with the requested bedrooms.', function (int $bedr
         });
 })->with([1, 3]);
 
-it('shows only the properties of the requested type.', function (PropertyTypeEnum $type): void {
+it('shows only the properties of the requested type', function (PropertyTypeEnum $type): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -140,10 +146,12 @@ it('shows only the properties of the requested type.', function (PropertyTypeEnu
     Property::factory($count = 2)
         ->create(['type' => $type]);
 
-    Property::factory()
-        ->create(['type' => collect(PropertyTypeEnum::cases())->first(fn (PropertyTypeEnum $case): bool => $case !== $type)]);
+    $otherType = collect(PropertyTypeEnum::cases())->first(fn (PropertyTypeEnum $case): bool => $case !== $type);
 
-    $this->actingAs($user)
+    Property::factory()
+        ->create(['type' => $otherType]);
+
+    actingAs($user)
         ->get(route('admin.properties.index', ['type' => $type->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -151,7 +159,7 @@ it('shows only the properties of the requested type.', function (PropertyTypeEnu
         });
 })->with(PropertyTypeEnum::cases());
 
-it('shows only the properties of the requested location.', function (PropertyLocationEnum $location): void {
+it('shows only the properties of the requested location', function (PropertyLocationEnum $location): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -162,7 +170,7 @@ it('shows only the properties of the requested location.', function (PropertyLoc
     Property::factory()
         ->create(['location' => PropertyLocationEnum::Charlotte]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['location' => $location->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -170,7 +178,7 @@ it('shows only the properties of the requested location.', function (PropertyLoc
         });
 })->with([PropertyLocationEnum::Austin, PropertyLocationEnum::Miami]);
 
-it('shows only the featured properties when asked.', function (): void {
+it('shows only the featured properties when asked', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -181,7 +189,7 @@ it('shows only the featured properties when asked.', function (): void {
     Property::factory()
         ->create(['is_featured' => false]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['is_featured' => true]))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -189,7 +197,7 @@ it('shows only the featured properties when asked.', function (): void {
         });
 });
 
-it('shows only the properties that are not featured when asked.', function (): void {
+it('shows only the properties that are not featured when asked', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -200,7 +208,7 @@ it('shows only the properties that are not featured when asked.', function (): v
     Property::factory()
         ->create(['is_featured' => true]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['is_featured' => false]))
         ->assertInertia(function (Assert $page) use ($count): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -208,8 +216,10 @@ it('shows only the properties that are not featured when asked.', function (): v
         });
 });
 
-it('orders the properties by title ascending.', function (): void {
-    $user = User::factory()->admin()->create();
+it('orders the properties by title ascending', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
 
     Property::factory()
         ->create(['title' => 'Zeta']);
@@ -220,7 +230,7 @@ it('orders the properties by title ascending.', function (): void {
     Property::factory()
         ->create(['title' => 'Omega']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['sort' => 'title', 'direction' => SortDirectionEnum::Asc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -230,7 +240,7 @@ it('orders the properties by title ascending.', function (): void {
         });
 });
 
-it('orders the properties by price descending.', function (): void {
+it('orders the properties by price descending', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -244,7 +254,7 @@ it('orders the properties by price descending.', function (): void {
     Property::factory()
         ->create(['price' => 200]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['sort' => 'price', 'direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -254,12 +264,12 @@ it('orders the properties by price descending.', function (): void {
         });
 });
 
-it('shows the create page with the types and the locations.', function (): void {
+it('shows the create page with the types and the locations', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.create'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesCreate->value)
@@ -268,7 +278,7 @@ it('shows the create page with the types and the locations.', function (): void 
         });
 });
 
-it('shows the edit page with the property, the types and the locations.', function (): void {
+it('shows the edit page with the property, the types and the locations', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -276,7 +286,7 @@ it('shows the edit page with the property, the types and the locations.', functi
     $property = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.edit', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesEdit->value)
@@ -286,7 +296,7 @@ it('shows the edit page with the property, the types and the locations.', functi
         });
 });
 
-it('shows a property.', function (): void {
+it('shows a property', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -294,7 +304,7 @@ it('shows a property.', function (): void {
     $property = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.show', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesShow->value)
@@ -302,7 +312,7 @@ it('shows a property.', function (): void {
         });
 });
 
-it('stores a property.', function (): void {
+it('stores a property', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -311,7 +321,7 @@ it('stores a property.', function (): void {
         ->make(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork])
         ->toArray();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.properties.store'), [
             ...$data,
             'type' => PropertyTypeEnum::House->toFrontend(),
@@ -319,10 +329,10 @@ it('stores a property.', function (): void {
         ])
         ->assertRedirectBack();
 
-    $this->assertDatabaseHas(Property::class, $data);
+    assertDatabaseHas(Property::class, $data);
 });
 
-it('updates a property.', function (): void {
+it('updates a property', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -334,7 +344,7 @@ it('updates a property.', function (): void {
         ->make(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork])
         ->toArray();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$data,
             'type' => PropertyTypeEnum::House->toFrontend(),
@@ -344,15 +354,17 @@ it('updates a property.', function (): void {
 
     $property->refresh();
 
+    $sent = collect($data)->except(['type', 'location']);
+
     expect($property->except(['id', 'uuid', 'created_at', 'updated_at', 'type', 'location']))
-        ->toEqual(collect($data)->except(['type', 'location'])->all())
+        ->toEqual($sent->all())
         ->and($property->type)
         ->toBe(PropertyTypeEnum::House)
         ->and($property->location)
         ->toBe(PropertyLocationEnum::NewYork);
 });
 
-it('destroys a property together with its records and its folder of photos.', function (): void {
+it('destroys a property together with its records and its folder of photos', function (): void {
     Storage::fake('images');
 
     $user = User::factory()
@@ -412,7 +424,7 @@ it('destroys a property together with its records and its folder of photos.', fu
         ->for($property)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.properties.destroy', ['property' => $property->uuid]))
         ->assertRedirectBack();
 
@@ -428,7 +440,7 @@ it('destroys a property together with its records and its folder of photos.', fu
     ];
 
     foreach ($missingModels as $model) {
-        $this->assertModelMissing($model);
+        assertModelMissing($model);
     }
 
     $paths = [
@@ -444,7 +456,7 @@ it('destroys a property together with its records and its folder of photos.', fu
     }
 });
 
-it('bulk destroys the selected properties together with their records and their folders of photos.', function (): void {
+it('bulk destroys the selected properties together with their records and their folders of photos', function (): void {
     Storage::fake('images');
 
     $user = User::factory()
@@ -504,7 +516,7 @@ it('bulk destroys the selected properties together with their records and their 
         ->for($property)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.properties.bulk-delete'), ['uuids' => [$property->uuid]])
         ->assertRedirectBack();
 
@@ -520,7 +532,7 @@ it('bulk destroys the selected properties together with their records and their 
     ];
 
     foreach ($missingModels as $model) {
-        $this->assertModelMissing($model);
+        assertModelMissing($model);
     }
 
     $paths = [
@@ -536,7 +548,7 @@ it('bulk destroys the selected properties together with their records and their 
     }
 });
 
-it('sends the location and the type of the property to edit as the frontend writes them.', function (): void {
+it('sends the location and the type of the property to edit as the frontend writes them', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -544,7 +556,7 @@ it('sends the location and the type of the property to edit as the frontend writ
     $property = Property::factory()
         ->create(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.edit', ['property' => $property]))
         ->assertInertia(function (Assert $page) use ($property): void {
             $page->component(PageEnum::AdminPropertiesEdit->value)
@@ -558,17 +570,17 @@ it('sends the location and the type of the property to edit as the frontend writ
         });
 });
 
-it('rejects a location written as the backend stores it.', function (): void {
+it('rejects a location written as the backend stores it', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['location' => 'new_york']))
         ->assertSessionHasErrors('location');
 });
 
-it('keeps the filters in the links of the pages as the frontend writes them.', function (): void {
+it('keeps the filters in the links of the pages as the frontend writes them', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -576,7 +588,7 @@ it('keeps the filters in the links of the pages as the frontend writes them.', f
     Property::factory(8)
         ->create(['location' => PropertyLocationEnum::NewYork, 'is_featured' => true]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', ['location' => 'newYork', 'isFeatured' => 1, 'sort' => 'title', 'direction' => 'desc']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesIndex->value)
@@ -587,7 +599,7 @@ it('keeps the filters in the links of the pages as the frontend writes them.', f
         });
 });
 
-it('sends the property to show with the names the frontend reads.', function (): void {
+it('sends the property to show with the names the frontend reads', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -595,7 +607,7 @@ it('sends the property to show with the names the frontend reads.', function ():
     $property = Property::factory()
         ->create(['is_featured' => true]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.show', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesShow->value)
@@ -606,7 +618,7 @@ it('sends the property to show with the names the frontend reads.', function ():
         });
 });
 
-it('empties the cache of the site when a property is updated.', function (): void {
+it('empties the cache of the site when a property is updated', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -621,7 +633,7 @@ it('empties the cache of the site when a property is updated.', function (): voi
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$data,
             'type' => PropertyTypeEnum::House->toFrontend(),
@@ -633,7 +645,7 @@ it('empties the cache of the site when a property is updated.', function (): voi
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
 
-it('destroys a property that has no images yet.', function (): void {
+it('destroys a property that has no images yet', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -643,17 +655,17 @@ it('destroys a property that has no images yet.', function (): void {
         ->has(PricingDetail::factory(), 'pricingDetails')
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.properties.destroy', $property))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($property);
+    assertModelMissing($property);
 
     expect(Amenity::query()->count())->toBe(0)
         ->and(PricingDetail::query()->count())->toBe(0);
 });
 
-it('bulk destroys every property of the selection when some have no images yet.', function (): void {
+it('bulk destroys every property of the selection when some have no images yet', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -661,24 +673,24 @@ it('bulk destroys every property of the selection when some have no images yet.'
     $properties = Property::factory(3)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.properties.bulk-delete'), ['uuids' => $properties->pluck('uuid')->all()])
         ->assertRedirectBack();
 
     expect(Property::query()->count())->toBe(0);
 });
 
-it('refuses to filter the properties by more bedrooms or bathrooms than a property can have.', function (PropertyRoomEnum $room): void {
+it('refuses to filter the properties by more bedrooms or bathrooms than a property can have', function (PropertyRoomEnum $room): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.properties.index', [$room->value => 11]))
         ->assertSessionHasErrors($room->value);
 })->with(PropertyRoomEnum::cases());
 
-it('destroys a property together with the inquiries made about it.', function (): void {
+it('destroys a property together with the inquiries made about it', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -690,17 +702,17 @@ it('destroys a property together with the inquiries made about it.', function ()
     $inquiryOfAnotherProperty = Inquiry::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.properties.destroy', $property))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($property);
-    $this->assertModelExists($inquiryOfAnotherProperty);
+    assertModelMissing($property);
+    assertModelExists($inquiryOfAnotherProperty);
 
     expect(Inquiry::query()->count())->toBe(1);
 });
 
-it('refuses to store a property with the title of another one.', function (): void {
+it('refuses to store a property with the title of another one', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -712,7 +724,7 @@ it('refuses to store a property with the title of another one.', function (): vo
         ->make()
         ->toArray();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.properties.store'), [
             ...$data,
             'title' => $otherProperty->title,
@@ -725,7 +737,7 @@ it('refuses to store a property with the title of another one.', function (): vo
         ->toBe(1);
 });
 
-it('refuses to give a property the title of another one.', function (): void {
+it('refuses to give a property the title of another one', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -736,7 +748,7 @@ it('refuses to give a property the title of another one.', function (): void {
     $otherProperty = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$property->toArray(),
             'title' => $otherProperty->title,
@@ -746,7 +758,7 @@ it('refuses to give a property the title of another one.', function (): void {
         ->assertSessionHasErrors('title');
 });
 
-it('lets a property keep its own title when it is updated.', function (): void {
+it('lets a property keep its own title when it is updated', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -754,7 +766,7 @@ it('lets a property keep its own title when it is updated.', function (): void {
     $property = Property::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.properties.update', ['property' => $property]), [
             ...$property->toArray(),
             'caption' => 'A new caption',
@@ -767,7 +779,7 @@ it('lets a property keep its own title when it is updated.', function (): void {
         ->toBe('A new caption');
 });
 
-it('refuses a property without bedrooms or bathrooms, or with more than ten.', function (string $action, PropertyRoomEnum $room, int $rooms): void {
+it('refuses a property without bedrooms or bathrooms, or with more than ten', function (string $action, PropertyRoomEnum $room, int $rooms): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -775,16 +787,22 @@ it('refuses a property without bedrooms or bathrooms, or with more than ten.', f
     $property = Property::factory()
         ->create();
 
+    $attributes = Property::factory()
+        ->make()
+        ->toArray();
+
     $data = [
-        ...Property::factory()->make()->toArray(),
+        ...$attributes,
         'type' => PropertyTypeEnum::House->toFrontend(),
         'location' => PropertyLocationEnum::NewYork->toFrontend(),
         $room->value => $rooms,
     ];
 
     $request = $action === 'store'
-        ? $this->actingAs($user)->post(route('admin.properties.store'), $data)
-        : $this->actingAs($user)->patch(route('admin.properties.update', ['property' => $property]), $data);
+        ? actingAs($user)->post(route('admin.properties.store'), $data)
+        : actingAs($user)->patch(route('admin.properties.update', ['property' => $property]), $data);
 
     $request->assertSessionHasErrors($room->value);
-})->with(['store', 'update'])->with(PropertyRoomEnum::cases())->with([0, 11]);
+})->with(['store', 'update'])
+    ->with(PropertyRoomEnum::cases())
+    ->with([0, 11]);

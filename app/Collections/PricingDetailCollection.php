@@ -20,7 +20,7 @@ final class PricingDetailCollection extends EloquentCollection
     public function groupedByCategory(): Collection
     {
         return $this->toBase()
-            ->groupBy(fn (PricingDetail $pricingDetail): string => $pricingDetail->categoryTitle())
+            ->groupBy->categoryTitle()
             ->map(fn (Collection $pricingDetails, string $category): array => [
                 'category' => $category,
                 'details' => self::make($pricingDetails)->toResourceCollection(),

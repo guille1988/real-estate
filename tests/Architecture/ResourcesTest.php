@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-it('names every key of a resource in snake_case, as the page is converted to camelCase on its way out.', function (): void {
+it('names every key of a resource in snake_case, as the page is converted to camelCase on its way out', function (): void {
     $files = Finder::create()
         ->files()
         ->in(base_path('app/Http/Resources'))

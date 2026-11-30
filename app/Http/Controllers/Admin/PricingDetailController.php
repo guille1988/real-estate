@@ -35,7 +35,9 @@ final class PricingDetailController
             ->forIndexing($data = $request->toData())
             ->paginate(7, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(fn (PricingDetail $pricingDetail): JsonResource => $pricingDetail->toResource(IndexPricingDetailResource::class));
+            ->through(function (PricingDetail $pricingDetail): JsonResource {
+                return $pricingDetail->toResource(IndexPricingDetailResource::class);
+            });
 
         return inertia()->render(PageEnum::AdminPricingDetailsIndex, [
             'pricing_details' => $pricingDetails,

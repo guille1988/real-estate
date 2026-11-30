@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-it('converts between camelCase and snake_case only through KeyCaseSupport, the one level of a Data object, or the values of an enum.', function (): void {
+it('converts between camelCase and snake_case only through KeyCaseSupport, the one level of a Data object, or the values of an enum', function (): void {
     $root = base_path();
 
     $files = Finder::create()

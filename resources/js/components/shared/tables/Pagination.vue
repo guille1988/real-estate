@@ -46,7 +46,7 @@ const isSeparator = (page?: null | number): boolean =>
 
 const getClass = (active: boolean): string => {
     return active
-        ? 'relative z-10 inline-flex items-center bg-purple-500 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500'
+        ? 'relative z-10 inline-flex items-center bg-purple-600 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500'
         : numberClass;
 };
 </script>

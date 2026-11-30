@@ -8,12 +8,15 @@ use App\Models\Subscriber;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shows the subscribers.', function (): void {
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertModelMissing;
+
+it('shows the subscribers', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -21,7 +24,7 @@ it('shows the subscribers.', function (): void {
         });
 });
 
-it('shows the requested page of subscribers.', function (): void {
+it('shows the requested page of subscribers', function (): void {
     $perPage = 10;
 
     $user = User::factory()
@@ -31,7 +34,7 @@ it('shows the requested page of subscribers.', function (): void {
     Subscriber::factory($perPage + 1)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -39,17 +42,17 @@ it('shows the requested page of subscribers.', function (): void {
         });
 });
 
-it('validates page query string.', function (): void {
+it('validates page query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['page' => 'abc']))
         ->assertSessionHasErrors('page');
 });
 
-it('shows only the subscribers whose email has the searched text.', function (): void {
+it('shows only the subscribers whose email has the searched text', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -63,7 +66,7 @@ it('shows only the subscribers whose email has the searched text.', function ():
     Subscriber::factory()
         ->create(['email' => 'other@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['search' => 'admin-test']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -71,7 +74,7 @@ it('shows only the subscribers whose email has the searched text.', function ():
         });
 });
 
-it('takes a wildcard of LIKE in the searched email as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched email as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -82,7 +85,7 @@ it('takes a wildcard of LIKE in the searched email as the character itself.', fu
     Subscriber::factory()
         ->create(['email' => 'other@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -91,7 +94,7 @@ it('takes a wildcard of LIKE in the searched email as the character itself.', fu
         });
 })->with('likeWildcards');
 
-it('orders by default id asc when sort is not provided.', function (): void {
+it('orders by default id asc when sort is not provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -102,7 +105,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $second = Subscriber::factory()
         ->create(['email' => 'alpha@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -112,7 +115,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
         });
 });
 
-it('orders by id desc when direction is provided.', function (): void {
+it('orders by id desc when direction is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -123,7 +126,7 @@ it('orders by id desc when direction is provided.', function (): void {
     $second = Subscriber::factory()
         ->create(['email' => 'alpha@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -133,27 +136,27 @@ it('orders by id desc when direction is provided.', function (): void {
         });
 });
 
-it('validates direction query string.', function (): void {
+it('validates direction query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['direction' => 'down']))
         ->assertSessionHasErrors('direction');
 });
 
-it('validates sort query string.', function (): void {
+it('validates sort query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['sort' => 'id']))
         ->assertSessionHasErrors('sort');
 });
 
-it('orders by email asc when sort is provided.', function (): void {
+it('orders by email asc when sort is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -164,7 +167,7 @@ it('orders by email asc when sort is provided.', function (): void {
     $alpha = Subscriber::factory()
         ->create(['email' => 'alpha@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', ['sort' => 'email']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -174,7 +177,7 @@ it('orders by email asc when sort is provided.', function (): void {
         });
 });
 
-it('orders by email desc when sort and direction are provided.', function (): void {
+it('orders by email desc when sort and direction are provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -185,7 +188,7 @@ it('orders by email desc when sort and direction are provided.', function (): vo
     $alpha = Subscriber::factory()
         ->create(['email' => 'alpha@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index', [
             'sort' => 'email',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -198,12 +201,12 @@ it('orders by email desc when sort and direction are provided.', function (): vo
         });
 });
 
-it('returns empty dataset when no records exist.', function (): void {
+it('returns empty dataset when no records exist', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.subscribers.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminSubscribersIndex->value)
@@ -211,7 +214,7 @@ it('returns empty dataset when no records exist.', function (): void {
         });
 });
 
-it('deletes a subscriber.', function (): void {
+it('deletes a subscriber', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -219,14 +222,14 @@ it('deletes a subscriber.', function (): void {
     $subscriber = Subscriber::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.subscribers.destroy', $subscriber->uuid))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($subscriber);
+    assertModelMissing($subscriber);
 });
 
-it('bulks delete subscribers.', function (): void {
+it('bulks delete subscribers', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -234,18 +237,18 @@ it('bulks delete subscribers.', function (): void {
     $subscribers = Subscriber::factory(2)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(
             route('admin.subscribers.bulk-delete'),
             ['uuids' => $subscribers->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $subscribers->each(function (Subscriber $subscriber): void {
-        $this->assertModelMissing($subscriber);
+        assertModelMissing($subscriber);
     });
 });
 
-it('keeps the cache of the site when a subscriber is deleted.', function (): void {
+it('keeps the cache of the site when a subscriber is deleted', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -255,7 +258,7 @@ it('keeps the cache of the site when a subscriber is deleted.', function (): voi
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.subscribers.destroy', $subscriber->uuid))
         ->assertRedirect();
 
@@ -263,7 +266,7 @@ it('keeps the cache of the site when a subscriber is deleted.', function (): voi
         ->and(Subscriber::query()->count())->toBe(0);
 });
 
-it('keeps the cache of the site when several subscribers are deleted at once.', function (): void {
+it('keeps the cache of the site when several subscribers are deleted at once', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -273,7 +276,7 @@ it('keeps the cache of the site when several subscribers are deleted at once.', 
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.subscribers.bulk-delete'), ['uuids' => $subscribers->pluck('uuid')->all()])
         ->assertRedirect();
 

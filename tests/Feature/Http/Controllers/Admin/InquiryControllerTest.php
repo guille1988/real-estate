@@ -8,12 +8,15 @@ use App\Models\Inquiry;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shows the inquiries.', function (): void {
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertModelMissing;
+
+it('shows the inquiries', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -21,7 +24,7 @@ it('shows the inquiries.', function (): void {
         });
 });
 
-it('shows the requested page of inquiries.', function (): void {
+it('shows the requested page of inquiries', function (): void {
     $perPage = 9;
 
     $user = User::factory()
@@ -30,7 +33,7 @@ it('shows the requested page of inquiries.', function (): void {
 
     Inquiry::factory($perPage + 1)->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -38,17 +41,17 @@ it('shows the requested page of inquiries.', function (): void {
         });
 });
 
-it('validates page query string.', function (): void {
+it('validates page query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['page' => 'abc']))
         ->assertSessionHasErrors('page');
 });
 
-it('shows only the inquiries whose first name, last name, email or phone has the searched text.', function (): void {
+it('shows only the inquiries whose first name, last name, email or phone has the searched text', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -68,7 +71,7 @@ it('shows only the inquiries whose first name, last name, email or phone has the
     Inquiry::factory()
         ->create(['first_name' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['search' => 'AdminTest']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -76,7 +79,7 @@ it('shows only the inquiries whose first name, last name, email or phone has the
         });
 });
 
-it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched text as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -87,7 +90,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
     Inquiry::factory()
         ->create(['first_name' => 'Gamma', 'email' => 'gamma@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -96,7 +99,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
         });
 })->with('likeWildcards');
 
-it('filters by read flag true.', function (): void {
+it('filters by read flag true', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -107,7 +110,7 @@ it('filters by read flag true.', function (): void {
     Inquiry::factory()
         ->create(['read_at' => null]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['read' => true]))
         ->assertInertia(function (Assert $page) use ($read, $readAt): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -117,7 +120,7 @@ it('filters by read flag true.', function (): void {
         });
 });
 
-it('filters by read flag false.', function (): void {
+it('filters by read flag false', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -128,7 +131,7 @@ it('filters by read flag false.', function (): void {
     $unread = Inquiry::factory()
         ->create(['read_at' => null]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['read' => false]))
         ->assertInertia(function (Assert $page) use ($unread): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -138,7 +141,7 @@ it('filters by read flag false.', function (): void {
         });
 });
 
-it('orders by default id asc when sort is not provided.', function (): void {
+it('orders by default id asc when sort is not provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -149,7 +152,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $second = Inquiry::factory()
         ->create(['first_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -159,7 +162,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
         });
 });
 
-it('orders by id desc when direction is provided.', function (): void {
+it('orders by id desc when direction is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -170,7 +173,7 @@ it('orders by id desc when direction is provided.', function (): void {
     $second = Inquiry::factory()
         ->create(['first_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['direction' => SortDirectionEnum::Desc->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -180,27 +183,27 @@ it('orders by id desc when direction is provided.', function (): void {
         });
 });
 
-it('validates direction query string.', function (): void {
+it('validates direction query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['direction' => 'down']))
         ->assertSessionHasErrors('direction');
 });
 
-it('validates sort query string.', function (): void {
+it('validates sort query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['sort' => 'id']))
         ->assertSessionHasErrors('sort');
 });
 
-it('orders by firstName asc when sort is provided.', function (): void {
+it('orders by firstName asc when sort is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -211,7 +214,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
     $alpha = Inquiry::factory()
         ->create(['first_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', ['sort' => 'firstName']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -221,7 +224,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
         });
 });
 
-it('orders by lastName desc when sort and direction are provided.', function (): void {
+it('orders by lastName desc when sort and direction are provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -232,7 +235,7 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $alpha = Inquiry::factory()
         ->create(['last_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index', [
             'sort' => 'lastName',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -245,12 +248,12 @@ it('orders by lastName desc when sort and direction are provided.', function ():
         });
 });
 
-it('returns empty dataset when no records exist.', function (): void {
+it('returns empty dataset when no records exist', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminInquiriesIndex->value)
@@ -258,7 +261,7 @@ it('returns empty dataset when no records exist.', function (): void {
         });
 });
 
-it('shows an inquiry.', function (): void {
+it('shows an inquiry', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -267,7 +270,7 @@ it('shows an inquiry.', function (): void {
         ->unread()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.show', $inquiry->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminInquiriesShow->value)
@@ -279,7 +282,7 @@ it('shows an inquiry.', function (): void {
         ->toBeNull();
 });
 
-it('deletes an inquiry.', function (): void {
+it('deletes an inquiry', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -287,14 +290,14 @@ it('deletes an inquiry.', function (): void {
     $inquiry = Inquiry::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.inquiries.destroy', $inquiry->uuid))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($inquiry);
+    assertModelMissing($inquiry);
 });
 
-it('bulks delete inquiries.', function (): void {
+it('bulks delete inquiries', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -302,18 +305,18 @@ it('bulks delete inquiries.', function (): void {
     $inquiries = Inquiry::factory(2)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(
             route('admin.inquiries.bulk-delete'),
             ['uuids' => $inquiries->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $inquiries->each(function (Inquiry $inquiry): void {
-        $this->assertModelMissing($inquiry);
+        assertModelMissing($inquiry);
     });
 });
 
-it('keeps the cache of the site when an unread inquiry is opened, and marks it as read.', function (): void {
+it('keeps the cache of the site when an unread inquiry is opened, and marks it as read', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -323,7 +326,7 @@ it('keeps the cache of the site when an unread inquiry is opened, and marks it a
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.inquiries.show', $inquiry->uuid))
         ->assertOk();
 
@@ -331,7 +334,7 @@ it('keeps the cache of the site when an unread inquiry is opened, and marks it a
         ->and($inquiry->refresh()->read_at)->not->toBeNull();
 });
 
-it('keeps the cache of the site when a inquiry is deleted.', function (): void {
+it('keeps the cache of the site when a inquiry is deleted', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -341,7 +344,7 @@ it('keeps the cache of the site when a inquiry is deleted.', function (): void {
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.inquiries.destroy', $inquiry->uuid))
         ->assertRedirect();
 
@@ -349,7 +352,7 @@ it('keeps the cache of the site when a inquiry is deleted.', function (): void {
         ->and(Inquiry::query()->count())->toBe(0);
 });
 
-it('keeps the cache of the site when several inquiries are deleted at once.', function (): void {
+it('keeps the cache of the site when several inquiries are deleted at once', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -359,7 +362,7 @@ it('keeps the cache of the site when several inquiries are deleted at once.', fu
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.inquiries.bulk-delete'), ['uuids' => $inquirys->pluck('uuid')->all()])
         ->assertRedirect();
 

@@ -17,9 +17,19 @@ final readonly class GetTotalUnreadMessagesStats
             + PropertyMessage::query()->count()
             + Inquiry::query()->count();
 
-        $unread = ContactMessage::query()->whereNull('read_at')->count()
-            + PropertyMessage::query()->whereNull('read_at')->count()
-            + Inquiry::query()->whereNull('read_at')->count();
+        $unreadContactMessages = ContactMessage::query()
+            ->whereNull('read_at')
+            ->count();
+
+        $unreadPropertyMessages = PropertyMessage::query()
+            ->whereNull('read_at')
+            ->count();
+
+        $unreadInquiries = Inquiry::query()
+            ->whereNull('read_at')
+            ->count();
+
+        $unread = $unreadContactMessages + $unreadPropertyMessages + $unreadInquiries;
 
         return StatsData::from([
             'name' => 'Total Unread Messages (Contact + Property + Inquiry)',

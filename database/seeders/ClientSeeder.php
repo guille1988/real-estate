@@ -49,8 +49,10 @@ final class ClientSeeder extends Seeder
 
     public function run(): void
     {
+        $hasContent = Client::query()->exists();
+
         // Production keeps the content it already has.
-        if (app()->isProduction() && Client::query()->exists()) {
+        if (app()->isProduction() && $hasContent) {
             return;
         }
 

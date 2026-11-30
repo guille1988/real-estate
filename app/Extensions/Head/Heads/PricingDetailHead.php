@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Extensions\Head\Heads;
 
+use App\Extensions\Head\Contracts\PageHeadContract;
 use App\Models\PricingDetail;
 use Laravel\Head\HeadManager;
 

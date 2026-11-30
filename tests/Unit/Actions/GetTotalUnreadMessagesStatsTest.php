@@ -7,7 +7,7 @@ use App\Models\ContactMessage;
 use App\Models\Inquiry;
 use App\Models\PropertyMessage;
 
-it('counts the unread messages of the three kinds over all of them.', function (): void {
+it('counts the unread messages of the three kinds over all of them', function (): void {
     ContactMessage::factory(2)->create(['read_at' => null]);
     ContactMessage::factory()->create(['read_at' => now()]);
 
@@ -25,7 +25,7 @@ it('counts the unread messages of the three kinds over all of them.', function (
         ->and($stats->changeType)->toBeNull();
 });
 
-it('reports zero when there are no messages.', function (): void {
+it('reports zero when there are no messages', function (): void {
     $stats = app(GetTotalUnreadMessagesStats::class)->execute();
 
     expect($stats->stat)->toBe('0')

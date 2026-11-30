@@ -35,7 +35,9 @@ final class ProfileRequest extends FormRequest
             'thumbnail' => [
                 'nullable',
                 File::types(ImageFormatEnum::values())->max('2mb'),
-                Rule::dimensions()->maxWidth(6000)->maxHeight(6000),
+                Rule::dimensions()
+                    ->maxWidth(6000)
+                    ->maxHeight(6000),
             ],
         ];
     }

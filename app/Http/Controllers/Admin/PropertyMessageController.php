@@ -26,7 +26,9 @@ final class PropertyMessageController
             ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(fn (PropertyMessage $propertyMessage): JsonResource => $propertyMessage->toResource(IndexPropertyMessageResource::class));
+            ->through(function (PropertyMessage $propertyMessage): JsonResource {
+                return $propertyMessage->toResource(IndexPropertyMessageResource::class);
+            });
 
         return inertia()->render(PageEnum::AdminPropertyMessagesIndex, [
             'property_messages' => $propertyMessages,
@@ -42,8 +44,12 @@ final class PropertyMessageController
             $propertyMessage = $propertyMessage->markAsRead();
         }
 
+        $propertyMessageResource = function () use ($propertyMessage): JsonResource {
+            return $propertyMessage->toResource(ShowPropertyMessageResource::class);
+        };
+
         return inertia()->render(PageEnum::AdminPropertyMessagesShow, [
-            'property_message' => fn (): JsonResource => $propertyMessage->toResource(ShowPropertyMessageResource::class),
+            'property_message' => $propertyMessageResource,
         ]);
     }
 

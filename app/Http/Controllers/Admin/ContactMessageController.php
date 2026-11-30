@@ -26,7 +26,9 @@ final class ContactMessageController
             ->forIndexing($data = $request->toData())
             ->paginate(9, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(fn (ContactMessage $contactMessage): JsonResource => $contactMessage->toResource(IndexContactMessageResource::class));
+            ->through(function (ContactMessage $contactMessage): JsonResource {
+                return $contactMessage->toResource(IndexContactMessageResource::class);
+            });
 
         return inertia()->render(PageEnum::AdminContactMessagesIndex, [
             'contact_messages' => $contactMessages,

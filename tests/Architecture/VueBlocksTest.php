@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-it('opens every component with its script, before its template, and leaves its style for the end.', function (): void {
+it('opens every component with its script, before its template, and leaves its style for the end', function (): void {
     $files = Finder::create()
         ->files()
         ->in(base_path('resources/js'))

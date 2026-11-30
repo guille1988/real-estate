@@ -12,7 +12,11 @@ use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Session\TokenMismatchException;
 use Symfony\Component\HttpFoundation\Response;
 
-return Application::configure(basePath: str(__DIR__)->dirname()->toString())
+$basePath = str(__DIR__)
+    ->dirname()
+    ->toString();
+
+return Application::configure(basePath: $basePath)
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',

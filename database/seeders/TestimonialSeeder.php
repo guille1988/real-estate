@@ -55,8 +55,10 @@ final class TestimonialSeeder extends Seeder
     {
         $isProduction = app()->isProduction();
 
+        $hasContent = Testimonial::query()->exists();
+
         // Production keeps the content it already has, and never deletes its images.
-        if ($isProduction && Testimonial::query()->exists()) {
+        if ($isProduction && $hasContent) {
             return;
         }
 

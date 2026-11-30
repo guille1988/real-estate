@@ -4,45 +4,54 @@ declare(strict_types=1);
 
 use App\Models\Subscriber;
 
-it('subscribes.', function (string $email): void {
-    $this->post(route('subscribers'), ['email' => $email])
+use function Pest\Laravel\freezeTime;
+use function Pest\Laravel\from;
+use function Pest\Laravel\post;
+use function Pest\Laravel\travel;
+
+it('subscribes', function (string $email): void {
+    post(route('subscribers'), ['email' => $email])
         ->assertRedirect();
 
     expect(Subscriber::query()->count())
         ->toBe(1);
-})->with([fake()->unique()->safeEmail()]);
+})->with(['ada.lovelace@example.com']);
 
-it('answers a second subscription of the same email as the first one, and keeps one subscriber.', function (): void {
-    $this->post(route('subscribers'), ['email' => 'ada@example.com'])
+it('answers a second subscription of the same email as the first one, and keeps one subscriber', function (): void {
+    post(route('subscribers'), ['email' => 'ada@example.com'])
         ->assertSessionHasNoErrors();
 
-    $this->travel(2)->seconds();
+    travel(2)->seconds();
 
-    $this->post(route('subscribers'), ['email' => 'ada@example.com'])
+    post(route('subscribers'), ['email' => 'ada@example.com'])
         ->assertRedirect()
         ->assertSessionHasNoErrors();
 
-    expect(Subscriber::query()->where('email', 'ada@example.com')->count())->toBe(1);
+    $subscribers = Subscriber::query()
+        ->where('email', 'ada@example.com')
+        ->count();
+
+    expect($subscribers)->toBe(1);
 });
 
-it('rejects an email longer than two hundred characters.', function (): void {
+it('rejects an email longer than two hundred characters', function (): void {
     $email = str('a')
         ->repeat(189)
         ->append('@example.com')
         ->toString();
 
-    $this->post(route('subscribers'), ['email' => $email])
+    post(route('subscribers'), ['email' => $email])
         ->assertSessionHasErrors('email');
 
     expect(Subscriber::query()->count())->toBe(0);
 });
 
-it('asks to wait when the form is sent twice in a second.', function (): void {
-    $this->freezeTime();
+it('asks to wait when the form is sent twice in a second', function (): void {
+    freezeTime();
 
-    $this->post(route('subscribers'), ['email' => 'ada@example.com']);
+    post(route('subscribers'), ['email' => 'ada@example.com']);
 
-    $this->from(route('home'))
+    from(route('home'))
         ->post(route('subscribers'), ['email' => 'grace@example.com'])
         ->assertRedirect(route('home'))
         ->assertSessionHasErrors(['email' => 'Too many attempts. Please try again in 1 second.']);

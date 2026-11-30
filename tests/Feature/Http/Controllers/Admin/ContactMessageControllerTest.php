@@ -10,12 +10,15 @@ use App\Models\ContactMessage;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('shows the contact messages with the inquiry types and the sources.', function (): void {
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertModelMissing;
+
+it('shows the contact messages with the inquiry types and the sources', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -25,7 +28,7 @@ it('shows the contact messages with the inquiry types and the sources.', functio
         });
 });
 
-it('shows the requested page of contact messages.', function (): void {
+it('shows the requested page of contact messages', function (): void {
     $perPage = 9;
 
     $user = User::factory()
@@ -35,7 +38,7 @@ it('shows the requested page of contact messages.', function (): void {
     ContactMessage::factory($perPage + 1)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['page' => 2]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -43,17 +46,17 @@ it('shows the requested page of contact messages.', function (): void {
         });
 });
 
-it('validates page query string.', function (): void {
+it('validates page query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['page' => 'abc']))
         ->assertSessionHasErrors('page');
 });
 
-it('shows only the contact messages whose first name, last name, email or phone has the searched text.', function (): void {
+it('shows only the contact messages whose first name, last name, email or phone has the searched text', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -73,7 +76,7 @@ it('shows only the contact messages whose first name, last name, email or phone 
     ContactMessage::factory()
         ->create(['first_name' => 'Gamma']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['search' => 'test']))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -81,7 +84,7 @@ it('shows only the contact messages whose first name, last name, email or phone 
         });
 });
 
-it('takes a wildcard of LIKE in the searched text as the character itself.', function (string $wildcard): void {
+it('takes a wildcard of LIKE in the searched text as the character itself', function (string $wildcard): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -92,7 +95,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
     ContactMessage::factory()
         ->create(['first_name' => 'Gamma', 'email' => 'gamma@example.com']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['search' => $wildcard]))
         ->assertInertia(function (Assert $page) use ($withWildcard): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -101,7 +104,7 @@ it('takes a wildcard of LIKE in the searched text as the character itself.', fun
         });
 })->with('likeWildcards');
 
-it('filters by read flag true.', function (): void {
+it('filters by read flag true', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -112,7 +115,7 @@ it('filters by read flag true.', function (): void {
     ContactMessage::factory()
         ->create(['read_at' => null]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['read' => true]))
         ->assertInertia(function (Assert $page) use ($read, $readAt): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -122,7 +125,7 @@ it('filters by read flag true.', function (): void {
         });
 });
 
-it('filters by read flag false.', function (): void {
+it('filters by read flag false', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -133,7 +136,7 @@ it('filters by read flag false.', function (): void {
     $unread = ContactMessage::factory()
         ->create(['read_at' => null]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['read' => false]))
         ->assertInertia(function (Assert $page) use ($unread): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -143,7 +146,7 @@ it('filters by read flag false.', function (): void {
         });
 });
 
-it('filters by inquiry type.', function (): void {
+it('filters by inquiry type', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -154,7 +157,7 @@ it('filters by inquiry type.', function (): void {
     ContactMessage::factory()
         ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Rent]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['inquiryType' => ContactMessageInquiryTypeEnum::Buy->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($buy): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -163,7 +166,7 @@ it('filters by inquiry type.', function (): void {
         });
 });
 
-it('filters by source.', function (): void {
+it('filters by source', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -174,7 +177,7 @@ it('filters by source.', function (): void {
     ContactMessage::factory()
         ->create(['source' => ContactMessageSourceEnum::Social]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['source' => ContactMessageSourceEnum::Search->toFrontend()]))
         ->assertInertia(function (Assert $page) use ($search): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -183,7 +186,7 @@ it('filters by source.', function (): void {
         });
 });
 
-it('orders by default id asc when sort is not provided.', function (): void {
+it('orders by default id asc when sort is not provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -194,7 +197,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
     $second = ContactMessage::factory()
         ->create(['first_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page) use ($first, $second): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -204,7 +207,7 @@ it('orders by default id asc when sort is not provided.', function (): void {
         });
 });
 
-it('orders by firstName asc when sort is provided.', function (): void {
+it('orders by firstName asc when sort is provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -215,7 +218,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
     $alpha = ContactMessage::factory()
         ->create(['first_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['sort' => 'firstName']))
         ->assertInertia(function (Assert $page) use ($alpha, $zeta): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -225,7 +228,7 @@ it('orders by firstName asc when sort is provided.', function (): void {
         });
 });
 
-it('orders by lastName desc when sort and direction are provided.', function (): void {
+it('orders by lastName desc when sort and direction are provided', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -236,7 +239,7 @@ it('orders by lastName desc when sort and direction are provided.', function ():
     $alpha = ContactMessage::factory()
         ->create(['last_name' => 'Alpha']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'lastName',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -249,7 +252,7 @@ it('orders by lastName desc when sort and direction are provided.', function ():
         });
 });
 
-it('orders by enum fields inquiry type.', function (): void {
+it('orders by enum fields inquiry type', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -260,7 +263,7 @@ it('orders by enum fields inquiry type.', function (): void {
     $buy = ContactMessage::factory()
         ->create(['inquiry_type' => ContactMessageInquiryTypeEnum::Buy]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'inquiryType',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -272,7 +275,7 @@ it('orders by enum fields inquiry type.', function (): void {
         });
 });
 
-it('orders by enum fields by source.', function (): void {
+it('orders by enum fields by source', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -283,7 +286,7 @@ it('orders by enum fields by source.', function (): void {
     $search = ContactMessage::factory()
         ->create(['source' => ContactMessageSourceEnum::Search]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', [
             'sort' => 'source',
             'direction' => SortDirectionEnum::Desc->toFrontend(),
@@ -295,32 +298,32 @@ it('orders by enum fields by source.', function (): void {
         });
 });
 
-it('validates direction query string.', function (): void {
+it('validates direction query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['direction' => 'down']))
         ->assertSessionHasErrors('direction');
 });
 
-it('validates sort query string.', function (): void {
+it('validates sort query string', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index', ['sort' => 'id']))
         ->assertSessionHasErrors('sort');
 });
 
-it('includes inquiry types and sources with all enum values.', function (): void {
+it('includes inquiry types and sources with all enum values', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -329,12 +332,12 @@ it('includes inquiry types and sources with all enum values.', function (): void
         });
 });
 
-it('returns empty dataset when no records exist.', function (): void {
+it('returns empty dataset when no records exist', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.index'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminContactMessagesIndex->value)
@@ -342,7 +345,7 @@ it('returns empty dataset when no records exist.', function (): void {
         });
 });
 
-it('shows a contact message.', function (): void {
+it('shows a contact message', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -350,7 +353,7 @@ it('shows a contact message.', function (): void {
     $contactMessage = ContactMessage::factory()
         ->create(['read_at' => null]);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.show', $contactMessage->uuid))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminContactMessagesShow->value)
@@ -362,7 +365,7 @@ it('shows a contact message.', function (): void {
         ->toBeNull();
 });
 
-it('deletes a contact message.', function (): void {
+it('deletes a contact message', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -370,14 +373,14 @@ it('deletes a contact message.', function (): void {
     $contactMessage = ContactMessage::factory()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.contact-messages.destroy', $contactMessage->uuid))
         ->assertRedirectBack();
 
-    $this->assertModelMissing($contactMessage);
+    assertModelMissing($contactMessage);
 });
 
-it('bulks delete contact messages.', function (): void {
+it('bulks delete contact messages', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -385,18 +388,18 @@ it('bulks delete contact messages.', function (): void {
     $contactMessages = ContactMessage::factory(2)
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(
             route('admin.contact-messages.bulk-delete'),
             ['uuids' => $contactMessages->pluck('uuid')->all()],
         )->assertRedirectBack();
 
     $contactMessages->each(function (ContactMessage $contactMessage): void {
-        $this->assertModelMissing($contactMessage);
+        assertModelMissing($contactMessage);
     });
 });
 
-it('keeps the cache of the site when an unread contact message is opened, and marks it as read.', function (): void {
+it('keeps the cache of the site when an unread contact message is opened, and marks it as read', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -406,7 +409,7 @@ it('keeps the cache of the site when an unread contact message is opened, and ma
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.contact-messages.show', $contactMessage->uuid))
         ->assertOk();
 
@@ -414,7 +417,7 @@ it('keeps the cache of the site when an unread contact message is opened, and ma
         ->and($contactMessage->refresh()->read_at)->not->toBeNull();
 });
 
-it('keeps the cache of the site when a contact message is deleted.', function (): void {
+it('keeps the cache of the site when a contact message is deleted', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -424,7 +427,7 @@ it('keeps the cache of the site when a contact message is deleted.', function ()
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->delete(route('admin.contact-messages.destroy', $contactMessage->uuid))
         ->assertRedirect();
 
@@ -432,7 +435,7 @@ it('keeps the cache of the site when a contact message is deleted.', function ()
         ->and(ContactMessage::query()->count())->toBe(0);
 });
 
-it('keeps the cache of the site when several contact messages are deleted at once.', function (): void {
+it('keeps the cache of the site when several contact messages are deleted at once', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -442,7 +445,7 @@ it('keeps the cache of the site when several contact messages are deleted at onc
 
     cache()->put('faq', 'the questions the public site has cached');
 
-    $this->actingAs($user)
+    actingAs($user)
         ->post(route('admin.contact-messages.bulk-delete'), ['uuids' => $contactMessages->pluck('uuid')->all()])
         ->assertRedirect();
 

@@ -12,6 +12,7 @@ const { socialLink }: { socialLink: SocialLinkInterface } = defineProps<{
         :href="socialLink.url"
         target="_blank"
         rel="noopener noreferrer"
+        :aria-label="socialLink.label"
         class="text-gray-400 hover:text-white"
     >
         <SocialLinkIcon :icon="socialLink.icon" />

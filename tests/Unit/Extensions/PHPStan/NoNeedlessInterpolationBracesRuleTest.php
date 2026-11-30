@@ -11,5 +11,9 @@ it('reports the braces around a variable or a property that nothing glued to it 
         __DIR__.'/../../../Fixtures/PHPStan/interpolation-braces.php',
     );
 
-    expect($lines->sort()->values()->all())->toBe([11, 12, 13, 15]);
+    $sorted = $lines
+        ->sort()
+        ->values();
+
+    expect($sorted->all())->toBe([11, 12, 13, 15]);
 });

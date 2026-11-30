@@ -163,21 +163,25 @@ const socialLinks: SocialLinkInterface[] = [
     {
         id: 1,
         icon: SocialLinkIconEnum.Facebook,
+        label: 'Facebook',
         url: 'https://www.facebook.com',
     },
     {
         id: 2,
         icon: SocialLinkIconEnum.Linkedin,
+        label: 'LinkedIn',
         url: 'https://www.linkedin.com',
     },
     {
         id: 3,
         icon: SocialLinkIconEnum.X,
+        label: 'X',
         url: 'https://www.x.com',
     },
     {
         id: 4,
         icon: SocialLinkIconEnum.Youtube,
+        label: 'YouTube',
         url: 'https://www.youtube.com',
     },
 ];
@@ -253,6 +257,7 @@ const socialLinks: SocialLinkInterface[] = [
                             </span>
                             <button
                                 type="submit"
+                                aria-label="Subscribe to the newsletter"
                                 class="absolute top-1/2 right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-white"
                                 :disabled="disableButton"
                                 :class="{

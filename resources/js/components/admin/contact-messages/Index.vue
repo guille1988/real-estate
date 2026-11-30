@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import type { GlobalEvent } from '@inertiajs/core';
+import { router } from '@inertiajs/vue3';
+import { onUnmounted } from 'vue';
+
 import ContactMessageBulkDestroyController from '@/actions/App/Http/Controllers/Admin/ContactMessageBulkDestroyController';
 import ContactMessageController from '@/actions/App/Http/Controllers/Admin/ContactMessageController';
 import Actions from '@/components/shared/tables/fields/Actions.vue';
@@ -70,6 +74,21 @@ const {
         success: 'Contact Messages has been deleted successfully',
     },
 );
+
+/*
+ * The back button of the browser restores the list as it was kept in its
+ * history, so a message opened in between still shows as unread there.
+ */
+const stopListening = router.on(
+    'navigate',
+    (event: GlobalEvent<'navigate'>): void => {
+        if (event.detail.type === 'history') {
+            router.reload({ only: ['contactMessages'] });
+        }
+    },
+);
+
+onUnmounted(stopListening);
 </script>
 
 <template>

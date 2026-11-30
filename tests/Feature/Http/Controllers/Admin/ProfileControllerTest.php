@@ -5,34 +5,29 @@ declare(strict_types=1);
 use App\Enums\ImageFormatEnum;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertGuest;
+use function Pest\Laravel\call;
 
 /**
  * The fields the profile form sends to change the password, or none when it stays the same.
  *
  * @return array<string, string>
  */
-function passwordChange(?string $newPassword): array
-{
-    return isset($newPassword)
-        ? [
-            'current_password' => 'a-password-only-for-tests',
-            'password' => $newPassword,
-            'password_confirmation' => $newPassword,
-        ]
-        : [];
-}
-
-it('displays profile page.', function (): void {
+it('displays profile page', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.profile.edit'))
         ->assertOk();
 });
 
-it("doesn't update if the password is the same.", function (): void {
+it("doesn't update if the password is the same", function (): void {
     $data = [
         'name' => fake()->name(),
         'current_password' => $password = config()->string('admin.credentials.password'),
@@ -44,19 +39,17 @@ it("doesn't update if the password is the same.", function (): void {
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), $data)
         ->assertSessionHasErrors('password');
 });
 
-it('updates profile without thumbnail.', function (?string $newPassword): void {
+it('updates profile without thumbnail', function (array $passwordChange, string $password): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $passwordChange = passwordChange($newPassword);
-
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), ['name' => 'Ada Lovelace', ...$passwordChange])
         ->assertRedirectBack();
 
@@ -66,14 +59,21 @@ it('updates profile without thumbnail.', function (?string $newPassword): void {
         ->toBeNull()
         ->and($user->name)
         ->toBe('Ada Lovelace')
-        ->and(Hash::check($newPassword ?? 'a-password-only-for-tests', $user->password))
+        ->and(Hash::check($password, $user->password))
         ->toBeTrue();
 })->with([
-    'keeping the password' => [null],
-    'changing the password' => ['a-brand-new-password'],
+    'keeping the password' => [[], 'a-password-only-for-tests'],
+    'changing the password' => [
+        [
+            'current_password' => 'a-password-only-for-tests',
+            'password' => 'a-brand-new-password',
+            'password_confirmation' => 'a-brand-new-password',
+        ],
+        'a-brand-new-password',
+    ],
 ]);
 
-it('updates profile with all thumbnail formats.', function (?string $newPassword, ImageFormatEnum $format): void {
+it('updates profile with all thumbnail formats', function (array $passwordChange, string $password, ImageFormatEnum $format): void {
     Storage::fake('users');
 
     Storage::disk('users')
@@ -83,9 +83,7 @@ it('updates profile with all thumbnail formats.', function (?string $newPassword
         ->admin()
         ->create();
 
-    $passwordChange = passwordChange($newPassword);
-
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), [
             'name' => 'Ada Lovelace',
             'thumbnail' => UploadedFile::fake()->image("avatar.$format->value"),
@@ -99,17 +97,24 @@ it('updates profile with all thumbnail formats.', function (?string $newPassword
         ->not->toBeNull()
         ->and($user->name)
         ->toBe('Ada Lovelace')
-        ->and(Hash::check($newPassword ?? 'a-password-only-for-tests', $user->password))
+        ->and(Hash::check($password, $user->password))
         ->toBeTrue();
 
     Storage::disk('users')
         ->assertCount('thumbnails', 1);
 })->with([
-    'keeping the password' => [null],
-    'changing the password' => ['a-brand-new-password'],
+    'keeping the password' => [[], 'a-password-only-for-tests'],
+    'changing the password' => [
+        [
+            'current_password' => 'a-password-only-for-tests',
+            'password' => 'a-brand-new-password',
+            'password_confirmation' => 'a-brand-new-password',
+        ],
+        'a-brand-new-password',
+    ],
 ])->with(ImageFormatEnum::cases());
 
-it('replaces the previous thumbnail with the new one, in every format.', function (?string $newPassword, ImageFormatEnum $format): void {
+it('replaces the previous thumbnail with the new one, in every format', function (array $passwordChange, string $password, ImageFormatEnum $format): void {
     Storage::fake('users');
 
     Storage::disk('users')
@@ -122,9 +127,7 @@ it('replaces the previous thumbnail with the new one, in every format.', functio
     Storage::disk('users')
         ->put($path, 'test');
 
-    $passwordChange = passwordChange($newPassword);
-
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), [
             'name' => 'Ada Lovelace',
             'thumbnail' => UploadedFile::fake()->image("avatar.$format->value"),
@@ -139,28 +142,35 @@ it('replaces the previous thumbnail with the new one, in every format.', functio
         ->not->toBe($path)
         ->and($user->name)
         ->toBe('Ada Lovelace')
-        ->and(Hash::check($newPassword ?? 'a-password-only-for-tests', $user->password))
+        ->and(Hash::check($password, $user->password))
         ->toBeTrue();
 
     Storage::disk('users')
         ->assertExists((string) $user->thumbnail)
         ->assertMissing($path);
 })->with([
-    'keeping the password' => [null],
-    'changing the password' => ['a-brand-new-password'],
+    'keeping the password' => [[], 'a-password-only-for-tests'],
+    'changing the password' => [
+        [
+            'current_password' => 'a-password-only-for-tests',
+            'password' => 'a-brand-new-password',
+            'password_confirmation' => 'a-brand-new-password',
+        ],
+        'a-brand-new-password',
+    ],
 ])->with(ImageFormatEnum::cases());
 
-it('redirects a guest to the login instead of showing or updating the profile.', function (string $method): void {
-    $this->call($method, route('admin.profile.edit'))
+it('redirects a guest to the login instead of showing or updating the profile', function (string $method): void {
+    call($method, route('admin.profile.edit'))
         ->assertRedirect(route('admin.login.create'));
 })->with(['GET', 'PATCH']);
 
-it('rejects a new password when the current one is missing or wrong.', function (array $currentPassword): void {
+it('rejects a new password when the current one is missing or wrong', function (array $currentPassword): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), [
             'name' => 'Ada Lovelace',
             'password' => 'a-brand-new-password',
@@ -175,12 +185,12 @@ it('rejects a new password when the current one is missing or wrong.', function 
     'wrong' => [['current_password' => 'not-the-current-password']],
 ]);
 
-it('changes the password when the current one is right.', function (): void {
+it('changes the password when the current one is right', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), [
             'name' => 'Ada Lovelace',
             'current_password' => 'a-password-only-for-tests',
@@ -192,12 +202,12 @@ it('changes the password when the current one is right.', function (): void {
     expect(Hash::check('a-brand-new-password', $user->refresh()->password))->toBeTrue();
 });
 
-it('updates the name without asking for any password.', function (): void {
+it('updates the name without asking for any password', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), ['name' => 'Ada Lovelace'])
         ->assertSessionHasNoErrors();
 
@@ -205,7 +215,7 @@ it('updates the name without asking for any password.', function (): void {
         ->and(Hash::check('a-password-only-for-tests', $user->refresh()->password))->toBeTrue();
 });
 
-it('updates the profile of the signed-in user and of no one else.', function (bool $isOtherUserOlder): void {
+it('updates the profile of the signed-in user and of no one else', function (bool $isOtherUserOlder): void {
     $createOtherUser = fn (): User => User::factory()
         ->create(['name' => 'Grace Hopper']);
 
@@ -217,7 +227,7 @@ it('updates the profile of the signed-in user and of no one else.', function (bo
 
     $otherUser ??= $createOtherUser();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), ['name' => 'Ada Lovelace'])
         ->assertSessionHasNoErrors();
 
@@ -228,7 +238,7 @@ it('updates the profile of the signed-in user and of no one else.', function (bo
     'the other user signed up after' => [false],
 ]);
 
-it('signs out a session that was opened before the password changed.', function (): void {
+it('signs out a session that was opened before the password changed', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -237,22 +247,22 @@ it('signs out a session that was opened before the password changed.', function 
 
     $user->update(['password' => 'a-brand-new-password']);
 
-    $this->actingAs($user)
+    actingAs($user)
         ->withSession(['password_hash_web' => $passwordWhenTheSessionOpened])
         ->get(route('admin.dashboard'))
         ->assertRedirect(route('admin.login.create'));
 
-    $this->assertGuest();
+    assertGuest();
 });
 
-it('rejects a thumbnail wider than six thousand pixels.', function (): void {
+it('rejects a thumbnail wider than six thousand pixels', function (): void {
     Storage::fake('public');
 
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->patch(route('admin.profile.update'), [
             'name' => 'Ada Lovelace',
             'thumbnail' => UploadedFile::fake()->image('huge.jpg', 6001, 10),

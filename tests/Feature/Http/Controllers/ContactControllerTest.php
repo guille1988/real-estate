@@ -9,7 +9,11 @@ use App\Models\ContactMessage;
 use App\Models\OfficeLocation;
 use Inertia\Testing\AssertableInertia as Assert;
 
-it('renders contact page.', function (): void {
+use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\get;
+use function Pest\Laravel\post;
+
+it('renders contact page', function (): void {
     OfficeLocation::factory($officeLocationsCount = 4)
         ->create();
 
@@ -19,45 +23,57 @@ it('renders contact page.', function (): void {
         'sources' => ContactMessageSourceEnum::toResponse()->count(),
     ];
 
-    $this->get(route('contact.index'))
+    get(route('contact.index'))
         ->assertInertia(function (Assert $page) use ($contactPageResponse): void {
             $component = $page->component(PageEnum::Contact->value);
 
             foreach ($contactPageResponse as $key => $count) {
-                $component->has(str($key)->camel()->toString(), $count);
+                $prop = str($key)
+                    ->camel()
+                    ->toString();
+
+                $component->has($prop, $count);
             }
         });
 });
 
-it('stores a contact message with every inquiry type and source.', function (string $field, ContactMessageInquiryTypeEnum|ContactMessageSourceEnum $case): void {
+it('stores a contact message with every inquiry type and source', function (string $field, ContactMessageInquiryTypeEnum|ContactMessageSourceEnum $case): void {
     $data = [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
-        'email' => fake()->unique()->safeEmail(),
+        'email' => fake()
+            ->unique()
+            ->safeEmail(),
         'phone' => fake()->phoneNumber(),
-        'inquiry_type' => collect(ContactMessageInquiryTypeEnum::cases())->random()->toFrontend(),
-        'source' => collect(ContactMessageSourceEnum::cases())->random()->toFrontend(),
+        'inquiry_type' => collect(ContactMessageInquiryTypeEnum::cases())
+            ->random()
+            ->toFrontend(),
+        'source' => collect(ContactMessageSourceEnum::cases())
+            ->random()
+            ->toFrontend(),
         'message' => fake()->realText(),
         'terms_agreed' => true,
         $field => $case->toFrontend(),
     ];
 
-    $this->post(route('contact.store'), $data)
+    post(route('contact.store'), $data)
         ->assertRedirect();
 
-    $this->assertDatabaseHas(ContactMessage::class, [$field => $case->value]);
+    assertDatabaseHas(ContactMessage::class, [$field => $case->value]);
 })->with(fn (): array => [
-    ...array_map(fn (ContactMessageInquiryTypeEnum $case): array => ['inquiry_type', $case], ContactMessageInquiryTypeEnum::cases()),
+    ...array_map(function (ContactMessageInquiryTypeEnum $case): array {
+        return ['inquiry_type', $case];
+    }, ContactMessageInquiryTypeEnum::cases()),
     ...array_map(fn (ContactMessageSourceEnum $case): array => ['source', $case], ContactMessageSourceEnum::cases()),
 ]);
 
-it('rejects an email longer than two hundred characters.', function (): void {
+it('rejects an email longer than two hundred characters', function (): void {
     $email = str('a')
         ->repeat(189)
         ->append('@example.com')
         ->toString();
 
-    $this->post(route('contact.store'), [
+    post(route('contact.store'), [
         'first_name' => 'Ada',
         'last_name' => 'Lovelace',
         'email' => $email,
@@ -70,8 +86,8 @@ it('rejects an email longer than two hundred characters.', function (): void {
     expect(ContactMessage::query()->count())->toBe(0);
 });
 
-it('refuses a message whose terms are not accepted.', function (): void {
-    $this->post(route('contact.store'), [
+it('refuses a message whose terms are not accepted', function (): void {
+    post(route('contact.store'), [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
         'email' => fake()->safeEmail(),

@@ -1,0 +1,121 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\Amenity;
+use App\Models\ContactMessage;
+use App\Models\Image;
+use App\Models\Inquiry;
+use App\Models\PricingDetail;
+use App\Models\Property;
+use App\Models\PropertyMessage;
+use App\Models\Subscriber;
+use App\Models\User;
+
+use function Pest\Laravel\actingAs;
+
+/*
+ * The elements that make the page wider than the screen of a phone: the ones that stick out
+ * sideways with no ancestor that clips them. A carousel hides its cards past the edge on purpose,
+ * inside a container that clips them, so they do not count. The toasts wait off screen too.
+ */
+const ELEMENTS_OUTSIDE_THE_PHONE = <<<'JS'
+    Array.from(document.querySelectorAll('body *'))
+        .filter((element) => element.closest('.Toastify') === null)
+        .filter((element) => {
+            const box = element.getBoundingClientRect();
+
+            if (box.width === 0 || box.right <= document.documentElement.clientWidth + 1) {
+                return false;
+            }
+
+            for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+                if (['hidden', 'clip', 'auto', 'scroll'].includes(getComputedStyle(ancestor).overflowX)) {
+                    return false;
+                }
+            }
+
+            return true;
+        })
+        .map((element) => `${element.tagName}.${String(element.className).slice(0, 60)}`)
+    JS;
+
+it('fits the public pages on the screen of a phone', function (string $route): void {
+    Property::factory()
+        ->featured()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory())
+        ->create();
+
+    $page = visit(route($route))
+        ->on()
+        ->iPhoneSE();
+
+    expect($page->script(ELEMENTS_OUTSIDE_THE_PHONE))->toBe([])
+        ->and($page->script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))->toBeTrue();
+})->with(['home', 'about', 'services', 'contact.index', 'properties.index', 'admin.login.create']);
+
+it('fits the page of a property on the screen of a phone', function (): void {
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory())
+        ->create();
+
+    $page = visit(route('properties.show', $property->uuid))
+        ->on()
+        ->iPhoneSE();
+
+    expect($page->script(ELEMENTS_OUTSIDE_THE_PHONE))->toBe([])
+        ->and($page->script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))->toBeTrue();
+});
+
+it('fits the pages of the panel on the screen of a phone', function (string $route): void {
+    $administrator = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory())
+        ->create();
+
+    ContactMessage::factory()
+        ->create();
+
+    Inquiry::factory()
+        ->for($property)
+        ->create();
+
+    PropertyMessage::factory()
+        ->create();
+
+    Subscriber::factory()
+        ->create();
+
+    actingAs($administrator);
+
+    $page = visit(route($route))
+        ->on()
+        ->iPhoneSE();
+
+    expect($page->script(ELEMENTS_OUTSIDE_THE_PHONE))->toBe([])
+        ->and($page->script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))->toBeTrue();
+})->with([
+    'admin.dashboard',
+    'admin.profile.edit',
+    'admin.properties.index',
+    'admin.properties.create',
+    'admin.images.index',
+    'admin.images.create',
+    'admin.amenities.index',
+    'admin.amenities.create',
+    'admin.pricing-details.index',
+    'admin.pricing-details.create',
+    'admin.contact-messages.index',
+    'admin.inquiries.index',
+    'admin.property-messages.index',
+    'admin.subscribers.index',
+]);

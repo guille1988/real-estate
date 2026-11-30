@@ -119,7 +119,13 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', str((string) env('APP_NAME', 'laravel'))->slug()->append('-cache-')->toString()),
+    'prefix' => env(
+        'CACHE_PREFIX',
+        str((string) env('APP_NAME', 'laravel'))
+            ->slug()
+            ->append('-cache-')
+            ->toString(),
+    ),
 
     /*
     |--------------------------------------------------------------------------

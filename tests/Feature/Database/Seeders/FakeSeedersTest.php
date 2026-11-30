@@ -21,7 +21,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 
-it('seeds no made-up record in production and touches no image.', function (string $seeder, string $model): void {
+use function Pest\Laravel\seed;
+
+it('seeds no made-up record in production and touches no image', function (string $seeder, string $model): void {
     throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
     File::shouldReceive('deleteDirectory', 'copyDirectory')
@@ -46,14 +48,14 @@ it('seeds no made-up record in production and touches no image.', function (stri
     'subscribers' => [SubscriberSeeder::class, Subscriber::class],
 ]);
 
-it('seeds the made-up records outside production.', function (string $seeder, string $model): void {
+it('seeds the made-up records outside production', function (string $seeder, string $model): void {
     throw_unless(is_subclass_of($seeder, Seeder::class), "[$seeder] is not a seeder.");
     throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
     Property::factory()
         ->create();
 
-    $this->seed($seeder);
+    seed($seeder);
 
     expect($model::query()->count())->toBeGreaterThan(0);
 })->with([
@@ -64,7 +66,7 @@ it('seeds the made-up records outside production.', function (string $seeder, st
     'subscribers' => [SubscriberSeeder::class, Subscriber::class],
 ]);
 
-it('refuses to seed the photos of a folder whose property type does not exist, and creates no property.', function (): void {
+it('refuses to seed the photos of a folder whose property type does not exist, and creates no property', function (): void {
     $castles = storage_path('app/public/images/castles');
 
     File::partialMock()
@@ -79,7 +81,7 @@ it('refuses to seed the photos of a folder whose property type does not exist, a
         ->with($castles)
         ->andReturn(["$castles/a-castle"]);
 
-    expect(fn (): mixed => $this->seed(PropertySeeder::class))
+    expect(fn (): mixed => seed(PropertySeeder::class))
         ->toThrow(NotFoundPropertyTypeException::class)
         ->and(Property::query()->count())
         ->toBe(0);

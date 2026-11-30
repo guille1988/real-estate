@@ -18,7 +18,9 @@ final readonly class DestroyProperty
     public function execute(Property $property): void
     {
         DB::transaction(function () use ($property): void {
-            if ($property->images()->exists()) {
+            $hasImages = $property->images()->exists();
+
+            if ($hasImages) {
                 $this->action->execute($property);
             }
 

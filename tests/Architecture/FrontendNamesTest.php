@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-it('names every prop, field, type key and enum value of the frontend in camelCase.', function (): void {
+it('names every prop, field, type key and enum value of the frontend in camelCase', function (): void {
     $files = Finder::create()
         ->files()
         ->in(base_path('resources/js'))

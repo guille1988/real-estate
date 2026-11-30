@@ -23,7 +23,9 @@ final class SubscriberController
             ->forIndexing($data = $request->toData())
             ->paginate(10, page: $data->page)
             ->appends($data->toQueryString())
-            ->through(fn (Subscriber $subscriber): JsonResource => $subscriber->toResource(IndexSubscriberResource::class));
+            ->through(function (Subscriber $subscriber): JsonResource {
+                return $subscriber->toResource(IndexSubscriberResource::class);
+            });
 
         return inertia()->render(PageEnum::AdminSubscribersIndex, [
             'subscribers' => $subscribers,

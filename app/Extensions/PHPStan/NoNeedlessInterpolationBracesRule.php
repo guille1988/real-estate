@@ -42,10 +42,12 @@ final class NoNeedlessInterpolationBracesRule implements Rule
 
         $errors = collect($node->parts)
             ->filter(fn (Node $part): bool => $this->isPlainName($part) && $this->hasNeedlessBraces($part, $code))
-            ->map(fn (Expr $part): IdentifierRuleError => RuleErrorBuilder::message('A variable or a property is written in a string without braces when nothing glued to it needs them.')
-                ->identifier('realEstate.needlessInterpolationBraces')
-                ->line($part->getStartLine())
-                ->build());
+            ->map(function (Expr $part): IdentifierRuleError {
+                return RuleErrorBuilder::message('A variable or a property is written in a string without braces when nothing glued to it needs them.')
+                    ->identifier('realEstate.needlessInterpolationBraces')
+                    ->line($part->getStartLine())
+                    ->build();
+            });
 
         return array_values($errors->all());
     }

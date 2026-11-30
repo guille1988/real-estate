@@ -6,7 +6,7 @@ use App\Extensions\Inertia\Converters\RequestConverter;
 use Illuminate\Http\Request;
 use Inertia\Support\Header;
 
-it('turns the keys the frontend sends into snake_case at every level.', function (): void {
+it('turns the keys the frontend sends into snake_case at every level', function (): void {
     $request = Request::create('/admin/users', 'PUT', [
         'isAdmin' => true,
         'passwordConfirmation' => 'secret_word',
@@ -22,7 +22,7 @@ it('turns the keys the frontend sends into snake_case at every level.', function
     ]);
 });
 
-it('turns the props a partial reload names in its headers into snake_case.', function (): void {
+it('turns the props a partial reload names in its headers into snake_case', function (): void {
     $request = Request::create('/admin/users');
     $request->headers->set(Header::PARTIAL_ONLY, 'unreadMessages,userRows.items');
     $request->headers->set(Header::PARTIAL_EXCEPT, 'passwordRules');

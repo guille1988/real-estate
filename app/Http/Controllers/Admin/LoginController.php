@@ -19,13 +19,15 @@ final class LoginController
 
     public function store(LoginRequest $request): SymfonyResponse
     {
-        if (! auth()->attempt($request->toData()->toUser())) {
+        $credentials = $request->toData()->toUser();
+
+        if (! auth()->attempt($credentials)) {
             return back()->withErrors([
                 'email' => 'The provided credentials do not match our records.',
             ])->onlyInput('email');
         }
 
-        request()->session()->regenerate();
+        session()->regenerate();
 
         $intended = redirect()->intended(route('admin.dashboard'));
 
@@ -42,7 +44,7 @@ final class LoginController
 
     public function destroy(): RedirectResponse
     {
-        auth()->guard('web')->logout();
+        auth('web')->logout();
 
         ($request = request())->session()->invalidate();
         $request->session()->regenerateToken();

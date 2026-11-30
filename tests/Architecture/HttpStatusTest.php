@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-it('names every HTTP status with a constant of the Symfony response, never with a number.', function (): void {
+it('names every HTTP status with a constant of the Symfony response, never with a number', function (): void {
     $root = base_path();
 
     $files = Finder::create()
@@ -21,7 +21,11 @@ it('names every HTTP status with a constant of the Symfony response, never with 
 
     $violations = collect(iterator_to_array($files))
         ->filter(fn (SplFileInfo $file): bool => str($file->getContents())->isMatch($numericStatus))
-        ->map(fn (SplFileInfo $file): string => str($file->getPathname())->after("$root/")->toString())
+        ->map(function (SplFileInfo $file) use ($root): string {
+            return str($file->getPathname())
+                ->after("$root/")
+                ->toString();
+        })
         ->values();
 
     expect($violations->all())->toBeEmpty($violations->toJson());

@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\PropertyLocationEnum;
+use App\Enums\PropertyMessageBudgetEnum;
+use App\Enums\PropertyTypeEnum;
+use App\Models\Image;
+use App\Models\Property;
+use App\Models\PropertyMessage;
+
+it('finds the properties whose title has the searched text, and shows them all again once the filters are cleared', function (): void {
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'Sunny house by the lake']);
+
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'Downtown loft']);
+
+    visit(route('properties.index'))
+        ->assertSee('Sunny house by the lake')
+        ->assertSee('Downtown loft')
+        ->type('input[placeholder="Search For A Property"]', 'lake')
+        ->press('Find Property')
+        ->assertSee('Search applied.')
+        ->assertSee('Sunny house by the lake')
+        ->assertDontSee('Downtown loft')
+        ->click('button[aria-label="Clear filters"]')
+        ->assertSee('Filters cleared.')
+        ->assertSee('Downtown loft')
+        ->assertNoJavaScriptErrors();
+});
+
+it('shows only the properties of the location the visitor picks', function (): void {
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'A house in New York', 'location' => PropertyLocationEnum::NewYork]);
+
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['title' => 'A house in Miami', 'location' => PropertyLocationEnum::Miami]);
+
+    visit(route('properties.index'))
+        ->click('Location')
+        ->click(PropertyLocationEnum::NewYork->title())
+        ->press('Find Property')
+        ->assertSee('Search applied.')
+        ->assertSee('A house in New York')
+        ->assertDontSee('A house in Miami')
+        ->assertNoJavaScriptErrors();
+});
+
+it('lets a visitor ask for the property they are looking for', function (): void {
+    Property::factory()
+        ->has(Image::factory()->default())
+        ->create(['bedrooms' => 3, 'bathrooms' => 2]);
+
+    visit(route('properties.index'))
+        ->type('#make-it-happen #firstName', 'Ada')
+        ->type('#make-it-happen #lastName', 'Lovelace')
+        ->type('#make-it-happen #email', 'ada@example.com')
+        ->type('#make-it-happen #phone', '1234567890')
+        ->select('#location', PropertyLocationEnum::Miami->toFrontend())
+        ->select('#propertyType', PropertyTypeEnum::House->toFrontend())
+        ->select('#bathroomCount', '2')
+        ->select('#bedroomCount', '3')
+        ->select('#budget', PropertyMessageBudgetEnum::Between250000And500000->toFrontend())
+        ->type('#make-it-happen #message', 'A house near the beach.')
+        ->check('#make-it-happen #terms')
+        ->press('#make-it-happen button[type="submit"]')
+        ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
+        ->assertNoJavaScriptErrors();
+
+    $message = PropertyMessage::query()->sole();
+
+    expect($message->email)->toBe('ada@example.com')
+        ->and($message->location)->toBe(PropertyLocationEnum::Miami)
+        ->and($message->budget)->toBe(PropertyMessageBudgetEnum::Between250000And500000)
+        ->and($message->bedrooms)->toBe(3);
+});

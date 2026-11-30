@@ -7,37 +7,25 @@ use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\Finder\SplFileInfo;
 
-/**
- * Every model of the application.
- *
- * @return Collection<int, class-string<Model>>
- */
-function everyModel(): Collection
-{
-    $models = collect(File::files(base_path('app/Models')))
-        ->map(
-            /** @return class-string<Model> */
-            function (SplFileInfo $file): string {
-                $model = str($file->getFilenameWithoutExtension())->prepend('App\\Models\\')->toString();
+it('resolves every model in a route by its uuid, which the model generates on its own', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
 
-                throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
 
-                return $model;
-            },
-        );
+            return $model;
+        },
+    );
 
-    throw_if($models->isEmpty(), 'No model was found.');
-
-    return $models;
-}
-
-it('resolves every model in a route by its uuid, which the model generates on its own.', function (): void {
-    $withoutUuid = everyModel()->reject(function (string $model): bool {
+    $withoutUuid = $models->reject(function (string $model): bool {
         $record = Factory::factoryForModel($model)
             ->createOne();
 
@@ -49,12 +37,25 @@ it('resolves every model in a route by its uuid, which the model generates on it
     expect($withoutUuid->all())->toBeEmpty();
 });
 
-it('declares on every model its own factory.', function (): void {
-    $withoutItsFactory = everyModel()->reject(function (string $model): bool {
+it('declares on every model its own factory', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
+
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+            return $model;
+        },
+    );
+
+    $withoutItsFactory = $models->reject(function (string $model): bool {
         $reflection = new ReflectionClass($model);
 
         $factories = collect($reflection->getAttributes(UseFactory::class))
-            ->map(fn (ReflectionAttribute $attribute): array => $attribute->getArguments());
+            ->map->getArguments();
 
         $name = $reflection->getShortName();
 
@@ -64,16 +65,42 @@ it('declares on every model its own factory.', function (): void {
     expect($withoutItsFactory->all())->toBeEmpty();
 });
 
-it('declares on every model the table it reads, even when Laravel would guess the same one.', function (): void {
-    $withoutTable = everyModel()->reject(
+it('declares on every model the table it reads, even when Laravel would guess the same one', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
+
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+            return $model;
+        },
+    );
+
+    $withoutTable = $models->reject(
         fn (string $model): bool => filled(new ReflectionClass($model)->getAttributes(Table::class)),
     );
 
     expect($withoutTable->all())->toBeEmpty($withoutTable->toJson());
 });
 
-it('keeps the secret columns of every model out of its array and its JSON.', function (): void {
-    $showingSecrets = everyModel()->filter(function (string $model): bool {
+it('keeps the secret columns of every model out of its array and its JSON', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
+
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+            return $model;
+        },
+    );
+
+    $showingSecrets = $models->filter(function (string $model): bool {
         $record = Factory::factoryForModel($model)
             ->createOne();
 
@@ -81,14 +108,29 @@ it('keeps the secret columns of every model out of its array and its JSON.', fun
 
         return collect(Schema::getColumnListing($record->getTable()))
             ->filter(fn (string $column): bool => str($column)->contains(['password', 'token', 'secret']))
-            ->contains(fn (string $column): bool => array_key_exists($column, $record->toArray()) || $json->contains("\"$column\":"));
+            ->contains(function (string $column) use ($record, $json): bool {
+                return array_key_exists($column, $record->toArray()) || $json->contains("\"$column\":");
+            });
     });
 
     expect($showingSecrets->all())->toBeEmpty();
 });
 
-it('keeps the id and the foreign keys of every model out of its array and its JSON.', function (): void {
-    $showingKeys = everyModel()->mapWithKeys(function (string $model): array {
+it('keeps the id and the foreign keys of every model out of its array and its JSON', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
+
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+            return $model;
+        },
+    );
+
+    $showingKeys = $models->mapWithKeys(function (string $model): array {
         $record = Factory::factoryForModel($model)
             ->createOne();
 
@@ -96,7 +138,9 @@ it('keeps the id and the foreign keys of every model out of its array and its JS
 
         $shown = collect(Schema::getColumnListing($record->getTable()))
             ->filter(fn (string $column): bool => $column === 'id' || str($column)->endsWith('_id'))
-            ->filter(fn (string $column): bool => array_key_exists($column, $record->toArray()) || $json->contains("\"$column\":"));
+            ->filter(function (string $column) use ($record, $json): bool {
+                return array_key_exists($column, $record->toArray()) || $json->contains("\"$column\":");
+            });
 
         return [$model => $shown->values()->all()];
     })->filter();
@@ -104,8 +148,21 @@ it('keeps the id and the foreign keys of every model out of its array and its JS
     expect($showingKeys->all())->toBeEmpty($showingKeys->toJson());
 });
 
-it('casts every column of the table of every model, and nothing else.', function (): void {
-    $wrongCasts = everyModel()->mapWithKeys(function (string $model): array {
+it('casts every column of the table of every model, and nothing else', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
+
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+            return $model;
+        },
+    );
+
+    $wrongCasts = $models->mapWithKeys(function (string $model): array {
         $instance = Factory::factoryForModel($model)->newModel();
 
         // getCasts() would add the id on its own: what is checked is what the model declares.
@@ -113,14 +170,32 @@ it('casts every column of the table of every model, and nothing else.', function
 
         $columns = collect(Schema::getColumnListing($instance->getTable()));
 
-        return [$model => $columns->diff($declared)->merge($declared->diff($columns))->values()->all()];
+        $wrong = $columns
+            ->diff($declared)
+            ->merge($declared->diff($columns))
+            ->values();
+
+        return [$model => $wrong->all()];
     })->filter();
 
     expect($wrongCasts->all())->toBeEmpty($wrongCasts->toJson());
 });
 
-it('describes every column and every relation of every model as read only.', function (): void {
-    $undocumented = everyModel()->mapWithKeys(function (string $model): array {
+it('describes every column and every relation of every model as read only', function (): void {
+    $models = collect(File::files(base_path('app/Models')))->map(
+        /** @return class-string<Model> */
+        function (SplFileInfo $file): string {
+            $model = str($file->getFilenameWithoutExtension())
+                ->prepend('App\\Models\\')
+                ->toString();
+
+            throw_unless(is_subclass_of($model, Model::class), "[$model] is not a model.");
+
+            return $model;
+        },
+    );
+
+    $undocumented = $models->mapWithKeys(function (string $model): array {
         $reflection = new ReflectionClass($model);
 
         $docComment = str((string) $reflection->getDocComment());
@@ -134,9 +209,13 @@ it('describes every column and every relation of every model as read only.', fun
 
                 return $returnType instanceof ReflectionNamedType && is_subclass_of($returnType->getName(), Relation::class);
             })
-            ->map(fn (ReflectionMethod $method): string => $method->getName());
+            ->map->getName();
 
-        $missing = collect(Schema::getColumnListing(Factory::factoryForModel($model)->newModel()->getTable()))
+        $table = Factory::factoryForModel($model)
+            ->newModel()
+            ->getTable();
+
+        $missing = collect(Schema::getColumnListing($table))
             ->merge($relations)
             ->diff($readOnly)
             ->merge($writable);

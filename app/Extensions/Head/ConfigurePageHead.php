@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Extensions\Head;
 
 use App\Enums\PageEnum;
-use App\Extensions\Head\Heads\PageHeadContract;
+use App\Extensions\Head\Contracts\PageHeadContract;
 use Illuminate\Routing\Router;
 use Laravel\Head\HeadManager;
 
@@ -40,7 +40,11 @@ final readonly class ConfigurePageHead
     private function getRouteModels(): array
     {
         return collect($this->router->current()?->parameters())
-            ->mapWithKeys(fn (mixed $value, string $name): array => [is_object($value) ? $value::class : $name => $value])
+            ->mapWithKeys(function (mixed $value, string $name): array {
+                $key = is_object($value) ? $value::class : $name;
+
+                return [$key => $value];
+            })
             ->all();
     }
 }

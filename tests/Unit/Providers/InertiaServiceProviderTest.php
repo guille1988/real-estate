@@ -9,7 +9,7 @@ use Illuminate\Contracts\Http\Kernel as HttpKernelContract;
 use Illuminate\Foundation\Application;
 use Illuminate\View\Factory;
 
-it('converts the requests and the pages of the web group while camelCase is on.', function (): void {
+it('converts the requests and the pages of the web group while camelCase is on', function (): void {
     $kernel = app(HttpKernelContract::class);
 
     $webMiddleware = data_get($kernel->getMiddlewareGroups(), 'web');
@@ -22,7 +22,7 @@ it('converts the requests and the pages of the web group while camelCase is on.'
         ->and($composesTheRootView)->toBeTrue();
 });
 
-it('leaves the requests and the pages as the backend writes them while camelCase is off.', function (): void {
+it('leaves the requests and the pages as the backend writes them while camelCase is off', function (): void {
     $application = require base_path('bootstrap/app.php');
 
     throw_unless($application instanceof Application, 'The application could not be created.');

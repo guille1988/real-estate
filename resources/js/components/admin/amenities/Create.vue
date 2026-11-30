@@ -239,8 +239,8 @@ const submit = (): void => {
                         :class="[
                             'rounded-md px-4 py-2 text-sm font-semibold',
                             form.processing || disabled
-                                ? 'cursor-not-allowed bg-purple-500 text-white opacity-50'
-                                : 'bg-purple-500 text-white hover:bg-purple-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
+                                ? 'cursor-not-allowed bg-purple-600 text-white opacity-50'
+                                : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                         ]"
                     >
                         <span v-if="form.processing">Saving...</span>

@@ -1,17 +1,18 @@
 <?php
 
-namespace Illuminate\Foundation\Testing\Concerns;
+// PHPStan checks a stub against the classes the stubs declare, so the class it returns is named here too.
+namespace Illuminate\Testing {
+    class PendingCommand {}
+}
 
-use Illuminate\Testing\PendingCommand;
+namespace Pest\Laravel {
+    use Illuminate\Testing\PendingCommand;
 
-trait InteractsWithConsole
-{
     /**
      * The tests never turn $mockConsoleOutput off, so a command always answers a pending command to assert on.
      *
-     * @param  string  $command
      * @param  array<array-key, mixed>  $parameters
      * @return PendingCommand
      */
-    public function artisan($command, $parameters = []) {}
+    function artisan(string $command, array $parameters = []) {}
 }

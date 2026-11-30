@@ -6,17 +6,20 @@ use App\Enums\PageEnum;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\get;
+
 it('redirects to login if there is no session', function (): void {
-    $this->get(route('admin.dashboard'))
+    get(route('admin.dashboard'))
         ->assertRedirect(route('admin.login.create'));
 });
 
-it('shows the dashboard with the messages of the last twelve months and seven days and the stats.', function (): void {
+it('shows the dashboard with the messages of the last twelve months and seven days and the stats', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
 
-    $this->actingAs($user)
+    actingAs($user)
         ->get(route('admin.dashboard'))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminDashboard->value)

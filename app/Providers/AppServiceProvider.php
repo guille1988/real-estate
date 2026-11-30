@@ -52,9 +52,15 @@ final class AppServiceProvider extends ServiceProvider
          * as the array Inertia would send, with every nested resource resolved, and never with its
          * models inside.
          */
-        $toCacheable = fn (mixed $value): mixed => $value instanceof JsonResource
-            ? collect()->fromJson($value->toJson())->all()
-            : $value;
+        $toCacheable = function (mixed $value): mixed {
+            if (! $value instanceof JsonResource) {
+                return $value;
+            }
+
+            return collect()
+                ->fromJson($value->toJson())
+                ->all();
+        };
 
         /*
          * Nothing is remembered forever: every item expires after the time to live of the
