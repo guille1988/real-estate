@@ -6,4 +6,5 @@ export interface InquireFormInterface {
     phone: string;
     message: string;
     termsAgreed: boolean;
+    captchaToken: string;
 }

@@ -8,6 +8,7 @@ use App\Enums\PageEnum;
 use App\Models\ContactMessage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
 use function Pest\Laravel\assertDatabaseHas;
@@ -16,6 +17,8 @@ use function Pest\Laravel\post;
 use function Pest\Laravel\withHeaders;
 
 it('turns the camelCase keys the frontend sends into the snake_case the backend validates', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     post(route('contact.store'), [
         'firstName' => 'Ada',
         'lastName' => 'Lovelace',
@@ -24,6 +27,7 @@ it('turns the camelCase keys the frontend sends into the snake_case the backend 
         'inquiryType' => ContactMessageInquiryTypeEnum::Buy->toFrontend(),
         'source' => ContactMessageSourceEnum::Search->toFrontend(),
         'termsAgreed' => true,
+        'captchaToken' => 'a-token',
     ])->assertSessionHasNoErrors();
 
     assertDatabaseHas(ContactMessage::class, [

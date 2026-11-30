@@ -8,6 +8,7 @@ import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
 import SendIcon from '@/components/icons/SendIcon.vue';
 import FooterCategory from '@/components/layout/footer/FooterCategory.vue';
 import FooterSocialLink from '@/components/layout/footer/FooterSocialLink.vue';
+import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
 import { sectionUrl } from '@/lib/section';
 import { SocialLinkIconEnum } from '@/types/app/enums/SocialLinkIconEnum';
@@ -127,7 +128,7 @@ const footerCategories: FooterCategoryInterface[] = [
     },
 ];
 
-import { ref, type Ref } from 'vue';
+import { ref, type Ref, type ShallowRef, useTemplateRef } from 'vue';
 import { toast } from 'vue3-toastify';
 
 import SubscriberController from '@/actions/App/Http/Controllers/SubscriberController';
@@ -135,9 +136,16 @@ import SubscriberController from '@/actions/App/Http/Controllers/SubscriberContr
 const successMessage: string = 'Thanks for subscribing!';
 const disableButton: Ref<boolean> = ref<boolean>(false);
 
-const form: InertiaForm<{ email: string }> = useForm<{ email: string }>({
+const form: InertiaForm<{ email: string; captchaToken: string }> = useForm<{
+    email: string;
+    captchaToken: string;
+}>({
     email: '',
+    captchaToken: '',
 });
+
+const captcha: Readonly<ShallowRef<InstanceType<typeof CaptchaWidget> | null>> =
+    useTemplateRef('captcha');
 
 const submit = (): void => {
     disableButton.value = true;
@@ -152,6 +160,8 @@ const submit = (): void => {
             clearErrorsLater(form);
         },
         onFinish: (): void => {
+            captcha.value?.reset();
+
             setTimeout((): void => {
                 disableButton.value = false;
             }, 4000);
@@ -241,33 +251,50 @@ const socialLinks: SocialLinkInterface[] = [
                     <div
                         class="relative w-full md:w-[150%] md:max-w-[calc(100%+2rem)] md:pr-4"
                     >
-                        <form @submit.prevent="submit()" class="relative">
-                            <input
-                                type="email"
-                                name="email"
-                                v-model="form.email"
-                                placeholder="Enter Your Email To Receive Updates"
-                                class="w-full rounded border border-gray-700 bg-transparent py-2 pr-12 pl-8 text-sm text-white placeholder:text-ellipsis placeholder:text-gray-400 sm:text-xs md:text-sm"
-                                aria-label="Enter Your Email"
+                        <div
+                            class="relative flex flex-col items-start sm:flex-row md:flex-col"
+                        >
+                            <form
+                                @submit.prevent="submit()"
+                                class="relative w-full sm:min-w-0 sm:flex-1"
+                            >
+                                <input
+                                    type="email"
+                                    name="email"
+                                    v-model="form.email"
+                                    placeholder="Enter Your Email To Receive Updates"
+                                    class="w-full rounded border border-gray-700 bg-transparent py-2 pr-12 pl-8 text-sm text-white placeholder:text-ellipsis placeholder:text-gray-400 sm:text-xs md:text-sm"
+                                    aria-label="Enter Your Email"
+                                />
+                                <span
+                                    class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-gray-400"
+                                >
+                                    <EmailIcon
+                                        class="mr-2 h-4 w-4 text-white"
+                                    />
+                                </span>
+                                <button
+                                    type="submit"
+                                    aria-label="Subscribe to the newsletter"
+                                    class="absolute top-1/2 right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-white"
+                                    :disabled="disableButton"
+                                    :class="{
+                                        'cursor-not-allowed opacity-50':
+                                            disableButton,
+                                    }"
+                                >
+                                    <SendIcon
+                                        class="lucide lucide-send h-4 w-4"
+                                    />
+                                </button>
+                            </form>
+                            <CaptchaWidget
+                                ref="captcha"
+                                v-model="form.captchaToken"
+                                :error="form.errors.captchaToken"
+                                class="mt-3 max-sm:self-center min-[1440px]:absolute min-[1440px]:top-0 min-[1440px]:left-[calc(100%+0.75rem)] min-[1440px]:mt-0 min-[1440px]:w-30 min-[1440px]:[--captcha-scale:0.8] sm:max-md:mt-0 sm:max-md:ml-3 2xl:w-37.5 2xl:[--captcha-scale:1]"
                             />
-                            <span
-                                class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-gray-400"
-                            >
-                                <EmailIcon class="mr-2 h-4 w-4 text-white" />
-                            </span>
-                            <button
-                                type="submit"
-                                aria-label="Subscribe to the newsletter"
-                                class="absolute top-1/2 right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-white"
-                                :disabled="disableButton"
-                                :class="{
-                                    'cursor-not-allowed opacity-50':
-                                        disableButton,
-                                }"
-                            >
-                                <SendIcon class="lucide lucide-send h-4 w-4" />
-                            </button>
-                        </form>
+                        </div>
                         <p
                             v-if="form.errors.email"
                             class="mt-2 text-sm text-red-500 dark:text-red-400"

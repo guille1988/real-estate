@@ -28,6 +28,7 @@ final class HandleInertiaRequestMiddleware extends Middleware
         return [
             ...$sharedProperties,
             'global_assets' => fn (): array => $globalAssets,
+            'captcha_site_key' => fn (): string => config()->string('services.turnstile.site_key'),
             'auth' => [
                 'user' => fn (): ?JsonResource => $request->user()?->toResource(),
             ],

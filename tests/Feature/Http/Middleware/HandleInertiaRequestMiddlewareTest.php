@@ -8,11 +8,12 @@ use Inertia\Testing\AssertableInertia as Assert;
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
-it('shares the global assets and no user with the pages of a guest', function (): void {
+it('shares the global assets, the public key of the captcha and no user with the pages of a guest', function (): void {
     get(route('contact.index'))
         ->assertInertia(function (Assert $page): Assert {
             return $page
                 ->has('globalAssets')
+                ->where('captchaSiteKey', config()->string('services.turnstile.site_key'))
                 ->where('auth.user', null);
         });
 });

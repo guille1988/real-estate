@@ -14,4 +14,5 @@ export interface MakeItHappenFormInterface {
     budget: string;
     message: string;
     termsAgreed: boolean;
+    captchaToken: string;
 }

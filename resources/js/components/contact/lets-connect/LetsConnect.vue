@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { InertiaForm } from '@inertiajs/vue3';
 import { useForm } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
-import { ref } from 'vue';
+import type { Ref, ShallowRef } from 'vue';
+import { ref, useTemplateRef } from 'vue';
 import { toast } from 'vue3-toastify';
 
 import ContactController from '@/actions/App/Http/Controllers/ContactController';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
 import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
@@ -53,7 +54,11 @@ const form: InertiaForm<LetsConnectFormInterface> =
         source: null,
         message: '',
         termsAgreed: false,
+        captchaToken: '',
     });
+
+const captcha: Readonly<ShallowRef<InstanceType<typeof CaptchaWidget> | null>> =
+    useTemplateRef('captcha');
 
 const submit = (): void => {
     form.post(ContactController.store.url(), {
@@ -64,6 +69,9 @@ const submit = (): void => {
         },
         onError: (): void => {
             clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            captcha.value?.reset();
         },
     });
 };
@@ -232,7 +240,15 @@ const submit = (): void => {
                     </div>
                 </div>
 
-                <div class="flex flex-col items-end gap-2">
+                <div
+                    class="flex flex-col items-end sm:flex-row sm:items-end sm:justify-end"
+                >
+                    <CaptchaWidget
+                        ref="captcha"
+                        v-model="form.captchaToken"
+                        :error="form.errors.captchaToken"
+                        class="mb-4 max-sm:self-center sm:mr-4 sm:mb-0"
+                    />
                     <button
                         type="submit"
                         class="rounded-lg bg-purple-600 px-6 py-3 font-medium text-white hover:bg-purple-700"

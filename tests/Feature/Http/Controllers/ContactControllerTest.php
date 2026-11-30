@@ -7,6 +7,7 @@ use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
 use App\Models\ContactMessage;
 use App\Models\OfficeLocation;
+use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 
 use function Pest\Laravel\assertDatabaseHas;
@@ -38,6 +39,8 @@ it('renders contact page', function (): void {
 });
 
 it('stores a contact message with every inquiry type and source', function (string $field, ContactMessageInquiryTypeEnum|ContactMessageSourceEnum $case): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $data = [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
@@ -53,6 +56,7 @@ it('stores a contact message with every inquiry type and source', function (stri
             ->toFrontend(),
         'message' => fake()->realText(),
         'terms_agreed' => true,
+        'captcha_token' => 'a-token',
         $field => $case->toFrontend(),
     ];
 
@@ -68,6 +72,8 @@ it('stores a contact message with every inquiry type and source', function (stri
 ]);
 
 it('rejects an email longer than two hundred characters', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $email = str('a')
         ->repeat(189)
         ->append('@example.com')
@@ -81,12 +87,15 @@ it('rejects an email longer than two hundred characters', function (): void {
         'inquiry_type' => ContactMessageInquiryTypeEnum::Buy->toFrontend(),
         'source' => ContactMessageSourceEnum::Search->toFrontend(),
         'terms_agreed' => true,
+        'captcha_token' => 'a-token',
     ])->assertSessionHasErrors('email');
 
     expect(ContactMessage::query()->count())->toBe(0);
 });
 
 it('refuses a message whose terms are not accepted', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     post(route('contact.store'), [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
@@ -96,6 +105,7 @@ it('refuses a message whose terms are not accepted', function (): void {
         'source' => ContactMessageSourceEnum::Search->toFrontend(),
         'message' => fake()->realText(),
         'terms_agreed' => false,
+        'captcha_token' => 'a-token',
     ])
         ->assertSessionHasErrors('terms_agreed');
 

@@ -7,11 +7,14 @@ use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\PropertyMessage;
+use Illuminate\Support\Facades\Http;
 
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\post;
 
 it('saves a message with every location, type of property and budget', function (string $field, BackedEnum $case, string $sent): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $data = [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
@@ -30,6 +33,7 @@ it('saves a message with every location, type of property and budget', function 
         'bathrooms' => fake()->numberBetween(1, 4),
         'message' => fake()->realText(),
         'terms_agreed' => true,
+        'captcha_token' => 'a-token',
         $field => $sent,
     ];
 
@@ -50,6 +54,8 @@ it('saves a message with every location, type of property and budget', function 
 ]);
 
 it('rejects an email longer than two hundred characters', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $email = str('a')
         ->repeat(189)
         ->append('@example.com')
@@ -66,12 +72,15 @@ it('rejects an email longer than two hundred characters', function (): void {
         'bedrooms' => 2,
         'bathrooms' => 1,
         'terms_agreed' => true,
+        'captcha_token' => 'a-token',
     ])->assertSessionHasErrors('email');
 
     expect(PropertyMessage::query()->count())->toBe(0);
 });
 
 it('refuses more bedrooms or bathrooms than a property can have', function (PropertyRoomEnum $room): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $validMessage = [
         'first_name' => 'Ada',
         'last_name' => 'Lovelace',
@@ -83,6 +92,7 @@ it('refuses more bedrooms or bathrooms than a property can have', function (Prop
         'bedrooms' => 2,
         'bathrooms' => 1,
         'terms_agreed' => true,
+        'captcha_token' => 'a-token',
     ];
 
     post(route('properties.messages'), [...$validMessage, $room->value => 11])
@@ -92,6 +102,8 @@ it('refuses more bedrooms or bathrooms than a property can have', function (Prop
 })->with(PropertyRoomEnum::cases());
 
 it('refuses a message whose terms are not accepted', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     post(route('properties.messages'), [
         'first_name' => fake()->firstName(),
         'last_name' => fake()->lastName(),
@@ -104,6 +116,7 @@ it('refuses a message whose terms are not accepted', function (): void {
         'bathrooms' => 2,
         'message' => fake()->realText(),
         'terms_agreed' => false,
+        'captcha_token' => 'a-token',
     ])
         ->assertSessionHasErrors('terms_agreed');
 

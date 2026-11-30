@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { InertiaForm } from '@inertiajs/vue3';
 import { useForm } from '@inertiajs/vue3';
-import { ref, type Ref } from 'vue';
+import { ref, type Ref, type ShallowRef, useTemplateRef } from 'vue';
 import { toast } from 'vue3-toastify';
 
 import PropertyInquiryController from '@/actions/App/Http/Controllers/PropertyInquiryController';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
 import CheckboxInput from '@/components/shared/inputs/CheckboxInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
@@ -31,7 +32,11 @@ const form: InertiaForm<InquireFormInterface> = useForm<InquireFormInterface>({
     phone: '',
     message: '',
     termsAgreed: false,
+    captchaToken: '',
 });
+
+const captcha: Readonly<ShallowRef<InstanceType<typeof CaptchaWidget> | null>> =
+    useTemplateRef('captcha');
 
 const openTermsOfUseModal = (): void => {
     showTermsOfUseModal.value = true;
@@ -54,6 +59,9 @@ const submit = (): void => {
         },
         onError: (): void => {
             clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            captcha.value?.reset();
         },
     });
 };
@@ -191,7 +199,15 @@ const submit = (): void => {
                             </div>
                         </div>
 
-                        <div class="flex flex-col items-end gap-2">
+                        <div
+                            class="flex flex-col items-end sm:flex-row sm:items-end sm:justify-end"
+                        >
+                            <CaptchaWidget
+                                ref="captcha"
+                                v-model="form.captchaToken"
+                                :error="form.errors.captchaToken"
+                                class="mb-4 max-sm:self-center sm:mr-4 sm:mb-0"
+                            />
                             <button
                                 type="submit"
                                 class="rounded-lg bg-purple-600 px-6 py-3 text-white transition-colors duration-200 hover:bg-purple-700"

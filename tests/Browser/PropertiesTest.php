@@ -8,6 +8,7 @@ use App\Enums\PropertyTypeEnum;
 use App\Models\Image;
 use App\Models\Property;
 use App\Models\PropertyMessage;
+use Illuminate\Support\Facades\Http;
 
 it('finds the properties whose title has the searched text, and shows them all again once the filters are cleared', function (): void {
     Property::factory()
@@ -56,7 +57,9 @@ it('lets a visitor ask for the property they are looking for', function (): void
         ->has(Image::factory()->default())
         ->create(['bedrooms' => 3, 'bathrooms' => 2]);
 
-    visit(route('properties.index'))
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
+    $page = visit(route('properties.index'))
         ->type('#make-it-happen #firstName', 'Ada')
         ->type('#make-it-happen #lastName', 'Lovelace')
         ->type('#make-it-happen #email', 'ada@example.com')
@@ -67,8 +70,21 @@ it('lets a visitor ask for the property they are looking for', function (): void
         ->select('#bedroomCount', '3')
         ->select('#budget', PropertyMessageBudgetEnum::Between250000And500000->toFrontend())
         ->type('#make-it-happen #message', 'A house near the beach.')
-        ->check('#make-it-happen #terms')
-        ->press('#make-it-happen button[type="submit"]')
+        ->check('#make-it-happen #terms');
+
+    // The widget hands over its token a moment after it appears.
+    $page->script(<<<'JS'
+        new Promise((resolve, reject) => {
+            const giveUp = setTimeout(() => reject(new Error('The captcha widget never handed over a token.')), 15000);
+            const waitForToken = () => document.querySelector('#make-it-happen [name="captchaToken"]').value !== ''
+                ? resolve(clearTimeout(giveUp))
+                : requestAnimationFrame(waitForToken);
+
+            waitForToken();
+        })
+        JS);
+
+    $page->press('#make-it-happen button[type="submit"]')
         ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
         ->assertNoJavaScriptErrors();
 

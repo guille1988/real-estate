@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { InertiaForm } from '@inertiajs/vue3';
 import { useForm } from '@inertiajs/vue3';
-import { type Ref, ref } from 'vue';
+import { type Ref, ref, type ShallowRef, useTemplateRef } from 'vue';
 import { toast } from 'vue3-toastify';
 
 import PropertyMessageController from '@/actions/App/Http/Controllers/PropertyMessageController';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
 import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
@@ -52,7 +53,11 @@ const form: InertiaForm<MakeItHappenFormInterface> =
         budget: '',
         message: '',
         termsAgreed: false,
+        captchaToken: '',
     });
+
+const captcha: Readonly<ShallowRef<InstanceType<typeof CaptchaWidget> | null>> =
+    useTemplateRef('captcha');
 
 const openTermsOfUseModal = (): void => {
     showTermsOfUseModal.value = true;
@@ -75,6 +80,9 @@ const submit = (): void => {
         },
         onError: (): void => {
             clearErrorsLater(form);
+        },
+        onFinish: (): void => {
+            captcha.value?.reset();
         },
     });
 };
@@ -270,7 +278,7 @@ const submit = (): void => {
                         <div
                             class="flex flex-col justify-between md:flex-row md:items-center"
                         >
-                            <div class="mb-4 md:mb-0">
+                            <div class="mb-4 md:mb-3.5 md:self-end">
                                 <div class="flex items-center">
                                     <input
                                         type="checkbox"
@@ -302,7 +310,15 @@ const submit = (): void => {
                                     </label>
                                 </div>
                             </div>
-                            <div class="flex flex-col items-end gap-2">
+                            <div
+                                class="flex flex-col items-end sm:flex-row sm:items-end sm:justify-end md:flex-col lg:flex-row"
+                            >
+                                <CaptchaWidget
+                                    ref="captcha"
+                                    v-model="form.captchaToken"
+                                    :error="form.errors.captchaToken"
+                                    class="mb-4 max-sm:self-center sm:mr-4 sm:mb-0 md:mr-0 md:mb-4 lg:mr-4 lg:mb-0"
+                                />
                                 <button
                                     type="submit"
                                     class="rounded bg-purple-600 px-6 py-3 text-white transition duration-300 hover:bg-purple-700"

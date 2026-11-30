@@ -16,6 +16,7 @@ use App\Models\Image;
 use App\Models\PricingDetail;
 use App\Models\Property;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 
 use function Pest\Laravel\get;
@@ -382,6 +383,8 @@ it("doesn't show a property if the property doesn't have pricing details", funct
 });
 
 it('submits an inquiry', function (array $data): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
@@ -391,8 +394,15 @@ it('submits an inquiry', function (array $data): void {
     post(route('properties.inquiries', $property), $data)
         ->assertRedirect();
 
-    expect($property->refresh()->inquiries->count())
-        ->toBe(1);
+    $stored = collect($data)
+        ->except(['terms_agreed', 'captcha_token'])
+        ->all();
+
+    $inquiry = $property->inquiries()
+        ->sole()
+        ->toArray();
+
+    expect($inquiry)->toMatchArray($stored);
 })->with([
     [
         [
@@ -404,6 +414,7 @@ it('submits an inquiry', function (array $data): void {
             'phone' => fake()->phoneNumber(),
             'message' => fake()->realText(),
             'terms_agreed' => true,
+            'captcha_token' => 'a-token',
         ],
     ],
 ]);
@@ -516,6 +527,8 @@ it('answers a page of properties from the cache until it expires, four hours lat
 });
 
 it('rejects an inquiry whose email is longer than two hundred characters', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
@@ -533,6 +546,7 @@ it('rejects an inquiry whose email is longer than two hundred characters', funct
         'email' => $email,
         'phone' => '+1 555 0100',
         'terms_agreed' => true,
+        'captcha_token' => 'a-token',
     ])->assertSessionHasErrors('email');
 
     expect($property->inquiries()->count())->toBe(0);
@@ -554,6 +568,8 @@ it('refuses an inquiry for a property the public site does not show', function (
 });
 
 it('refuses an inquiry whose terms are not accepted', function (): void {
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
@@ -567,6 +583,7 @@ it('refuses an inquiry whose terms are not accepted', function (): void {
         'phone' => fake()->phoneNumber(),
         'message' => fake()->realText(),
         'terms_agreed' => false,
+        'captcha_token' => 'a-token',
     ])->assertSessionHasErrors('terms_agreed');
 
     expect($property->inquiries()->count())

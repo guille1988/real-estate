@@ -11,4 +11,5 @@ export interface LetsConnectFormInterface {
     source: ContactMessageSourceEnum | null;
     message: string;
     termsAgreed: boolean;
+    captchaToken: string;
 }

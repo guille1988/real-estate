@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\Data\ContactMessageData;
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
+use App\Rules\TurnstileRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -15,7 +16,7 @@ final class ContactMessageRequest extends FormRequest
     /**
      * @return array<string, array<int, mixed>>
      */
-    public function rules(): array
+    public function rules(TurnstileRule $turnstileRule): array
     {
         return [
             'first_name' => ['required', 'string', 'between:2,200'],
@@ -26,6 +27,7 @@ final class ContactMessageRequest extends FormRequest
             'source' => ['required', 'string', Rule::in(ContactMessageSourceEnum::frontendValues())],
             'message' => ['nullable', 'string', 'between:2,2000'],
             'terms_agreed' => ['accepted'],
+            'captcha_token' => [$turnstileRule],
         ];
     }
 

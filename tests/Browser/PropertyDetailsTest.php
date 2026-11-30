@@ -8,6 +8,7 @@ use App\Models\Image;
 use App\Models\Inquiry;
 use App\Models\PricingDetail;
 use App\Models\Property;
+use Illuminate\Support\Facades\Http;
 
 it('lets a visitor ask about a property from its page', function (): void {
     $property = Property::factory()
@@ -16,14 +17,29 @@ it('lets a visitor ask about a property from its page', function (): void {
         ->has(PricingDetail::factory())
         ->create();
 
-    visit(route('properties.show', $property->uuid))
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
+    $page = visit(route('properties.show', $property->uuid))
         ->type('#firstName', 'Ada')
         ->type('#lastName', 'Lovelace')
         ->type('#email', 'ada@example.com')
         ->type('#phone', '1234567890')
         ->type('#message', 'Can I visit it on Saturday?')
-        ->check('#termsAgreed')
-        ->press('Send Your Message')
+        ->check('#termsAgreed');
+
+    // The widget hands over its token a moment after it appears.
+    $page->script(<<<'JS'
+        new Promise((resolve, reject) => {
+            const giveUp = setTimeout(() => reject(new Error('The captcha widget never handed over a token.')), 15000);
+            const waitForToken = () => document.querySelector('form:has(#termsAgreed) [name="captchaToken"]').value !== ''
+                ? resolve(clearTimeout(giveUp))
+                : requestAnimationFrame(waitForToken);
+
+            waitForToken();
+        })
+        JS);
+
+    $page->press('Send Your Message')
         ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
         ->assertNoJavaScriptErrors();
 

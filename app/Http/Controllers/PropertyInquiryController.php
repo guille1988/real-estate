@@ -14,10 +14,7 @@ final class PropertyInquiryController
     #[Authorize('inquire', 'property')]
     public function __invoke(PropertyInquireRequest $request, Property $property): RedirectResponse
     {
-        /**
-         * @var array<string, mixed> $inquiry
-         */
-        $inquiry = $request->safe()->except('terms_agreed');
+        $inquiry = $request->safe(['first_name', 'last_name', 'email', 'phone', 'message']);
 
         $property->inquiries()->create($inquiry);
 

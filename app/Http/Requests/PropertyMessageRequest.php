@@ -8,6 +8,7 @@ use App\Data\PropertyMessageData;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Rules\TurnstileRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,7 +17,7 @@ final class PropertyMessageRequest extends FormRequest
     /**
      * @return array<string, array<int, mixed>>
      */
-    public function rules(): array
+    public function rules(TurnstileRule $turnstileRule): array
     {
         return [
             'first_name' => ['required', 'string', 'between:2,200'],
@@ -30,6 +31,7 @@ final class PropertyMessageRequest extends FormRequest
             'bathrooms' => ['required', 'integer', 'between:1,10'],
             'message' => ['nullable', 'string', 'between:2,2000'],
             'terms_agreed' => ['accepted'],
+            'captcha_token' => [$turnstileRule],
         ];
     }
 

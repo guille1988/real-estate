@@ -5,9 +5,12 @@ declare(strict_types=1);
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Models\ContactMessage;
+use Illuminate\Support\Facades\Http;
 
 it('lets a visitor send a message from the contact page', function (): void {
-    visit(route('contact.index'))
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
+    $page = visit(route('contact.index'))
         ->type('#firstName', 'Ada')
         ->type('#lastName', 'Lovelace')
         ->type('#email', 'ada@example.com')
@@ -15,8 +18,21 @@ it('lets a visitor send a message from the contact page', function (): void {
         ->select('#inquiryType', ContactMessageInquiryTypeEnum::Buy->toFrontend())
         ->select('#source', ContactMessageSourceEnum::Referral->toFrontend())
         ->type('#message', 'I would like to buy a house.')
-        ->check('#terms')
-        ->press('Send Your Message')
+        ->check('#terms');
+
+    // The widget hands over its token a moment after it appears.
+    $page->script(<<<'JS'
+        new Promise((resolve, reject) => {
+            const giveUp = setTimeout(() => reject(new Error('The captcha widget never handed over a token.')), 15000);
+            const waitForToken = () => document.querySelector('#lets-connect [name="captchaToken"]').value !== ''
+                ? resolve(clearTimeout(giveUp))
+                : requestAnimationFrame(waitForToken);
+
+            waitForToken();
+        })
+        JS);
+
+    $page->press('Send Your Message')
         ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
         ->assertNoJavaScriptErrors();
 
@@ -28,11 +44,26 @@ it('lets a visitor send a message from the contact page', function (): void {
 });
 
 it('shows a visitor why the message was not sent, and keeps what they wrote', function (): void {
-    visit(route('contact.index'))
+    Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+
+    $page = visit(route('contact.index'))
         ->type('#firstName', 'Ada')
         ->type('#email', 'ada@example.com')
-        ->check('#terms')
-        ->press('Send Your Message')
+        ->check('#terms');
+
+    // The widget hands over its token a moment after it appears.
+    $page->script(<<<'JS'
+        new Promise((resolve, reject) => {
+            const giveUp = setTimeout(() => reject(new Error('The captcha widget never handed over a token.')), 15000);
+            const waitForToken = () => document.querySelector('#lets-connect [name="captchaToken"]').value !== ''
+                ? resolve(clearTimeout(giveUp))
+                : requestAnimationFrame(waitForToken);
+
+            waitForToken();
+        })
+        JS);
+
+    $page->press('Send Your Message')
         ->assertSee('The last name field is required.')
         ->assertValue('#firstName', 'Ada')
         ->assertNoJavaScriptErrors();

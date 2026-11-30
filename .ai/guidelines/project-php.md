@@ -27,6 +27,7 @@
 - A public method of a builder returns the builder, and one of a collection class returns a collection; a closure that only reads a property or calls a method of each item is written with the higher order proxy (`->map->getName()`, `->groupBy->categoryTitle()`).
 - A value is compared with null through `isset()` or `is_null()`, never `=== null`.
 - A class with `__invoke()` is run through the container, `app()->call(AdminSeeder::class)` or `app()->call(ConfigurePageHead::class, ['page' => $page])`, which builds it and gives its `__invoke()` what it asks for. It is never called by hand: not `->__invoke()`, not `app(AdminSeeder::class)()`, not `$seeder()`. A closure is still called as a function (`$listing()`). `InvokableThroughContainerRule` (PHPStan) reports it.
+- A validation rule of `app/Rules` is never built with `new`: the Form Request receives it as a parameter of `rules()`, which Laravel resolves through the container (`public function rules(TurnstileRule $turnstileRule): array`), so a test can swap it. `tests/Architecture/RulesTest.php` fails when a rule is built with `new` or used outside a Form Request.
 - Every middleware ends in `Middleware`, and every class of a folder of `app/Extensions/<Tool>/` ends like its folder (`Heads/PropertyHead`, `Contracts/PageHeadContract`).
 - `.env.example` and `.env.testing` list the same keys in the same order.
 - The backend never flashes a message for the user; the frontend writes it.
