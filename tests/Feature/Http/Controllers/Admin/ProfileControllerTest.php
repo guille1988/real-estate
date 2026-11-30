@@ -107,7 +107,7 @@ it('updates profile with all thumbnail formats.', function (?string $newPassword
 })->with([
     'keeping the password' => [null],
     'changing the password' => ['a-brand-new-password'],
-])->with(ImageFormatEnum::eachAsArray());
+])->with(ImageFormatEnum::cases());
 
 it('replaces the previous thumbnail with the new one, in every format.', function (?string $newPassword, ImageFormatEnum $format): void {
     Storage::fake('users');
@@ -148,7 +148,7 @@ it('replaces the previous thumbnail with the new one, in every format.', functio
 })->with([
     'keeping the password' => [null],
     'changing the password' => ['a-brand-new-password'],
-])->with(ImageFormatEnum::eachAsArray());
+])->with(ImageFormatEnum::cases());
 
 it('redirects a guest to the login instead of showing or updating the profile.', function (string $method): void {
     $this->call($method, route('admin.profile.edit'))

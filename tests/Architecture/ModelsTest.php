@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
@@ -61,6 +62,14 @@ it('declares on every model its own factory.', function (): void {
     });
 
     expect($withoutItsFactory->all())->toBeEmpty();
+});
+
+it('declares on every model the table it reads, even when Laravel would guess the same one.', function (): void {
+    $withoutTable = everyModel()->reject(
+        fn (string $model): bool => filled(new ReflectionClass($model)->getAttributes(Table::class)),
+    );
+
+    expect($withoutTable->all())->toBeEmpty($withoutTable->toJson());
 });
 
 it('keeps the secret columns of every model out of its array and its JSON.', function (): void {

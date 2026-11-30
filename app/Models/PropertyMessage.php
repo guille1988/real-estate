@@ -8,6 +8,7 @@ use App\Builders\PropertyMessageBuilder;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Models\Traits\CanBeRead;
 use App\Policies\PropertyMessagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\PropertyMessageFactory;
@@ -49,7 +50,7 @@ use Illuminate\Database\Eloquent\Model;
 final class PropertyMessage extends Model
 {
     /** @use HasFactory<PropertyMessageFactory> */
-    use HasFactory, HasUuids;
+    use CanBeRead, HasFactory, HasUuids;
 
     /**
      * @return array<string, string>
@@ -81,27 +82,5 @@ final class PropertyMessage extends Model
     public function uniqueIds(): array
     {
         return ['uuid'];
-    }
-
-    public function getMessage(): string
-    {
-        return $this->message ?? 'No message provided.';
-    }
-
-    public function unread(): bool
-    {
-        return is_null($this->read_at);
-    }
-
-    public function markAsRead(): self
-    {
-        $this->update(['read_at' => now()]);
-
-        /**
-         * @var self $propertyMessage
-         */
-        $propertyMessage = $this->fresh();
-
-        return $propertyMessage;
     }
 }

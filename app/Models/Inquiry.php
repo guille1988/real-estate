@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Builders\InquiryBuilder;
+use App\Models\Traits\CanBeRead;
 use App\Policies\InquiryPolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\InquiryFactory;
@@ -44,7 +45,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 final class Inquiry extends Model
 {
     /** @use HasFactory<InquiryFactory> */
-    use HasFactory, HasUuids;
+    use CanBeRead, HasFactory, HasUuids;
 
     /**
      * @return array<string, string>
@@ -80,27 +81,5 @@ final class Inquiry extends Model
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
-    }
-
-    public function getMessage(): string
-    {
-        return $this->message ?? 'No message provided.';
-    }
-
-    public function unread(): bool
-    {
-        return is_null($this->read_at);
-    }
-
-    public function markAsRead(): self
-    {
-        $this->update(['read_at' => now()]);
-
-        /**
-         * @var self $inquiry
-         */
-        $inquiry = $this->fresh();
-
-        return $inquiry;
     }
 }

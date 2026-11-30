@@ -26,21 +26,6 @@ enum ImageFormatEnum: string
         );
     }
 
-    /**
-     * Only the tests use it, so it is left out of the code coverage.
-     *
-     * @return array<int, array{self}>
-     *
-     * @codeCoverageIgnore
-     */
-    public static function eachAsArray(): array
-    {
-        return array_map(
-            fn (self $case): array => [$case],
-            self::cases(),
-        );
-    }
-
     public function isJpg(): bool
     {
         return $this === self::Jpg;

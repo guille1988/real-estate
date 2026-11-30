@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Builders\ContactMessageBuilder;
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
+use App\Models\Traits\CanBeRead;
 use App\Policies\ContactMessagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ContactMessageFactory;
@@ -45,7 +46,7 @@ use Illuminate\Database\Eloquent\Model;
 final class ContactMessage extends Model
 {
     /** @use HasFactory<ContactMessageFactory> */
-    use HasFactory, HasUuids;
+    use CanBeRead, HasFactory, HasUuids;
 
     /**
      * @return array<string, string>
@@ -74,27 +75,5 @@ final class ContactMessage extends Model
     public function uniqueIds(): array
     {
         return ['uuid'];
-    }
-
-    public function getMessage(): string
-    {
-        return $this->message ?? 'No message provided.';
-    }
-
-    public function unread(): bool
-    {
-        return is_null($this->read_at);
-    }
-
-    public function markAsRead(): self
-    {
-        $this->update(['read_at' => now()]);
-
-        /**
-         * @var self $contactMessage
-         */
-        $contactMessage = $this->fresh();
-
-        return $contactMessage;
     }
 }
