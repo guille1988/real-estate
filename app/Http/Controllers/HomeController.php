@@ -62,7 +62,7 @@ final class HomeController
             CacheTagEnum::Properties,
         );
 
-        $faq = fn (): ResourceCollection => cache()
+        $faq = fn (): array => cache()
             ->rememberWithTtl('faq', function (): ResourceCollection {
                 return Faq::query()
                     ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
@@ -77,7 +77,7 @@ final class HomeController
         return inertia()->render(PageEnum::Home, [
             'assets' => fn (): array => $assets,
             'properties' => inertia()->scroll($properties),
-            'testimonials' => fn (): ResourceCollection => $testimonials,
+            'testimonials' => fn (): array => $testimonials,
             'faq' => $faq,
         ]);
     }

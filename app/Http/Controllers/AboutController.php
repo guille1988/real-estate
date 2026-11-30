@@ -61,8 +61,8 @@ final class AboutController
 
         return inertia()->render(PageEnum::About, [
             'assets' => fn (): array => $assets,
-            'team' => fn (): ResourceCollection => $team,
-            'clients' => fn (): ResourceCollection => $clients,
+            'team' => fn (): array => $team,
+            'clients' => fn (): array => $clients,
         ]);
     }
 }

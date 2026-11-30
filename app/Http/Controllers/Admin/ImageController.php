@@ -50,7 +50,7 @@ final class ImageController
         }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminImagesCreate, [
-            'properties' => fn (): ResourceCollection => $properties,
+            'properties' => fn (): array => $properties,
         ]);
     }
 

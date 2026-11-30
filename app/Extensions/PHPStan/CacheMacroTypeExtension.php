@@ -4,16 +4,21 @@ declare(strict_types=1);
 
 namespace App\Extensions\PHPStan;
 
+use Illuminate\Http\Resources\Json\JsonResource;
 use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\MethodReflection;
+use PHPStan\Type\ArrayType;
 use PHPStan\Type\DynamicMethodReturnTypeExtension;
+use PHPStan\Type\MixedType;
+use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 
 /*
  * AppServiceProvider adds `rememberWithTtl()` and `rememberUnlessEmpty()` to the cache as
  * macros, and PHPStan types what a macro gives back as `mixed`. Both give back what their
- * callback does, so this extension tells PHPStan exactly that.
+ * callback does, except a resource, which they turn into an array, so this extension tells
+ * PHPStan exactly that.
  */
 final readonly class CacheMacroTypeExtension implements DynamicMethodReturnTypeExtension
 {
@@ -51,8 +56,12 @@ final readonly class CacheMacroTypeExtension implements DynamicMethodReturnTypeE
             return null;
         }
 
-        return collect($callbackType->getCallableParametersAcceptors($scope))
+        $returnType = collect($callbackType->getCallableParametersAcceptors($scope))
             ->first()
             ?->getReturnType();
+
+        return isset($returnType) && new ObjectType(JsonResource::class)->isSuperTypeOf($returnType)->yes()
+            ? new ArrayType(new MixedType, new MixedType)
+            : $returnType;
     }
 }

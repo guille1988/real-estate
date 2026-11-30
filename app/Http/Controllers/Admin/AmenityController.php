@@ -54,7 +54,7 @@ final class AmenityController
         }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminAmenitiesCreate, [
-            'properties' => fn (): ResourceCollection => $properties,
+            'properties' => fn (): array => $properties,
         ]);
     }
 
@@ -80,7 +80,7 @@ final class AmenityController
 
         return inertia()->render(PageEnum::AdminAmenitiesEdit, [
             'amenity' => fn (): JsonResource => $amenity->toResource(EditAmenityResource::class),
-            'properties' => fn (): ResourceCollection => $properties,
+            'properties' => fn (): array => $properties,
         ]);
     }
 
