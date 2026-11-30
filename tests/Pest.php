@@ -8,6 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithCachedConfig;
 use Illuminate\Foundation\Testing\WithCachedRoutes;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Tests\TestCase;
 
@@ -19,6 +20,33 @@ pest()->extend(TestCase::class)
 
         // Tests run against the build, as CI does, even while `npm run dev` leaves public/hot behind.
         Vite::useHotFile(storage_path('framework/testing/hot'));
+    });
+
+/*
+ * Inertia sends the page as JSON, where the browser plugin cannot find the host of the application to point it
+ * at its own server, so the disks of the photos give the browser their path alone: it asks the server of the
+ * test for each photo, which reads it through public/storage.
+ */
+pest()->in('Browser')
+    ->beforeEach(function (): void {
+        collect(config()->array('filesystems.disks'))
+            ->filter(fn (mixed $disk): bool => data_get($disk, 'driver') === 'local')
+            ->each(function (mixed $disk, string $name): void {
+                $url = data_get($disk, 'url');
+
+                if (! is_string($url)) {
+                    return;
+                }
+
+                $path = str($url)
+                    ->replaceMatches('#^https?://[^/]+#', '')
+                    ->toString();
+
+                config(["filesystems.disks.$name.url" => $path]);
+
+                // A disk the application already used keeps the address it was built with.
+                Storage::forgetDisk($name);
+            });
     });
 
 // The stress tests send real requests to the application that is running, so they keep off its database.

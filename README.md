@@ -147,13 +147,12 @@ The development environment runs entirely on **Laravel Sail** (`compose.yaml`), 
 | `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`)           |
 | `mailpit`   | `axllent/mailpit:latest`                   | Catches the mail the app sends, at http://localhost:8025   |
 
-This setup is intended for **local development**. Today the repo does not include:
+This setup is intended for **local development**. Continuous integration runs on GitHub Actions (`.github/workflows/ci.yml`): on every push to `main` and every pull request, four jobs run in parallel — PHP code style, refactoring rules and static analysis; frontend format, lint, types and build; the whole test suite with 100% coverage against MySQL 8.4; and the browser tests in Chromium. Today the repo does not include:
 
 - A Dockerfile or build configuration for production.
-- A CI/CD pipeline (no GitHub Actions or equivalent).
 - Deployment configuration (no Forge, Vapor, Envoyer, or Deployer).
 
-When adopting the template for a real project, these three things are the first to define, depending on where it will be hosted.
+When adopting the template for a real project, these two things are the first to define, depending on where it will be hosted.
 
 ## Getting started
 
@@ -245,7 +244,7 @@ Summary of what's relevant in `.env.example` (see the full file for the rest):
 
 Things the template doesn't yet solve — worth keeping in mind before taking it to production or assuming they're already covered:
 
-- **No CI/CD**: no pipeline is configured; `composer test` and the linters only run manually/locally.
+- **No continuous deployment**: CI checks every push and pull request, but nothing deploys the application.
 - **No deployment configuration**: no Forge, Vapor, Envoyer, Deployer, or production Dockerfile.
 - **Incomplete broadcasting**: `.env.example` ships `REVERB_*` variables and `BROADCAST_CONNECTION=reverb`, but the Reverb package isn't installed and there's no `config/broadcasting.php` or Echo client on the frontend. It's leftover, unimplemented config — either finish the integration or remove it from `.env.example`.
 - **No i18n/localization**: there's no `lang/` directory or translation package; content is hardcoded/English-only.

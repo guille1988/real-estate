@@ -1,0 +1,187 @@
+name: CI
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+# The committed .env.example targets the Sail containers (mysql, redis, mailpit).
+# None of them exist on the runner, so every job uses in-process drivers instead.
+env:
+    CACHE_STORE: array
+    SESSION_DRIVER: array
+    QUEUE_CONNECTION: sync
+    MAIL_MAILER: array
+
+jobs:
+    php:
+        name: PHP code style, refactoring rules and static analysis
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup application
+              uses: ./.github/actions/setup
+
+            # An abandoned package is reported, not failed on: it is a maintenance note, not a vulnerability.
+            - name: Audit PHP dependencies
+              run: composer audit --abandoned=report
+
+            - name: Check code style (Pint)
+              run: vendor/bin/pint --parallel --test
+
+            # Blade is formatted by Prettier through Pint, which is why the Node dependencies are installed.
+            - name: Check the style of the views (Pint)
+              run: vendor/bin/pint --blade --test resources/views
+
+            - name: Check refactoring rules (Rector)
+              run: vendor/bin/rector --dry-run
+
+            - name: Run static analysis (PHPStan)
+              run: vendor/bin/phpstan analyse
+
+            - name: Check type coverage
+              run: vendor/bin/pest --type-coverage --min=100.0
+
+    frontend:
+        name: Frontend format, lint, types and build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup application
+              uses: ./.github/actions/setup
+
+            - name: Audit Node dependencies
+              run: npm audit --audit-level=high
+
+            # The build also generates the Wayfinder route files the type check needs,
+            # and the server-side rendering bundle, which no test renders otherwise.
+            - name: Build assets and the server-side rendering bundle
+              run: npm run build
+
+            - name: Check formatting and lint
+              run: npm run check
+
+            - name: Check types (vue-tsc)
+              run: npm run types:check
+
+    tests:
+        name: Tests with 100% coverage (Pest, MySQL 8.4)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: password
+                    MYSQL_DATABASE: testing
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd="mysqladmin ping -ppassword"
+                    --health-interval=10s
+                    --health-timeout=5s
+                    --health-retries=5
+
+        env:
+            DB_CONNECTION: mysql
+            DB_HOST: 127.0.0.1
+            DB_PORT: 3306
+            DB_DATABASE: testing
+            DB_USERNAME: root
+            DB_PASSWORD: password
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup application
+              uses: ./.github/actions/setup
+
+            # Inertia pages need the Vite manifest to render.
+            - name: Build assets
+              run: npm run build
+
+            # No --tia here: CI always runs the whole suite on a clean checkout.
+            - name: Run tests with coverage
+              run: vendor/bin/pest --ci --coverage --min=100.0
+
+    browser:
+        name: Browser tests (Pest, Playwright)
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: password
+                    MYSQL_DATABASE: testing
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd="mysqladmin ping -ppassword"
+                    --health-interval=10s
+                    --health-timeout=5s
+                    --health-retries=5
+
+        env:
+            DB_CONNECTION: mysql
+            DB_HOST: 127.0.0.1
+            DB_PORT: 3306
+            DB_DATABASE: testing
+            DB_USERNAME: root
+            DB_PASSWORD: password
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup application
+              uses: ./.github/actions/setup
+
+            # Inertia pages need the Vite manifest to render.
+            - name: Build assets
+              run: npm run build
+
+            # The browser asks the server of the tests for every photo, which reads it through public/storage.
+            - name: Link the public storage
+              run: php artisan storage:link
+
+            # The factories point at photos the seeders copy into the public disks; the tests never run the seeders.
+            - name: Copy the photos of the seeders into the public disks
+              run: |
+                  cp -r storage/app/private/seeders/images/. storage/app/public/images/
+                  mkdir -p storage/app/public/team storage/app/public/testimonials
+                  cp -r storage/app/private/seeders/team/. storage/app/public/team/
+                  cp -r storage/app/private/seeders/testimonials/. storage/app/public/testimonials/
+
+            - name: Install the browser
+              run: npx playwright install --with-deps chromium
+
+            - name: Run browser tests
+              run: vendor/bin/pest --ci tests/Browser

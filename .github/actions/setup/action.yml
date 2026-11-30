@@ -1,0 +1,32 @@
+name: Setup application
+description: Install PHP, Node and the project dependencies, and prepare the environment file.
+
+runs:
+    using: composite
+    steps:
+        - name: Setup PHP
+          uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+          with:
+              php-version: '8.5'
+              tools: composer:v2
+              coverage: pcov
+
+        - name: Setup Node
+          uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+          with:
+              node-version: '24'
+              cache: npm
+
+        - name: Install PHP dependencies
+          shell: bash
+          run: composer install --no-interaction --no-progress --prefer-dist
+
+        - name: Prepare environment file
+          shell: bash
+          run: |
+              cp .env.example .env
+              php artisan key:generate --ansi
+
+        - name: Install Node dependencies
+          shell: bash
+          run: npm ci
