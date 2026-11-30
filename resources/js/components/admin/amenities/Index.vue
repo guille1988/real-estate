@@ -146,7 +146,8 @@ const {
                                     />
                                 </td>
                                 <ImageWithText
-                                    :image="amenity.propertyDefaultImage"
+                                    :image="amenity.propertyLowQualityImage"
+                                    :preview="amenity.propertyHighQualityImage"
                                     :text="amenity.propertyTitle"
                                 />
                                 <Text :text="amenity.description" />

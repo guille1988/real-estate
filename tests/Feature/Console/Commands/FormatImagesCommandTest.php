@@ -3,108 +3,74 @@
 declare(strict_types=1);
 
 use App\Enums\ImageFormatEnum;
-use Illuminate\Support\Facades\File;
-use Symfony\Component\Finder\SplFileInfo;
+use App\Enums\ImageQualityEnum;
+use App\Jobs\ConvertImageJob;
+use App\Models\Image;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Laravel\artisan;
 
-it('formats images', function (ImageFormatEnum $format): void {
-    File::deleteDirectory(base_path('tests/Fixtures/Feature/Console/format_images/images'));
+it('sends to the queue only the photos stored in an older format, with only the format of the outdated version', function (): void {
+    Queue::fake();
 
-    $basePath = base_path('tests/Fixtures/Feature/Console/format_images/default_images');
-    $path = base_path('tests/Fixtures/Feature/Console/format_images/images');
+    $outdatedImage = Image::factory()
+        ->create(['low_quality_format' => ImageFormatEnum::Png]);
 
-    File::copyDirectory($basePath, $path);
+    Image::factory()
+        ->create();
 
-    artisan('format:images', [
-        '--path' => $path,
-        '--format' => $format->value,
-    ])->assertSuccessful();
+    artisan('format:images')
+        ->expectsOutputToContain('1 image will be formatted in the background.')
+        ->assertSuccessful();
 
-    $isProperFormat = collect(File::allFiles($path))
-        ->every(function (SplFileInfo $file) use ($format): bool {
-            return str($file->getFilename())
-                ->endsWith($format->getExtension());
-        });
+    Queue::assertPushed(ConvertImageJob::class, 1);
 
-    expect($isProperFormat)->toBeTrue();
-})->with(ImageFormatEnum::cases());
-
-it("doesn't perform formatting if there are no images to format", function (): void {
-    File::deleteDirectory(base_path('tests/Fixtures/Feature/Console/format_images/images'));
-
-    $format = ImageFormatEnum::Avif;
-    $basePath = base_path('tests/Fixtures/Feature/Console/format_images/default_images');
-    $path = base_path('tests/Fixtures/Feature/Console/format_images/images');
-
-    File::copyDirectory($basePath, $path);
-
-    collect(File::allFiles($path))
-        ->each(function (SplFileInfo $file): void {
-            File::delete($file->getPathname());
-        });
-
-    artisan('format:images', [
-        '--path' => $path,
-        '--format' => $format->value,
-    ])
-        ->assertSuccessful()
-        ->expectsOutputToContain('There are no images to format.');
+    Queue::assertPushed(function (ConvertImageJob $job) use ($outdatedImage): bool {
+        return $job->image->is($outdatedImage)
+            && $job->lowQualityFormat === ImageQualityEnum::Low->getFormat()
+            && is_null($job->highQualityFormat);
+    });
 });
 
-it("doesn't perform formatting if all images are of the same destination format", function (): void {
-    File::deleteDirectory(base_path('tests/Fixtures/Feature/Console/format_images/images'));
+it('has nothing to format when every photo is in the format of the configuration', function (): void {
+    Queue::fake();
 
-    $format = ImageFormatEnum::Jpeg;
-    $basePath = base_path('tests/Fixtures/Feature/Console/format_images/default_images');
-    $path = base_path('tests/Fixtures/Feature/Console/format_images/images');
+    Image::factory()
+        ->create();
 
-    File::copyDirectory($basePath, $path);
+    artisan('format:images')
+        ->expectsOutputToContain('There are no images to format.')
+        ->assertSuccessful();
 
-    artisan('format:images', [
-        '--path' => $path,
-        '--format' => $format->value,
-    ])
-        ->assertSuccessful()
-        ->expectsOutputToContain('There are no images to format.');
+    Queue::assertNothingPushed();
 });
 
-it('ignores files', function (): void {
-    File::deleteDirectory(base_path('tests/Fixtures/Feature/Console/format_images/images'));
+it('stores the photo again in the new format, points the record to it and deletes only the old file', function (): void {
+    Storage::fake('images');
 
-    $basePath = base_path('tests/Fixtures/Feature/Console/format_images/default_images');
-    $path = base_path('tests/Fixtures/Feature/Console/format_images/images');
+    $olderFormat = ImageFormatEnum::Png;
 
-    File::copyDirectory($basePath, $path);
-    File::put($fileName = "$path/fail.txt", 'Failed content.');
+    $image = Image::factory()
+        ->create(['high_quality_format' => $olderFormat]);
 
-    artisan('format:images', [
-        '--path' => $path,
-        '--format' => ImageFormatEnum::Jpeg->value,
-    ])->assertSuccessful();
+    $oldHighQuality = $image->getFilePath(ImageQualityEnum::High);
+    $lowQuality = $image->getFilePath(ImageQualityEnum::Low);
+    $photo = UploadedFile::fake()->image('photo.png', 2400, 1200);
 
-    expect(File::exists($fileName))
-        ->toBeTrue();
-});
+    Storage::disk('images')->put($oldHighQuality, $photo->getContent());
+    Storage::disk('images')->put($lowQuality, 'the low quality, already in the format of the configuration');
 
-it('should fail due to invalid path', function (): void {
-    File::deleteDirectory(base_path('tests/Fixtures/Feature/Console/format_images/images'));
+    artisan('format:images')
+        ->assertSuccessful();
 
-    artisan('format:images', [
-        '--path' => 'invalid/path',
-        '--format' => ImageFormatEnum::Jpeg->value,
-    ])
-        ->expectsOutputToContain("The path must be a path inside the project's directory.")
-        ->assertFailed();
-});
+    $image->refresh();
 
-it('should fail due to invalid format', function (): void {
-    File::deleteDirectory(base_path('tests/Fixtures/Feature/Console/format_images/images'));
+    $newHighQuality = $image->getFilePath(ImageQualityEnum::High);
 
-    artisan('format:images', [
-        '--format' => 'invalid',
-        '--path' => base_path('tests/Fixtures/Feature/Console/format_images/images'),
-    ])
-        ->assertFailed()
-        ->expectsOutputToContain('The selected format is invalid.');
+    expect($image->getFormat(ImageQualityEnum::High))->toBe(ImageQualityEnum::High->getFormat())
+        ->and(Storage::disk('images')->exists($newHighQuality))->toBeTrue()
+        ->and(Storage::disk('images')->exists($oldHighQuality))->toBeFalse()
+        ->and(Storage::disk('images')->get($lowQuality))->toBe('the low quality, already in the format of the configuration');
 });

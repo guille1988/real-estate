@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Enums\ImageQualityEnum;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -25,7 +26,7 @@ final class IndexPropertyResource extends JsonResource
             'bathrooms' => $this->bathrooms,
             'bedrooms' => $this->bedrooms,
             'price' => $this->getDollarPrice(),
-            'image' => $this->getDefaultImage(),
+            'low_quality_image' => $this->getDefaultImageUrl(ImageQualityEnum::Low),
             'can_show_property' => $this->canShowProperty(),
         ];
     }

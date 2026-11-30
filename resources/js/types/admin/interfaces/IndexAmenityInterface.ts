@@ -2,7 +2,8 @@ export interface IndexAmenityInterface {
     uuid: string;
     description: string;
     propertyTitle: string;
-    propertyDefaultImage: string;
+    propertyLowQualityImage: string;
+    propertyHighQualityImage: string;
     createdAt: null | string;
     updatedAt: null | string;
 }

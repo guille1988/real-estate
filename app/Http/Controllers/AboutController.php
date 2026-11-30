@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\AssetEnum;
 use App\Enums\PageEnum;
 use App\Models\Client;
 use App\Models\Team;
-use App\Support\AssetHelper;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Inertia\Response;
 use Throwable;
@@ -20,17 +20,7 @@ final class AboutController
     public function __invoke(): Response
     {
         $assets = cache()
-            ->rememberWithTtl('about_assets', function (): array {
-
-                /**
-                 * @var array<string, string> $assets
-                 */
-                $assets = app()->call(AssetHelper::class, [
-                    'asset' => 'house',
-                ]);
-
-                return $assets;
-            });
+            ->rememberWithTtl('about_assets', fn (): array => AssetEnum::getUrls(AssetEnum::House));
 
         $team = cache()
             ->rememberWithTtl('team', function (): ResourceCollection {

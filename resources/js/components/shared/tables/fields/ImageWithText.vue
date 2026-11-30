@@ -3,8 +3,10 @@ import { ref, type Ref } from 'vue';
 
 import Modal from '@/components/shared/modals/Modal.vue';
 
+// The image is shown small in the row; the preview is the same photo, large, in the modal.
 defineProps<{
     image: string;
+    preview: string;
     text: string;
 }>();
 
@@ -44,7 +46,7 @@ const openPreview = (): void => {
         <Modal v-model="isPreviewOpen">
             <div class="flex items-center justify-center">
                 <img
-                    :src="image"
+                    :src="preview"
                     :alt="text"
                     class="max-h-[70vh] w-auto max-w-full rounded-md"
                 />

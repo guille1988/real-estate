@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
-use App\Support\AssetHelper;
+use App\Enums\AssetEnum;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\Middleware;
@@ -23,17 +23,7 @@ final class HandleInertiaRequestMiddleware extends Middleware
         $sharedProperties = parent::share($request);
 
         $globalAssets = cache()
-            ->rememberWithTtl('global-assets', function (): array {
-
-                /**
-                 * @var array<string, string> $assets
-                 */
-                $assets = app()->call(AssetHelper::class, [
-                    'asset' => 'real_estate_logo',
-                ]);
-
-                return $assets;
-            });
+            ->rememberWithTtl('global-assets', fn (): array => AssetEnum::getUrls(AssetEnum::Logo));
 
         return [
             ...$sharedProperties,

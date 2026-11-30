@@ -6,6 +6,8 @@ namespace App\Models;
 
 use App\Builders\PropertyBuilder;
 use App\Collections\PricingDetailCollection;
+use App\Enums\AssetEnum;
+use App\Enums\ImageQualityEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Policies\PropertyPolicy;
@@ -26,7 +28,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
-use Throwable;
 
 /**
  * @property-read int $id
@@ -137,38 +138,29 @@ final class Property extends Model
             ->toString();
     }
 
-    /**
-     * @throws Throwable
-     */
+    // The folder of the property holds one folder per photo, named after the uuid of the photo.
     public function getFolderPath(): string
     {
-        /** @var null|Image $image */
-        $image = $this->images()
-            ->first();
-
-        throw_if(is_null($image), message: 'No images found for the property.');
-
-        return $image->getFolderPath();
+        return $this->uuid;
     }
 
-    public function getFolderPathForNewImages(): string
+    public function deleteFolderIfEmpty(): void
     {
-        return "{$this->type->plural()}/$this->uuid";
+        $remainingFiles = Storage::disk('images')
+            ->allFiles($this->getFolderPath());
+
+        if (count($remainingFiles) === 0) {
+            Storage::disk('images')
+                ->deleteDirectory($this->getFolderPath());
+        }
     }
 
-    public function getFilePathForNewImages(): string
-    {
-        return str($this->getFolderPathForNewImages())
-            ->append('/', str()->random())
-            ->append('.', config()->string('images.default_format'))
-            ->toString();
-    }
-
-    public function getDefaultImage(): string
+    // A property without a default photo shows the placeholder of the site, which has one version only.
+    public function getDefaultImageUrl(ImageQualityEnum $quality): string
     {
         return is_null($defaultImage = $this->defaultImage)
-            ? Storage::disk('images')->url('property_image_wildcard.jpeg')
-            : $defaultImage->getUrl();
+            ? AssetEnum::PropertyPlaceholder->getUrl()
+            : $defaultImage->getUrl($quality);
     }
 
     // A property is shown only with its images, its amenities and its pricing details.
@@ -198,7 +190,8 @@ final class Property extends Model
     public function defaultImage(): HasOne
     {
         return $this->hasOne(Image::class)
-            ->whereDefault();
+            ->whereDefault()
+            ->chaperone();
     }
 
     /**
@@ -215,7 +208,8 @@ final class Property extends Model
     public function images(): HasMany
     {
         return $this->hasMany(Image::class)
-            ->orderByDesc('is_default');
+            ->orderByDesc('is_default')
+            ->chaperone();
     }
 
     /**

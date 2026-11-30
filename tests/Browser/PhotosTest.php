@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ImageQualityEnum;
 use App\Models\Amenity;
 use App\Models\Image;
 use App\Models\PricingDetail;
@@ -9,6 +10,9 @@ use App\Models\Property;
 use App\Models\Team;
 use App\Models\Testimonial;
 use App\Models\User;
+use Database\Seeders\PropertySeeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Laravel\actingAs;
 
@@ -37,43 +41,59 @@ const PHOTOS_THAT_DID_NOT_LOAD = <<<'JS'
     })()
     JS;
 
+/*
+ * The server of the tests serves the real public disks, so every photo a test creates gets the files
+ * of the photo the seeders fill properties with, and the folder of its property is deleted at the end.
+ */
+
 it('shows every photo of the public pages', function (string $route): void {
-    Property::factory()
+    $property = Property::factory()
         ->featured()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
         ->has(PricingDetail::factory())
         ->create();
 
+    $property->images->each(function (Image $image): void {
+        File::copyDirectory(storage_path(PropertySeeder::FILLER_PHOTO), Storage::disk('images')->path($image->getFolderPath()));
+    });
+
+    $thumbnailExtension = ImageQualityEnum::Low->getFormat()->getExtension();
+
     Team::factory()
-        ->create(['thumbnail' => 'thumbnails/david_brown.jpg']);
+        ->create(['thumbnail' => "david_brown$thumbnailExtension"]);
 
     Testimonial::factory()
-        ->create(['thumbnail' => 'thumbnails/devon_ackley.jpg']);
+        ->create(['thumbnail' => "devon_ackley$thumbnailExtension"]);
 
     $page = visit(route($route));
 
-    expect($page->script(PHOTOS_THAT_DID_NOT_LOAD))->toBe([]);
+    $photosThatDidNotLoad = $page->script(PHOTOS_THAT_DID_NOT_LOAD);
+
+    Storage::disk('images')->deleteDirectory($property->getFolderPath());
+
+    expect($photosThatDidNotLoad)->toBe([]);
 })->with(['home', 'about', 'services', 'contact.index', 'properties.index']);
 
-it('shows every photo of the gallery of a property', function (): void {
+it('shows every photo of the gallery of a property, small and large', function (): void {
     $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Image::factory()->notDefault())
         ->has(Amenity::factory())
         ->has(PricingDetail::factory())
         ->create();
 
-    Image::factory()
-        ->for($property)
-        ->default()
-        ->create(['path' => 'three_pigs_house.jpeg']);
-
-    Image::factory()
-        ->for($property)
-        ->create(['path' => 'property_image_wildcard.jpeg']);
+    $property->images->each(function (Image $image): void {
+        File::copyDirectory(storage_path(PropertySeeder::FILLER_PHOTO), Storage::disk('images')->path($image->getFolderPath()));
+    });
 
     $page = visit(route('properties.show', $property->uuid));
 
-    expect($page->script(PHOTOS_THAT_DID_NOT_LOAD))->toBe([]);
+    $photosThatDidNotLoad = $page->script(PHOTOS_THAT_DID_NOT_LOAD);
+
+    Storage::disk('images')->deleteDirectory($property->getFolderPath());
+
+    expect($photosThatDidNotLoad)->toBe([]);
 });
 
 it('shows every photo of the pages of the panel', function (string $route): void {
@@ -81,13 +101,21 @@ it('shows every photo of the pages of the panel', function (string $route): void
         ->admin()
         ->create();
 
-    Property::factory()
+    $property = Property::factory()
         ->has(Image::factory()->default())
         ->create();
+
+    $property->images->each(function (Image $image): void {
+        File::copyDirectory(storage_path(PropertySeeder::FILLER_PHOTO), Storage::disk('images')->path($image->getFolderPath()));
+    });
 
     actingAs($administrator);
 
     $page = visit(route($route));
 
-    expect($page->script(PHOTOS_THAT_DID_NOT_LOAD))->toBe([]);
+    $photosThatDidNotLoad = $page->script(PHOTOS_THAT_DID_NOT_LOAD);
+
+    Storage::disk('images')->deleteDirectory($property->getFolderPath());
+
+    expect($photosThatDidNotLoad)->toBe([]);
 })->with(['admin.dashboard', 'admin.profile.edit', 'admin.properties.index', 'admin.images.index']);

@@ -26,6 +26,7 @@
 
 - A public method of a builder returns the builder, and one of a collection class returns a collection; a closure that only reads a property or calls a method of each item is written with the higher order proxy (`->map->getName()`, `->groupBy->categoryTitle()`).
 - A value is compared with null through `isset()` or `is_null()`, never `=== null`.
+- An invokable object is called as a function: `app(AdminSeeder::class)()`, `$seeder()`, never `->__invoke()`. `NoExplicitInvokeCallRule` (PHPStan) reports it.
 - Every middleware ends in `Middleware`, and every class of a folder of `app/Extensions/<Tool>/` ends like its folder (`Heads/PropertyHead`, `Contracts/PageHeadContract`).
 - `.env.example` and `.env.testing` list the same keys in the same order.
 - The backend never flashes a message for the user; the frontend writes it.

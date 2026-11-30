@@ -52,10 +52,11 @@ it('mirrors in every frontend enum the cases of the backend enum of the same nam
 });
 
 /*
- * A cache tag, an image format, the name of a page component and a room of a property are
- * only read by the backend: they are the enums that have no way out.
+ * A fixed image of the site, a cache tag, an image format, an image quality, the name of a page component and a
+ * room of a property are only read by the backend: they are the enums that have no way out. The page receives
+ * the url of an image of the site, never its case.
  */
-const ENUMS_THAT_NEVER_REACH_THE_FRONTEND = ['CacheTagEnum', 'ImageFormatEnum', 'PageEnum', 'PropertyRoomEnum'];
+const ENUMS_THAT_NEVER_REACH_THE_FRONTEND = ['AssetEnum', 'CacheTagEnum', 'ImageFormatEnum', 'ImageQualityEnum', 'PageEnum', 'PropertyRoomEnum'];
 
 it('gives every enum that reaches the frontend the same way out and back: TravelsToFrontend', function (): void {
     $enums = Finder::create()

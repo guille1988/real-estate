@@ -43,7 +43,7 @@ final class PropertyBuilder extends Builder
         ];
 
         return $this->select($columns)
-            ->with('defaultImage:id,path,property_id')
+            ->with('defaultImage:id,uuid,low_quality_format,high_quality_format,property_id')
             ->withCount(['amenities', 'images', 'pricingDetails'])
             ->whereFeatured();
     }
@@ -66,7 +66,7 @@ final class PropertyBuilder extends Builder
         ];
 
         return $this->select($columns)
-            ->with('defaultImage:id,path,property_id')
+            ->with('defaultImage:id,uuid,low_quality_format,high_quality_format,property_id')
             ->withCount(['amenities', 'images', 'pricingDetails'])
             ->when(isset($data->search), function (self $query) use ($data): void {
                 $query->whereAny(['title', 'caption'], 'like', str($data->search)->prepareForLikeClause());
@@ -122,7 +122,7 @@ final class PropertyBuilder extends Builder
             'is_featured',
         ];
 
-        return $this->with('defaultImage:id,path,property_id')
+        return $this->with('defaultImage:id,uuid,low_quality_format,high_quality_format,property_id')
             ->select($columns)
             ->when(isset($data->search), function (self $query) use ($data): void {
                 $query->whereLike('title', str($data->search)->prepareForLikeClause());

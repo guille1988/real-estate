@@ -27,6 +27,7 @@ services:
 
 rules:
     - App\Extensions\PHPStan\NoArrayBracketAccessRule
+    - App\Extensions\PHPStan\NoExplicitInvokeCallRule
     - App\Extensions\PHPStan\NoForeachOverCollectionRule
     - App\Extensions\PHPStan\NoNativeFunctionRule
     - App\Extensions\PHPStan\NoNeedlessInterpolationBracesRule

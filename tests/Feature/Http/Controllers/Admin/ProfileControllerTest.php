@@ -76,9 +76,6 @@ it('updates profile without thumbnail', function (array $passwordChange, string 
 it('updates profile with all thumbnail formats', function (array $passwordChange, string $password, ImageFormatEnum $format): void {
     Storage::fake('users');
 
-    Storage::disk('users')
-        ->makeDirectory('thumbnails');
-
     $user = User::factory()
         ->admin()
         ->create();
@@ -101,7 +98,7 @@ it('updates profile with all thumbnail formats', function (array $passwordChange
         ->toBeTrue();
 
     Storage::disk('users')
-        ->assertCount('thumbnails', 1);
+        ->assertCount('', 1);
 })->with([
     'keeping the password' => [[], 'a-password-only-for-tests'],
     'changing the password' => [
@@ -117,12 +114,9 @@ it('updates profile with all thumbnail formats', function (array $passwordChange
 it('replaces the previous thumbnail with the new one, in every format', function (array $passwordChange, string $password, ImageFormatEnum $format): void {
     Storage::fake('users');
 
-    Storage::disk('users')
-        ->makeDirectory('thumbnails');
-
     $user = User::factory()
         ->admin()
-        ->create(['thumbnail' => $path = 'thumbnails/test.txt']);
+        ->create(['thumbnail' => $path = 'test.txt']);
 
     Storage::disk('users')
         ->put($path, 'test');

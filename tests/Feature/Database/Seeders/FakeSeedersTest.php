@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ImageQualityEnum;
 use App\Exceptions\NotFoundPropertyTypeException;
 use App\Models\Amenity;
 use App\Models\ContactMessage;
@@ -21,6 +22,7 @@ use Database\Seeders\SubscriberSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 use function Pest\Laravel\seed;
 
@@ -36,7 +38,7 @@ it('seeds no made-up record in production and touches no image', function (strin
 
     throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
 
-    $instance->__invoke();
+    $instance();
 
     expect($model::query()->count())->toBe(0);
 })->with([
@@ -67,16 +69,20 @@ it('seeds the made-up records outside production', function (string $seeder, str
     'subscribers' => [SubscriberSeeder::class, Subscriber::class],
 ]);
 
-it('seeds made-up properties, each with its photos and one of them the default', function (): void {
+it('seeds made-up properties, each with its photos and one of them the default, every photo with its files', function (): void {
+    Storage::fake('images');
+
     app(PropertySeeder::class)->seedFillingFactories(2);
 
     $properties = Property::query()
         ->withCount('images')
         ->get();
 
-    $defaultImages = Image::query()
-        ->where('is_default', true)
+    $images = Image::query()
+        ->with('property:id,uuid')
         ->get();
+
+    $defaultImages = $images->where('is_default', true);
 
     expect($properties)->toHaveCount(2);
 
@@ -86,17 +92,25 @@ it('seeds made-up properties, each with its photos and one of them the default',
         expect($property->images_count)->toBeGreaterThan(1)
             ->and($defaultImagesOfTheProperty)->toHaveCount(1);
     });
+
+    $images->each(function (Image $image): void {
+        collect(ImageQualityEnum::cases())
+            ->each(function (ImageQualityEnum $quality) use ($image): void {
+                Storage::disk('images')
+                    ->assertExists($image->getFilePath($quality));
+            });
+    });
 });
 
 it('refuses to seed the photos of a folder whose property type does not exist, and creates no property', function (): void {
-    $castles = storage_path('app/public/images/castles');
+    $castles = storage_path('app/private/seeders/images/castles');
 
     File::partialMock()
         ->shouldReceive('deleteDirectory', 'copyDirectory')
         ->andReturnTrue();
 
     File::shouldReceive('directories')
-        ->with(storage_path('app/public/images'))
+        ->with(storage_path('app/private/seeders/images'))
         ->andReturn([$castles]);
 
     File::shouldReceive('directories')

@@ -3,10 +3,3 @@
 
 !assets/
 !assets/**
-
-!images/
-!images/property_image_wildcard.jpeg
-
-!users/
-!users/thumbnails/
-!users/thumbnails/placeholder.jpeg

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Extensions\Head\Heads;
 
+use App\Enums\ImageQualityEnum;
 use App\Extensions\Head\Contracts\PageHeadContract;
 use App\Models\Property;
 use Laravel\Head\HeadManager;
@@ -22,6 +23,6 @@ final class PropertyHead implements PageHeadContract
 
         $head->title($property->title)
             ->description($description)
-            ->ogImage($property->getDefaultImage(), alt: $property->title);
+            ->ogImage($property->getDefaultImageUrl(ImageQualityEnum::High), alt: $property->title);
     }
 }

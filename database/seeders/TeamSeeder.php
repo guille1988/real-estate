@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Enums\ImageQualityEnum;
 use App\Models\Team;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -17,32 +18,32 @@ final class TeamSeeder extends Seeder
         [
             'name' => 'Max Mitchell',
             'position' => 'Founder',
-            'thumbnail' => 'thumbnails/max_mitchell.jpg',
+            'thumbnail' => 'max_mitchell',
         ],
         [
             'name' => 'Sarah Johnson',
             'position' => 'Chief Real Estate Officer',
-            'thumbnail' => 'thumbnails/sarah_johnson.jpg',
+            'thumbnail' => 'sarah_johnson',
         ],
         [
             'name' => 'David Brown',
             'position' => 'Head of Property Management',
-            'thumbnail' => 'thumbnails/david_brown.jpg',
+            'thumbnail' => 'david_brown',
         ],
         [
             'name' => 'Michael Turner',
             'position' => 'Legal Counsel',
-            'thumbnail' => 'thumbnails/michael_turner.jpg',
+            'thumbnail' => 'michael_turner',
         ],
         [
             'name' => 'Ian McHill',
             'position' => 'Accountant',
-            'thumbnail' => 'thumbnails/ian_mc_hill.jpg',
+            'thumbnail' => 'ian_mc_hill',
         ],
         [
             'name' => 'Devon Mills',
             'position' => 'Surveyor',
-            'thumbnail' => 'thumbnails/devon_mills.jpg',
+            'thumbnail' => 'devon_mills',
         ],
     ];
 
@@ -78,9 +79,23 @@ final class TeamSeeder extends Seeder
         );
     }
 
+    // A thumbnail is kept in the low quality, so its file has the extension of that format.
     private function seedTeam(): void
     {
+        $extension = ImageQualityEnum::Low->getFormat()->getExtension();
+
+        $rows = collect(self::TEAM)
+            ->map(function (array $member) use ($extension): array {
+                /**
+                 * @var string $thumbnail
+                 */
+                $thumbnail = data_get($member, 'thumbnail');
+
+                return [...$member, 'thumbnail' => $thumbnail.$extension];
+            })
+            ->all();
+
         Team::query()
-            ->fillAndInsert(self::TEAM);
+            ->fillAndInsert($rows);
     }
 }

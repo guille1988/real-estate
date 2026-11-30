@@ -32,7 +32,7 @@ final class PricingDetailBuilder extends Builder
 
         return $this->with('property', function (Relation $query): void {
             $query->select(['id', 'uuid', 'title'])
-                ->with(['defaultImage:id,path,property_id']);
+                ->with(['defaultImage:id,uuid,low_quality_format,high_quality_format,property_id']);
         })->select($columns)
             ->when(isset($data->search), function (self $query) use ($data): void {
                 $search = str($data->search)->prepareForLikeClause();

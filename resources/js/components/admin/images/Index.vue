@@ -163,7 +163,8 @@ const markAsDefault = (uuid: string): void => {
                                     />
                                 </td>
                                 <ImageWithText
-                                    :image="image.url"
+                                    :image="image.lowQualityUrl"
+                                    :preview="image.highQualityUrl"
                                     :text="image.property"
                                 >
                                     <template #badge>

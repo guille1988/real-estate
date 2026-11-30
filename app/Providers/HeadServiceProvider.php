@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Enums\AssetEnum;
 use App\Enums\PageEnum;
 use App\Extensions\Head\ConfigurePageHead;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Head\Enums\OgType;
 use Laravel\Head\Enums\TwitterCard;
@@ -28,16 +28,14 @@ final class HeadServiceProvider extends ServiceProvider
     {
         $name = config()->string('app.name');
 
-        $logo = str('real_estate_logo')
-            ->append('.', config()->string('images.default_format'))
-            ->toString();
+        $logo = AssetEnum::Logo->getUrl();
 
         Head::defaults(function (HeadBuilder $head) use ($name, $logo): void {
             $head->title($name, suffix: " - $name")
                 ->description('Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.')
                 ->canonical()
                 ->og(type: OgType::Website, siteName: $name)
-                ->ogImage(Storage::disk('assets')->url($logo), alt: $name)
+                ->ogImage($logo, alt: $name)
                 ->twitter(card: TwitterCard::SummaryWithLargeImage);
         });
     }

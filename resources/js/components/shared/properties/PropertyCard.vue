@@ -32,7 +32,7 @@ const getTitle = (): string =>
     >
         <div class="relative overflow-hidden">
             <img
-                :src="card.image"
+                :src="card.lowQualityImage"
                 loading="lazy"
                 decoding="async"
                 :alt="card.title"

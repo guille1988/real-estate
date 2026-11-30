@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Enums\ImageQualityEnum;
 use App\Enums\PageEnum;
 use App\Enums\SortDirectionEnum;
 use App\Models\Image;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Image as ImageFacade;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -221,8 +223,6 @@ it('stores the uploaded image as the default one of the property', function (): 
     $property = Property::factory()
         ->create();
 
-    config()->set('images.default_format', 'jpg');
-
     $file = UploadedFile::fake()
         ->image('photo.jpg', 100, 100)
         ->size(100);
@@ -245,8 +245,11 @@ it('stores the uploaded image as the default one of the property', function (): 
         ->toHaveCount(1);
 
     $images->each(function (Image $image): void {
-        Storage::disk('images')
-            ->assertExists($image->path);
+        collect(ImageQualityEnum::cases())
+            ->each(function (ImageQualityEnum $quality) use ($image): void {
+                Storage::disk('images')
+                    ->assertExists($image->getFilePath($quality));
+            });
     });
 });
 
@@ -259,8 +262,6 @@ it('stores every uploaded image of the property, with only one as the default', 
 
     $property = Property::factory()
         ->create();
-
-    config()->set('images.default_format', 'jpg');
 
     $fileOne = UploadedFile::fake()
         ->image('a.png')
@@ -288,9 +289,73 @@ it('stores every uploaded image of the property, with only one as the default', 
         ->toHaveCount(1);
 
     $images->each(function (Image $image): void {
-        Storage::disk('images')
-            ->assertExists($image->path);
+        collect(ImageQualityEnum::cases())
+            ->each(function (ImageQualityEnum $quality) use ($image): void {
+                Storage::disk('images')
+                    ->assertExists($image->getFilePath($quality));
+            });
     });
+});
+
+it('stores every uploaded photo in each quality, with the format and the width the configuration gives it', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('wide.png', 2400, 1200), 'is_default' => true],
+            ],
+        ])->assertRedirectBack();
+
+    $image = $property->images()
+        ->sole();
+
+    collect(ImageQualityEnum::cases())
+        ->each(function (ImageQualityEnum $quality) use ($image): void {
+            $file = ImageFacade::fromPath(Storage::disk('images')->path($image->getFilePath($quality)));
+            $format = $quality->getFormat();
+
+            expect($image->getFormat($quality))->toBe($format)
+                ->and($file->mimeType())->toBe("image/$format->value")
+                ->and($file->width())->toBe(config()->integer("images.$quality->value.width"));
+        });
+});
+
+it('never enlarges a photo smaller than the width of a quality', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('small.jpg', 300, 200), 'is_default' => true],
+            ],
+        ])->assertRedirectBack();
+
+    $image = $property->images()
+        ->sole();
+
+    collect(ImageQualityEnum::cases())
+        ->each(function (ImageQualityEnum $quality) use ($image): void {
+            $file = ImageFacade::fromPath(Storage::disk('images')->path($image->getFilePath($quality)));
+
+            expect($file->width())->toBe(300);
+        });
 });
 
 it('marks as the default the image the form sent as default when the booleans arrive as text', function (): void {
@@ -302,8 +367,6 @@ it('marks as the default the image the form sent as default when the booleans ar
 
     $property = Property::factory()
         ->create();
-
-    config()->set('images.default_format', 'jpg');
 
     actingAs($user)
         ->post(route('admin.images.store'), [
@@ -335,7 +398,7 @@ it('bubbles the exception when storing images fails', function (): void {
 
     Storage::fake('images');
 
-    config()->set('images.default_format', 'invalid-format');
+    config()->set('images.'.ImageQualityEnum::Low->value.'.format', 'invalid-format');
 
     $file = UploadedFile::fake()
         ->image('photo.jpg')
@@ -364,7 +427,7 @@ it('bulk deletes images and clears cache, removing files from storage', function
 
     $images->each(function (Image $image): void {
         Storage::disk('images')
-            ->put($image->path, 'content');
+            ->put($image->getFilePath(ImageQualityEnum::Low), 'content');
     });
 
     propertiesCache()->put('properties', 'the listing the public site has cached');
@@ -378,7 +441,7 @@ it('bulk deletes images and clears cache, removing files from storage', function
 
     $images->each(function (Image $image): void {
         Storage::disk('images')
-            ->assertMissing($image->path);
+            ->assertMissing($image->getFolderPath());
 
         $imageExists = Image::query()
             ->whereKey($image->getKey())
@@ -466,30 +529,31 @@ it('keeps an image that already is the default one as the default', function ():
     expect($image->refresh()->isDefault())->toBeTrue();
 });
 
-it('destroys a single image completely and clears cache, keeping folder until last file is removed', function (): void {
+it('destroys a single image completely and clears cache, keeping the folder of the property until its last photo is removed', function (): void {
     Storage::fake('images');
 
-    $user = User::factory()->admin()
+    $user = User::factory()
+        ->admin()
         ->create();
 
     $property = Property::factory()
         ->create();
 
-    $folder = "properties/$property->uuid";
-
     $first = Image::factory()
         ->for($property)
-        ->create(['path' => "$folder/a.jpg"]);
+        ->create();
 
     $second = Image::factory()
         ->for($property)
-        ->create(['path' => "$folder/b.jpg"]);
+        ->create();
 
-    Storage::disk('images')
-        ->put($first->path, 'a');
-
-    Storage::disk('images')
-        ->put($second->path, 'b');
+    collect([$first, $second])->each(function (Image $image): void {
+        collect(ImageQualityEnum::cases())
+            ->each(function (ImageQualityEnum $quality) use ($image): void {
+                Storage::disk('images')
+                    ->put($image->getFilePath($quality), 'photo');
+            });
+    });
 
     propertiesCache()->put('properties', 'the listing the public site has cached');
     cache()->put('faq', 'the questions the public site has cached');
@@ -500,10 +564,10 @@ it('destroys a single image completely and clears cache, keeping folder until la
         ->assertRedirect(route('admin.images.index'));
 
     Storage::disk('images')
-        ->assertMissing($first->path);
+        ->assertMissing($first->getFolderPath());
 
     Storage::disk('images')
-        ->assertExists($second->path);
+        ->assertExists($second->getFilePath(ImageQualityEnum::Low));
 
     $firstExists = Image::query()
         ->whereKey($first->getKey())
@@ -516,19 +580,13 @@ it('destroys a single image completely and clears cache, keeping folder until la
         ->and(cache()->get('faq'))
         ->toBe('the questions the public site has cached');
 
-    propertiesCache()->put('properties', 'the listing the public site has cached');
-    cache()->put('faq', 'the questions the public site has cached');
-
     from(route('admin.images.index'))
         ->actingAs($user)
         ->delete(route('admin.images.destroy', $second))
         ->assertRedirect(route('admin.images.index'));
 
     Storage::disk('images')
-        ->assertMissing($second->path);
-
-    expect(Storage::disk('images')
-        ->allFiles($folder))->toBeEmpty();
+        ->assertMissing($property->getFolderPath());
 });
 
 it('returns 404 when destroying a non-existing image', function (): void {
@@ -556,9 +614,11 @@ it('keeps the images stored before and removes only the new ones when an upload 
     $property = Property::factory()
         ->create();
 
-    $storedBefore = $property->getFolderPathForNewImages().'/stored-before.webp';
+    $storedBefore = "{$property->getFolderPath()}/a-photo-uploaded-last-week";
 
-    Storage::disk('images')->put($storedBefore, 'an image uploaded last week');
+    $lowQuality = ImageQualityEnum::Low;
+
+    Storage::disk('images')->put("$storedBefore/{$lowQuality->getFileName($lowQuality->getFormat())}", 'an image uploaded last week');
 
     // The second image of the upload fails once its file is already written.
     $created = 0;
@@ -577,7 +637,7 @@ it('keeps the images stored before and removes only the new ones when an upload 
         ])
         ->assertServerError();
 
-    expect(Storage::disk('images')->files($property->getFolderPathForNewImages()))->toBe([$storedBefore])
+    expect(Storage::disk('images')->directories($property->getFolderPath()))->toBe([$storedBefore])
         ->and($property->images()->count())->toBe(0);
 });
 

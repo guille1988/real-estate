@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\AssetEnum;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\HomeRequest;
@@ -11,7 +12,6 @@ use App\Http\Resources\IndexPropertyResource;
 use App\Models\Faq;
 use App\Models\Property;
 use App\Models\Testimonial;
-use App\Support\AssetHelper;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Response;
@@ -25,17 +25,7 @@ final class HomeController
     public function __invoke(HomeRequest $request): Response
     {
         $assets = cache()
-            ->rememberWithTtl('home_assets', function (): array {
-
-                /**
-                 * @var array<string, string> $assets
-                 */
-                $assets = app()->call(AssetHelper::class, [
-                    'asset' => 'blue_building',
-                ]);
-
-                return $assets;
-            });
+            ->rememberWithTtl('home_assets', fn (): array => AssetEnum::getUrls(AssetEnum::BlueBuilding));
 
         $testimonials = cache()
             ->rememberWithTtl('testimonials', function (): ResourceCollection {

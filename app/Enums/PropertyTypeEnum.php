@@ -14,11 +14,4 @@ enum PropertyTypeEnum: string
     case House = 'house';
     case Loft = 'loft';
     case Villa = 'villa';
-
-    public function plural(): string
-    {
-        return str($this->value)
-            ->plural()
-            ->toString();
-    }
 }

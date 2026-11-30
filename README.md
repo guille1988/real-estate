@@ -94,7 +94,7 @@ Cross-cutting conventions:
 **Core — properties:**
 
 - `Property` — the central entity (title, description, address, type, location, rooms, area, price, featured flag).
-- `Image` — images belonging to a property, with one flagged as default.
+- `Image` — photos belonging to a property, with one flagged as default. Each photo is kept in two versions, a light low quality one for listings and thumbnails and a high quality one for the gallery and social previews, under `images/{property uuid}/{photo uuid}/`.
 - `Amenity` — features/amenities attached to a property.
 - `PricingDetail` — pricing line items attached to a property, grouped by category.
 

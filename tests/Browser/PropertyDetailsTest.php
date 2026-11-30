@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ImageQualityEnum;
 use App\Models\Amenity;
 use App\Models\Image;
 use App\Models\Inquiry;
@@ -41,19 +42,19 @@ it('moves through the photos of a property with the arrows of its gallery', func
     $first = Image::factory()
         ->for($property)
         ->default()
-        ->create(['path' => 'three_pigs_house.jpeg']);
+        ->create();
 
     $second = Image::factory()
         ->for($property)
-        ->create(['path' => 'property_image_wildcard.jpeg']);
+        ->create();
 
     $mainPhoto = 'button[aria-label="View larger image"] img';
 
     visit(route('properties.show', $property->uuid))
-        ->assertAttribute($mainPhoto, 'src', $first->getUrl())
+        ->assertAttribute($mainPhoto, 'src', $first->getUrl(ImageQualityEnum::High))
         ->click('button[aria-label="Next image"]')
-        ->assertAttribute($mainPhoto, 'src', $second->getUrl())
+        ->assertAttribute($mainPhoto, 'src', $second->getUrl(ImageQualityEnum::High))
         ->click('button[aria-label="Previous image"]')
-        ->assertAttribute($mainPhoto, 'src', $first->getUrl())
+        ->assertAttribute($mainPhoto, 'src', $first->getUrl(ImageQualityEnum::High))
         ->assertNoJavaScriptErrors();
 });

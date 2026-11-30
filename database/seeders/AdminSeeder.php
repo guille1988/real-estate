@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use App\Data\AdminCredentialsData;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 use Throwable;
 
 final class AdminSeeder extends Seeder
@@ -22,9 +23,17 @@ final class AdminSeeder extends Seeder
             return;
         }
 
+        // The users are made again, so the thumbnails of the ones before are left without a record.
+        $this->deleteCurrentThumbnails();
+
         User::factory()
             ->admin()
             ->create();
+    }
+
+    private function deleteCurrentThumbnails(): void
+    {
+        File::deleteDirectory(storage_path('app/public/users'));
     }
 
     /**

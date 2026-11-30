@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\AssetEnum;
 use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
 use App\Http\Requests\ContactMessageRequest;
 use App\Models\ContactMessage;
 use App\Models\OfficeLocation;
-use App\Support\AssetHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Inertia\Response;
@@ -25,23 +25,14 @@ final class ContactController
     {
         $assets = cache()
             ->rememberWithTtl('contact_assets', function (): array {
-                $asset = [
-                    'office',
-                    'team',
-                    'working_team',
-                    'team_man_portrait',
-                    'team_woman_portrait',
-                    'handshake',
-                ];
-
-                /**
-                 * @var array<string, string> $assets
-                 */
-                $assets = app()->call(AssetHelper::class, [
-                    'asset' => $asset,
-                ]);
-
-                return $assets;
+                return AssetEnum::getUrls(
+                    AssetEnum::Office,
+                    AssetEnum::Team,
+                    AssetEnum::WorkingTeam,
+                    AssetEnum::TeamManPortrait,
+                    AssetEnum::TeamWomanPortrait,
+                    AssetEnum::Handshake,
+                );
             });
 
         $officeLocations = cache()

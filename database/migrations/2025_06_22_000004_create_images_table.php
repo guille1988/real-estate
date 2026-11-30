@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('images', function (Blueprint $table): void {
             $table->id();
             $table->uuid()->unique();
-            $table->string('path');
+            $table->string('low_quality_format');
+            $table->string('high_quality_format');
             $table->boolean('is_default');
             $table->foreignIdFor(Property::class)->constrained();
             $table->timestamps();

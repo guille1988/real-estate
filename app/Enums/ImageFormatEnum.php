@@ -41,13 +41,6 @@ enum ImageFormatEnum: string
         return ! $this->equalsTo($format);
     }
 
-    public function toUpper(): string
-    {
-        return str($this->value)
-            ->upper()
-            ->toString();
-    }
-
     public function getEncodeMethod(Image $image): Image
     {
         return match ($this) {

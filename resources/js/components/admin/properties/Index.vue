@@ -170,7 +170,8 @@ const {
                                     />
                                 </td>
                                 <ImageWithText
-                                    :image="property.image"
+                                    :image="property.lowQualityImage"
+                                    :preview="property.highQualityImage"
                                     :text="property.title"
                                 >
                                     <template #badge>

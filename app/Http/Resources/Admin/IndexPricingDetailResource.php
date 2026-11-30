@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\Admin;
 
+use App\Enums\ImageQualityEnum;
 use App\Models\PricingDetail;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,7 +23,8 @@ final class IndexPricingDetailResource extends JsonResource
             'price' => $this->getDollarPrice(),
             'category' => $this->category->toFrontend(),
             'property_title' => $this->property->title,
-            'property_default_image' => $this->property->getDefaultImage(),
+            'property_low_quality_image' => $this->property->getDefaultImageUrl(ImageQualityEnum::Low),
+            'property_high_quality_image' => $this->property->getDefaultImageUrl(ImageQualityEnum::High),
         ];
     }
 }

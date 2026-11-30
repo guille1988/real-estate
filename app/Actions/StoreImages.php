@@ -27,8 +27,8 @@ final readonly class StoreImages
             ->firstWhere('uuid', $data->property);
 
         $disk = Storage::disk('images');
-        $folder = $property->getFolderPathForNewImages();
-        $filesBeforeTheUpload = $disk->files($folder);
+        $folder = $property->getFolderPath();
+        $photosBeforeTheUpload = $disk->directories($folder);
 
         try {
             DB::transaction(function () use ($data, $property): void {
@@ -42,7 +42,9 @@ final readonly class StoreImages
                 });
             });
         } catch (Throwable $throwable) {
-            $disk->delete(array_diff($disk->files($folder), $filesBeforeTheUpload));
+            collect($disk->directories($folder))
+                ->diff($photosBeforeTheUpload)
+                ->each(fn (string $newPhoto): bool => $disk->deleteDirectory($newPhoto));
 
             throw $throwable;
         }

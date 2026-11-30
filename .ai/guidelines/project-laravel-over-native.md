@@ -9,7 +9,6 @@
 - A Laravel object is never built by hand when a helper or a facade gives it. Look first for the facade method that already does the job: `Image::fromPath($path)->dimensions()`, not `new Illuminate\Http\File($path)`; `rescue()` turns its failure into a value.
 - When no helper or facade gives the object, resolve it through the container (`app(SomeClass::class)`, `app()->make(SomeClass::class, [...])`), so a test can swap it.
 - `new` stays only where it is essential: a data object building itself in `from()`, a thrown exception, a value object, a test double, Reflection, PHPStan's own types. This is a judgement call, not a PHPStan rule.
-- A validation rule of the application is written like Laravel's own and built by the container: `Rule::custom(IsValidPath::class)` next to `Rule::enum(...)`, never `new IsValidPath`. The second argument passes what its constructor asks for: `Rule::custom(MaxWords::class, ['limit' => 10])`.
 
 ## Collections and arrays
 

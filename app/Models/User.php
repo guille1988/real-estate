@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\AssetEnum;
 use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -76,12 +77,8 @@ final class User extends Authenticatable
 
     public function getThumbnail(): string
     {
-        return Storage::disk('users')
-            ->url($this->thumbnail ?? $this->getPlaceholder());
-    }
-
-    public function getPlaceholder(): string
-    {
-        return 'thumbnails/placeholder.jpeg';
+        return is_null($this->thumbnail)
+            ? AssetEnum::UserPlaceholder->getUrl()
+            : Storage::disk('users')->url($this->thumbnail);
     }
 }

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ImageQualityEnum;
 use App\Enums\PageEnum;
 use App\Extensions\Head\Heads\PropertyHead;
 use App\Extensions\Head\PageHeads;
@@ -55,7 +56,7 @@ it('names a property after its title, describes it shortly and shares it with it
         ->toString();
 
     $descriptionElement = '<meta data-inertia="description" name="description" content="'.e($description).'">';
-    $image = $property->getDefaultImage();
+    $image = $property->getDefaultImageUrl(ImageQualityEnum::High);
 
     get(route('properties.show', $property->uuid))
         ->assertInertia(function (Assert $page) use ($titleElement, $descriptionElement, $image): void {

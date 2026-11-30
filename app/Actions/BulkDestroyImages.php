@@ -12,8 +12,9 @@ final readonly class BulkDestroyImages
     public function execute(ImageBulkDestroyData $data): void
     {
         Image::query()
+            ->with('property:id,uuid')
             ->whereIn('uuid', $data->uuids)
-            ->get(['id', 'path'])
+            ->get(['id', 'uuid', 'property_id'])
             ->each->deleteCompletely();
     }
 }

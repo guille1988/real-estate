@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Enums\ImageQualityEnum;
 use App\Models\Image;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -18,7 +19,8 @@ final class ImageResource extends JsonResource
     {
         return [
             'uuid' => $this->uuid,
-            'url' => $this->getUrl(),
+            'low_quality_url' => $this->getUrl(ImageQualityEnum::Low),
+            'high_quality_url' => $this->getUrl(ImageQualityEnum::High),
         ];
     }
 }

@@ -178,7 +178,8 @@ onUnmounted(stopListening);
                                     />
                                 </td>
                                 <ImageWithText
-                                    :image="inquiry.propertyDefaultImage"
+                                    :image="inquiry.propertyLowQualityImage"
+                                    :preview="inquiry.propertyHighQualityImage"
                                     :text="inquiry.propertyTitle"
                                 />
                                 <Text :text="inquiry.firstName" />

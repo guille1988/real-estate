@@ -3,14 +3,10 @@
 declare(strict_types=1);
 
 use App\Enums\CacheTagEnum;
-use App\Exceptions\NotValidationRuleException;
 use App\Models\Property;
-use App\Rules\IsValidPath;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Validation\Rule;
 
 use function Pest\Laravel\travel;
 
@@ -128,32 +124,3 @@ it('prepares a searched text for a LIKE that contains it, escaping its wildcards
     'an underscore' => ['a_b', '%a\\_b%'],
     'a backslash' => ['a\\b', '%a\\\\b%'],
 ]);
-
-it('builds a rule of the application through the container, so a test can swap it', function (): void {
-    $swapped = new class implements ValidationRule
-    {
-        public function validate(string $attribute, mixed $value, Closure $fail): void {}
-    };
-
-    app()->instance(IsValidPath::class, $swapped);
-
-    expect(Rule::custom(IsValidPath::class))->toBe($swapped);
-});
-
-it('hands a rule of the application the values its constructor asks for', function (): void {
-    $rule = new class implements ValidationRule
-    {
-        public function __construct(public int $limit = 0) {}
-
-        public function validate(string $attribute, mixed $value, Closure $fail): void {}
-    };
-
-    $built = Rule::custom($rule::class, ['limit' => 10]);
-
-    expect($built)->toBeInstanceOf($rule::class)
-        ->and(data_get($built, 'limit'))->toBe(10);
-});
-
-it('refuses a class that is not a validation rule', function (): void {
-    Rule::custom(Property::class);
-})->throws(NotValidationRuleException::class);

@@ -10,17 +10,25 @@ use App\Models\Image;
 use App\Models\Property;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\LazyCollection;
 use Random\RandomException;
-use SplFileInfo;
 use Throwable;
 
+/*
+ * The photos of the seeders are kept already converted (see format:seeder-images): a photo is a folder
+ * with one file per quality, so seeding a photo is copying its folder into the folder of the photo.
+ */
 final class PropertySeeder extends Seeder
 {
+    public const string FILLER_PHOTO = 'app/private/seeders/filler/three_pigs_house';
+
+    private const string PROPERTY_PHOTOS = 'app/private/seeders/images';
+
     /**
      * @throws RandomException
      */
-    public function seedFillingFactories(int $count = 1000): void
+    public function seedFillingFactories(int $count = 10): void
     {
         Property::factory($count)
             ->create()
@@ -32,18 +40,23 @@ final class PropertySeeder extends Seeder
                         ->default()
                         ->make(['property_id' => $property->id]);
 
-                    /**
-                     * @var array<int, array<string, mixed>> $images
-                     */
                     $images = Image::factory(fake()->numberBetween(1, 30))
                         ->notDefault()
                         ->make(['property_id' => $property->id])
-                        ->prepend($defaultImage)
-                        ->map->getAttributes()
+                        ->prepend($defaultImage);
+
+                    $images->each(function (Image $image) use ($property): void {
+                        $this->copyPhoto(storage_path(self::FILLER_PHOTO), $property, $image);
+                    });
+
+                    /**
+                     * @var array<int, array<string, mixed>> $rows
+                     */
+                    $rows = $images->map->getAttributes()
                         ->all();
 
                     Image::query()
-                        ->fillAndInsert($images);
+                        ->fillAndInsert($rows);
                 });
             });
     }
@@ -59,22 +72,13 @@ final class PropertySeeder extends Seeder
         }
 
         $this->deleteCurrentImages();
-        $this->copyImagesToSeed();
         $this->seedImages();
         $this->seedFillingFactories();
     }
 
     private function deleteCurrentImages(): void
     {
-        File::deleteDirectory(storage_path('app/public/images'));
-    }
-
-    private function copyImagesToSeed(): void
-    {
-        File::copyDirectory(
-            storage_path('app/private/seeders/images'),
-            storage_path('app/public/images'),
-        );
+        File::deleteDirectory(Storage::disk('images')->path(''));
     }
 
     /**
@@ -82,23 +86,26 @@ final class PropertySeeder extends Seeder
      */
     private function seedImages(): void
     {
-        LazyCollection::make(File::directories(storage_path('app/public/images')))
+        LazyCollection::make(File::directories(storage_path(self::PROPERTY_PHOTOS)))
             ->each(function (mixed $propertyTypeDirectory): void {
                 /**
                  * @var string $propertyTypeDirectory
                  */
                 LazyCollection::make(File::directories($propertyTypeDirectory))
-                    ->each(function (mixed $imageDirectory) use ($propertyTypeDirectory): void {
-                        $propertyId = Property::factory()
+                    ->each(function (mixed $propertyDirectory) use ($propertyTypeDirectory): void {
+                        $property = Property::factory()
                             ->featured()
-                            ->create(['type' => $this->getPropertyType($propertyTypeDirectory)])->id;
+                            ->create(['type' => $this->getPropertyType($propertyTypeDirectory)]);
 
                         /**
-                         * @var string $imageDirectory
+                         * @var string $propertyDirectory
                          */
-                        LazyCollection::make(File::allFiles($imageDirectory))
-                            ->each(function (SplFileInfo $image) use ($propertyId): void {
-                                $this->createImages($image, $propertyId);
+                        LazyCollection::make(File::directories($propertyDirectory))
+                            ->each(function (mixed $photoDirectory) use ($property): void {
+                                /**
+                                 * @var string $photoDirectory
+                                 */
+                                $this->createImage($photoDirectory, $property);
                             });
                     });
             });
@@ -120,18 +127,25 @@ final class PropertySeeder extends Seeder
         return $propertyType;
     }
 
-    private function createImages(SplFileInfo $image, int $propertyId): void
+    private function createImage(string $photoDirectory, Property $property): void
     {
-        $path = str($image->getPathname())
-            ->remove(storage_path('app/public/images/'))
+        $isDefault = str($photoDirectory)
+            ->afterLast('/')
+            ->contains('default');
+
+        $image = Image::factory()
+            ->for($property)
+            ->create(['is_default' => $isDefault]);
+
+        $this->copyPhoto($photoDirectory, $property, $image);
+    }
+
+    private function copyPhoto(string $photoDirectory, Property $property, Image $image): void
+    {
+        $destination = str($property->getFolderPath())
+            ->append('/', $image->uuid)
             ->toString();
 
-        Image::query()
-            ->create([
-                'path' => $path,
-                'property_id' => $propertyId,
-                'is_default' => str($image->getFilename())
-                    ->contains('default'),
-            ]);
+        File::copyDirectory($photoDirectory, Storage::disk('images')->path($destination));
     }
 }

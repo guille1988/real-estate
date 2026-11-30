@@ -19,7 +19,7 @@ final readonly class BulkDestroyProperties
     {
         Property::query()
             ->whereIn('uuid', $data->uuids)
-            ->get(['id'])
+            ->get(['id', 'uuid'])
             ->each(function (Property $property): void {
                 $this->action->execute($property);
             });

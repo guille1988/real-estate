@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Database\Seeders\AdminSeeder;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 use function Pest\Laravel\seed;
@@ -20,7 +21,7 @@ it('creates the administrator from the configured credentials', function (): voi
 it('creates the administrator in production when the application has none', function (): void {
     app()->detectEnvironment(fn (): string => 'production');
 
-    app(AdminSeeder::class)->__invoke();
+    app(AdminSeeder::class)();
 
     $administrator = User::query()->sole();
 
@@ -36,7 +37,7 @@ it('keeps the administrator production already has, whatever its email', functio
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    app(AdminSeeder::class)->__invoke();
+    app(AdminSeeder::class)();
 
     $administrator = User::query()->sole();
 
@@ -49,5 +50,29 @@ it('refuses to create the administrator in production when its email belongs to 
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    app(AdminSeeder::class)->__invoke();
+    app(AdminSeeder::class)();
 })->throws(RuntimeException::class, 'belongs to a user who is not one');
+
+it('deletes the thumbnails of the users outside production, before making the users again', function (): void {
+    File::partialMock()
+        ->shouldReceive('deleteDirectory')
+        ->once()
+        ->with(storage_path('app/public/users'))
+        ->andReturnTrue();
+
+    seed(AdminSeeder::class);
+
+    expect(User::query()->count())->toBe(1);
+});
+
+it('never deletes a thumbnail of a user in production', function (): void {
+    File::partialMock()
+        ->shouldReceive('deleteDirectory')
+        ->never();
+
+    app()->detectEnvironment(fn (): string => 'production');
+
+    app(AdminSeeder::class)();
+
+    expect(User::query()->count())->toBe(1);
+});

@@ -5,157 +5,62 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use App\Enums\ImageFormatEnum;
-use App\Rules\IsValidPath;
+use App\Enums\ImageQualityEnum;
+use App\Jobs\ConvertImageJob;
+use App\Models\Image;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Image;
-use Illuminate\Support\LazyCollection;
-use Illuminate\Support\ValidatedInput;
-use Illuminate\Validation\Rule;
-use Symfony\Component\Finder\SplFileInfo;
-use Throwable;
 
-#[Signature('format:images {--format=} {--path=}')]
-#[Description('This command formats images to the desired format given a path.')]
+/*
+ * Each photo remembers the format it was stored in,
+ * so changing the format of a quality breaks none of
+ * them. This sends the ones stored in an older format
+ * to the queue, to be stored again in the new one.
+ */
+#[Signature('format:images')]
+#[Description('Store again, in the background, the photos whose format the configuration no longer asks for.')]
 final class FormatImagesCommand extends Command
 {
-    private string $successMessage = 'There are no images to format.';
-
-    /**
-     * @throws Throwable
-     */
     public function handle(): void
     {
-        /**
-         * @var array<string,string> $options
-         */
-        $options = $this->options();
+        $outdatedImages = Image::query()
+            ->with('property:id,uuid')
+            ->whereFormatIsOutdated();
 
-        $validated = $this->validateInput($options);
+        $count = $outdatedImages->count();
 
-        $this->formatSeederImages(
-            ImageFormatEnum::from($validated->string('format')->toString()),
-            $validated->string('path')->toString(),
-        );
-    }
-
-    /**
-     * @param  array<string,string>  $options
-     *
-     * @throws Throwable
-     */
-    private function validateInput(array $options): ValidatedInput
-    {
-        $validator = validator($options, [
-            'format' => ['required', 'string', Rule::enum(ImageFormatEnum::class)],
-            'path' => ['required', 'string', Rule::custom(IsValidPath::class)],
-        ]);
-
-        if ($validator->fails()) {
-            $this->fail($validator->errors()->first());
-        }
-
-        return $validator->safe();
-    }
-
-    private function formatSeederImages(ImageFormatEnum $format, string $path): void
-    {
-        $this->startMessage($format->toUpper());
-
-        $images = $this->filterUnformattedImages($path, $format);
-
-        if ($images->isNotEmpty()) {
-            $this->formatImages($images, $format);
-        }
-
-        $this->outputSuccessMessage();
-    }
-
-    private function startMessage(string $format): void
-    {
-        $this->newLine();
-        $this->info("Formatting images to $format format...");
-    }
-
-    private function isImage(string $path): bool
-    {
-        return rescue(function () use ($path): bool {
-            Image::fromPath($path)->dimensions();
-
-            return true;
-        }, false, report: false);
-    }
-
-    /**
-     * @return LazyCollection<int, SplFileInfo>
-     */
-    private function filterUnformattedImages(string $folderPath, ImageFormatEnum $format): LazyCollection
-    {
-        return LazyCollection::make(File::allFiles($folderPath))
-            ->filter(function (SplFileInfo $file): bool {
-                return $this->isImage($file->getPathname());
-            })->filter(function (SplFileInfo $file) use ($format): bool {
-                return $this->getImageFormat($file->getPathname())
-                    ->isNotEqualTo($format);
+        $outdatedImages->lazyById()
+            ->each(function (Image $image): void {
+                ConvertImageJob::dispatch(
+                    $image,
+                    $this->getOutdatedFormat($image, ImageQualityEnum::Low),
+                    $this->getOutdatedFormat($image, ImageQualityEnum::High),
+                );
             });
-    }
 
-    /**
-     * @throws Throwable
-     */
-    private function getImageFormat(string $path): ImageFormatEnum
-    {
-        $imageFormat = str($path)
-            ->afterLast('.')
-            ->toString();
-
-        return ImageFormatEnum::from($imageFormat);
-    }
-
-    /**
-     * @param  LazyCollection<int, SplFileInfo>  $images
-     */
-    private function formatImages(LazyCollection $images, ImageFormatEnum $format): void
-    {
         $this->newLine();
 
-        $bar = $this->output->createProgressBar($count = $images->count());
-        $bar->start();
+        if ($count === 0) {
+            $this->output->success('There are no images to format.');
 
-        $images->each(function (SplFileInfo $file) use ($format, $bar): void {
-            $this->formatImage($file->getPathname(), $format);
-            $bar->advance();
-        });
+            return;
+        }
 
-        $bar->finish();
-
-        $this->successMessage = str('image')
-            ->plural($count > 1 ? 2 : 1)
-            ->prepend("$count ")
-            ->append(' have been formatted successfully.')
-            ->toString();
-    }
-
-    private function formatImage(string $path, ImageFormatEnum $format): void
-    {
-        $image = str($path)
-            ->beforeLast('.')
-            ->append($format->getExtension())
+        $images = str('image')
+            ->plural($count)
             ->toString();
 
-        File::put(
-            $image,
-            $format->getEncodeMethod(Image::fromPath($path))->toBytes(),
-        );
-
-        File::delete($path);
+        $this->output->success("$count $images will be formatted in the background.");
     }
 
-    private function outputSuccessMessage(): void
+    // The format the configuration asks for, or null when the version is already in it and stays as it is.
+    private function getOutdatedFormat(Image $image, ImageQualityEnum $quality): ?ImageFormatEnum
     {
-        $this->newLine(2);
-        $this->output->success($this->successMessage);
+        $format = $quality->getFormat();
+
+        return $image->getFormat($quality)->isNotEqualTo($format)
+            ? $format
+            : null;
     }
 }

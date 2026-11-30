@@ -11,6 +11,7 @@ use Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRecto
 use Rector\Privatization\Rector\MethodCall\PrivatizeLocalGetterToPropertyRector;
 use RectorLaravel\Rector\FuncCall\AppToResolveRector;
 use RectorLaravel\Rector\MethodCall\ConvertEnumerableToArrayToAllRector;
+use RectorLaravel\Rector\StaticCall\DispatchToHelperFunctionsRector;
 use RectorLaravel\Set\LaravelSetList;
 
 return RectorConfig::configure()
@@ -34,6 +35,7 @@ return RectorConfig::configure()
         ConvertEnumerableToArrayToAllRector::class,   // a collection becomes an array with toArray(), never all()
         AddOverrideAttributeToOverriddenPropertiesRector::class, // models declare $guarded and $hidden without attributes
         IssetOnPropertyObjectToPropertyExistsRector::class, // a null check is isset() or is_null(), never !== null
+        DispatchToHelperFunctionsRector::class,       // a job dispatches itself: ConvertImageJob::dispatch(...), never dispatch(new ...)
     ])->withPreparedSets(
         deadCode: true,
         codeQuality: true,

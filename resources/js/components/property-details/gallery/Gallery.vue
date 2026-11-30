@@ -174,7 +174,7 @@ onMounted((): void => {
                             @click="currentImage = image.uuid"
                         >
                             <img
-                                :src="image.url"
+                                :src="image.lowQualityUrl"
                                 loading="lazy"
                                 decoding="async"
                                 alt="Property Photo"
@@ -194,7 +194,7 @@ onMounted((): void => {
                         aria-label="View larger image"
                     >
                         <img
-                            :src="getCurrentImage?.url"
+                            :src="getCurrentImage?.highQualityUrl"
                             alt="Property Photo"
                             class="h-[300px] w-full cursor-zoom-in object-cover sm:h-[400px] md:h-[500px]"
                         />
@@ -205,7 +205,7 @@ onMounted((): void => {
             <Modal v-model="isPreviewOpen">
                 <div class="flex items-center justify-center">
                     <img
-                        :src="getCurrentImage?.url"
+                        :src="getCurrentImage?.highQualityUrl"
                         alt="Property Photo"
                         class="max-h-[65vh] w-auto max-w-full rounded-md"
                     />

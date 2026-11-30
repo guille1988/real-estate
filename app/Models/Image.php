@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Builders\ImageBuilder;
+use App\Enums\ImageFormatEnum;
+use App\Enums\ImageQualityEnum;
 use App\Policies\ImagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ImageFactory;
@@ -24,7 +26,8 @@ use Illuminate\Support\Facades\Storage;
 /**
  * @property-read int $id
  * @property-read string $uuid
- * @property-read string $path
+ * @property-read ImageFormatEnum $low_quality_format
+ * @property-read ImageFormatEnum $high_quality_format
  * @property-read bool $is_default
  * @property-read int $property_id
  * @property-read CarbonImmutable|null $created_at
@@ -51,7 +54,8 @@ final class Image extends Model
         return [
             'id' => 'integer',
             'uuid' => 'string',
-            'path' => 'string',
+            'low_quality_format' => ImageFormatEnum::class,
+            'high_quality_format' => ImageFormatEnum::class,
             'is_default' => 'boolean',
             'property_id' => 'integer',
             'created_at' => 'datetime',
@@ -67,10 +71,29 @@ final class Image extends Model
         return ['uuid'];
     }
 
-    public function getUrl(): string
+    // The folder of the photo holds one file per quality, all with the same name in every photo.
+    public function getFolderPath(): string
+    {
+        return "{$this->property->getFolderPath()}/$this->uuid";
+    }
+
+    public function getFormat(ImageQualityEnum $quality): ImageFormatEnum
+    {
+        return match ($quality) {
+            ImageQualityEnum::Low => $this->low_quality_format,
+            ImageQualityEnum::High => $this->high_quality_format,
+        };
+    }
+
+    public function getFilePath(ImageQualityEnum $quality): string
+    {
+        return "{$this->getFolderPath()}/{$quality->getFileName($this->getFormat($quality))}";
+    }
+
+    public function getUrl(ImageQualityEnum $quality): string
     {
         return Storage::disk('images')
-            ->url($this->path);
+            ->url($this->getFilePath($quality));
     }
 
     public function isDefault(): bool
@@ -78,32 +101,14 @@ final class Image extends Model
         return $this->is_default;
     }
 
-    public function getFolderPath(): string
-    {
-        return str($this->path)
-            ->beforeLast('/')
-            ->toString();
-    }
-
     public function deleteCompletely(): void
     {
         $wasDeleted = Storage::disk('images')
-            ->delete($this->path);
+            ->deleteDirectory($this->getFolderPath());
 
         if ($wasDeleted) {
             $this->delete();
-            $this->deleteFolderIfEmpty();
-        }
-    }
-
-    public function deleteFolderIfEmpty(): void
-    {
-        $remainingFiles = Storage::disk('images')
-            ->allFiles($this->getFolderPath());
-
-        if (count($remainingFiles) === 0) {
-            Storage::disk('images')
-                ->deleteDirectory($this->getFolderPath());
+            $this->property->deleteFolderIfEmpty();
         }
     }
 

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ImageQualityEnum;
 use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyRoomEnum;
@@ -374,38 +375,26 @@ it('destroys a property together with its records and its folder of photos', fun
     $property = Property::factory()
         ->create();
 
-    $folderPath = str($property->type->plural())
-        ->append('/', $property->uuid)
-        ->toString();
-
-    $createFilePath = fn (string $name): string => str($folderPath)
-        ->append('/', $name, '.', config()->string('images.default_format'))
-        ->toString();
-
-    $hasBeenCreated = Storage::disk('images')
-        ->makeDirectory($folderPath);
-
-    expect($hasBeenCreated)
-        ->toBeTrue();
+    $folderPath = $property->getFolderPath();
 
     $defaultImage = Image::factory()
         ->default()
         ->for($property)
-        ->create(['path' => $createFilePath('default')]);
+        ->create();
 
     $imageOne = Image::factory()
-        ->default()
+        ->notDefault()
         ->for($property)
-        ->create(['path' => $createFilePath('1')]);
+        ->create();
 
     $imageTwo = Image::factory()
-        ->default()
+        ->notDefault()
         ->for($property)
-        ->create(['path' => $createFilePath('2')]);
+        ->create();
 
     foreach ([$defaultImage, $imageOne, $imageTwo] as $image) {
         Storage::disk('images')
-            ->put($image->path, 'photo');
+            ->put($image->getFilePath(ImageQualityEnum::Low), 'photo');
     }
 
     $amenityOne = Amenity::factory()
@@ -445,9 +434,9 @@ it('destroys a property together with its records and its folder of photos', fun
 
     $paths = [
         $folderPath,
-        $defaultImage->path,
-        $imageOne->path,
-        $imageTwo->path,
+        $defaultImage->getFolderPath(),
+        $imageOne->getFolderPath(),
+        $imageTwo->getFolderPath(),
     ];
 
     foreach ($paths as $path) {
@@ -466,38 +455,26 @@ it('bulk destroys the selected properties together with their records and their 
     $property = Property::factory()
         ->create();
 
-    $folderPath = str($property->type->plural())
-        ->append('/', $property->uuid)
-        ->toString();
-
-    $createFilePath = fn (string $name): string => str($folderPath)
-        ->append('/', $name, '.', config()->string('images.default_format'))
-        ->toString();
-
-    $hasBeenCreated = Storage::disk('images')
-        ->makeDirectory($folderPath);
-
-    expect($hasBeenCreated)
-        ->toBeTrue();
+    $folderPath = $property->getFolderPath();
 
     $defaultImage = Image::factory()
         ->default()
         ->for($property)
-        ->create(['path' => $createFilePath('default')]);
+        ->create();
 
     $imageOne = Image::factory()
-        ->default()
+        ->notDefault()
         ->for($property)
-        ->create(['path' => $createFilePath('1')]);
+        ->create();
 
     $imageTwo = Image::factory()
-        ->default()
+        ->notDefault()
         ->for($property)
-        ->create(['path' => $createFilePath('2')]);
+        ->create();
 
     foreach ([$defaultImage, $imageOne, $imageTwo] as $image) {
         Storage::disk('images')
-            ->put($image->path, 'photo');
+            ->put($image->getFilePath(ImageQualityEnum::Low), 'photo');
     }
 
     $amenityOne = Amenity::factory()
@@ -537,9 +514,9 @@ it('bulk destroys the selected properties together with their records and their 
 
     $paths = [
         $folderPath,
-        $defaultImage->path,
-        $imageOne->path,
-        $imageTwo->path,
+        $defaultImage->getFolderPath(),
+        $imageOne->getFolderPath(),
+        $imageTwo->getFolderPath(),
     ];
 
     foreach ($paths as $path) {

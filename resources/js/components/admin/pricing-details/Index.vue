@@ -154,7 +154,12 @@ const {
                                     />
                                 </td>
                                 <ImageWithText
-                                    :image="pricingDetail.propertyDefaultImage"
+                                    :image="
+                                        pricingDetail.propertyLowQualityImage
+                                    "
+                                    :preview="
+                                        pricingDetail.propertyHighQualityImage
+                                    "
                                     :text="pricingDetail.propertyTitle"
                                 />
                                 <Text :text="pricingDetail.name" />
