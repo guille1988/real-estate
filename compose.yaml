@@ -24,6 +24,7 @@ services:
         depends_on:
             - mysql
             - redis
+            - mailpit
     horizon:
         image: 'sail-8.5/app'
         command: php artisan horizon:listen --poll
@@ -59,7 +60,7 @@ services:
             - mysql
             - redis
     mysql:
-        image: 'mysql/mysql-server:8.0'
+        image: 'mysql:8.4'
         ports:
             - '${FORWARD_DB_PORT:-3306}:3306'
         environment:
@@ -69,6 +70,7 @@ services:
             MYSQL_USER: '${DB_USERNAME}'
             MYSQL_PASSWORD: '${DB_PASSWORD}'
             MYSQL_ALLOW_EMPTY_PASSWORD: 1
+            MYSQL_EXTRA_OPTIONS: '${MYSQL_EXTRA_OPTIONS:-}'
         volumes:
             - 'real_estate-mysql:/var/lib/mysql'
             - './vendor/laravel/sail/database/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
@@ -97,6 +99,13 @@ services:
                 - ping
             retries: 3
             timeout: 5s
+    mailpit:
+        image: 'axllent/mailpit:latest'
+        ports:
+            - '${FORWARD_MAILPIT_PORT:-1025}:1025'
+            - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
+        networks:
+            - real_estate
 networks:
     real_estate:
         driver: bridge

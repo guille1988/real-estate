@@ -60,7 +60,7 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 | Component                | Detail                                               |
 | ------------------------ | ---------------------------------------------------- |
 | Local environment        | Laravel Sail (Docker Compose)                        |
-| Database                 | MySQL 8.0                                            |
+| Database                 | MySQL 8.4                                            |
 | Cache / session / queues | Redis (alpine)                                       |
 | Workers                  | Dedicated container running Horizon via Supervisor   |
 | Scheduler                | Dedicated container running `schedule:run` in a loop |
@@ -136,15 +136,16 @@ Team, Clients, Testimonials, FAQ, and Office Locations currently have **no scree
 
 ## Infrastructure and Docker
 
-The development environment runs entirely on **Laravel Sail** (`docker-compose.yml`), with 5 services:
+The development environment runs entirely on **Laravel Sail** (`compose.yaml`), with 6 services:
 
 | Service     | Image / build                              | Role                                                       |
 | ----------- | ------------------------------------------ | ---------------------------------------------------------- |
 | `app`       | Sail PHP 8.5 runtime                       | Application (HTTP + Vite dev server)                       |
-| `mysql`     | `mysql/mysql-server:8.0`                   | Database                                                   |
+| `mysql`     | `mysql:8.4`                                | Database                                                   |
 | `redis`     | `redis:alpine`                             | Cache, session, and queues                                 |
 | `horizon`   | Sail PHP 8.5 runtime (same image as `app`) | Runs Laravel Horizon (`php artisan horizon:listen --poll`) |
 | `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`)           |
+| `mailpit`   | `axllent/mailpit:latest`                   | Catches the mail the app sends, at http://localhost:8025   |
 
 This setup is intended for **local development**. Today the repo does not include:
 
@@ -187,19 +188,22 @@ The site will be available at `http://localhost` (or whatever port `APP_PORT` is
 
 Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 
-| Command             | What it does                                                                                                                               |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `make init`         | Brings up containers + full setup + `npm run dev`                                                                                          |
-| `make init-ssr`     | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
-| `make al`           | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches                                        |
-| `make all`          | `al` + the full test suite                                                                                                                 |
-| `make whole`        | `composer update` + `all`                                                                                                                  |
-| `make migrate-seed` | `artisan migrate:fresh --seed`                                                                                                             |
-| `make wayfinder`    | Regenerates the typed route helpers in `resources/js/{actions,routes,wayfinder}`                                                           |
-| `make clear`        | `artisan clear:all`                                                                                                                        |
-| `make test`         | `composer test` (see details below)                                                                                                        |
-| `make build`        | `sail build --no-cache`                                                                                                                    |
-| `make down`         | `sail down`                                                                                                                                |
+| Command              | What it does                                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `make init`          | Brings up containers + full setup + `npm run dev`                                                                                          |
+| `make init-ssr`      | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
+| `make al`            | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches                                        |
+| `make all`           | `al` + the full test suite, the browser tests and the stress tests                                                                         |
+| `make whole`         | `composer update` + `all`                                                                                                                  |
+| `make migrate-seed`  | `artisan migrate:fresh --seed`                                                                                                             |
+| `make wayfinder`     | Regenerates the typed route helpers in `resources/js/{actions,routes,wayfinder}`                                                           |
+| `make clear`         | `artisan clear:all`                                                                                                                        |
+| `make test`          | `composer test` (see details below)                                                                                                        |
+| `make test-browser`  | Builds the frontend and runs the browser tests (`composer test:browser`, a real Chromium through Playwright)                               |
+| `make test-stress`   | Runs the stress tests against the running application (`composer test:stress`)                                                             |
+| `make test-baseline` | Records from scratch the state TIA uses to run only the tests a change affects (`pest --tia --fresh`)                                      |
+| `make build`         | `sail build --no-cache`                                                                                                                    |
+| `make down`          | `sail down`                                                                                                                                |
 
 The most relevant `composer.json` / `package.json` scripts:
 

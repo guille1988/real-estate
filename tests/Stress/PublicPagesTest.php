@@ -14,8 +14,13 @@ use function Pest\Stressless\stress;
 it('keeps answering a public page fast while many visitors ask for it at once', function (string $path): void {
     $url = url($path);
 
-    // The first request fills the cache of the page; the load measures the page as visitors get it.
-    Http::get($url)->throw();
+    /*
+     * The first request fills the cache of the page; the load measures the page as visitors get it.
+     * Right after the load of the page before, the limiter may still refuse it for a second.
+     */
+    Http::retry(3, 1000)
+        ->get($url)
+        ->throw();
 
     $result = stress($url)
         ->concurrently(5)
