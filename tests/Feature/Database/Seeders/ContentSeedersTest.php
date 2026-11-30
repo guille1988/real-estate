@@ -27,11 +27,7 @@ it('seeds the content in production while its table is empty', function (string 
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    $instance = app($seeder);
-
-    throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
-
-    $instance();
+    app()->call($seeder);
 
     expect($model::query()->count())->toBeGreaterThan(0);
 })->with([
@@ -46,7 +42,7 @@ it('seeds the answers of every question in production while there are none', fun
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    app(FaqItemSeeder::class)();
+    app()->call(FaqItemSeeder::class);
 
     expect(FaqItem::query()->count())->toBeGreaterThan(0);
 });
@@ -60,11 +56,7 @@ it('keeps in production the content that already exists', function (string $seed
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    $instance = app($seeder);
-
-    throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
-
-    $instance();
+    app()->call($seeder);
 
     expect($model::query()->count())->toBe(1);
 })->with([
@@ -90,11 +82,7 @@ it('copies the images and seeds the content in production while its table is emp
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    $instance = app($seeder);
-
-    throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
-
-    $instance();
+    app()->call($seeder);
 
     expect($model::query()->count())->toBeGreaterThan(0);
 })->with([

@@ -26,8 +26,8 @@ services:
             - phpstan.broker.expressionTypeResolverExtension
 
 rules:
+    - App\Extensions\PHPStan\InvokableThroughContainerRule
     - App\Extensions\PHPStan\NoArrayBracketAccessRule
-    - App\Extensions\PHPStan\NoExplicitInvokeCallRule
     - App\Extensions\PHPStan\NoForeachOverCollectionRule
     - App\Extensions\PHPStan\NoNativeFunctionRule
     - App\Extensions\PHPStan\NoNeedlessInterpolationBracesRule

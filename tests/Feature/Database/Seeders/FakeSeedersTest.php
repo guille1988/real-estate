@@ -34,11 +34,7 @@ it('seeds no made-up record in production and touches no image', function (strin
 
     app()->detectEnvironment(fn (): string => 'production');
 
-    $instance = app($seeder);
-
-    throw_unless($instance instanceof Seeder, "[$seeder] is not a seeder.");
-
-    $instance();
+    app()->call($seeder);
 
     expect($model::query()->count())->toBe(0);
 })->with([
