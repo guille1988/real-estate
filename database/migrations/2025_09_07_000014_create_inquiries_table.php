@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('last_name');
             $table->string('email');
             $table->string('phone');
-            $table->string('message')->nullable();
+            $table->text('message')->nullable();
             $table->timestamp('read_at')->nullable();
             $table->foreignIdFor(Property::class)->constrained();
             $table->timestamps();

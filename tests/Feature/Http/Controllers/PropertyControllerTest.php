@@ -362,7 +362,7 @@ it('submits an inquiry', function (array $data): void {
 
     expect($inquiry)->toMatchArray($stored);
 })->with([
-    [
+    'a short message' => [
         [
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
@@ -371,6 +371,21 @@ it('submits an inquiry', function (array $data): void {
                 ->safeEmail(),
             'phone' => fake()->phoneNumber(),
             'message' => fake()->realText(),
+            'terms_agreed' => true,
+            'captcha_token' => 'a-token',
+        ],
+    ],
+    'a message as long as the form accepts' => [
+        [
+            'first_name' => fake()->firstName(),
+            'last_name' => fake()->lastName(),
+            'email' => fake()
+                ->unique()
+                ->safeEmail(),
+            'phone' => fake()->phoneNumber(),
+            'message' => str('a')
+                ->repeat(2000)
+                ->toString(),
             'terms_agreed' => true,
             'captcha_token' => 'a-token',
         ],
