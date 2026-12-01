@@ -6,6 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AmenityBulkDestroyController;
 use App\Http\Controllers\Admin\AmenityController;
+use App\Http\Controllers\Admin\AppearanceController as AdminAppearanceController;
 use App\Http\Controllers\Admin\ContactMessageBulkDestroyController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Admin\ImageController;
 use App\Http\Controllers\Admin\ImageMarkAsDefaultController;
 use App\Http\Controllers\Admin\InquiryBulkDestroyController;
 use App\Http\Controllers\Admin\InquiryController;
+use App\Http\Controllers\Admin\LocaleController as AdminLocaleController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\PricingDetailBulkDestroyController;
 use App\Http\Controllers\Admin\PricingDetailController;
@@ -25,8 +27,10 @@ use App\Http\Controllers\Admin\PropertyMessageController as AdminPropertyMessage
 use App\Http\Controllers\Admin\SubscriberBulkDestroyController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
 use App\Http\Controllers\Admin\TwoFactorChallengeController;
+use App\Http\Controllers\AppearanceController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\PropertyInquiryController;
 use App\Http\Controllers\PropertyMessageController;
@@ -91,6 +95,22 @@ Route::post('subscribers', SubscriberController::class)
     ->name('subscribers')
     ->middleware(ThrottleRequests::using('form'));
 
+Route::controller(AppearanceController::class)
+    ->prefix('appearance')
+    ->name('appearance.')
+    ->group(function (): void {
+        Route::put('', 'update')
+            ->name('update');
+    });
+
+Route::controller(LocaleController::class)
+    ->prefix('locale')
+    ->name('locale.')
+    ->group(function (): void {
+        Route::put('', 'update')
+            ->name('update');
+    });
+
 Route::get('admin', AdminController::class)
     ->name('admin');
 
@@ -135,6 +155,22 @@ Route::middleware([Authenticate::using('web'), EncryptHistory::class])
     ->group(function (): void {
         Route::get('dashboard', DashboardController::class)
             ->name('dashboard');
+
+        Route::controller(AdminAppearanceController::class)
+            ->prefix('appearance')
+            ->name('appearance.')
+            ->group(function (): void {
+                Route::put('', 'update')
+                    ->name('update');
+            });
+
+        Route::controller(AdminLocaleController::class)
+            ->prefix('locale')
+            ->name('locale.')
+            ->group(function (): void {
+                Route::put('', 'update')
+                    ->name('update');
+            });
 
         Route::controller(ProfileController::class)
             ->prefix('profile')

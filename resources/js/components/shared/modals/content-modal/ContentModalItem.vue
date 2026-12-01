@@ -8,7 +8,9 @@ const { item }: { item: ContentModalItemInterface } = defineProps<{
 
 <template>
     <div>
-        <h3 class="mt-6 text-xl font-semibold text-purple-400">
+        <h3
+            class="mt-6 text-xl font-semibold text-purple-600 dark:text-purple-400"
+        >
             {{ item.subtitle }}
         </h3>
 

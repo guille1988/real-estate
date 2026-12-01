@@ -58,25 +58,6 @@ it('stores again in the format of its quality a version left in an older one, ke
         ->and(File::exists("$photoFolder/{$quality->getFileName($quality->getFormat())}"))->toBeTrue();
 });
 
-it('stores a thumbnail of the team and the testimonials in the low quality, keeping its name', function (string $folder): void {
-    $storage = storage_path('framework/testing/seeders');
-    File::deleteDirectory($storage);
-    app()->useStoragePath($storage);
-
-    $seederFolder = storage_path($folder);
-    File::ensureDirectoryExists($seederFolder);
-    $photo = UploadedFile::fake()->image('photo.png');
-    File::copy($photo->path(), "$seederFolder/someone.png");
-
-    artisan('format:seeder-images')
-        ->assertSuccessful();
-
-    $extension = ImageQualityEnum::Low->getFormat()->getExtension();
-
-    expect(File::files($seederFolder))->toHaveCount(1)
-        ->and(File::exists("$seederFolder/someone$extension"))->toBeTrue();
-})->with(FormatSeederImagesCommand::THUMBNAILS);
-
 it('leaves alone a file that is not a photo, and has nothing to format when every photo is converted', function (): void {
     $storage = storage_path('framework/testing/seeders');
     File::deleteDirectory($storage);

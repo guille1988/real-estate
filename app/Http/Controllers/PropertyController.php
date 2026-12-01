@@ -16,10 +16,8 @@ use App\Enums\PropertyTypeEnum;
 use App\Http\Requests\PropertyRequest;
 use App\Http\Resources\IndexPropertyResource;
 use App\Http\Resources\ShowPropertyResource;
-use App\Models\Faq;
 use App\Models\Property;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Inertia\Response;
@@ -45,14 +43,17 @@ final class PropertyController
             ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
             : $listing();
 
+        // The options spell their numbers in the language of the page, so each language keeps its own.
+        $locale = app()->getLocale();
+
         $bathrooms = fn (): array => cache()->rememberUnlessEmpty(
-            'bathrooms_range',
+            "bathrooms_range_$locale",
             fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
             CacheTagEnum::Properties,
         );
 
         $bedrooms = fn (): array => cache()->rememberUnlessEmpty(
-            'bedrooms_range',
+            "bedrooms_range_$locale",
             fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
             CacheTagEnum::Properties,
         );
@@ -76,8 +77,11 @@ final class PropertyController
     #[Authorize('showPublicly', 'property')]
     public function show(Property $property): Response
     {
+        // The property shows its area and the categories of its prices in the language of the page.
+        $locale = app()->getLocale();
+
         $cachedProperty = cache()->rememberWithTtl(
-            "property_$property->uuid",
+            "property_{$property->uuid}_$locale",
             function () use ($property): JsonResource {
                 return $property->load([
                     'amenities',
@@ -88,21 +92,8 @@ final class PropertyController
             CacheTagEnum::Properties,
         );
 
-        $faq = fn (): array => cache()
-            ->rememberWithTtl('faq', function (): ResourceCollection {
-                return Faq::query()
-                    ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
-                    ->get([
-                        'id',
-                        'uuid',
-                        'title',
-                        'description',
-                    ])->toResourceCollection();
-            });
-
         return inertia()->render(PageEnum::PropertyDetails, [
             'property' => fn (): array => $cachedProperty,
-            'faq' => $faq,
         ]);
     }
 }

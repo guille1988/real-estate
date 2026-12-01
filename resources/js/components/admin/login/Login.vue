@@ -3,9 +3,14 @@ import type { InertiaForm } from '@inertiajs/vue3';
 import { useForm } from '@inertiajs/vue3';
 
 import LoginController from '@/actions/App/Http/Controllers/Admin/LoginController';
+import AppearanceController from '@/actions/App/Http/Controllers/AppearanceController';
 import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
+import AppearanceSwitcher from '@/components/shared/appearance/AppearanceSwitcher.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
+import LocaleSwitcher from '@/components/shared/locale/LocaleSwitcher.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
+import { update } from '@/routes/locale';
 import type { LoginFormInterface } from '@/types/admin/interfaces/LoginFormInterface';
 
 const form: InertiaForm<LoginFormInterface> = useForm<LoginFormInterface>({
@@ -25,23 +30,29 @@ const submit = (): void => {
 
 <template>
     <div
-        class="flex min-h-screen w-full flex-col items-center justify-center bg-black px-6 pb-64 lg:px-8"
+        class="relative flex min-h-screen w-full flex-col items-center justify-center bg-canvas px-6 pb-64 lg:px-8"
     >
-        <div class="text-white sm:mx-auto sm:w-full sm:max-w-sm">
+        <!-- Nobody has signed in yet, so the choice is the visitor's, kept like the one of the public site. -->
+        <div class="absolute top-4 right-4 flex items-center gap-x-1">
+            <AppearanceSwitcher :url="AppearanceController.update.url()" />
+            <LocaleSwitcher :url="update.url()" />
+        </div>
+
+        <div class="text-ink sm:mx-auto sm:w-full sm:max-w-sm">
             <div class="flex justify-center">
                 <RealEstateIcon :height="64" :width="64" />
             </div>
         </div>
 
-        <div class="mt-10 text-white sm:mx-auto sm:w-full sm:max-w-sm">
+        <div class="mt-10 text-ink sm:mx-auto sm:w-full sm:max-w-sm">
             <form @submit.prevent="submit()" class="w-full space-y-6">
                 <div class="flex flex-col">
                     <TextInput
                         id="email"
-                        label="E-mail address"
+                        :label="t('admin.auth.email')"
                         v-model="form.email"
                         type="email"
-                        placeholder="Enter your e-mail"
+                        :placeholder="t('admin.auth.email_placeholder')"
                     />
                     <div
                         v-if="form.errors.email"
@@ -54,10 +65,10 @@ const submit = (): void => {
                 <div class="flex flex-col">
                     <TextInput
                         id="password"
-                        label="Password"
+                        :label="t('admin.auth.password')"
                         v-model="form.password"
                         type="password"
-                        placeholder="Enter your password"
+                        :placeholder="t('admin.auth.password_placeholder')"
                     />
                     <div
                         v-if="form.errors.password"
@@ -76,8 +87,10 @@ const submit = (): void => {
                             'cursor-not-allowed opacity-50': form.processing,
                         }"
                     >
-                        <span v-if="!form.processing">Sign in</span>
-                        <span v-else>Signing in...</span>
+                        <span v-if="!form.processing">{{
+                            t('admin.auth.sign_in')
+                        }}</span>
+                        <span v-else>{{ t('admin.auth.signing_in') }}</span>
                     </button>
                 </div>
             </form>

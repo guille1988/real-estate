@@ -13,6 +13,7 @@ import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
 import type { EditPricingDetailInterface } from '@/types/admin/interfaces/EditPricingDetailInterface';
 import type { UpdatePricingDetailInterface } from '@/types/admin/interfaces/UpdatePricingDetailInterface';
@@ -47,7 +48,7 @@ const submit = (): void => {
     form.patch(PricingDetailController.update.url(pricingDetail.uuid), {
         preserveScroll: true,
         onSuccess: (): void => {
-            toast.success('Pricing detail updated successfully.');
+            toast.success(t('admin.pricing_details.edit.updated'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -66,10 +67,12 @@ const submit = (): void => {
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">
-                    Edit Pricing Detail
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.pricing_details.edit.title') }}
                 </h1>
-                <p class="mt-2 text-sm text-gray-300">Edit a pricing detail</p>
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.pricing_details.edit.description') }}
+                </p>
             </div>
             <BackToIndexButton :url="PricingDetailController.index.url()" />
         </div>
@@ -85,10 +88,12 @@ const submit = (): void => {
                     <div>
                         <SearchTextInput
                             id="property"
-                            label="Property"
+                            :label="t('admin.fields.property')"
                             v-model="form.property"
                             :options="properties"
-                            placeholder="Select property"
+                            :placeholder="
+                                t('admin.placeholders.select_property')
+                            "
                         />
                         <div
                             v-if="form.errors.property"
@@ -100,10 +105,12 @@ const submit = (): void => {
                     <div>
                         <TextInput
                             id="name"
-                            label="Name"
+                            :label="t('admin.fields.name')"
                             v-model="form.name"
                             type="text"
-                            placeholder="Pricing detail name"
+                            :placeholder="
+                                t('admin.placeholders.pricing_detail_name')
+                            "
                         />
                         <div
                             v-if="form.errors.name"
@@ -116,10 +123,12 @@ const submit = (): void => {
                     <div>
                         <DropdownInput
                             id="category"
-                            label="Category"
+                            :label="t('admin.fields.category')"
                             v-model="form.category"
                             :options="categories"
-                            placeholder="Select category"
+                            :placeholder="
+                                t('admin.placeholders.select_category')
+                            "
                         />
                         <div
                             v-if="form.errors.category"
@@ -131,7 +140,7 @@ const submit = (): void => {
                     <div>
                         <NumericInput
                             id="price"
-                            label="Price (USD)"
+                            :label="t('admin.fields.price_usd')"
                             v-model="form.price"
                             placeholder="0"
                             :accept-negative-numbers="false"
@@ -147,10 +156,12 @@ const submit = (): void => {
                     <div class="md:col-span-2">
                         <TextAreaInput
                             id="description"
-                            label="Description"
+                            :label="t('admin.fields.description')"
                             v-model="form.description"
                             :rows="5"
-                            placeholder="Describe the pricing detail"
+                            :placeholder="
+                                t('admin.placeholders.describe_pricing_detail')
+                            "
                         />
                         <div
                             v-if="form.errors.description"
@@ -162,7 +173,7 @@ const submit = (): void => {
                 </div>
             </div>
             <div
-                class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-8"
+                class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-ink/10 pt-8"
             >
                 <button
                     type="submit"
@@ -174,9 +185,13 @@ const submit = (): void => {
                             : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                     ]"
                 >
-                    <span v-if="form.processing">Saving...</span>
-                    <span v-else-if="disabled">Please wait...</span>
-                    <span v-else>Save</span>
+                    <span v-if="form.processing">{{
+                        t('shared.actions.saving')
+                    }}</span>
+                    <span v-else-if="disabled">{{
+                        t('shared.actions.please_wait')
+                    }}</span>
+                    <span v-else>{{ t('shared.actions.save') }}</span>
                 </button>
             </div>
         </form>

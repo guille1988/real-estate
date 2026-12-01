@@ -3,6 +3,7 @@ import PropertyController from '@/actions/App/Http/Controllers/PropertyControlle
 import ServiceController from '@/actions/App/Http/Controllers/ServiceController';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
 import ElevateExperienceCard from '@/components/services/elevate-experience/ElevateExperienceCard.vue';
+import { t } from '@/lib/translations';
 import type { HeroSectionCardInterface } from '@/types/app/interfaces/HeroSectionCardInterface';
 
 const getServiceSection = (section: string): string =>
@@ -13,42 +14,39 @@ const cards: HeroSectionCardInterface[] = [
         id: 1,
         url: PropertyController.index.url(),
         icon: 'HouseIcon',
-        description: 'Find Your Dream Home',
+        description: 'services.elevate.cards.find_home',
     },
     {
         id: 2,
         url: getServiceSection('#unlock-property-value'),
         icon: 'DollarSignIcon',
-        description: 'Unlock Property Value',
+        description: 'services.elevate.cards.property_value',
     },
     {
         id: 3,
         url: getServiceSection('#effortless-property-management'),
         icon: 'BuildingIcon',
-        description: 'Effortless Property Management',
+        description: 'services.elevate.cards.property_management',
     },
     {
         id: 4,
         url: getServiceSection('#smart-investments'),
         icon: 'LampIcon',
-        description: 'Smart Investments, Informed Decisions',
+        description: 'services.elevate.cards.smart_investments',
     },
 ];
 </script>
 
 <template>
-    <section class="w-full bg-black py-8 text-white" id="elevate-experience">
+    <section class="w-full bg-canvas py-8 text-ink" id="elevate-experience">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
             <div class="mb-12 max-w-3xl">
                 <ThreeStars />
                 <h2 class="mb-4 text-3xl font-medium">
-                    Elevate Your Real Estate Experience
+                    {{ t('services.elevate.title') }}
                 </h2>
-                <p class="text-gray-400">
-                    Welcome to Real estate, where your real estate aspirations
-                    meet expert guidance. Explore our comprehensive range of
-                    services, each designed to cater to your unique needs and
-                    dreams.
+                <p class="text-shade-400">
+                    {{ t('services.elevate.description') }}
                 </p>
             </div>
 

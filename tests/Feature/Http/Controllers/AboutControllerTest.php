@@ -2,24 +2,27 @@
 
 declare(strict_types=1);
 
+use App\Enums\AssetEnum;
 use App\Enums\PageEnum;
-use App\Models\Client;
-use App\Models\Team;
 use Inertia\Testing\AssertableInertia as Assert;
 
 use function Pest\Laravel\get;
 
-it('renders team on about page', function (): void {
-    Team::factory($count = 4)
-        ->create();
-
-    Client::factory($count)
-        ->create();
+it('sends the photo of every member of the team, under the key the team gives each one', function (): void {
+    $members = collect((array) trans()->get('team'))
+        ->keys();
 
     get(route('about'))
-        ->assertInertia(function (Assert $page) use ($count): void {
+        ->assertInertia(function (Assert $page) use ($members): void {
             $page->component(PageEnum::About->value)
-                ->has('team', $count)
-                ->has('clients', $count);
+                ->has('teamPhotos', $members->count());
+
+            $members->each(function (int|string $member) use ($page): void {
+                $key = str((string) $member)
+                    ->camel()
+                    ->toString();
+
+                $page->where("teamPhotos.$key", AssetEnum::from((string) $member)->getUrl());
+            });
         });
 });

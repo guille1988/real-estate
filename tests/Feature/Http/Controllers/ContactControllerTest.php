@@ -6,7 +6,6 @@ use App\Enums\ContactMessageInquiryTypeEnum;
 use App\Enums\ContactMessageSourceEnum;
 use App\Enums\PageEnum;
 use App\Models\ContactMessage;
-use App\Models\OfficeLocation;
 use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -15,11 +14,7 @@ use function Pest\Laravel\get;
 use function Pest\Laravel\post;
 
 it('renders contact page', function (): void {
-    OfficeLocation::factory($officeLocationsCount = 4)
-        ->create();
-
     $contactPageResponse = [
-        'office_locations' => $officeLocationsCount,
         'inquiry_types' => ContactMessageInquiryTypeEnum::toResponse()->count(),
         'sources' => ContactMessageSourceEnum::toResponse()->count(),
     ];

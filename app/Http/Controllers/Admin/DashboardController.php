@@ -27,8 +27,8 @@ final class DashboardController
         $stats = fn (): array => array_map(
             fn (StatsData $statsData): array => $statsData->toStat(),
             [
-                $getMonthlyStats->execute(Subscriber::class, 'Total Subscribers From Last Month'),
-                $getMonthlyStats->execute(ContactMessage::class, 'Total Contact Messages From Last Month'),
+                $getMonthlyStats->execute(Subscriber::class),
+                $getMonthlyStats->execute(ContactMessage::class),
                 $getTotalUnreadMessagesStats->execute(),
             ],
         );

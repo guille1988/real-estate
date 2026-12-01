@@ -2,6 +2,8 @@
 import type { GlobalEvent } from '@inertiajs/core';
 import { router } from '@inertiajs/vue3';
 import { onUnmounted } from 'vue';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 
 import PropertyMessageBulkDestroyController from '@/actions/App/Http/Controllers/Admin/PropertyMessageBulkDestroyController';
 import PropertyMessageController from '@/actions/App/Http/Controllers/Admin/PropertyMessageController';
@@ -14,14 +16,16 @@ import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
 import SearchBar from '@/components/shared/tables/SearchBar.vue';
 import TableHeader from '@/components/shared/tables/TableHeader.vue';
 import { useTableSelection } from '@/composables/useTableSelection';
+import { budgetLabel, readLabel } from '@/lib/badgeLabels';
+import { propertyTypeLabels } from '@/lib/propertyTypes';
+import { t } from '@/lib/translations';
+import { yesNoOptions } from '@/lib/yesNoOptions';
+import { ResourceEnum } from '@/types/admin/enums/ResourceEnum';
 import type { IndexPropertyMessageInterface } from '@/types/admin/interfaces/IndexPropertyMessageInterface';
 import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
 import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
 import type { PropertyMessageBudgetEnum } from '@/types/app/enums/PropertyMessageBudgetEnum';
-import {
-    PropertyMessageBudgetColors,
-    PropertyMessageBudgetLabels,
-} from '@/types/app/enums/PropertyMessageBudgetEnum';
+import { PropertyMessageBudgetColors } from '@/types/app/enums/PropertyMessageBudgetEnum';
 import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
 import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
@@ -40,16 +44,12 @@ const {
     budget: OptionInterface<PropertyMessageBudgetEnum>[];
 }>();
 
-const read: OptionInterface<number | string>[] = [
-    { label: 'Yes', value: '1' },
-    { label: 'No', value: '0' },
-];
-
-const filters: Record<string, OptionInterface<number | string>[]> = {
-    propertyType: propertyTypes,
-    read: read,
-    budget: budget,
-};
+const filters: ComputedRef<Record<string, OptionInterface<number | string>[]>> =
+    computed((): Record<string, OptionInterface<number | string>[]> => ({
+        propertyType: propertyTypes,
+        read: yesNoOptions(),
+        budget: budget,
+    }));
 
 const badgeColorMapping: Record<string, string> = {
     read: 'green',
@@ -72,9 +72,8 @@ const {
     (): { uuid: string }[] => propertyMessages.data,
     {
         bulkDestroyUrl: PropertyMessageBulkDestroyController.url(),
-        confirmation:
-            'Are you sure you want to delete the selected property messages?. This action cannot be undone.',
-        success: 'Property Messages has been deleted successfully',
+        confirmation: 'admin.property_messages.index.confirm_bulk_delete',
+        success: 'admin.property_messages.index.bulk_deleted',
     },
 );
 
@@ -98,11 +97,11 @@ onUnmounted(stopListening);
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">
-                    Property Messages
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.property_messages.index.title') }}
                 </h1>
-                <p class="mt-2 text-sm text-gray-300">
-                    A list of all property messages.
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.property_messages.index.description') }}
                 </p>
             </div>
             <div class="mt-4 sm:mt-0 sm:flex-1 sm:px-6">
@@ -122,9 +121,17 @@ onUnmounted(stopListening);
                         type="button"
                         @click="bulkDelete"
                         class="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-                        :title="`Delete Selected (${selected.size})`"
+                        :title="
+                            t('shared.table.delete_selected', {
+                                count: selected.size,
+                            })
+                        "
                     >
-                        Delete Selected ({{ selected.size }})
+                        {{
+                            t('shared.table.delete_selected', {
+                                count: selected.size,
+                            })
+                        }}
                     </button>
                 </div>
             </div>
@@ -133,7 +140,7 @@ onUnmounted(stopListening);
             <div class="min-h-0 flex-1 overflow-auto">
                 <div class="inline-block min-w-full py-2 align-middle">
                     <table
-                        class="relative min-w-full table-fixed divide-y divide-white/15"
+                        class="relative min-w-full table-fixed divide-y divide-ink/15"
                     >
                         <thead>
                             <tr>
@@ -142,46 +149,54 @@ onUnmounted(stopListening);
                                         type="checkbox"
                                         :checked="allOnPageSelected"
                                         @change="toggleSelectAll"
-                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                        aria-label="Select all on page"
+                                        class="h-4 w-4 rounded border-shade-600 bg-shade-800 text-purple-600 focus:ring-purple-500 dark:text-purple-500"
+                                        :aria-label="
+                                            t('shared.table.select_all')
+                                        "
                                     />
                                 </th>
                                 <TableHeader
-                                    label="First Name"
+                                    :label="t('admin.columns.first_name')"
                                     column="firstName"
                                 />
                                 <TableHeader
-                                    label="Last Name"
+                                    :label="t('admin.columns.last_name')"
                                     column="lastName"
                                 />
-                                <TableHeader label="E-mail" column="email" />
                                 <TableHeader
-                                    label="Read"
+                                    :label="t('admin.columns.email')"
+                                    column="email"
+                                />
+                                <TableHeader
+                                    :label="t('admin.columns.read')"
                                     column="read"
                                     :sort="false"
                                 />
                                 <TableHeader
-                                    label="Bathrooms"
+                                    :label="t('admin.columns.bathrooms')"
                                     column="bathrooms"
                                 />
                                 <TableHeader
-                                    label="Bedrooms"
+                                    :label="t('admin.columns.bedrooms')"
                                     column="bedrooms"
                                 />
                                 <TableHeader
-                                    label="Property Type"
+                                    :label="t('admin.columns.property_type')"
                                     column="propertyType"
                                 />
-                                <TableHeader label="Budget" column="budget" />
                                 <TableHeader
-                                    label="Actions"
+                                    :label="t('admin.columns.budget')"
+                                    column="budget"
+                                />
+                                <TableHeader
+                                    :label="t('admin.columns.actions')"
                                     column="actions"
                                     :sort="false"
                                 />
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                        <tbody class="divide-y divide-ink/10 bg-shade-900">
                             <tr
                                 v-for="propertyMessage in propertyMessages.data"
                                 :key="propertyMessage.uuid"
@@ -198,8 +213,12 @@ onUnmounted(stopListening);
                                                 propertyMessage.uuid,
                                             )
                                         "
-                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                        :aria-label="`Select ${propertyMessage.email}`"
+                                        class="h-4 w-4 rounded border-shade-600 bg-shade-800 text-purple-600 focus:ring-purple-500 dark:text-purple-500"
+                                        :aria-label="
+                                            t('shared.table.select_row', {
+                                                name: propertyMessage.email,
+                                            })
+                                        "
                                     />
                                 </td>
                                 <Text :text="propertyMessage.firstName" />
@@ -209,21 +228,25 @@ onUnmounted(stopListening);
                                     :badge="
                                         getReadBadge(propertyMessage.readAt)
                                     "
+                                    :label="readLabel(propertyMessage.readAt)"
                                     :mapping="badgeColorMapping"
                                 />
                                 <Text :text="propertyMessage.bathrooms" />
                                 <Text :text="propertyMessage.bedrooms" />
                                 <Badge
                                     :badge="propertyMessage.propertyType"
+                                    :label="
+                                        t(
+                                            propertyTypeLabels[
+                                                propertyMessage.propertyType
+                                            ],
+                                        )
+                                    "
                                     :mapping="PropertyTypeColors"
                                 />
                                 <Badge
                                     :badge="propertyMessage.budget"
-                                    :label="
-                                        PropertyMessageBudgetLabels[
-                                            propertyMessage.budget
-                                        ]
-                                    "
+                                    :label="budgetLabel(propertyMessage.budget)"
                                     :mapping="PropertyMessageBudgetColors"
                                 />
                                 <Actions
@@ -237,7 +260,7 @@ onUnmounted(stopListening);
                                             propertyMessage.uuid,
                                         )
                                     "
-                                    resource="propertyMessage"
+                                    :resource="ResourceEnum.PropertyMessage"
                                 />
                             </tr>
                         </tbody>

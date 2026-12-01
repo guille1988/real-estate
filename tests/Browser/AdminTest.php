@@ -33,8 +33,8 @@ it('lets the administrator create a property from its form', function (): void {
         ->type('#bedrooms', '3')
         ->type('#area', '1200')
         ->type('#price', '450000')
-        ->press('Save')
-        ->assertSee('Property created successfully.')
+        ->press(__('shared.actions.save'))
+        ->assertSee(__('admin.properties.create.created'))
         ->assertNoJavaScriptErrors();
 
     $property = Property::query()->sole();
@@ -59,10 +59,10 @@ it('lets the administrator add an amenity to a property', function (): void {
     visit(route('admin.amenities.create'))
         ->type('#property', 'Sunny house')
         ->click('Sunny house by the lake')
-        ->press('Add')
+        ->press(__('shared.actions.add'))
         ->type('#amenity-description-0', 'A private dock')
-        ->press('Save')
-        ->assertSee('Amenities were created successfully.')
+        ->press(__('shared.actions.save'))
+        ->assertSee(__('admin.amenities.create.created'))
         ->assertNoJavaScriptErrors();
 
     $amenity = Amenity::query()->sole();
@@ -90,12 +90,12 @@ it('lets the administrator delete several properties at once from the list', fun
     $page = visit(route('admin.properties.index'))
         ->check('input[aria-label="Select Sunny house by the lake"]')
         ->check('input[aria-label="Select Downtown loft"]')
-        ->assertSee('Delete Selected (2)');
+        ->assertSee(__('shared.table.delete_selected', ['count' => 2]));
 
     // The browser of the tests dismisses every confirmation, so this one is answered beforehand.
     $page->script('window.confirm = () => true');
 
-    $page->click('button[title="Delete Selected (2)"]')
+    $page->click('button[title="'.__('shared.table.delete_selected', ['count' => 2]).'"]')
         ->assertDontSee('Downtown loft')
         ->assertSee('Cozy cabin')
         ->assertNoJavaScriptErrors();
@@ -120,12 +120,12 @@ it('shows a message as read in its list once the administrator opens it and goes
     actingAs($administrator);
 
     visit("/admin/$path")
-        ->assertSee('unread')
+        ->assertSee(__('admin.messages.unread'))
         ->click("a[href$=\"/admin/$path/$uuid\"]")
         ->assertPathIs("/admin/$path/$uuid")
         ->back()
-        ->assertSee('read')
-        ->assertDontSee('unread')
+        ->assertSee(__('admin.messages.read'))
+        ->assertDontSee(__('admin.messages.unread'))
         ->assertNoJavaScriptErrors();
 
     expect($message->refresh()->getAttribute('read_at'))->not->toBeNull();
@@ -145,8 +145,8 @@ it('lets the administrator change their name from the profile', function (): voi
     visit(route('admin.profile.edit'))
         ->clear('#name')
         ->type('#name', 'Ada Lovelace')
-        ->press('Save')
-        ->assertSee('Profile saved successfully.')
+        ->press(__('shared.actions.save'))
+        ->assertSee(__('admin.profile.saved'))
         ->assertNoJavaScriptErrors();
 
     expect($administrator->refresh()->name)->toBe('Ada Lovelace');

@@ -6,12 +6,10 @@ import OfficeLocations from '@/components/contact/office-locations/OfficeLocatio
 import type { ContactMessageInquiryTypeEnum } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
 import type { ContactMessageSourceEnum } from '@/types/app/enums/ContactMessageSourceEnum';
 import type { ContactAssetsInterface } from '@/types/app/interfaces/ContactAssetsInterface';
-import type { OfficeLocationInterface } from '@/types/app/interfaces/OfficeLocationInterface';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 
 defineProps<{
     assets: ContactAssetsInterface;
-    officeLocations: OfficeLocationInterface[];
     inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
     sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
@@ -20,6 +18,6 @@ defineProps<{
 <template>
     <GetInTouch />
     <LetsConnect :inquiry-types="inquiryTypes" :sources="sources" />
-    <OfficeLocations :office-locations="officeLocations" />
+    <OfficeLocations />
     <Explore :assets="assets" />
 </template>

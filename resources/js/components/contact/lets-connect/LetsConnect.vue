@@ -14,6 +14,7 @@ import TextInput from '@/components/shared/inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { ContactMessageInquiryTypeEnum } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
 import type { ContactMessageSourceEnum } from '@/types/app/enums/ContactMessageSourceEnum';
 import type { LetsConnectFormInterface } from '@/types/app/interfaces/LetsConnectFormInterface';
@@ -29,9 +30,6 @@ const {
     inquiryTypes: OptionInterface<ContactMessageInquiryTypeEnum>[];
     sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
-
-const successMessage: string =
-    'Thank you for contacting us. We will get back to you as soon as possible.';
 
 const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
 const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
@@ -65,7 +63,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success(successMessage);
+            toast.success(t('contact.form.sent'));
         },
         onError: (): void => {
             clearErrorsLater(form);
@@ -78,20 +76,18 @@ const submit = (): void => {
 </script>
 
 <template>
-    <section class="w-full bg-black py-8 text-white" id="lets-connect">
+    <section class="w-full bg-canvas py-8 text-ink" id="lets-connect">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
             <div class="mb-12">
                 <ThreeStars />
-                <h2 class="mb-4 text-3xl font-medium">Let's Connect</h2>
-                <p class="w-full text-gray-400">
-                    We're excited to connect with you and learn more about your
-                    real estate goals. Use the form below to get in touch with
-                    Real estate.
+                <h2 class="mb-4 text-3xl font-medium">
+                    {{ t('contact.lets_connect.title') }}
+                </h2>
+                <p class="w-full text-shade-400">
+                    {{ t('contact.lets_connect.introduction') }}
                 </p>
-                <p class="w-full text-gray-400">
-                    Whether you're a prospective client, partner, or simply
-                    curious about our services, we're here to answer your
-                    questions and provide the assistance you need.
+                <p class="w-full text-shade-400">
+                    {{ t('contact.lets_connect.audience') }}
                 </p>
             </div>
 
@@ -100,10 +96,12 @@ const submit = (): void => {
                     <div class="flex flex-col">
                         <TextInput
                             id="firstName"
-                            label="First Name:"
+                            :label="t('contact.form.first_name')"
                             v-model="form.firstName"
                             type="text"
-                            placeholder="Enter First Name"
+                            :placeholder="
+                                t('contact.form.first_name_placeholder')
+                            "
                         />
                         <div
                             v-if="form.errors.firstName"
@@ -116,10 +114,12 @@ const submit = (): void => {
                     <div class="flex flex-col">
                         <TextInput
                             id="lastName"
-                            label="Last Name:"
+                            :label="t('contact.form.last_name')"
                             v-model="form.lastName"
                             type="text"
-                            placeholder="Enter Last Name"
+                            :placeholder="
+                                t('contact.form.last_name_placeholder')
+                            "
                         />
                         <div
                             v-if="form.errors.lastName"
@@ -132,10 +132,10 @@ const submit = (): void => {
                     <div class="flex flex-col">
                         <TextInput
                             id="email"
-                            label="Email:"
+                            :label="t('contact.form.email')"
                             v-model="form.email"
                             type="email"
-                            placeholder="Enter Your E-mail"
+                            :placeholder="t('contact.form.email_placeholder')"
                         />
                         <div
                             v-if="form.errors.email"
@@ -148,10 +148,10 @@ const submit = (): void => {
                     <div class="flex flex-col">
                         <TextInput
                             id="phone"
-                            label="Phone:"
+                            :label="t('contact.form.phone')"
                             v-model="form.phone"
                             type="tel"
-                            placeholder="Enter Phone Number"
+                            :placeholder="t('contact.form.phone_placeholder')"
                         />
                         <div
                             v-if="form.errors.phone"
@@ -164,9 +164,11 @@ const submit = (): void => {
                     <div class="flex flex-col">
                         <DropdownInput
                             id="inquiryType"
-                            label="Inquiry Type:"
+                            :label="t('contact.form.inquiry_type')"
                             v-model="form.inquiryType"
-                            placeholder="Select Inquiry Type"
+                            :placeholder="
+                                t('contact.form.inquiry_type_placeholder')
+                            "
                             :options="inquiryTypes"
                         />
                         <div
@@ -180,9 +182,9 @@ const submit = (): void => {
                     <div class="flex flex-col">
                         <DropdownInput
                             id="source"
-                            label="How Did You Hear About Us?:"
+                            :label="t('contact.form.source')"
                             v-model="form.source"
-                            placeholder="Select Source"
+                            :placeholder="t('contact.form.source_placeholder')"
                             :options="sources"
                         />
                         <div
@@ -197,10 +199,10 @@ const submit = (): void => {
                 <div class="mb-6 flex flex-col">
                     <TextAreaInput
                         id="message"
-                        label="Message:"
+                        :label="t('contact.form.message')"
                         v-model="form.message"
                         :rows="6"
-                        placeholder="Enter Your Message Here"
+                        :placeholder="t('contact.form.message_placeholder')"
                     />
                     <div
                         v-if="form.errors.message"
@@ -216,25 +218,25 @@ const submit = (): void => {
                             type="checkbox"
                             id="terms"
                             v-model="form.termsAgreed"
-                            class="mt-1 h-4 w-4 rounded border-neutral-800 bg-neutral-900/30 text-purple-500 focus:ring-purple-500"
+                            class="mt-1 h-4 w-4 rounded border-shade-neutral-800 bg-shade-neutral-900/30 text-purple-600 focus:ring-purple-500 dark:text-purple-500"
                             required
                         />
-                        <label for="terms" class="ml-2 text-sm text-gray-400">
-                            I agree with
+                        <label for="terms" class="ml-2 text-sm text-shade-400">
+                            {{ t('contact.form.agree') }}
                             <button
                                 type="button"
-                                class="text-purple-500 hover:text-purple-400"
+                                class="text-purple-600 hover:text-purple-600 dark:text-purple-500 dark:hover:text-purple-400"
                                 @click="openTermsOfUseModal()"
                             >
-                                Terms of Use
+                                {{ t('contact.form.terms') }}
                             </button>
-                            and
+                            {{ t('contact.form.and') }}
                             <button
                                 type="button"
-                                class="text-purple-500 hover:text-purple-400"
+                                class="text-purple-600 hover:text-purple-600 dark:text-purple-500 dark:hover:text-purple-400"
                                 @click="openPrivacyPolicyModal()"
                             >
-                                Privacy Policy
+                                {{ t('contact.form.privacy') }}
                             </button>
                         </label>
                     </div>
@@ -258,8 +260,10 @@ const submit = (): void => {
                                 !form.termsAgreed || form.processing,
                         }"
                     >
-                        <span v-if="!form.processing">Send Your Message</span>
-                        <span v-else>Sending...</span>
+                        <span v-if="!form.processing">{{
+                            t('contact.form.submit')
+                        }}</span>
+                        <span v-else>{{ t('contact.form.sending') }}</span>
                     </button>
                 </div>
             </form>

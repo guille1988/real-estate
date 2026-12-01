@@ -6,8 +6,12 @@ namespace App\Actions;
 
 use App\Data\Admin\StatsData;
 use App\Enums\ChangeTypeEnum;
+use App\Exceptions\ModelWithoutMonthlyStatsException;
+use App\Models\ContactMessage;
+use App\Models\Subscriber;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Number;
+use Throwable;
 
 final readonly class GetMonthlyStats
 {
@@ -15,9 +19,19 @@ final readonly class GetMonthlyStats
 
     /**
      * @param  class-string<Model>  $model
+     *
+     * @throws Throwable
      */
-    public function execute(string $model, string $name): StatsData
+    public function execute(string $model): StatsData
     {
+        $name = match ($model) {
+            Subscriber::class => __('admin.dashboard.stats.subscribers'),
+            ContactMessage::class => __('admin.dashboard.stats.contact_messages'),
+            default => null,
+        };
+
+        throw_if(is_null($name), ModelWithoutMonthlyStatsException::class);
+
         $now = now()->toImmutable();
 
         $startOfMonth = $now->startOfMonth();

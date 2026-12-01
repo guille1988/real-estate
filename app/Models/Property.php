@@ -6,8 +6,8 @@ namespace App\Models;
 
 use App\Builders\PropertyBuilder;
 use App\Collections\PricingDetailCollection;
-use App\Enums\AssetEnum;
 use App\Enums\ImageQualityEnum;
+use App\Enums\LocaleEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Policies\PropertyPolicy;
@@ -97,10 +97,15 @@ final class Property extends Model
 
     public function getDollarPrice(): string
     {
-        /** @var string */
+        /**
+         * Dollars are written the American way in every language.
+         *
+         * @var string
+         */
         return Number::currency(
             number: $this->price,
             in: 'USD',
+            locale: LocaleEnum::English->value,
             precision: 0,
         );
     }
@@ -126,9 +131,7 @@ final class Property extends Model
          */
         $area = Number::format($this->area);
 
-        return str($area)
-            ->append(' Square Feet')
-            ->toString();
+        return __('enums.area', ['area' => $area]);
     }
 
     public function getFullAddress(): string
@@ -155,12 +158,10 @@ final class Property extends Model
         }
     }
 
-    // A property without a default photo shows the placeholder of the site, which has one version only.
-    public function getDefaultImageUrl(ImageQualityEnum $quality): string
+    // A property without a default photo has no url: the frontend draws in its place a box that says so.
+    public function getDefaultImageUrl(ImageQualityEnum $quality): ?string
     {
-        return is_null($defaultImage = $this->defaultImage)
-            ? AssetEnum::PropertyPlaceholder->getUrl()
-            : $defaultImage->getUrl($quality);
+        return $this->defaultImage?->getUrl($quality);
     }
 
     // A property is shown only with its images, its amenities and its pricing details.

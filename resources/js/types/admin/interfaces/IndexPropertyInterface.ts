@@ -5,8 +5,8 @@ export interface IndexPropertyInterface {
     bedrooms: number;
     bathrooms: number;
     type: PropertyTypeEnum;
-    lowQualityImage: string;
-    highQualityImage: string;
+    lowQualityImage: string | null;
+    highQualityImage: string | null;
     title: string;
     price: string;
     isFeatured: boolean;

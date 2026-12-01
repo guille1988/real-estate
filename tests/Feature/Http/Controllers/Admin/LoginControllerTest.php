@@ -80,7 +80,7 @@ it('does not log in a user who is not an administrator, even with the right pass
             'password' => 'a-valid-password',
         ])
         ->assertRedirect(route('admin.login.create'))
-        ->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']);
+        ->assertSessionHasErrors(['email' => __('auth.failed')]);
 
     assertGuest();
 });
@@ -122,7 +122,7 @@ it('answers an email nobody has with the same message as a wrong password', func
             'password' => 'any-password',
         ])
         ->assertRedirect(route('admin.login.create'))
-        ->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']);
+        ->assertSessionHasErrors(['email' => __('auth.failed')]);
 });
 
 it('refuses the sixth attempt of a minute for the same email and says how long to wait', function (): void {
@@ -135,7 +135,7 @@ it('refuses the sixth attempt of a minute for the same email and says how long t
 
     collect(range(1, 5))
         ->each(function () use ($attempt): TestResponse {
-            return $attempt()->assertSessionHasErrors(['email' => 'The provided credentials do not match our records.']);
+            return $attempt()->assertSessionHasErrors(['email' => __('auth.failed')]);
         });
 
     $attempt()

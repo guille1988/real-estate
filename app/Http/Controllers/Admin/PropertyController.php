@@ -39,14 +39,17 @@ final class PropertyController
             ->appends($data->toQueryString())
             ->through(fn (Property $property): JsonResource => $property->toResource(IndexPropertyResource::class));
 
+        // The options spell their numbers in the language of the page, so each language keeps its own.
+        $locale = app()->getLocale();
+
         $bathrooms = fn (): array => cache()->rememberUnlessEmpty(
-            'bathrooms_range',
+            "bathrooms_range_$locale",
             fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
             CacheTagEnum::Properties,
         );
 
         $bedrooms = fn (): array => cache()->rememberUnlessEmpty(
-            'bedrooms_range',
+            "bedrooms_range_$locale",
             fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
             CacheTagEnum::Properties,
         );

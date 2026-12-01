@@ -1,10 +1,15 @@
 import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/vue3';
+import type { GlobalEvent } from '@inertiajs/core';
+import { createInertiaApp, router } from '@inertiajs/vue3';
 import type { App, Component } from 'vue';
 import Vue3Toastify from 'vue3-toastify';
 
 import 'vue3-toastify/dist/index.css';
 
+import {
+    followSystemAppearance,
+    syncAppearance,
+} from '@/composables/useAppearance';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 
@@ -40,6 +45,17 @@ void createInertiaApp({
             pauseOnFocusLoss: true,
             draggable: true,
             hideProgressBar: false,
+        });
+
+        followSystemAppearance();
+
+        /*
+         * The server writes the language and paints the appearance of the first page; a visit
+         * that brings others, like one from the public site to the panel, applies them here.
+         */
+        router.on('success', (event: GlobalEvent<'success'>): void => {
+            document.documentElement.lang = event.detail.page.props.locale;
+            syncAppearance(event.detail.page.props.appearance);
         });
     },
     progress: {

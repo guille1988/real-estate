@@ -2,13 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Enums\AssetEnum;
 use App\Enums\ImageQualityEnum;
 use App\Models\Property;
 
-it('shows the placeholder of a property while it has no default photo', function (ImageQualityEnum $quality): void {
+it('has no url for its photo while it has no default one, so the frontend draws the box that says so', function (ImageQualityEnum $quality): void {
     $property = Property::factory()->create();
 
-    expect($property->getDefaultImageUrl($quality))
-        ->toBe(AssetEnum::PropertyPlaceholder->getUrl());
+    expect($property->getDefaultImageUrl($quality))->toBeNull();
 })->with(ImageQualityEnum::cases());

@@ -588,7 +588,7 @@ it('sends the property to show with the names the frontend reads', function (): 
         ->get(route('admin.properties.show', ['property' => $property]))
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertiesShow->value)
-                ->where('property.isFeatured', 'Yes')
+                ->where('property.isFeatured', true)
                 ->has('property.createdAt')
                 ->has('property.updatedAt')
                 ->missing('property.is_featured');

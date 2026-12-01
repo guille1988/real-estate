@@ -39,8 +39,8 @@ it('lets a visitor ask about a property from its page', function (): void {
         })
         JS);
 
-    $page->press('Send Your Message')
-        ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
+    $page->press(__('contact.form.submit'))
+        ->assertSee(__('contact.form.sent'))
         ->assertNoJavaScriptErrors();
 
     $inquiry = Inquiry::query()->sole();
@@ -68,9 +68,9 @@ it('moves through the photos of a property with the arrows of its gallery', func
 
     visit(route('properties.show', $property->uuid))
         ->assertAttribute($mainPhoto, 'src', $first->getUrl(ImageQualityEnum::High))
-        ->click('button[aria-label="Next image"]')
+        ->click('button[aria-label="'.__('property.gallery.next').'"]')
         ->assertAttribute($mainPhoto, 'src', $second->getUrl(ImageQualityEnum::High))
-        ->click('button[aria-label="Previous image"]')
+        ->click('button[aria-label="'.__('property.gallery.previous').'"]')
         ->assertAttribute($mainPhoto, 'src', $first->getUrl(ImageQualityEnum::High))
         ->assertNoJavaScriptErrors();
 });

@@ -1,5 +1,5 @@
 export interface TestimonialInterface {
-    uuid: string;
+    key: string;
     title: string;
     description: string;
     name: string;

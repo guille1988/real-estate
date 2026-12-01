@@ -12,8 +12,13 @@ import {
     type ChartData,
     type ChartOptions,
 } from 'chart.js';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 import { Line } from 'vue-chartjs';
 
+import { useAppearance } from '@/composables/useAppearance';
+import { chartColors } from '@/lib/chartColors';
+import { t } from '@/lib/translations';
 import type { LastSevenDaysMessagesInterface } from '@/types/app/interfaces/LastSevenDaysMessagesInterface';
 
 const {
@@ -33,51 +38,59 @@ ChartJS.register(
     Filler,
 );
 
-const chartData: ChartData<'line'> = {
-    labels: lastSevenDaysMessages.labels,
-    datasets: [
-        {
-            label: 'Last Seven Days Property Messages + Inquiries',
-            data: lastSevenDaysMessages.counts,
-            borderColor: '#60a5fa',
-            backgroundColor: 'rgba(96, 165, 250, 0.2)',
-            tension: 0.35,
-            fill: true,
-        },
-    ],
-};
+// A computed, so the legend follows the language and the days the backend sends in it.
+const chartData: ComputedRef<ChartData<'line'>> = computed(
+    (): ChartData<'line'> => ({
+        labels: lastSevenDaysMessages.labels,
+        datasets: [
+            {
+                label: t('admin.dashboard.seven_days_label'),
+                data: lastSevenDaysMessages.counts,
+                borderColor: '#60a5fa',
+                backgroundColor: 'rgba(96, 165, 250, 0.2)',
+                tension: 0.35,
+                fill: true,
+            },
+        ],
+    }),
+);
 
-const chartOptions: ChartOptions<'line'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-        legend: {
-            labels: {
-                color: '#e5e7eb',
+const { isDark } = useAppearance();
+
+// A computed, so the chart repaints when the appearance changes.
+const chartOptions: ComputedRef<ChartOptions<'line'>> = computed(
+    (): ChartOptions<'line'> => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: chartColors(isDark.value).legend,
+                },
+            },
+            title: {
+                display: false,
             },
         },
-        title: {
-            display: false,
+        scales: {
+            x: {
+                ticks: { color: chartColors(isDark.value).ticks },
+                grid: { color: chartColors(isDark.value).grid },
+            },
+            y: {
+                ticks: { color: chartColors(isDark.value).ticks },
+                grid: { color: chartColors(isDark.value).grid },
+            },
         },
-    },
-    scales: {
-        x: {
-            ticks: { color: '#9ca3af' },
-            grid: { color: 'rgba(255,255,255,0.05)' },
-        },
-        y: {
-            ticks: { color: '#9ca3af' },
-            grid: { color: 'rgba(255,255,255,0.05)' },
-        },
-    },
-};
+    }),
+);
 </script>
 
 <template>
     <div class="h-full">
         <Line
             id="line-chart-id"
-            aria-label="Messages of the last seven days"
+            :aria-label="t('admin.dashboard.seven_days_aria')"
             :options="chartOptions"
             :data="chartData"
         />

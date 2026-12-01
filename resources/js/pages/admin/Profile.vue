@@ -11,6 +11,7 @@ import ImageInput from '@/components/shared/inputs/ImageInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
 import { useAuthUser } from '@/composables/useAuthUser';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import { FormMethodEnum } from '@/types/admin/enums/FormMethodEnum';
 import type { ProfileFormInterface } from '@/types/admin/interfaces/ProfileFormInterface';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
@@ -22,7 +23,6 @@ const { twoFactorEnabled }: { twoFactorEnabled: boolean } = defineProps<{
 
 const user: UserInterface = useAuthUser().value;
 
-const successMessage: string = 'Profile saved successfully.';
 const name: Ref<string> = ref<string>(user.name || '');
 const thumbnail: Ref<string> = ref<string>(user.thumbnail || '');
 
@@ -50,7 +50,7 @@ const submit = (): void => {
         onSuccess: (): void => {
             form.reset('currentPassword', 'password', 'passwordConfirmation');
 
-            toast.success(successMessage);
+            toast.success(t('admin.profile.saved'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -63,45 +63,48 @@ const submit = (): void => {
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <div class="min-h-0 flex-1 overflow-auto pr-3 md:pr-4">
             <form @submit.prevent="submit()">
                 <div class="space-y-12 sm:space-y-16">
                     <div>
                         <div>
-                            <h2 class="text-base/7 font-semibold text-white">
-                                Profile
+                            <h2 class="text-base/7 font-semibold text-ink">
+                                {{ t('admin.profile.title') }}
                             </h2>
-                            <p class="mt-1 max-w-2xl text-sm/6 text-gray-400">
-                                This information will be displayed on the admin
-                                panel.
+                            <p class="mt-1 max-w-2xl text-sm/6 text-shade-400">
+                                {{ t('admin.profile.description') }}
                             </p>
                         </div>
 
                         <div
-                            class="mt-10 space-y-8 border-b border-white/10 pb-12 sm:space-y-0 sm:divide-y sm:divide-white/10 sm:border-t sm:border-t-white/10 sm:pb-0"
+                            class="mt-10 space-y-8 border-b border-ink/10 pb-12 sm:space-y-0 sm:divide-y sm:divide-ink/10 sm:border-t sm:border-t-white/10 sm:pb-0"
                         >
                             <div
                                 class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6"
                             >
                                 <label
                                     for="name"
-                                    class="block text-sm/6 font-medium text-white sm:pt-1.5"
-                                    >Name</label
+                                    class="block text-sm/6 font-medium text-ink sm:pt-1.5"
+                                    >{{ t('admin.profile.name') }}</label
                                 >
                                 <div
                                     class="mt-2 w-full max-w-2xl sm:col-span-2 sm:mt-0"
                                 >
                                     <div
-                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-white/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
+                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-ink/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
                                     >
                                         <TextInput
                                             id="name"
                                             label=""
                                             v-model="name"
                                             type="text"
-                                            placeholder="Enter your name"
+                                            :placeholder="
+                                                t(
+                                                    'admin.profile.name_placeholder',
+                                                )
+                                            "
                                             class="w-full"
                                         />
                                     </div>
@@ -119,21 +122,27 @@ const submit = (): void => {
                             >
                                 <label
                                     for="currentPassword"
-                                    class="block text-sm/6 font-medium text-white sm:pt-1.5"
-                                    >Current Password</label
+                                    class="block text-sm/6 font-medium text-ink sm:pt-1.5"
+                                    >{{
+                                        t('admin.profile.current_password')
+                                    }}</label
                                 >
                                 <div
                                     class="mt-2 w-full max-w-2xl sm:col-span-2 sm:mt-0"
                                 >
                                     <div
-                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-white/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
+                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-ink/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
                                     >
                                         <TextInput
                                             id="currentPassword"
                                             label=""
                                             v-model="form.currentPassword"
                                             type="password"
-                                            placeholder="Enter your current password to change it"
+                                            :placeholder="
+                                                t(
+                                                    'admin.profile.current_password_placeholder',
+                                                )
+                                            "
                                             class="w-full"
                                         />
                                     </div>
@@ -151,21 +160,25 @@ const submit = (): void => {
                             >
                                 <label
                                     for="password"
-                                    class="block text-sm/6 font-medium text-white sm:pt-1.5"
-                                    >Password</label
+                                    class="block text-sm/6 font-medium text-ink sm:pt-1.5"
+                                    >{{ t('admin.profile.password') }}</label
                                 >
                                 <div
                                     class="mt-2 w-full max-w-2xl sm:col-span-2 sm:mt-0"
                                 >
                                     <div
-                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-white/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
+                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-ink/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
                                     >
                                         <TextInput
                                             id="password"
                                             label=""
                                             v-model="form.password"
                                             type="password"
-                                            placeholder="Enter a new password"
+                                            :placeholder="
+                                                t(
+                                                    'admin.profile.password_placeholder',
+                                                )
+                                            "
                                             class="w-full"
                                         />
                                     </div>
@@ -183,21 +196,27 @@ const submit = (): void => {
                             >
                                 <label
                                     for="passwordConfirmation"
-                                    class="block text-sm/6 font-medium text-white sm:pt-1.5"
-                                    >Password Confirmation</label
+                                    class="block text-sm/6 font-medium text-ink sm:pt-1.5"
+                                    >{{
+                                        t('admin.profile.password_confirmation')
+                                    }}</label
                                 >
                                 <div
                                     class="mt-2 w-full max-w-2xl sm:col-span-2 sm:mt-0"
                                 >
                                     <div
-                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-white/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
+                                        class="flex w-full max-w-2xl items-center rounded-md outline-1 -outline-offset-1 outline-ink/10 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-purple-500"
                                     >
                                         <TextInput
                                             id="passwordConfirmation"
                                             label=""
                                             v-model="form.passwordConfirmation"
                                             type="password"
-                                            placeholder="Confirm your new password"
+                                            :placeholder="
+                                                t(
+                                                    'admin.profile.password_confirmation_placeholder',
+                                                )
+                                            "
                                             class="w-full"
                                         />
                                     </div>
@@ -215,8 +234,8 @@ const submit = (): void => {
                             >
                                 <label
                                     for="thumbnail"
-                                    class="block text-sm/6 font-medium text-white sm:pt-1.5"
-                                    >Thumbnail</label
+                                    class="block text-sm/6 font-medium text-ink sm:pt-1.5"
+                                    >{{ t('admin.profile.thumbnail') }}</label
                                 >
                                 <!-- Save sits on the last row of the form, where the fields end, so it never scrolls out of reach. -->
                                 <div
@@ -225,8 +244,8 @@ const submit = (): void => {
                                     <ImageInput
                                         id="thumbnail"
                                         label=""
-                                        alt="Thumbnail"
-                                        button-text="Change"
+                                        :alt="t('admin.profile.thumbnail')"
+                                        :button-text="t('admin.profile.change')"
                                         v-model="form.thumbnail"
                                         :default-image="thumbnail"
                                     />
@@ -239,10 +258,12 @@ const submit = (): void => {
                                                 form.processing,
                                         }"
                                     >
-                                        <span v-if="!form.processing"
-                                            >Save</span
-                                        >
-                                        <span v-else>Saving...</span>
+                                        <span v-if="!form.processing">{{
+                                            t('shared.actions.save')
+                                        }}</span>
+                                        <span v-else>{{
+                                            t('shared.actions.saving')
+                                        }}</span>
                                     </button>
                                 </div>
                                 <div

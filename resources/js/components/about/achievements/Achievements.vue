@@ -1,45 +1,41 @@
 <script setup lang="ts">
 import AchievementCard from '@/components/about/achievements/AchievementCard.vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { t } from '@/lib/translations';
 import type { AchievementCardInterface } from '@/types/app/interfaces/AchievementCardInterface';
 
 const cards: AchievementCardInterface[] = [
     {
         id: 1,
-        title: '3+ Years of Excellence',
-        content:
-            "With over 3 years in the industry, we've amassed a wealth of knowledge and experience, becoming a go-to resource for all things real estate.",
+        title: 'about.achievements.excellence.title',
+        content: 'about.achievements.excellence.content',
     },
     {
         id: 2,
-        title: 'Happy Clients',
-        content:
-            'Our greatest achievement is the satisfaction of our clients. Their success stories fuel our passion for what we do.',
+        title: 'about.achievements.clients.title',
+        content: 'about.achievements.clients.content',
     },
     {
         id: 3,
-        title: 'Industry Recognition',
-        content:
-            "We've earned the respect of our peers and industry leaders, with accolades and awards that reflect our commitment to excellence.",
+        title: 'about.achievements.recognition.title',
+        content: 'about.achievements.recognition.content',
     },
 ];
 </script>
 
 <template>
     <section
-        class="w-full max-w-full overflow-x-hidden bg-black py-8 pt-4 text-white"
+        class="w-full max-w-full overflow-x-hidden bg-canvas py-8 pt-4 text-ink"
         id="achievements"
     >
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
             <div class="mb-12 max-w-3xl md:mb-16">
                 <ThreeStars />
                 <h2 class="mb-6 text-2xl font-bold md:text-3xl">
-                    Our Achievements
+                    {{ t('about.achievements.title') }}
                 </h2>
-                <p class="leading-relaxed text-gray-400">
-                    Our story is one of continuous growth and evolution. We
-                    started as a small team with big dreams, determined to
-                    create a real estate platform that transcended the ordinary.
+                <p class="leading-relaxed text-shade-400">
+                    {{ t('about.achievements.description') }}
                 </p>
             </div>
 

@@ -1,4 +1,6 @@
+import type { TranslationKeyType } from '@/types/app/types/TranslationKeyType';
+
 export interface ErrorPageInterface {
-    title: string;
-    description: string;
+    title: TranslationKeyType;
+    description: TranslationKeyType;
 }

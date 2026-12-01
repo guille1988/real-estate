@@ -2,6 +2,7 @@
 import House from '@/components/about/journey/House.vue';
 import JourneyCard from '@/components/about/journey/JourneyCard.vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { t } from '@/lib/translations';
 import type { JourneyCardInterface } from '@/types/app/interfaces/JourneyCardInterface';
 
 const { house }: { house: string } = defineProps<{
@@ -12,24 +13,24 @@ const cards: JourneyCardInterface[] = [
     {
         id: 1,
         title: '200+',
-        subtitle: 'Happy Customers',
+        subtitle: 'about.journey.stats.customers',
     },
     {
         id: 2,
         title: '10K+',
-        subtitle: 'Properties For Clients',
+        subtitle: 'about.journey.stats.properties',
     },
     {
         id: 3,
         title: '16+',
-        subtitle: 'Years of Experience',
+        subtitle: 'about.journey.stats.experience',
     },
 ];
 </script>
 
 <template>
     <section
-        class="w-full max-w-full overflow-x-hidden bg-black py-8 text-white"
+        class="w-full max-w-full overflow-x-hidden bg-canvas py-8 text-ink"
         id="journey"
     >
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
@@ -40,15 +41,10 @@ const cards: JourneyCardInterface[] = [
                             <ThreeStars />
                         </div>
                         <h2 class="mb-6 text-2xl font-bold md:text-3xl">
-                            Our Journey
+                            {{ t('about.journey.title') }}
                         </h2>
-                        <p class="leading-relaxed text-gray-400">
-                            Our story is one of continuous growth and evolution.
-                            We started as a small team with big dreams,
-                            determined to create a real estate platform that
-                            transcended the ordinary. Over the years, we've
-                            expanded our reach, forged valuable partnerships,
-                            and gained the trust of countless clients.
+                        <p class="leading-relaxed text-shade-400">
+                            {{ t('about.journey.description') }}
                         </p>
                     </div>
 

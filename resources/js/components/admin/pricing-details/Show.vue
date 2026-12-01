@@ -2,6 +2,8 @@
 import PricingDetailController from '@/actions/App/Http/Controllers/Admin/PricingDetailController';
 import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
 import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import { pricingDetailCategoryLabels } from '@/lib/badgeLabels';
+import { t } from '@/lib/translations';
 import { PricingDetailCategoryColors } from '@/types/admin/enums/PricingDetailCategoryEnum';
 import type { ShowPricingDetailInterface } from '@/types/admin/interfaces/ShowPricingDetailInterface';
 
@@ -15,10 +17,12 @@ const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">
-                    Pricing Detail
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.pricing_details.show.title') }}
                 </h1>
-                <p class="mt-2 text-sm text-gray-300">Detailed information</p>
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.details') }}
+                </p>
             </div>
             <BackToIndexButton :url="PricingDetailController.index.url()" />
         </div>
@@ -29,18 +33,22 @@ const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
             >
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                        <label class="mb-2 block text-sm">UUID</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.uuid')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ pricingDetail.uuid }}
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-2 block text-sm">Name</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.name')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ pricingDetail.name }}
                         </div>
@@ -49,22 +57,30 @@ const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
                     <div>
                         <div class="grid grid-cols-2 gap-6">
                             <div>
-                                <label class="mb-2 block text-sm"
-                                    >Category</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.category')
+                                }}</label>
                                 <ColorBadge
                                     :color="
                                         PricingDetailCategoryColors[
                                             pricingDetail.category
                                         ]
                                     "
-                                    >{{ pricingDetail.category }}</ColorBadge
+                                    >{{
+                                        t(
+                                            pricingDetailCategoryLabels[
+                                                pricingDetail.category
+                                            ],
+                                        )
+                                    }}</ColorBadge
                                 >
                             </div>
                             <div>
-                                <label class="mb-2 block text-sm">Price</label>
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.price')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ pricingDetail.price }}
                                 </div>
@@ -80,21 +96,21 @@ const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
                     >
                         <div class="grid grid-cols-2 gap-6">
                             <div v-if="pricingDetail.createdAt">
-                                <label class="mb-2 block text-sm"
-                                    >Created At</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.created_at')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ pricingDetail.createdAt }}
                                 </div>
                             </div>
                             <div v-if="pricingDetail.updatedAt">
-                                <label class="mb-2 block text-sm"
-                                    >Updated At</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.updated_at')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ pricingDetail.updatedAt }}
                                 </div>
@@ -103,9 +119,11 @@ const { pricingDetail }: { pricingDetail: ShowPricingDetailInterface } =
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="mb-2 block text-sm">Description</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.description')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm whitespace-pre-line text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm whitespace-pre-line text-shade-300"
                         >
                             {{ pricingDetail.description }}
                         </div>

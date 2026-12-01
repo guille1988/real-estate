@@ -28,5 +28,5 @@ const isOpen: ComputedRef<boolean> = computed({
 </script>
 
 <template>
-    <ContentModal v-model="isOpen" :title="card.title" :items="card.faqItems" />
+    <ContentModal v-model="isOpen" :title="card.title" :items="card.items" />
 </template>

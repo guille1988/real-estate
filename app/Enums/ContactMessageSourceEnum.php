@@ -14,4 +14,14 @@ enum ContactMessageSourceEnum: string
     case Social = 'social';
     case Referral = 'referral';
     case Other = 'other';
+
+    public function title(): string
+    {
+        return match ($this) {
+            self::Search => __('enums.sources.search'),
+            self::Social => __('enums.sources.social'),
+            self::Referral => __('enums.sources.referral'),
+            self::Other => __('enums.sources.other'),
+        };
+    }
 }

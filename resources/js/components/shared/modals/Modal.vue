@@ -3,6 +3,7 @@ import { WhenMounted } from '@inertiajs/vue3';
 import type { EmitFn } from 'vue';
 
 import CloseModalIcon from '@/components/icons/CloseModalIcon.vue';
+import { t } from '@/lib/translations';
 import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
 
 defineProps({
@@ -38,12 +39,12 @@ const closeModal = (): void => {
                     ></div>
 
                     <div
-                        class="relative max-h-[80vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-black p-8 pt-14 text-white shadow-xl"
+                        class="relative max-h-[80vh] w-full max-w-5xl overflow-y-auto rounded-lg bg-canvas p-8 pt-14 text-ink shadow-xl"
                     >
                         <button
                             @click="closeModal"
-                            class="absolute top-4 right-4 text-white hover:text-purple-400"
-                            aria-label="Close modal"
+                            class="absolute top-4 right-4 text-ink hover:text-purple-600 dark:hover:text-purple-400"
+                            :aria-label="t('layout.modal.close')"
                         >
                             <CloseModalIcon />
                         </button>

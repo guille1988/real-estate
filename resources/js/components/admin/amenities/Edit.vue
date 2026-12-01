@@ -10,6 +10,7 @@ import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue
 import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { EditAmenityInterface } from '@/types/admin/interfaces/EditAmenityInterface';
 import type { UpdateAmenityInterface } from '@/types/admin/interfaces/UpdateAmenityInterface';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
@@ -38,7 +39,7 @@ const submit = (): void => {
     form.patch(AmenityController.update.url(amenity.uuid), {
         preserveScroll: true,
         onSuccess: (): void => {
-            toast.success('Amenity updated successfully.');
+            toast.success(t('admin.amenities.edit.updated'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -57,8 +58,12 @@ const submit = (): void => {
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">Edit Amenity</h1>
-                <p class="mt-2 text-sm text-gray-300">Edit an amenity</p>
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.amenities.edit.title') }}
+                </h1>
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.amenities.edit.description') }}
+                </p>
             </div>
             <BackToIndexButton :url="AmenityController.index.url()" />
         </div>
@@ -74,10 +79,12 @@ const submit = (): void => {
                     <div>
                         <SearchTextInput
                             id="property"
-                            label="Property"
+                            :label="t('admin.fields.property')"
                             v-model="form.property"
                             :options="properties"
-                            placeholder="Select property"
+                            :placeholder="
+                                t('admin.placeholders.select_property')
+                            "
                         />
                         <div
                             v-if="form.errors.property"
@@ -89,10 +96,12 @@ const submit = (): void => {
                     <div class="md:col-span-2">
                         <TextAreaInput
                             id="description"
-                            label="Description"
+                            :label="t('admin.fields.description')"
                             v-model="form.description"
                             :rows="5"
-                            placeholder="Describe the pricing detail"
+                            :placeholder="
+                                t('admin.placeholders.describe_pricing_detail')
+                            "
                         />
                         <div
                             v-if="form.errors.description"
@@ -104,7 +113,7 @@ const submit = (): void => {
                 </div>
             </div>
             <div
-                class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-8"
+                class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-ink/10 pt-8"
             >
                 <button
                     type="submit"
@@ -116,9 +125,13 @@ const submit = (): void => {
                             : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                     ]"
                 >
-                    <span v-if="form.processing">Saving...</span>
-                    <span v-else-if="disabled">Please wait...</span>
-                    <span v-else>Save</span>
+                    <span v-if="form.processing">{{
+                        t('shared.actions.saving')
+                    }}</span>
+                    <span v-else-if="disabled">{{
+                        t('shared.actions.please_wait')
+                    }}</span>
+                    <span v-else>{{ t('shared.actions.save') }}</span>
                 </button>
             </div>
         </form>

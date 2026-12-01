@@ -15,48 +15,48 @@ final class PageHeads
     public function getHead(PageEnum $page): ?string
     {
         return match ($page) {
-            PageEnum::About => 'About Us',
-            PageEnum::Contact => 'Contact Us',
+            PageEnum::About => __('heads.about'),
+            PageEnum::Contact => __('heads.contact'),
             PageEnum::Error => null,
-            PageEnum::Home => 'Home',
-            PageEnum::Properties => 'Properties',
+            PageEnum::Home => __('heads.home'),
+            PageEnum::Properties => __('heads.properties'),
             PageEnum::PropertyDetails => PropertyHead::class,
-            PageEnum::Services => 'Services',
+            PageEnum::Services => __('heads.services'),
 
-            PageEnum::AdminDashboard => 'Dashboard',
-            PageEnum::AdminLogin => 'Log in',
-            PageEnum::AdminTwoFactorChallenge => 'Two-factor authentication',
-            PageEnum::AdminConfirmPassword => 'Confirm your password',
-            PageEnum::AdminProfile => 'Profile',
+            PageEnum::AdminDashboard => __('heads.admin_dashboard'),
+            PageEnum::AdminLogin => __('heads.admin_login'),
+            PageEnum::AdminTwoFactorChallenge => __('heads.admin_two_factor_challenge'),
+            PageEnum::AdminConfirmPassword => __('heads.admin_confirm_password'),
+            PageEnum::AdminProfile => __('heads.admin_profile'),
 
-            PageEnum::AdminPropertiesIndex => 'Properties',
-            PageEnum::AdminPropertiesCreate => 'New property',
-            PageEnum::AdminPropertiesEdit => 'Edit property',
+            PageEnum::AdminPropertiesIndex => __('heads.admin_properties_index'),
+            PageEnum::AdminPropertiesCreate => __('heads.admin_properties_create'),
+            PageEnum::AdminPropertiesEdit => __('heads.admin_properties_edit'),
             PageEnum::AdminPropertiesShow => PropertyHead::class,
 
-            PageEnum::AdminImagesIndex => 'Images',
-            PageEnum::AdminImagesCreate => 'Upload images',
+            PageEnum::AdminImagesIndex => __('heads.admin_images_index'),
+            PageEnum::AdminImagesCreate => __('heads.admin_images_create'),
 
-            PageEnum::AdminPricingDetailsIndex => 'Pricing details',
-            PageEnum::AdminPricingDetailsCreate => 'New pricing detail',
+            PageEnum::AdminPricingDetailsIndex => __('heads.admin_pricing_details_index'),
+            PageEnum::AdminPricingDetailsCreate => __('heads.admin_pricing_details_create'),
             PageEnum::AdminPricingDetailsShow => PricingDetailHead::class,
-            PageEnum::AdminPricingDetailsEdit => 'Edit pricing detail',
+            PageEnum::AdminPricingDetailsEdit => __('heads.admin_pricing_details_edit'),
 
-            PageEnum::AdminAmenitiesIndex => 'Amenities',
-            PageEnum::AdminAmenitiesCreate => 'New amenity',
-            PageEnum::AdminAmenitiesShow => 'Amenity',
-            PageEnum::AdminAmenitiesEdit => 'Edit amenity',
+            PageEnum::AdminAmenitiesIndex => __('heads.admin_amenities_index'),
+            PageEnum::AdminAmenitiesCreate => __('heads.admin_amenities_create'),
+            PageEnum::AdminAmenitiesShow => __('heads.admin_amenities_show'),
+            PageEnum::AdminAmenitiesEdit => __('heads.admin_amenities_edit'),
 
-            PageEnum::AdminPropertyMessagesIndex => 'Property messages',
-            PageEnum::AdminPropertyMessagesShow => 'Property message',
+            PageEnum::AdminPropertyMessagesIndex => __('heads.admin_property_messages_index'),
+            PageEnum::AdminPropertyMessagesShow => __('heads.admin_property_messages_show'),
 
-            PageEnum::AdminInquiriesIndex => 'Inquiries',
-            PageEnum::AdminInquiriesShow => 'Inquiry',
+            PageEnum::AdminInquiriesIndex => __('heads.admin_inquiries_index'),
+            PageEnum::AdminInquiriesShow => __('heads.admin_inquiries_show'),
 
-            PageEnum::AdminContactMessagesIndex => 'Contact messages',
-            PageEnum::AdminContactMessagesShow => 'Contact message',
+            PageEnum::AdminContactMessagesIndex => __('heads.admin_contact_messages_index'),
+            PageEnum::AdminContactMessagesShow => __('heads.admin_contact_messages_show'),
 
-            PageEnum::AdminSubscribersIndex => 'Subscribers',
+            PageEnum::AdminSubscribersIndex => __('heads.admin_subscribers_index'),
         };
     }
 }

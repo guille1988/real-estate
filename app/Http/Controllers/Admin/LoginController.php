@@ -29,7 +29,7 @@ final class LoginController
 
         if (! $guard->validate($credentials)) {
             return back()->withErrors([
-                'email' => 'The provided credentials do not match our records.',
+                'email' => __('auth.failed'),
             ])->onlyInput('email');
         }
 

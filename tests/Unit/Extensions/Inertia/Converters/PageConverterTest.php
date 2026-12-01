@@ -22,12 +22,12 @@ it('turns the props into camelCase and leaves the rest of the page as Inertia bu
 it('names the deferred props in camelCase, as the client looks them up among the props', function (): void {
     $page = app(PageConverter::class)->toCamelCase([
         'props' => ['is_featured' => true],
-        'deferredProps' => ['default' => ['properties', 'office_locations']],
+        'deferredProps' => ['default' => ['properties', 'inquiry_types']],
         'mergeProps' => ['property_messages.data'],
         'onceProps' => ['inquiry_types' => ['prop' => 'inquiry_types', 'expiresAt' => null]],
     ]);
 
-    expect(data_get($page, 'deferredProps'))->toBe(['default' => ['properties', 'officeLocations']])
+    expect(data_get($page, 'deferredProps'))->toBe(['default' => ['properties', 'inquiryTypes']])
         ->and(data_get($page, 'mergeProps'))->toBe(['propertyMessages.data'])
         ->and(data_get($page, 'onceProps'))->toBe(['inquiryTypes' => ['prop' => 'inquiryTypes', 'expiresAt' => null]]);
 });

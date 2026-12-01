@@ -12,6 +12,7 @@ import ImageInput from '@/components/shared/inputs/ImageInput.vue';
 import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
 import Modal from '@/components/shared/modals/Modal.vue';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { StoreImageInterface } from '@/types/admin/interfaces/StoreImageInterface';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
@@ -52,9 +53,7 @@ const removeImage = (index: number): void => {
         return;
     }
 
-    const confirmed: boolean = confirm(
-        'Are you sure you want to remove this image?',
-    );
+    const confirmed: boolean = confirm(t('admin.images.create.confirm_remove'));
 
     if (!confirmed) {
         return;
@@ -69,7 +68,7 @@ const removeAllImages = (): void => {
     }
 
     const confirmed: boolean = confirm(
-        'Are you sure you want to remove all images? This action cannot be undone.',
+        t('admin.images.create.confirm_remove_all'),
     );
 
     if (!confirmed) {
@@ -137,7 +136,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success('Images were created successfully.');
+            toast.success(t('admin.images.create.created'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -172,16 +171,16 @@ onBeforeUnmount((): void => {
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <div class="flex min-h-0 flex-1 flex-col">
             <div class="sm:flex sm:items-center">
                 <div class="sm:flex-auto">
-                    <h1 class="text-base font-semibold text-white">
-                        Create Images
+                    <h1 class="text-base font-semibold text-ink">
+                        {{ t('admin.images.create.title') }}
                     </h1>
-                    <p class="mt-2 text-sm text-gray-300">
-                        Add images to a property
+                    <p class="mt-2 text-sm text-shade-300">
+                        {{ t('admin.images.create.description') }}
                     </p>
                 </div>
                 <BackToIndexButton :url="ImageController.index.url()" />
@@ -198,10 +197,12 @@ onBeforeUnmount((): void => {
                         <div>
                             <SearchTextInput
                                 id="property"
-                                label="Property"
+                                :label="t('admin.fields.property')"
                                 v-model="form.property"
                                 :options="properties"
-                                placeholder="Select property"
+                                :placeholder="
+                                    t('admin.placeholders.select_property')
+                                "
                             />
                             <div
                                 v-if="form.errors.property"
@@ -214,8 +215,8 @@ onBeforeUnmount((): void => {
 
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-base font-semibold text-white">
-                                Images
+                            <h2 class="text-base font-semibold text-ink">
+                                {{ t('admin.images.create.list') }}
                             </h2>
                             <div>
                                 <input
@@ -237,7 +238,7 @@ onBeforeUnmount((): void => {
                                             : 'bg-green-700 text-white hover:bg-green-600',
                                     ]"
                                 >
-                                    Add Image
+                                    {{ t('admin.images.create.add') }}
                                 </button>
                                 <button
                                     type="button"
@@ -254,7 +255,7 @@ onBeforeUnmount((): void => {
                                             : 'bg-red-800 text-white hover:bg-red-700',
                                     ]"
                                 >
-                                    Remove all
+                                    {{ t('shared.actions.remove_all') }}
                                 </button>
                             </div>
                         </div>
@@ -268,17 +269,21 @@ onBeforeUnmount((): void => {
                             <div
                                 v-for="(image, index) in form.images"
                                 :key="`image-${index}`"
-                                class="rounded-lg border border-white/10 p-4"
+                                class="rounded-lg border border-ink/10 p-4"
                             >
                                 <div class="flex items-center gap-6">
                                     <div class="w-48 shrink-0">
                                         <ImageInput
                                             :id="`image-file-${index}`"
-                                            label="Image"
+                                            :label="t('admin.fields.image')"
                                             v-model="image.file"
                                             :default-image="null"
-                                            alt="Preview"
-                                            button-text="Select"
+                                            :alt="
+                                                t('admin.images.create.preview')
+                                            "
+                                            :button-text="
+                                                t('admin.images.create.select')
+                                            "
                                             :circle="false"
                                         />
                                         <div v-if="image.file" class="mt-2">
@@ -289,7 +294,11 @@ onBeforeUnmount((): void => {
                                                     openPreviewFromIndex(index)
                                                 "
                                             >
-                                                Preview
+                                                {{
+                                                    t(
+                                                        'admin.images.create.preview',
+                                                    )
+                                                }}
                                             </button>
                                         </div>
                                     </div>
@@ -298,7 +307,7 @@ onBeforeUnmount((): void => {
                                     >
                                         <CheckboxInput
                                             :id="`image-default-${index}`"
-                                            label="Default"
+                                            :label="t('admin.fields.default')"
                                             v-model="image.isDefault"
                                             :icon="true"
                                         />
@@ -313,7 +322,7 @@ onBeforeUnmount((): void => {
                                                     : 'bg-red-600 text-white hover:bg-red-500',
                                             ]"
                                         >
-                                            Remove
+                                            {{ t('shared.actions.remove') }}
                                         </button>
                                     </div>
                                 </div>
@@ -340,15 +349,15 @@ onBeforeUnmount((): void => {
                             </div>
                             <div
                                 v-if="form.images.length === 0"
-                                class="text-sm text-gray-400"
+                                class="text-sm text-shade-400"
                             >
-                                No images added yet.
+                                {{ t('admin.images.create.empty') }}
                             </div>
                         </div>
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-ink/10 pt-8"
                 >
                     <button
                         type="submit"
@@ -360,9 +369,13 @@ onBeforeUnmount((): void => {
                                 : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                         ]"
                     >
-                        <span v-if="form.processing">Saving...</span>
-                        <span v-else-if="disabled">Please wait...</span>
-                        <span v-else>Save</span>
+                        <span v-if="form.processing">{{
+                            t('shared.actions.saving')
+                        }}</span>
+                        <span v-else-if="disabled">{{
+                            t('shared.actions.please_wait')
+                        }}</span>
+                        <span v-else>{{ t('shared.actions.save') }}</span>
                     </button>
                 </div>
 
@@ -371,7 +384,7 @@ onBeforeUnmount((): void => {
                         <img
                             v-if="previewSrc"
                             :src="previewSrc"
-                            alt="Preview image"
+                            :alt="t('admin.images.create.preview_image')"
                             class="max-h-[70vh] w-auto max-w-full rounded-md"
                         />
                     </div>

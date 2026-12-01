@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\AssetEnum;
 use App\Enums\ImageQualityEnum;
 use App\Enums\PageEnum;
 use App\Extensions\Head\Heads\PropertyHead;
@@ -68,6 +69,25 @@ it('names a property after its title, describes it shortly and shares it with it
                 return $head->contains($titleElement)
                     && $head->contains($descriptionElement)
                     && $head->contains($sharesThePhoto);
+            });
+        });
+});
+
+it('shares a property that has no default photo with the image of the site', function (): void {
+    $property = Property::factory()
+        ->has(Image::factory())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory())
+        ->create();
+
+    $image = AssetEnum::Logo->getUrl();
+
+    get(route('properties.show', $property->uuid))
+        ->assertInertia(function (Assert $page) use ($image): void {
+            $page->where('head', function (Collection $head) use ($image): bool {
+                return $head->contains(function (string $element) use ($image): bool {
+                    return str($element)->contains("property=\"og:image\" content=\"$image\"");
+                });
             });
         });
 });

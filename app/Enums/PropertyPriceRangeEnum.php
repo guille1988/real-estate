@@ -32,11 +32,14 @@ enum PropertyPriceRangeEnum: string
             ->map(function (string $number): string {
                 if (is_numeric($number)) {
                     /**
+                     * Dollars are written the American way in every language.
+                     *
                      * @var string $number
                      */
                     $number = Number::currency(
                         number: (int) $number,
                         in: 'USD',
+                        locale: LocaleEnum::English->value,
                         precision: 0,
                     );
                 }

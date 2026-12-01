@@ -89,7 +89,7 @@ watch(
     <div>
         <label
             :for="id"
-            class="block text-sm/6 font-medium text-white sm:pt-1.5"
+            class="block text-sm/6 font-medium text-ink sm:pt-1.5"
             >{{ label }}</label
         >
         <div class="mt-2">
@@ -105,7 +105,7 @@ watch(
                     />
                     <div
                         :class="[
-                            'flex items-center justify-center overflow-hidden bg-gray-700',
+                            'flex items-center justify-center overflow-hidden bg-shade-700',
                             circle
                                 ? 'size-12 rounded-full'
                                 : 'h-12 w-12 rounded-md',
@@ -120,7 +120,7 @@ watch(
                     <button
                         type="button"
                         @click="openFilePicker"
-                        class="rounded-md bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/20"
+                        class="rounded-md bg-ink/10 px-3 py-2 text-sm font-semibold text-ink hover:bg-ink/20"
                     >
                         {{ buttonText }}
                     </button>

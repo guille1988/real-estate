@@ -53,11 +53,12 @@ it('sets the message and code of every custom exception in its own constructor, 
 });
 
 /*
- * The application and the database throw only the exceptions of app/Exceptions, named by their class:
- * throw_if($condition, XxxException::class), never a message, which would throw a RuntimeException that
- * says nothing of the case. A caught exception may be thrown again as it is.
+ * The application and the database throw only the exceptions of app/Exceptions, named by their class
+ * and always through the helper: throw_if($condition, XxxException::class), never `throw new`, and
+ * never a message, which would throw a RuntimeException that says nothing of the case. A caught
+ * exception may be thrown again as it is.
  */
-it('throws in app and database only the exceptions of app/Exceptions, by their class, never a message', function (): void {
+it('throws in app and database only the exceptions of app/Exceptions, by their class through throw_if or throw_unless', function (): void {
     $parser = new ParserFactory()->createForHostVersion();
     $nodeFinder = new NodeFinder();
 
@@ -85,10 +86,9 @@ it('throws in app and database only the exceptions of app/Exceptions, by their c
                 return ! $exception instanceof ClassConstFetch || ! $isOwnException($exception->class);
             });
 
-            $throwsOfNewOnes = $nodeFinder->find($nodes, function (Node $node) use ($isOwnException): bool {
+            $throwsOfNewOnes = $nodeFinder->find($nodes, function (Node $node): bool {
                 return $node instanceof Throw_
-                    && $node->expr instanceof New_
-                    && ! $isOwnException($node->expr->class);
+                    && $node->expr instanceof New_;
             });
 
             return collect([...$throwHelpers, ...$throwsOfNewOnes])

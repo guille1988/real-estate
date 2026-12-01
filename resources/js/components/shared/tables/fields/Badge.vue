@@ -26,7 +26,7 @@ const getBadge = (): string => (label ?? badge).replace(/_/g, ' ');
 </script>
 
 <template>
-    <td class="px-4 py-5 text-sm whitespace-nowrap text-gray-400">
+    <td class="px-4 py-5 text-sm whitespace-nowrap text-shade-400">
         <ColorBadge :color="getColor()">{{ getBadge() }}</ColorBadge>
     </td>
 </template>

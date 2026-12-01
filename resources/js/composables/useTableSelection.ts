@@ -3,6 +3,7 @@ import type { Ref } from 'vue';
 import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
+import { t } from '@/lib/translations';
 import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
 import type { TableSelectionOptionsInterface } from '@/types/admin/interfaces/TableSelectionOptionsInterface';
 
@@ -64,7 +65,7 @@ export function useTableSelection(
             return;
         }
 
-        if (!confirm(options.confirmation)) {
+        if (!confirm(t(options.confirmation))) {
             return;
         }
 
@@ -76,7 +77,7 @@ export function useTableSelection(
                     selected.value.clear();
                     selected.value = new Set();
 
-                    toast.success(options.success);
+                    toast.success(t(options.success));
                 },
             },
         );

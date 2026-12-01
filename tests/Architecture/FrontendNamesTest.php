@@ -11,7 +11,9 @@ it('names every prop, field, type key and enum value of the frontend in camelCas
         ->files()
         ->in(base_path('resources/js'))
         ->name(['*.vue', '*.ts'])
-        ->notPath(['actions', 'routes/', 'wayfinder']);
+        ->notPath(['actions', 'routes/', 'wayfinder'])
+        // It declares a module of Node, whose name is Node's.
+        ->notName('node-child-process.d.ts');
 
     $violations = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file): Collection {
         return str($file->getContents())

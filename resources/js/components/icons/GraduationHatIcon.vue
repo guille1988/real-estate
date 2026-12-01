@@ -1,6 +1,6 @@
 <template>
     <svg
-        class="h-6 w-6 text-indigo-500"
+        class="h-6 w-6 text-indigo-600 dark:text-indigo-500"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="none"

@@ -24,6 +24,10 @@ services:
         class: App\Extensions\PHPStan\StrHelperTypeExtension
         tags:
             - phpstan.broker.expressionTypeResolverExtension
+    -
+        class: App\Extensions\PHPStan\TranslationTypeExtension
+        tags:
+            - phpstan.broker.expressionTypeResolverExtension
 
 rules:
     - App\Extensions\PHPStan\InvokableThroughContainerRule

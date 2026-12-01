@@ -6,6 +6,6 @@ export interface IndexPricingDetailInterface {
     category: PricingDetailCategoryEnum;
     price: string;
     propertyTitle: string;
-    propertyLowQualityImage: string;
-    propertyHighQualityImage: string;
+    propertyLowQualityImage: string | null;
+    propertyHighQualityImage: string | null;
 }

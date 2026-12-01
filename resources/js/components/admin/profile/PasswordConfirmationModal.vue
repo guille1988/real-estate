@@ -4,6 +4,7 @@ import { useHttp } from '@inertiajs/vue3';
 import ConfirmablePasswordController from '@/actions/Laravel/Fortify/Http/Controllers/ConfirmablePasswordController';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
 import Modal from '@/components/shared/modals/Modal.vue';
+import { t } from '@/lib/translations';
 import type { PasswordConfirmationFormInterface } from '@/types/admin/interfaces/PasswordConfirmationFormInterface';
 
 const isOpen = defineModel<boolean>({ required: true });
@@ -29,20 +30,21 @@ const submit = (): void => {
 <template>
     <Modal v-model="isOpen">
         <div class="mx-auto w-full max-w-sm">
-            <h2 class="text-base/7 font-semibold">Confirm your password</h2>
-            <p class="mt-1 text-sm/6 text-gray-400">
-                The second step of the login is changed only after your
-                password.
+            <h2 class="text-base/7 font-semibold">
+                {{ t('admin.confirm_password.title') }}
+            </h2>
+            <p class="mt-1 text-sm/6 text-shade-400">
+                {{ t('admin.two_factor.password_description') }}
             </p>
 
             <form @submit.prevent="submit()" class="mt-6 space-y-6">
                 <div class="flex flex-col">
                     <TextInput
                         id="confirmPassword"
-                        label="Password"
+                        :label="t('admin.auth.password')"
                         v-model="form.password"
                         type="password"
-                        placeholder="Enter your password"
+                        :placeholder="t('admin.auth.password_placeholder')"
                     />
                     <div
                         v-if="form.errors.password"
@@ -67,8 +69,10 @@ const submit = (): void => {
                         'cursor-not-allowed opacity-50': form.processing,
                     }"
                 >
-                    <span v-if="!form.processing">Confirm</span>
-                    <span v-else>Confirming...</span>
+                    <span v-if="!form.processing">{{
+                        t('admin.auth.confirm')
+                    }}</span>
+                    <span v-else>{{ t('admin.auth.confirming') }}</span>
                 </button>
             </form>
         </div>

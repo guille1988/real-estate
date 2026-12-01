@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Enums\AssetEnum;
 use App\Enums\CacheTagEnum;
 use App\Enums\PageEnum;
+use App\Enums\PeopleGroupEnum;
 use App\Http\Requests\HomeRequest;
 use App\Http\Resources\IndexPropertyResource;
-use App\Models\Faq;
 use App\Models\Property;
-use App\Models\Testimonial;
-use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Response;
 use Throwable;
@@ -24,23 +21,6 @@ final class HomeController
      */
     public function __invoke(HomeRequest $request): Response
     {
-        $assets = cache()
-            ->rememberWithTtl('home_assets', fn (): array => AssetEnum::getUrls(AssetEnum::BlueBuilding));
-
-        $testimonials = cache()
-            ->rememberWithTtl('testimonials', function (): ResourceCollection {
-                return Testimonial::query()
-                    ->get([
-                        'id',
-                        'uuid',
-                        'name',
-                        'thumbnail',
-                        'location',
-                        'title',
-                        'description',
-                    ])->toResourceCollection();
-            });
-
         $properties = fn (): LengthAwarePaginator => cache()->rememberUnlessEmpty(
             ($data = $request->toData())->getCacheKey(),
             fn (): LengthAwarePaginator => Property::query()
@@ -52,23 +32,10 @@ final class HomeController
             CacheTagEnum::Properties,
         );
 
-        $faq = fn (): array => cache()
-            ->rememberWithTtl('faq', function (): ResourceCollection {
-                return Faq::query()
-                    ->with('faqItems:id,uuid,subtitle,paragraphs,faq_id')
-                    ->get([
-                        'id',
-                        'uuid',
-                        'title',
-                        'description',
-                    ])->toResourceCollection();
-            });
-
         return inertia()->render(PageEnum::Home, [
-            'assets' => fn (): array => $assets,
+            'assets' => PageEnum::Home->getAssetUrls(...),
             'properties' => inertia()->scroll($properties),
-            'testimonials' => fn (): array => $testimonials,
-            'faq' => $faq,
+            'testimonial_photos' => PeopleGroupEnum::Testimonials->getPhotoUrls(...),
         ]);
     }
 }

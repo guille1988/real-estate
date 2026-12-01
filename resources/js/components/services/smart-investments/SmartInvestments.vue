@@ -5,36 +5,34 @@ import { ref } from 'vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
 import SmartInvestmentsModal from '@/components/services/smart-investments/smart-investments-modal/SmartInvestmentsModal.vue';
 import SmartInvestmentsCard from '@/components/services/smart-investments/SmartInvestmentsCard.vue';
+import { t } from '@/lib/translations';
 import type { SmartInvestmentsCardInterface } from '@/types/app/interfaces/SmartInvestmentsCardInterface';
 
 const cards: SmartInvestmentsCardInterface[] = [
     {
         id: 1,
         icon: 'ChartIcon',
-        title: 'Market Insight',
-        description:
-            'Stay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions.',
+        title: 'services.smart_investments.cards.market.title',
+        description: 'services.smart_investments.cards.market.description',
     },
     {
         id: 2,
         icon: 'FlameIcon',
-        title: 'ROI Assessment',
-        description:
-            'Make investment decisions with confidence. Our ROI Assessment services evaluate the potential returns on your investments.',
+        title: 'services.smart_investments.cards.roi.title',
+        description: 'services.smart_investments.cards.roi.description',
     },
     {
         id: 3,
         icon: 'LampIcon',
-        title: 'Customized Strategies',
-        description:
-            'Every investor is unique and so are their goals. We develop Customized Investment Strategies tailored to your specific needs.',
+        title: 'services.smart_investments.cards.strategies.title',
+        description: 'services.smart_investments.cards.strategies.description',
     },
     {
         id: 4,
         icon: 'SunIcon',
-        title: 'Diversification Mastery',
+        title: 'services.smart_investments.cards.diversification.title',
         description:
-            'Diversify your real estate portfolio effectively. Our experts guide you in spreading your investments across various property types and locations.',
+            'services.smart_investments.cards.diversification.description',
     },
 ];
 
@@ -46,41 +44,43 @@ const openModal = (): void => {
 </script>
 
 <template>
-    <section class="w-full bg-black py-8 text-white" id="smart-investments">
+    <section class="w-full bg-canvas py-8 text-ink" id="smart-investments">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
             <div class="grid gap-8 lg:grid-cols-3">
                 <div class="lg:col-span-1">
                     <div class="mb-8">
                         <ThreeStars />
                         <h2 class="mb-4 text-3xl font-medium">
-                            Smart Investments,<br />
-                            Informed Decisions
+                            {{ t('services.smart_investments.title.first_line')
+                            }}<br />
+                            {{
+                                t(
+                                    'services.smart_investments.title.second_line',
+                                )
+                            }}
                         </h2>
-                        <p class="mb-8 text-gray-400">
-                            Building a real estate portfolio requires a
-                            strategic approach. Real estate's Investment
-                            Advisory Service empowers you to make smart
-                            investments and informed decisions.
+                        <p class="mb-8 text-shade-400">
+                            {{ t('services.smart_investments.description') }}
                         </p>
                     </div>
 
                     <div
-                        class="mb-8 border border-neutral-800 bg-gray-800/50 p-6 lg:mb-0"
+                        class="mb-8 border border-shade-neutral-800 bg-shade-800/50 p-6 lg:mb-0"
                     >
                         <h3 class="mb-8 text-center text-xl font-medium">
-                            Unlock Your Investment Potential
+                            {{ t('services.smart_investments.cta.title') }}
                         </h3>
-                        <p class="mx-4 mb-10 text-gray-400">
-                            Explore our Property Management Service categories
-                            and let us handle the complexities while you enjoy
-                            the benefits of property ownership.
+                        <p class="mx-4 mb-10 text-shade-400">
+                            {{
+                                t('services.smart_investments.cta.description')
+                            }}
                         </p>
                         <div class="text-center">
                             <button
-                                class="rounded-md bg-black px-6 py-3 text-white transition-colors duration-300 hover:bg-neutral-800"
+                                class="rounded-md bg-canvas px-6 py-3 text-ink transition-colors duration-300 hover:bg-shade-neutral-800"
                                 @click="openModal()"
                             >
-                                Learn More
+                                {{ t('services.learn_more') }}
                             </button>
                         </div>
                     </div>

@@ -13,7 +13,7 @@ defineProps<{
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <Edit
             :pricingDetail="pricingDetail"

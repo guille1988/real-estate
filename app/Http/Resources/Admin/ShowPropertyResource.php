@@ -31,7 +31,7 @@ final class ShowPropertyResource extends JsonResource
             'bedrooms' => $this->getBedroomWithLeftPad(),
             'price' => $this->getDollarPrice(),
             'area' => $this->getAreaOnSquareFeet(),
-            'is_featured' => $this->is_featured ? 'Yes' : 'No',
+            'is_featured' => $this->is_featured,
             'created_at' => $this->created_at?->toDateTimeString(),
             'updated_at' => $this->updated_at?->toDateTimeString(),
         ];

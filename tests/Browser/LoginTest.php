@@ -15,7 +15,7 @@ it('logs the administrator in through the login form and shows the dashboard', f
     visit(route('admin.login.create'))
         ->type('#email', 'admin@example.com')
         ->type('#password', config()->string('admin.credentials.password'))
-        ->press('Sign in')
+        ->press(__('admin.auth.sign_in'))
         ->assertPathIs('/admin/dashboard')
         ->assertNoJavaScriptErrors();
 
@@ -30,8 +30,8 @@ it('keeps a wrong password out and says why', function (): void {
     visit(route('admin.login.create'))
         ->type('#email', 'admin@example.com')
         ->type('#password', 'a-wrong-password')
-        ->press('Sign in')
-        ->assertSee('The provided credentials do not match our records.')
+        ->press(__('admin.auth.sign_in'))
+        ->assertSee(__('auth.failed'))
         ->assertPathIs('/admin/login')
         ->assertNoJavaScriptErrors();
 
@@ -46,10 +46,10 @@ it('signs the administrator out from the menu of the panel', function (): void {
     visit(route('admin.login.create'))
         ->type('#email', 'admin@example.com')
         ->type('#password', config()->string('admin.credentials.password'))
-        ->press('Sign in')
+        ->press(__('admin.auth.sign_in'))
         ->assertPathIs('/admin/dashboard')
-        ->click('Open the user menu')
-        ->click('Sign out')
+        ->click(__('admin.user_menu.open'))
+        ->click(__('admin.user_menu.sign_out'))
         ->assertPathIs('/admin/login')
         ->assertNoJavaScriptErrors();
 

@@ -5,38 +5,36 @@ import { ref } from 'vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
 import EffortlessPropertyManagementModal from '@/components/services/effortless-property-management/effortless-property-management-modal/EffortlessPropertyManagementModal.vue';
 import EffortlessPropertyManagementCard from '@/components/services/effortless-property-management/EffortlessPropertyManagementCard.vue';
+import { t } from '@/lib/translations';
 import type { EffortlessPropertyCardInterface } from '@/types/app/interfaces/EffortlessPropertyCardInterface';
 
 const firstThreeCards: EffortlessPropertyCardInterface[] = [
     {
         id: 1,
         icon: 'GridIcon',
-        title: 'Tenant Harmony',
-        description:
-            'Our Tenant Management services ensure that your tenants have a smooth and reducing vacancies.',
+        title: 'services.property_management.cards.tenants.title',
+        description: 'services.property_management.cards.tenants.description',
     },
     {
         id: 2,
         icon: 'ChartIcon',
-        title: 'Maintenance Ease',
+        title: 'services.property_management.cards.maintenance.title',
         description:
-            'Say goodbye to property maintenance headaches. We handle all aspects of property upkeep.',
+            'services.property_management.cards.maintenance.description',
     },
     {
         id: 3,
         icon: 'StarIcon',
-        title: 'Financial Peace of Mind',
-        description:
-            'Managing property finances can be complex. Our financial experts take care of rent collection.',
+        title: 'services.property_management.cards.finances.title',
+        description: 'services.property_management.cards.finances.description',
     },
 ];
 
 const lastCard: EffortlessPropertyCardInterface = {
     id: 4,
     icon: 'SunIcon',
-    title: 'Legal Guardian',
-    description:
-        'Stay compliant with property laws and regulations effortlessly.',
+    title: 'services.property_management.cards.legal.title',
+    description: 'services.property_management.cards.legal.description',
 };
 
 const showModal: Ref<boolean> = ref<boolean>(false);
@@ -48,21 +46,17 @@ const openModal = (): void => {
 
 <template>
     <section
-        class="w-full bg-black py-8 text-white"
+        class="w-full bg-canvas py-8 text-ink"
         id="effortless-property-management"
     >
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
             <div class="mb-16 max-w-3xl">
                 <ThreeStars />
                 <h2 class="mb-4 text-3xl font-medium">
-                    Effortless Property Management
+                    {{ t('services.property_management.title') }}
                 </h2>
-                <p class="leading-relaxed text-gray-400">
-                    Owning a property should be a pleasure, not a hassle. Real
-                    State's Property Management Service takes the stress out of
-                    property ownership, offering comprehensive solutions
-                    tailored to your needs. Explore the categories below to see
-                    how we can make property management effortless for you.
+                <p class="leading-relaxed text-shade-400">
+                    {{ t('services.property_management.description') }}
                 </p>
             </div>
 
@@ -80,7 +74,7 @@ const openModal = (): void => {
                 <EffortlessPropertyManagementCard :card="lastCard" />
 
                 <div
-                    class="border border-neutral-800 bg-neutral-900 p-6 md:col-span-2"
+                    class="border border-shade-neutral-800 bg-shade-neutral-900 p-6 md:col-span-2"
                 >
                     <div
                         class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between"
@@ -88,21 +82,18 @@ const openModal = (): void => {
                         <h2
                             class="mb-4 text-2xl font-medium sm:mb-0 lg:text-3xl"
                         >
-                            Experience Effortless Property Management
+                            {{ t('services.property_management.cta.title') }}
                         </h2>
                         <button
-                            class="self-start bg-black px-6 py-3 text-white transition-colors duration-300 sm:self-center"
+                            class="self-start bg-canvas px-6 py-3 text-ink transition-colors duration-300 sm:self-center"
                             @click="openModal()"
                         >
-                            Learn More
+                            {{ t('services.learn_more') }}
                         </button>
                     </div>
 
-                    <p class="text-gray-400">
-                        Ready to experience hassle-free property management?
-                        Explore our Property Management Service categories and
-                        let us handle the complexities while you enjoy the
-                        benefits of property ownership.
+                    <p class="text-shade-400">
+                        {{ t('services.property_management.cta.description') }}
                     </p>
                 </div>
             </div>

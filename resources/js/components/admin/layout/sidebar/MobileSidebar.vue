@@ -9,6 +9,7 @@ import { XMarkIcon } from '@heroicons/vue/24/outline';
 
 import RealEstateSidebarTitle from '@/components/admin/layout/sidebar/RealEstateSidebarTitle.vue';
 import SidebarNav from '@/components/admin/layout/sidebar/SidebarNav.vue';
+import { t } from '@/lib/translations';
 import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
 
 defineProps<{
@@ -68,7 +69,9 @@ function emitClose(): void {
                                     class="-m-2.5 p-2.5"
                                     @click="emitClose()"
                                 >
-                                    <span class="sr-only">Close sidebar</span>
+                                    <span class="sr-only">{{
+                                        t('admin.sidebar.close')
+                                    }}</span>
                                     <XMarkIcon
                                         class="size-6 text-white"
                                         aria-hidden="true"
@@ -78,7 +81,7 @@ function emitClose(): void {
                         </TransitionChild>
 
                         <div
-                            class="relative flex grow flex-col gap-y-5 overflow-y-auto bg-purple-800 px-6 pb-4 ring-1 ring-white/10"
+                            class="relative flex grow flex-col gap-y-5 overflow-y-auto bg-canvas px-6 pb-4 ring-1 ring-ink/10 dark:bg-[#0a0a0a]"
                         >
                             <RealEstateSidebarTitle />
                             <SidebarNav :items="items" />

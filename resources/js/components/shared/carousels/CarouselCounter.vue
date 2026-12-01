@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translations';
 import type { CarouselCounterScreenInterface } from '@/types/app/interfaces/CarouselCounterScreenInterface';
 
 const { currentIndex, total }: { currentIndex: number; total: number } =
@@ -28,13 +29,18 @@ const lastVisibleCard = (cards: number): string =>
 </script>
 
 <template>
-    <p class="text-xs text-gray-400 md:text-sm">
+    <p class="text-xs text-shade-400 md:text-sm">
         <span
             v-for="screen in screens"
             :key="screen.cards"
             :class="screen.visibility"
         >
-            {{ `${lastVisibleCard(screen.cards)} of ${padded(total)}` }}
+            {{
+                t('layout.carousel.counter', {
+                    current: lastVisibleCard(screen.cards),
+                    total: padded(total),
+                })
+            }}
         </span>
     </p>
 </template>

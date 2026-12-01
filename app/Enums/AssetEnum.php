@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Storage;
 enum AssetEnum: string
 {
     case Logo = 'real_estate_logo';
-    case PropertyPlaceholder = 'property_placeholder';
     case UserPlaceholder = 'user_placeholder';
     case BlueBuilding = 'blue_building';
     case House = 'house';
@@ -20,6 +19,19 @@ enum AssetEnum: string
     case TeamManPortrait = 'team_man_portrait';
     case TeamWomanPortrait = 'team_woman_portrait';
     case Handshake = 'handshake';
+
+    case MaxMitchell = 'max_mitchell';
+    case SarahJohnson = 'sarah_johnson';
+    case DavidBrown = 'david_brown';
+    case MichaelTurner = 'michael_turner';
+    case IanMcHill = 'ian_mc_hill';
+    case DevonMills = 'devon_mills';
+
+    case WadeWarren = 'wade_warren';
+    case EmelieThompson = 'emelie_thompson';
+    case JohnMans = 'john_mans';
+    case DevonAckley = 'devon_ackley';
+    case JamesHogan = 'james_hogan';
 
     /**
      * The url of each of the given images, under the name of its file, which is the name the page reads it by.

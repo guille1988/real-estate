@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\AppearanceEnum;
+use App\Enums\LocaleEnum;
 use App\Models\Amenity;
 use App\Models\ContactMessage;
 use App\Models\Image;
@@ -40,7 +42,13 @@ const ELEMENTS_OUTSIDE_THE_PHONE = <<<'JS'
         .map((element) => `${element.tagName}.${String(element.className).slice(0, 60)}`)
     JS;
 
-it('fits the public pages on the screen of a phone', function (string $route): void {
+it('fits the public pages on the screen of a phone', function (string $route, LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    if ($systemAppearance === AppearanceEnum::Dark) {
+        pest()
+            ->browser()
+            ->inDarkMode();
+    }
+
     Property::factory()
         ->featured()
         ->has(Image::factory()->default())
@@ -49,14 +57,23 @@ it('fits the public pages on the screen of a phone', function (string $route): v
         ->create();
 
     $page = visit(route($route))
+        ->withLocale($locale->value)
         ->on()
         ->iPhoneSE();
 
     expect($page->script(ELEMENTS_OUTSIDE_THE_PHONE))->toBe([])
         ->and($page->script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))->toBeTrue();
-})->with(['home', 'about', 'services', 'contact.index', 'properties.index', 'admin.login.create']);
+})->with(['home', 'about', 'services', 'contact.index', 'properties.index', 'admin.login.create'])
+    ->with('languages')
+    ->with('systemAppearances');
 
-it('fits the page of a property on the screen of a phone', function (): void {
+it('fits the page of a property on the screen of a phone', function (LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    if ($systemAppearance === AppearanceEnum::Dark) {
+        pest()
+            ->browser()
+            ->inDarkMode();
+    }
+
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
@@ -64,14 +81,21 @@ it('fits the page of a property on the screen of a phone', function (): void {
         ->create();
 
     $page = visit(route('properties.show', $property->uuid))
+        ->withLocale($locale->value)
         ->on()
         ->iPhoneSE();
 
     expect($page->script(ELEMENTS_OUTSIDE_THE_PHONE))->toBe([])
         ->and($page->script('document.documentElement.scrollWidth <= document.documentElement.clientWidth'))->toBeTrue();
-});
+})->with('languages')->with('systemAppearances');
 
-it('fits the pages of the panel on the screen of a phone', function (string $route): void {
+it('fits the pages of the panel on the screen of a phone', function (string $route, LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    if ($systemAppearance === AppearanceEnum::Dark) {
+        pest()
+            ->browser()
+            ->inDarkMode();
+    }
+
     $administrator = User::factory()
         ->admin()
         ->create();
@@ -98,6 +122,7 @@ it('fits the pages of the panel on the screen of a phone', function (string $rou
     actingAs($administrator);
 
     $page = visit(route($route))
+        ->withLocale($locale->value)
         ->on()
         ->iPhoneSE();
 
@@ -118,4 +143,6 @@ it('fits the pages of the panel on the screen of a phone', function (string $rou
     'admin.inquiries.index',
     'admin.property-messages.index',
     'admin.subscribers.index',
-]);
+])
+    ->with('languages')
+    ->with('systemAppearances');

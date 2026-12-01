@@ -189,6 +189,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Preference Cookie Lifetime
+    |--------------------------------------------------------------------------
+    |
+    | The minutes the cookies of the language and the appearance a visitor
+    | picks on the public site are kept, so the site keeps showing them.
+    |
+    */
+
+    'preference_lifetime' => 525600,
+
+    /*
+    |--------------------------------------------------------------------------
     | Same-Site Cookies
     |--------------------------------------------------------------------------
     |

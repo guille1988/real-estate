@@ -6,7 +6,6 @@ use App\Enums\PricingDetailCategoryEnum;
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\Amenity;
-use App\Models\Faq;
 use App\Models\Image;
 use App\Models\PricingDetail;
 use App\Models\Property;
@@ -214,47 +213,6 @@ it('lists a new property in the selects of the panel right after it is created',
     actingAs($administrator)
         ->get(route('admin.amenities.create'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('properties', 2));
-});
-
-it('keeps what does not depend on the properties when the panel changes one', function (): void {
-    // A property the public site shows: it has its default image, an amenity and a pricing detail.
-    $property = Property::factory()
-        ->featured()
-        ->has(Image::factory()->default())
-        ->has(Amenity::factory())
-        ->has(PricingDetail::factory()->state(['category' => PricingDetailCategoryEnum::MonthlyCosts]))
-        ->create(['type' => PropertyTypeEnum::House, 'location' => PropertyLocationEnum::NewYork]);
-
-    Faq::factory()
-        ->create();
-
-    get(route('home'))
-        ->assertOk();
-
-    expect(cache()->has('faq'))->toBeTrue()
-        ->and(cache()->has('home_assets'))->toBeTrue()
-        ->and(propertiesCache()->has('featured_properties'))->toBeTrue();
-
-    $administrator = User::factory()
-        ->admin()
-        ->create();
-
-    // The same property with another title, sent from the panel as the frontend sends it.
-    actingAs($administrator)
-        ->patch(route('admin.properties.update', ['property' => $property]), [
-            ...$property->only(['caption', 'address', 'description', 'bathrooms', 'area', 'price', 'is_featured']),
-            'title' => 'New title',
-            'bedrooms' => 2,
-            'type' => $property->type->toFrontend(),
-            'location' => $property->location->toFrontend(),
-        ])
-        ->assertSessionHasNoErrors();
-
-    auth()->logout();
-
-    expect(cache()->has('faq'))->toBeTrue()
-        ->and(cache()->has('home_assets'))->toBeTrue()
-        ->and(propertiesCache()->has('featured_properties'))->toBeFalse();
 });
 
 it('keeps refusing the attempts of a login after the panel changes a property', function (): void {

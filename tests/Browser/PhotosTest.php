@@ -2,13 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Enums\ImageQualityEnum;
 use App\Models\Amenity;
 use App\Models\Image;
 use App\Models\PricingDetail;
 use App\Models\Property;
-use App\Models\Team;
-use App\Models\Testimonial;
 use App\Models\User;
 use Database\Seeders\PropertySeeder;
 use Illuminate\Support\Facades\File;
@@ -57,14 +54,6 @@ it('shows every photo of the public pages', function (string $route): void {
     $property->images->each(function (Image $image): void {
         File::copyDirectory(storage_path(PropertySeeder::FILLER_PHOTO), Storage::disk('images')->path($image->getFolderPath()));
     });
-
-    $thumbnailExtension = ImageQualityEnum::Low->getFormat()->getExtension();
-
-    Team::factory()
-        ->create(['thumbnail' => "david_brown$thumbnailExtension"]);
-
-    Testimonial::factory()
-        ->create(['thumbnail' => "devon_ackley$thumbnailExtension"]);
 
     $page = visit(route($route));
 

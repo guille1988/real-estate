@@ -1,7 +1,7 @@
 export interface ClientInterface {
-    uuid: string;
+    key: string;
     url: string;
-    since: number;
+    since: string;
     company: string;
     domain: string;
     category: string;

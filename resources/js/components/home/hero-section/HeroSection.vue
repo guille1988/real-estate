@@ -7,6 +7,7 @@ import HeroSectionModal from '@/components/home/hero-section/hero-section-modal/
 import HeroSectionCard from '@/components/home/hero-section/HeroSectionCard.vue';
 import StatsCard from '@/components/home/hero-section/StatsCard.vue';
 import { sectionUrl } from '@/lib/section';
+import { t } from '@/lib/translations';
 import type { HeroSectionCardInterface } from '@/types/app/interfaces/HeroSectionCardInterface';
 import type { StatCardInterface } from '@/types/app/interfaces/StatCardInterface';
 
@@ -18,17 +19,17 @@ const statCards: StatCardInterface[] = [
     {
         id: 1,
         stat: '100+',
-        description: 'Happy Customers',
+        description: 'home.hero.stats.customers',
     },
     {
         id: 2,
         stat: '10k+',
-        description: 'Properties For Clients',
+        description: 'home.hero.stats.properties',
     },
     {
         id: 3,
         stat: '16+',
-        description: 'Years Of Experience',
+        description: 'home.hero.stats.experience',
     },
 ];
 
@@ -37,25 +38,25 @@ const heroCards: HeroSectionCardInterface[] = [
         id: 1,
         url: sectionUrl('search-property'),
         icon: 'HouseIcon',
-        description: 'Find Your Dream Home',
+        description: 'home.hero.cards.find_home',
     },
     {
         id: 2,
         url: sectionUrl('unlock-property-value'),
         icon: 'DollarSignIcon',
-        description: 'Unlock Property Value',
+        description: 'home.hero.cards.property_value',
     },
     {
         id: 3,
         url: sectionUrl('effortless-property-management'),
         icon: 'BuildingIcon',
-        description: 'Effortless Property Management',
+        description: 'home.hero.cards.property_management',
     },
     {
         id: 4,
         url: sectionUrl('smart-investments'),
         icon: 'LampIcon',
-        description: 'Smart Investments, Informed Decisions',
+        description: 'home.hero.cards.smart_investments',
     },
 ];
 
@@ -66,33 +67,31 @@ const openModal = (): void => {
 </script>
 
 <template>
-    <section class="relative overflow-hidden bg-black text-white">
+    <section class="relative overflow-hidden bg-canvas text-ink">
         <div class="container mx-auto px-4 py-6 lg:py-8">
             <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
                 <div>
                     <h1
                         class="mb-4 text-4xl leading-tight font-bold md:text-5xl md:leading-none lg:text-6xl"
                     >
-                        Discover Your Dream Property with Real estate
+                        {{ t('home.hero.title') }}
                     </h1>
-                    <p class="mb-6 max-w-lg text-gray-300">
-                        Your journey to finding the perfect property begins
-                        here. Explore our listings to find the home that matches
-                        your dreams.
+                    <p class="mb-6 max-w-lg text-shade-300">
+                        {{ t('home.hero.description') }}
                     </p>
 
                     <div class="mb-10 flex flex-wrap gap-4">
                         <button
-                            class="rounded-md border border-gray-600 px-6 py-3 transition hover:bg-gray-800"
+                            class="rounded-md border border-shade-600 px-6 py-3 transition hover:bg-shade-800"
                             @click="openModal()"
                         >
-                            Learn More
+                            {{ t('home.hero.learn_more') }}
                         </button>
                         <Link prefetch :href="sectionUrl('search-property')">
                             <button
-                                class="rounded-md bg-purple-600 px-6 py-3 transition hover:bg-purple-700"
+                                class="rounded-md bg-purple-600 px-6 py-3 text-white transition hover:bg-purple-700"
                             >
-                                Browse Properties
+                                {{ t('home.hero.browse') }}
                             </button>
                         </Link>
                     </div>
@@ -109,8 +108,8 @@ const openModal = (): void => {
                 <div class="relative hidden lg:block">
                     <img
                         :src="blueBuilding"
-                        alt="Modern blue building"
-                        class="h-auto w-full object-contain"
+                        :alt="t('home.hero.image')"
+                        class="h-auto w-full rounded-2xl object-contain shadow-xl shadow-purple-900/25 dark:shadow-none"
                     />
                 </div>
             </div>

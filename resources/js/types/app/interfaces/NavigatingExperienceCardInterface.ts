@@ -1,5 +1,7 @@
+import type { TranslationKeyType } from '@/types/app/types/TranslationKeyType';
+
 export interface NavigatingExperienceCardInterface {
     id: number;
-    title: string;
-    description: string;
+    title: TranslationKeyType;
+    description: TranslationKeyType;
 }

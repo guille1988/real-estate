@@ -19,6 +19,12 @@ trait TravelsToFrontend
         return self::from(self::toBackend($value));
     }
 
+    // For what the browser keeps by itself, such as a cookie, which may hold anything.
+    public static function tryFromFrontend(string $value): ?self
+    {
+        return self::tryFrom(self::toBackend($value));
+    }
+
     /**
      * @return list<string>
      */

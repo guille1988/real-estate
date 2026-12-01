@@ -3,6 +3,7 @@ import type { ComputedRef } from 'vue';
 import { computed, ref } from 'vue';
 
 import PasswordIcon from '@/components/icons/PasswordIcon.vue';
+import { t } from '@/lib/translations';
 import type { TextInputInterface } from '@/types/app/interfaces/TextInputInterface';
 import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
 
@@ -23,11 +24,11 @@ const {
 const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
 
 const showPassword = ref<boolean>(false);
-const getLabel: ComputedRef<string> = computed((): string => {
-    const action: string = showPassword.value ? 'Hide' : 'Show';
-
-    return `${action} password`;
-});
+const getLabel: ComputedRef<string> = computed((): string =>
+    showPassword.value
+        ? t('shared.inputs.hide_password')
+        : t('shared.inputs.show_password'),
+);
 const isPassword: ComputedRef<boolean> = computed<boolean>(
     (): boolean => type === 'password',
 );
@@ -58,7 +59,7 @@ const handleInput = (event: Event): void => {
                 :type="currentType"
                 :placeholder="placeholder"
                 :class="[
-                    'w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden',
+                    'w-full rounded border border-shade-700 bg-canvas/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden',
                     isPassword ? 'pr-10' : '',
                 ]"
             />
@@ -66,7 +67,7 @@ const handleInput = (event: Event): void => {
             <button
                 v-if="isPassword"
                 type="button"
-                class="absolute top-1/2 right-2 -translate-y-1/2 text-gray-400 hover:text-gray-200 focus:outline-hidden"
+                class="absolute top-1/2 right-2 -translate-y-1/2 text-shade-400 hover:text-shade-200 focus:outline-hidden"
                 :aria-label="getLabel"
                 :title="getLabel"
                 @click="togglePasswordVisibility"

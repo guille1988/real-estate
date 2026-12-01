@@ -13,6 +13,7 @@ import NumericInput from '@/components/shared/inputs/NumericInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { EditPropertyInterface } from '@/types/admin/interfaces/EditPropertyInterface';
 import type { UpdatePropertyInterface } from '@/types/admin/interfaces/UpdatePropertyInterface';
 import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
@@ -53,7 +54,7 @@ const submit = (): void => {
     form.patch(PropertyController.update.url(property.uuid), {
         preserveScroll: true,
         onSuccess: (): void => {
-            toast.success('Property updated successfully.');
+            toast.success(t('admin.properties.edit.updated'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -71,15 +72,17 @@ const submit = (): void => {
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <div class="flex min-h-0 flex-1 flex-col">
             <div class="sm:flex sm:items-center">
                 <div class="sm:flex-auto">
-                    <h1 class="text-base font-semibold text-white">
-                        Edit Property
+                    <h1 class="text-base font-semibold text-ink">
+                        {{ t('admin.properties.edit.title') }}
                     </h1>
-                    <p class="mt-2 text-sm text-gray-300">Edit a property</p>
+                    <p class="mt-2 text-sm text-shade-300">
+                        {{ t('admin.properties.edit.description') }}
+                    </p>
                 </div>
                 <BackToIndexButton :url="PropertyController.index.url()" />
             </div>
@@ -95,10 +98,12 @@ const submit = (): void => {
                         <div>
                             <TextInput
                                 id="title"
-                                label="Title"
+                                :label="t('admin.fields.title')"
                                 v-model="form.title"
                                 type="text"
-                                placeholder="Property title"
+                                :placeholder="
+                                    t('admin.placeholders.property_title')
+                                "
                             />
                             <div
                                 v-if="form.errors.title"
@@ -110,10 +115,12 @@ const submit = (): void => {
                         <div>
                             <DropdownInput
                                 id="location"
-                                label="Location"
+                                :label="t('admin.fields.location')"
                                 v-model="form.location"
                                 :options="locations"
-                                placeholder="Select location"
+                                :placeholder="
+                                    t('admin.placeholders.select_location')
+                                "
                             />
                             <div
                                 v-if="form.errors.location"
@@ -125,10 +132,12 @@ const submit = (): void => {
                         <div>
                             <TextInput
                                 id="caption"
-                                label="Caption"
+                                :label="t('admin.fields.caption')"
                                 v-model="form.caption"
                                 type="text"
-                                placeholder="Short caption"
+                                :placeholder="
+                                    t('admin.placeholders.short_caption')
+                                "
                             />
                             <div
                                 v-if="form.errors.caption"
@@ -140,10 +149,12 @@ const submit = (): void => {
                         <div>
                             <DropdownInput
                                 id="type"
-                                label="Type"
+                                :label="t('admin.fields.type')"
                                 v-model="form.type"
                                 :options="types"
-                                placeholder="Select type"
+                                :placeholder="
+                                    t('admin.placeholders.select_type')
+                                "
                             />
                             <div
                                 v-if="form.errors.type"
@@ -155,10 +166,12 @@ const submit = (): void => {
                         <div>
                             <TextInput
                                 id="address"
-                                label="Address"
+                                :label="t('admin.fields.address')"
                                 v-model="form.address"
                                 type="text"
-                                placeholder="Street, City, State"
+                                :placeholder="
+                                    t('admin.placeholders.street_city_state')
+                                "
                             />
                             <div
                                 v-if="form.errors.address"
@@ -172,7 +185,7 @@ const submit = (): void => {
                                 <div>
                                     <NumericInput
                                         id="bathrooms"
-                                        label="Bathrooms"
+                                        :label="t('admin.fields.bathrooms')"
                                         v-model="form.bathrooms"
                                         placeholder="0"
                                         :accept-negative-numbers="false"
@@ -187,7 +200,7 @@ const submit = (): void => {
                                 <div>
                                     <NumericInput
                                         id="bedrooms"
-                                        label="Bedrooms"
+                                        :label="t('admin.fields.bedrooms')"
                                         v-model="form.bedrooms"
                                         placeholder="0"
                                         :accept-negative-numbers="false"
@@ -204,7 +217,7 @@ const submit = (): void => {
                         <div class="flex items-center gap-4">
                             <CheckboxInput
                                 id="isFeatured"
-                                label="Is Featured?"
+                                :label="t('admin.fields.is_featured')"
                                 v-model="form.isFeatured"
                                 text-class="text-sm ml-1"
                                 :icon="true"
@@ -215,7 +228,7 @@ const submit = (): void => {
                                 <div>
                                     <NumericInput
                                         id="price"
-                                        label="Price (USD)"
+                                        :label="t('admin.fields.price_usd')"
                                         v-model="form.price"
                                         placeholder="0"
                                         :accept-negative-numbers="false"
@@ -230,7 +243,7 @@ const submit = (): void => {
                                 <div>
                                     <NumericInput
                                         id="area"
-                                        label="Area (sq ft)"
+                                        :label="t('admin.fields.area_sq_ft')"
                                         v-model="form.area"
                                         placeholder="0"
                                         :accept-negative-numbers="false"
@@ -247,10 +260,12 @@ const submit = (): void => {
                         <div class="md:col-span-2">
                             <TextAreaInput
                                 id="description"
-                                label="Description"
+                                :label="t('admin.fields.description')"
                                 v-model="form.description"
                                 :rows="5"
-                                placeholder="Describe the property"
+                                :placeholder="
+                                    t('admin.placeholders.describe_property')
+                                "
                             />
                             <div
                                 v-if="form.errors.description"
@@ -262,7 +277,7 @@ const submit = (): void => {
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 items-center justify-end gap-3 border-t border-ink/10 pt-8"
                 >
                     <button
                         type="submit"
@@ -274,9 +289,13 @@ const submit = (): void => {
                                 : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                         ]"
                     >
-                        <span v-if="form.processing">Saving...</span>
-                        <span v-else-if="disabled">Please wait...</span>
-                        <span v-else>Save</span>
+                        <span v-if="form.processing">{{
+                            t('shared.actions.saving')
+                        }}</span>
+                        <span v-else-if="disabled">{{
+                            t('shared.actions.please_wait')
+                        }}</span>
+                        <span v-else>{{ t('shared.actions.save') }}</span>
                     </button>
                 </div>
             </form>

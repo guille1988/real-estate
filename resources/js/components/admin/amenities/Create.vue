@@ -10,6 +10,7 @@ import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue
 import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { StoreAmenityInterface } from '@/types/admin/interfaces/StoreAmenityInterface';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
@@ -39,7 +40,7 @@ const removeAmenity = (index: number): void => {
         return;
     }
     const confirmed: boolean = confirm(
-        'Are you sure you want to remove this amenity?',
+        t('admin.amenities.create.confirm_remove'),
     );
     if (!confirmed) {
         return;
@@ -52,7 +53,7 @@ const removeAllAmenities = (): void => {
         return;
     }
     const confirmed: boolean = confirm(
-        'Are you sure you want to remove all amenities? This action cannot be undone.',
+        t('admin.amenities.create.confirm_remove_all'),
     );
     if (!confirmed) {
         return;
@@ -72,7 +73,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success('Amenities were created successfully.');
+            toast.success(t('admin.amenities.create.created'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -90,16 +91,16 @@ const submit = (): void => {
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <div class="flex min-h-0 flex-1 flex-col">
             <div class="sm:flex sm:items-center">
                 <div class="sm:flex-auto">
-                    <h1 class="text-base font-semibold text-white">
-                        Create Amenities
+                    <h1 class="text-base font-semibold text-ink">
+                        {{ t('admin.amenities.create.title') }}
                     </h1>
-                    <p class="mt-2 text-sm text-gray-300">
-                        Add amenities to a property
+                    <p class="mt-2 text-sm text-shade-300">
+                        {{ t('admin.amenities.create.description') }}
                     </p>
                 </div>
                 <BackToIndexButton :url="AmenityController.index.url()" />
@@ -116,10 +117,12 @@ const submit = (): void => {
                         <div>
                             <SearchTextInput
                                 id="property"
-                                label="Property"
+                                :label="t('admin.fields.property')"
                                 v-model="form.property"
                                 :options="properties"
-                                placeholder="Select property"
+                                :placeholder="
+                                    t('admin.placeholders.select_property')
+                                "
                             />
                             <div
                                 v-if="form.errors.property"
@@ -132,7 +135,9 @@ const submit = (): void => {
 
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-sm font-semibold">Amenities</h2>
+                            <h2 class="text-sm font-semibold">
+                                {{ t('admin.amenities.create.list') }}
+                            </h2>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button
                                     type="button"
@@ -145,7 +150,7 @@ const submit = (): void => {
                                             : 'bg-indigo-600 hover:bg-indigo-500',
                                     ]"
                                 >
-                                    Add
+                                    {{ t('shared.actions.add') }}
                                 </button>
                                 <button
                                     type="button"
@@ -162,7 +167,7 @@ const submit = (): void => {
                                             : 'bg-red-800 hover:bg-red-700',
                                     ]"
                                 >
-                                    Remove all
+                                    {{ t('shared.actions.remove_all') }}
                                 </button>
                             </div>
                         </div>
@@ -178,7 +183,7 @@ const submit = (): void => {
                             <div
                                 v-for="(amenity, index) in form.amenities"
                                 :key="`amenity-${index}`"
-                                class="flex flex-col rounded-lg border border-white/10 p-4 md:grid md:grid-cols-[1fr_auto] md:items-start md:gap-4"
+                                class="flex flex-col rounded-lg border border-ink/10 p-4 md:grid md:grid-cols-[1fr_auto] md:items-start md:gap-4"
                             >
                                 <button
                                     type="button"
@@ -191,7 +196,7 @@ const submit = (): void => {
                                             : 'bg-red-600 text-white hover:bg-red-500',
                                     ]"
                                 >
-                                    Remove
+                                    {{ t('shared.actions.remove') }}
                                 </button>
                                 <div
                                     class="grid grid-cols-1 gap-4 md:col-start-1 md:col-end-2"
@@ -199,10 +204,16 @@ const submit = (): void => {
                                     <div>
                                         <TextAreaInput
                                             :id="`amenity-description-${index}`"
-                                            label="Description"
+                                            :label="
+                                                t('admin.fields.description')
+                                            "
                                             v-model="amenity.description"
                                             :rows="3"
-                                            placeholder="Enter description"
+                                            :placeholder="
+                                                t(
+                                                    'admin.placeholders.enter_description',
+                                                )
+                                            "
                                         />
                                         <div
                                             v-if="
@@ -223,15 +234,15 @@ const submit = (): void => {
                             </div>
                             <div
                                 v-if="form.amenities.length === 0"
-                                class="text-sm text-gray-400"
+                                class="text-sm text-shade-400"
                             >
-                                No amenities added yet.
+                                {{ t('admin.amenities.create.empty') }}
                             </div>
                         </div>
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-ink/10 pt-8"
                 >
                     <button
                         type="submit"
@@ -243,9 +254,13 @@ const submit = (): void => {
                                 : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                         ]"
                     >
-                        <span v-if="form.processing">Saving...</span>
-                        <span v-else-if="disabled">Please wait...</span>
-                        <span v-else>Save</span>
+                        <span v-if="form.processing">{{
+                            t('shared.actions.saving')
+                        }}</span>
+                        <span v-else-if="disabled">{{
+                            t('shared.actions.please_wait')
+                        }}</span>
+                        <span v-else>{{ t('shared.actions.save') }}</span>
                     </button>
                 </div>
             </form>

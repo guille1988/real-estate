@@ -21,6 +21,7 @@ final class PricingDetailResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'price' => $this->getDollarPrice(),
+            'has_price' => $this->hasPrice(),
         ];
     }
 }

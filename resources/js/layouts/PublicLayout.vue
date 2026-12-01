@@ -19,7 +19,7 @@ watch(
 </script>
 
 <template>
-    <div class="flex min-h-screen flex-col bg-gray-900 text-white">
+    <div class="flex min-h-screen flex-col bg-shade-900 text-ink">
         <Navbar />
         <slot />
         <Footer />

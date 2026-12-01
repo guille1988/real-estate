@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translations';
 defineProps<{
     house: string;
 }>();
@@ -11,8 +12,8 @@ defineProps<{
         >
             <img
                 :src="house"
-                alt="Hand holding a model house"
-                class="mx-auto h-auto w-11/12 object-contain"
+                :alt="t('about.journey.image')"
+                class="mx-auto h-auto w-11/12 rounded-2xl object-contain shadow-xl shadow-purple-900/25 dark:shadow-none"
             />
         </div>
     </div>

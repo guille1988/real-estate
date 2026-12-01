@@ -20,7 +20,7 @@ const handleInput = (event: Event): void => {
             @input="handleInput($event)"
             :rows="rows"
             :placeholder="placeholder"
-            class="w-full rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden"
+            class="w-full rounded border border-shade-700 bg-canvas/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden"
         ></textarea>
     </div>
 </template>

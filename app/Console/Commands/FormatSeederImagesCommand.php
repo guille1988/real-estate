@@ -15,9 +15,8 @@ use Symfony\Component\Finder\SplFileInfo;
 
 /*
  * The photos of the seeders are kept already converted, so seeding only copies them. A photo of a
- * property is a folder with one file per quality (houses/lake/1/low_quality.webp); a thumbnail of the
- * team or the testimonials is a single file in the low quality (team/david_brown.webp). A new
- * photo dropped as it comes (houses/lake/2.jpeg), or a version left in a format the configuration no
+ * property is a folder with one file per quality (houses/lake/1/low_quality.webp). A new photo
+ * dropped as it comes (houses/lake/2.jpeg), or a version left in a format the configuration no
  * longer asks for, is converted here and then deleted. These are files without a record, so they are
  * converted right here, not by ConvertImageJob: the seeders that run next copy what this writes.
  */
@@ -27,15 +26,12 @@ final class FormatSeederImagesCommand extends Command
 {
     public const array PROPERTY_PHOTOS = ['app/private/seeders/images', 'app/private/seeders/filler'];
 
-    public const array THUMBNAILS = ['app/private/seeders/team', 'app/private/seeders/testimonials'];
-
     public function handle(): void
     {
         $this->newLine();
         $this->info('Formatting the images of the seeders...');
 
         $outdatedPhotos = $this->getOutdatedPropertyPhotos()
-            ->concat($this->getOutdatedThumbnails())
             ->remember();
 
         $count = $outdatedPhotos->count();
@@ -79,18 +75,6 @@ final class FormatSeederImagesCommand extends Command
             })->filter(fn (SplFileInfo $file): bool => $this->isImage($file));
     }
 
-    /**
-     * @return LazyCollection<int, SplFileInfo>
-     */
-    private function getOutdatedThumbnails(): LazyCollection
-    {
-        return LazyCollection::make(self::THUMBNAILS)
-            ->filter(fn (string $folder): bool => File::isDirectory(storage_path($folder)))
-            ->flatMap(fn (string $folder): array => File::allFiles(storage_path($folder)))
-            ->filter(fn (SplFileInfo $file): bool => $this->isNotIn($file, ImageQualityEnum::Low))
-            ->filter(fn (SplFileInfo $file): bool => $this->isImage($file));
-    }
-
     private function isNotIn(SplFileInfo $file, ImageQualityEnum $quality): bool
     {
         return ".{$file->getExtension()}" !== $quality->getFormat()->getExtension();
@@ -110,10 +94,9 @@ final class FormatSeederImagesCommand extends Command
         $source = $photo->getPathname();
         $destination = "{$photo->getPath()}/{$photo->getFilenameWithoutExtension()}";
         $quality = ImageQualityEnum::tryFrom($photo->getFilenameWithoutExtension());
-        $isPropertyPhoto = str($source)->startsWith(array_map(storage_path(...), self::PROPERTY_PHOTOS));
 
-        // A photo of a property dropped as it comes becomes a folder of its own name, with every quality.
-        if (is_null($quality) && $isPropertyPhoto) {
+        // A photo dropped as it comes becomes a folder of its own name, with every quality.
+        if (is_null($quality)) {
             collect(ImageQualityEnum::cases())
                 ->each(function (ImageQualityEnum $quality) use ($source, $destination): void {
                     $this->write($source, "$destination/$quality->value", $quality);
@@ -122,8 +105,8 @@ final class FormatSeederImagesCommand extends Command
             return;
         }
 
-        // A version keeps its name and its quality; a thumbnail keeps its name, in the low quality.
-        $this->write($source, $destination, $quality ?? ImageQualityEnum::Low);
+        // A version keeps its name and its quality.
+        $this->write($source, $destination, $quality);
     }
 
     // The destination has no extension: the format of the quality gives it.

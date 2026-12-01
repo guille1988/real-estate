@@ -18,16 +18,3 @@ export const PropertyMessageBudgetColors: Record<
     [PropertyMessageBudgetEnum.Between750000And1000000]: 'red',
     [PropertyMessageBudgetEnum.MoreThan1000000]: 'blue',
 };
-
-export const PropertyMessageBudgetLabels: Record<
-    PropertyMessageBudgetEnum,
-    string
-> = {
-    [PropertyMessageBudgetEnum.Under100000]: 'Under $100,000',
-    [PropertyMessageBudgetEnum.Between100000And250000]: '$100,000 - $250,000',
-    [PropertyMessageBudgetEnum.Between250000And500000]: '$250,000 - $500,000',
-    [PropertyMessageBudgetEnum.Between500000And750000]: '$500,000 - $750,000',
-    [PropertyMessageBudgetEnum.Between750000And1000000]:
-        '$750,000 - $1,000,000',
-    [PropertyMessageBudgetEnum.MoreThan1000000]: 'More than $1,000,000',
-};

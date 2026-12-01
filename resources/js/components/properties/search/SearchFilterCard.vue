@@ -10,6 +10,7 @@ import {
 
 import ChevronIcon from '@/components/icons/ChevronIcon.vue';
 import { iconComponent } from '@/lib/icon';
+import { t } from '@/lib/translations';
 import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 import type { SearchFilterCardInterface } from '@/types/app/interfaces/SearchFilterCardInterface';
@@ -107,39 +108,39 @@ onUnmounted((): void => {
     <div class="relative" ref="dropdownRef">
         <button
             @click="toggleDropdown"
-            class="flex w-full items-center justify-between rounded-lg bg-[#111] px-4 py-3 text-left hover:bg-[#1a1a1a]"
-            :class="{ 'bg-[#1a1a1a]': isOpen }"
+            class="flex w-full items-center justify-between rounded-lg bg-shade-900 px-4 py-3 text-left hover:bg-shade-800 dark:bg-[#111] dark:hover:bg-[#1a1a1a]"
+            :class="{ 'bg-shade-800 dark:bg-[#1a1a1a]': isOpen }"
         >
             <div class="flex min-w-0 grow items-center gap-2">
-                <component :is="icon" class="h-6 w-6 shrink-0 text-gray-500" />
-                <span class="shrink-0 whitespace-nowrap text-gray-400">{{
-                    card.label
+                <component :is="icon" class="h-6 w-6 shrink-0 text-shade-500" />
+                <span class="shrink-0 whitespace-nowrap text-shade-400">{{
+                    t(card.label)
                 }}</span>
                 <span
                     v-if="selectedOption"
-                    class="ml-2 max-w-full min-w-0 grow overflow-hidden pr-2 text-ellipsis whitespace-nowrap text-purple-500"
+                    class="ml-2 max-w-full min-w-0 grow overflow-hidden pr-2 text-ellipsis whitespace-nowrap text-purple-600 dark:text-purple-500"
                     >: {{ selectedOption.label }}</span
                 >
             </div>
             <ChevronIcon
                 :class="{ 'rotate-180': isOpen }"
-                class="h-5 w-5 shrink-0 text-gray-500"
+                class="h-5 w-5 shrink-0 text-shade-500"
                 :direction="ChevronDirectionEnum.Down"
             />
         </button>
 
         <div
             v-if="isOpenDropdown()"
-            class="absolute right-0 left-0 z-10 mt-1 max-h-60 overflow-auto rounded-lg border border-gray-800 bg-[#111] shadow-lg"
+            class="absolute right-0 left-0 z-10 mt-1 max-h-60 overflow-auto rounded-lg border border-shade-800 bg-shade-900 shadow-lg dark:bg-[#111]"
         >
             <ul class="py-1">
                 <li
                     v-for="(option, key) in card.options"
                     :key="key"
                     @click="selectOption(option)"
-                    class="flex cursor-pointer items-center px-4 py-2 text-gray-400 transition-colors duration-150 hover:bg-[#1a1a1a] hover:text-purple-500"
+                    class="flex cursor-pointer items-center px-4 py-2 text-shade-400 transition-colors duration-150 hover:bg-shade-800 hover:text-purple-500 dark:hover:bg-[#1a1a1a]"
                     :class="{
-                        'bg-[#1a1a1a] text-purple-500':
+                        'bg-shade-800 text-purple-500 dark:bg-[#1a1a1a]':
                             isOptionSelected(option),
                     }"
                 >

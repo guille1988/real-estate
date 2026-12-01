@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Builders\PricingDetailBuilder;
 use App\Collections\PricingDetailCollection;
+use App\Enums\LocaleEnum;
 use App\Enums\PricingDetailCategoryEnum;
 use App\Policies\PricingDetailPolicy;
 use Carbon\CarbonImmutable;
@@ -82,9 +83,14 @@ final class PricingDetail extends Model
             : $this->getPrice();
     }
 
+    public function hasPrice(): bool
+    {
+        return $this->price !== 0;
+    }
+
     public function doesntHavePrice(): bool
     {
-        return $this->price === 0;
+        return ! $this->hasPrice();
     }
 
     public function getSpecialPrice(): string
@@ -94,10 +100,15 @@ final class PricingDetail extends Model
 
     public function getPrice(): string
     {
-        /** @var string */
+        /**
+         * Dollars are written the American way in every language.
+         *
+         * @var string
+         */
         return Number::currency(
             number: $this->price / 100,
             in: 'USD',
+            locale: LocaleEnum::English->value,
             precision: 2,
         );
     }

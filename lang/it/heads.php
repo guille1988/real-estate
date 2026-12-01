@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'description' => 'Il tuo percorso verso la casa perfetta inizia qui. Esplora i nostri annunci per trovare la casa che corrisponde ai tuoi sogni.',
+    'about' => 'Chi siamo',
+    'contact' => 'Contatti',
+    'home' => 'Home',
+    'properties' => 'Immobili',
+    'services' => 'Servizi',
+    'admin_dashboard' => 'Dashboard',
+    'admin_login' => 'Accedi',
+    'admin_two_factor_challenge' => 'Autenticazione a due fattori',
+    'admin_confirm_password' => 'Conferma la password',
+    'admin_profile' => 'Profilo',
+    'admin_properties_index' => 'Immobili',
+    'admin_properties_create' => 'Nuovo immobile',
+    'admin_properties_edit' => 'Modifica immobile',
+    'admin_images_index' => 'Immagini',
+    'admin_images_create' => 'Carica immagini',
+    'admin_pricing_details_index' => 'Dettagli di prezzo',
+    'admin_pricing_details_create' => 'Nuovo dettaglio di prezzo',
+    'admin_pricing_details_edit' => 'Modifica dettaglio di prezzo',
+    'admin_amenities_index' => 'Dotazioni',
+    'admin_amenities_create' => 'Nuova dotazione',
+    'admin_amenities_show' => 'Dotazione',
+    'admin_amenities_edit' => 'Modifica dotazione',
+    'admin_property_messages_index' => 'Messaggi sugli immobili',
+    'admin_property_messages_show' => "Messaggio sull'immobile",
+    'admin_inquiries_index' => 'Richieste',
+    'admin_inquiries_show' => 'Richiesta',
+    'admin_contact_messages_index' => 'Messaggi di contatto',
+    'admin_contact_messages_show' => 'Messaggio di contatto',
+    'admin_subscribers_index' => 'Iscritti',
+];

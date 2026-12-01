@@ -13,6 +13,7 @@ import SearchTextInput from '@/components/shared/inputs/SearchTextInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
 import { clearErrorsLater, displayFormErrors } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { PricingDetailCategoryEnum } from '@/types/admin/enums/PricingDetailCategoryEnum';
 import type { StorePricingDetailInterface } from '@/types/admin/interfaces/StorePricingDetailInterface';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
@@ -44,7 +45,7 @@ const removePricingDetail = (index: number): void => {
         return;
     }
     const confirmed: boolean = confirm(
-        'Are you sure you want to remove this pricing detail?',
+        t('admin.pricing_details.create.confirm_remove'),
     );
     if (!confirmed) {
         return;
@@ -57,7 +58,7 @@ const removeAllPricingDetails = (): void => {
         return;
     }
     const confirmed: boolean = confirm(
-        'Are you sure you want to remove all pricing details? This action cannot be undone.',
+        t('admin.pricing_details.create.confirm_remove_all'),
     );
     if (!confirmed) {
         return;
@@ -77,7 +78,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success('Pricing details were created successfully.');
+            toast.success(t('admin.pricing_details.create.created'));
         },
         onError: (errors: ErrorInterface): void => {
             displayFormErrors(errors);
@@ -95,16 +96,16 @@ const submit = (): void => {
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <div class="flex min-h-0 flex-1 flex-col">
             <div class="sm:flex sm:items-center">
                 <div class="sm:flex-auto">
-                    <h1 class="text-base font-semibold text-white">
-                        Create Pricing Details
+                    <h1 class="text-base font-semibold text-ink">
+                        {{ t('admin.pricing_details.create.title') }}
                     </h1>
-                    <p class="mt-2 text-sm text-gray-300">
-                        Add pricing details to a property
+                    <p class="mt-2 text-sm text-shade-300">
+                        {{ t('admin.pricing_details.create.description') }}
                     </p>
                 </div>
                 <BackToIndexButton :url="PricingDetailController.index.url()" />
@@ -121,10 +122,12 @@ const submit = (): void => {
                         <div>
                             <SearchTextInput
                                 id="property"
-                                label="Property"
+                                :label="t('admin.fields.property')"
                                 v-model="form.property"
                                 :options="properties"
-                                placeholder="Select property"
+                                :placeholder="
+                                    t('admin.placeholders.select_property')
+                                "
                             />
                             <div
                                 v-if="form.errors.property"
@@ -136,10 +139,12 @@ const submit = (): void => {
                         <div>
                             <DropdownInput
                                 id="category"
-                                label="Category"
+                                :label="t('admin.fields.category')"
                                 v-model="form.category"
                                 :options="categories"
-                                placeholder="Select category"
+                                :placeholder="
+                                    t('admin.placeholders.select_category')
+                                "
                             />
                             <div
                                 v-if="form.errors.category"
@@ -153,7 +158,7 @@ const submit = (): void => {
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <h2 class="text-sm font-semibold">
-                                Pricing details
+                                {{ t('admin.pricing_details.create.list') }}
                             </h2>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button
@@ -167,7 +172,7 @@ const submit = (): void => {
                                             : 'bg-indigo-600 hover:bg-indigo-500',
                                     ]"
                                 >
-                                    Add
+                                    {{ t('shared.actions.add') }}
                                 </button>
                                 <button
                                     type="button"
@@ -184,7 +189,7 @@ const submit = (): void => {
                                             : 'bg-red-800 hover:bg-red-700',
                                     ]"
                                 >
-                                    Remove all
+                                    {{ t('shared.actions.remove_all') }}
                                 </button>
                             </div>
                         </div>
@@ -200,7 +205,7 @@ const submit = (): void => {
                             <div
                                 v-for="(detail, index) in form.pricingDetails"
                                 :key="`pricing-detail-${index}`"
-                                class="flex flex-col rounded-lg border border-white/10 p-4 md:relative"
+                                class="flex flex-col rounded-lg border border-ink/10 p-4 md:relative"
                             >
                                 <button
                                     type="button"
@@ -213,7 +218,7 @@ const submit = (): void => {
                                             : 'bg-red-600 text-white hover:bg-red-500',
                                     ]"
                                 >
-                                    Remove
+                                    {{ t('shared.actions.remove') }}
                                 </button>
                                 <div
                                     class="grid grid-cols-1 gap-4 md:grid-cols-3"
@@ -221,10 +226,14 @@ const submit = (): void => {
                                     <div>
                                         <TextInput
                                             :id="`pricing-name-${index}`"
-                                            label="Name"
+                                            :label="t('admin.fields.name')"
                                             v-model="detail.name"
                                             type="text"
-                                            placeholder="Enter name"
+                                            :placeholder="
+                                                t(
+                                                    'admin.placeholders.enter_name',
+                                                )
+                                            "
                                         />
                                         <div
                                             v-if="
@@ -244,7 +253,7 @@ const submit = (): void => {
                                     <div>
                                         <NumericInput
                                             :id="`pricing-price-${index}`"
-                                            label="Price"
+                                            :label="t('admin.fields.price')"
                                             v-model="detail.price"
                                             placeholder="0"
                                             :accept-negative-numbers="false"
@@ -267,10 +276,16 @@ const submit = (): void => {
                                     <div class="md:col-span-3">
                                         <TextAreaInput
                                             :id="`pricing-description-${index}`"
-                                            label="Description"
+                                            :label="
+                                                t('admin.fields.description')
+                                            "
                                             v-model="detail.description"
                                             :rows="3"
-                                            placeholder="Enter description"
+                                            :placeholder="
+                                                t(
+                                                    'admin.placeholders.enter_description',
+                                                )
+                                            "
                                         />
                                         <div
                                             v-if="
@@ -291,15 +306,15 @@ const submit = (): void => {
                             </div>
                             <div
                                 v-if="form.pricingDetails.length === 0"
-                                class="text-sm text-gray-400"
+                                class="text-sm text-shade-400"
                             >
-                                No pricing details added yet.
+                                {{ t('admin.pricing_details.create.empty') }}
                             </div>
                         </div>
                     </div>
                 </div>
                 <div
-                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-white/10 pt-8"
+                    class="mt-8 flex shrink-0 justify-end gap-3 border-t border-ink/10 pt-8"
                 >
                     <button
                         type="submit"
@@ -311,9 +326,13 @@ const submit = (): void => {
                                 : 'bg-purple-600 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500',
                         ]"
                     >
-                        <span v-if="form.processing">Saving...</span>
-                        <span v-else-if="disabled">Please wait...</span>
-                        <span v-else>Save</span>
+                        <span v-if="form.processing">{{
+                            t('shared.actions.saving')
+                        }}</span>
+                        <span v-else-if="disabled">{{
+                            t('shared.actions.please_wait')
+                        }}</span>
+                        <span v-else>{{ t('shared.actions.save') }}</span>
                     </button>
                 </div>
             </form>

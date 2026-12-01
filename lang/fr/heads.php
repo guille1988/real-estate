@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'description' => 'Votre chemin vers la propriété idéale commence ici. Parcourez nos annonces pour trouver la maison qui correspond à vos rêves.',
+    'about' => 'À propos',
+    'contact' => 'Contact',
+    'home' => 'Accueil',
+    'properties' => 'Propriétés',
+    'services' => 'Services',
+    'admin_dashboard' => 'Tableau de bord',
+    'admin_login' => 'Connexion',
+    'admin_two_factor_challenge' => 'Authentification à deux facteurs',
+    'admin_confirm_password' => 'Confirmez votre mot de passe',
+    'admin_profile' => 'Profil',
+    'admin_properties_index' => 'Propriétés',
+    'admin_properties_create' => 'Nouvelle propriété',
+    'admin_properties_edit' => 'Modifier la propriété',
+    'admin_images_index' => 'Images',
+    'admin_images_create' => 'Importer des images',
+    'admin_pricing_details_index' => 'Détails de prix',
+    'admin_pricing_details_create' => 'Nouveau détail de prix',
+    'admin_pricing_details_edit' => 'Modifier le détail de prix',
+    'admin_amenities_index' => 'Équipements',
+    'admin_amenities_create' => 'Nouvel équipement',
+    'admin_amenities_show' => 'Équipement',
+    'admin_amenities_edit' => "Modifier l'équipement",
+    'admin_property_messages_index' => 'Messages des propriétés',
+    'admin_property_messages_show' => 'Message de propriété',
+    'admin_inquiries_index' => 'Demandes',
+    'admin_inquiries_show' => 'Demande',
+    'admin_contact_messages_index' => 'Messages de contact',
+    'admin_contact_messages_show' => 'Message de contact',
+    'admin_subscribers_index' => 'Abonnés',
+];

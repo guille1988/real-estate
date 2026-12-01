@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\CookieEnum;
+use App\Enums\LocaleEnum;
 use App\Enums\PageEnum;
 use App\Enums\PricingDetailCategoryEnum;
 use App\Enums\PropertyAreaRangeEnum;
@@ -10,8 +12,6 @@ use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Models\Amenity;
-use App\Models\Faq;
-use App\Models\FaqItem;
 use App\Models\Image;
 use App\Models\PricingDetail;
 use App\Models\Property;
@@ -22,6 +22,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 use function Pest\Laravel\get;
 use function Pest\Laravel\post;
 use function Pest\Laravel\travel;
+use function Pest\Laravel\withUnencryptedCookie;
 
 it('indexes properties', function (): void {
     Property::factory($propertyCount = 10)
@@ -277,49 +278,6 @@ it('shows only the featured or only the not featured properties, as searched', f
         });
 })->with([true, false]);
 
-it('shows a property with its frequently asked questions', function (): void {
-    $property = Property::factory()
-        ->create();
-
-    Image::factory()
-        ->default()
-        ->create(['property_id' => $property->id]);
-
-    Image::factory(8)
-        ->create(['property_id' => $property->id]);
-
-    Amenity::factory(8)
-        ->create(['property_id' => $property->id]);
-
-    collect(PricingDetailCategoryEnum::cases())
-        ->each(function (PricingDetailCategoryEnum $category) use ($property): void {
-            PricingDetail::factory(4)
-                ->create([
-                    'category' => $category,
-                    'property_id' => $property->id,
-                ]);
-        });
-
-    Faq::factory($count = 4)
-        ->create()
-        ->each(function (Faq $faq) use ($count): void {
-            FaqItem::factory($count)
-                ->create(['faq_id' => $faq->id]);
-        });
-
-    get(route('properties.show', $property->uuid))
-        ->assertInertia(function (Assert $page) use ($count): void {
-            $page->component(PageEnum::PropertyDetails->value)
-                ->has('property');
-
-            foreach (range(0, $count - 1) as $index) {
-                $page->component(PageEnum::PropertyDetails->value)
-                    ->has('faq', $count)
-                    ->has("faq.$index.faqItems", $count);
-            }
-        });
-});
-
 it("doesn't show a property if the property doesn't have images", function (): void {
     $property = Property::factory()
         ->create();
@@ -478,10 +436,12 @@ it('rejects a page beyond the hundred thousand', function (): void {
 });
 
 it('keeps the options of the rooms in the cache only once a property exists', function (): void {
+    $key = 'bedrooms_range_'.app()->getLocale();
+
     get(route('properties.index'))
         ->assertOk();
 
-    expect(propertiesCache()->has('bedrooms_range'))->toBeFalse();
+    expect(propertiesCache()->has($key))->toBeFalse();
 
     Property::factory()
         ->create(['bedrooms' => 2]);
@@ -489,7 +449,7 @@ it('keeps the options of the rooms in the cache only once a property exists', fu
     get(route('properties.index'))
         ->assertInertia(fn (Assert $page): Assert => $page->has('bedrooms', 2));
 
-    expect(propertiesCache()->has('bedrooms_range'))->toBeTrue();
+    expect(propertiesCache()->has($key))->toBeTrue();
 });
 
 it('keeps the resolved records in the cache, not the models', function (): void {
@@ -606,3 +566,39 @@ it('sends the properties so the carousel can load them one page after another', 
             'nextPage' => 2,
         ]);
 });
+
+it('keeps a property in the cache once per language, with its area and its prices written in that language', function (): void {
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory()->state(['category' => PricingDetailCategoryEnum::MonthlyCosts]))
+        ->create();
+
+    $categoryIn = function (LocaleEnum $locale): string {
+        return __('enums.pricing_detail_categories.monthly_costs', locale: $locale->value);
+    };
+
+    foreach ([LocaleEnum::Spanish, LocaleEnum::English] as $locale) {
+        withUnencryptedCookie(CookieEnum::Locale->toFrontend(), $locale->toFrontend())
+            ->get(route('properties.show', $property->uuid))
+            ->assertInertia(function (Assert $page) use ($categoryIn, $locale): void {
+                $page->where('property.pricingDetails.0.category', $categoryIn($locale));
+            });
+    }
+});
+
+it('tells the frontend which pricing detail shows a word instead of a price', function (int $price, bool $hasPrice): void {
+    $property = Property::factory()
+        ->has(Image::factory()->default())
+        ->has(Amenity::factory())
+        ->has(PricingDetail::factory()->state(['category' => PricingDetailCategoryEnum::MonthlyExpenses, 'price' => $price]))
+        ->create();
+
+    get(route('properties.show', $property->uuid))
+        ->assertInertia(function (Assert $page) use ($hasPrice): void {
+            $page->where('property.pricingDetails.0.details.0.hasPrice', $hasPrice);
+        });
+})->with([
+    'a price' => [1500, true],
+    'no price' => [0, false],
+]);

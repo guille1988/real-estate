@@ -1,6 +1,8 @@
+import type { TranslationKeyType } from '@/types/app/types/TranslationKeyType';
+
 export interface HeroSectionCardInterface {
     id: number;
     icon: string;
-    description: string;
+    description: TranslationKeyType;
     url: string;
 }

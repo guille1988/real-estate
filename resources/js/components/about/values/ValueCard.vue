@@ -2,6 +2,7 @@
 import { type Component } from 'vue';
 
 import { iconComponent } from '@/lib/icon';
+import { t } from '@/lib/translations';
 import type { ValueCardInterface } from '@/types/app/interfaces/ValueCardInterface';
 
 const { card }: { card: ValueCardInterface } = defineProps<{
@@ -13,7 +14,7 @@ const icon: Component = iconComponent(card.icon);
 
 <template>
     <div
-        class="rounded-lg border border-neutral-800 bg-gray-900/50 p-6 transition-all duration-300 hover:border-purple-500/50"
+        class="rounded-lg border border-shade-neutral-800 bg-shade-900/50 p-6 transition-all duration-300 hover:border-purple-500/50"
     >
         <div class="flex items-start gap-4">
             <div
@@ -22,8 +23,8 @@ const icon: Component = iconComponent(card.icon);
                 <component :is="icon" class="h-6 w-6 text-purple-600" />
             </div>
             <div class="flex flex-col">
-                <h3 class="font-semibold">{{ card.title }}</h3>
-                <p class="mt-2 text-gray-400">{{ card.description }}</p>
+                <h3 class="font-semibold">{{ t(card.title) }}</h3>
+                <p class="mt-2 text-shade-400">{{ t(card.description) }}</p>
             </div>
         </div>
     </div>

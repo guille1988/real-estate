@@ -6,13 +6,10 @@ import MeetTeam from '@/components/about/meet-team/MeetTeam.vue';
 import NavigatingExperience from '@/components/about/navigating-experience/NavigatingExperience.vue';
 import Values from '@/components/about/values/Values.vue';
 import type { AboutAssetsInterface } from '@/types/app/interfaces/AboutAssetsInterface';
-import type { ClientInterface } from '@/types/app/interfaces/ClientInterface';
-import type { TeamInterface } from '@/types/app/interfaces/TeamInterface';
 
 defineProps<{
     assets: AboutAssetsInterface;
-    team: TeamInterface[];
-    clients: ClientInterface[];
+    teamPhotos: Record<string, string>;
 }>();
 </script>
 
@@ -21,6 +18,6 @@ defineProps<{
     <Values />
     <Achievements />
     <NavigatingExperience />
-    <MeetTeam :team="team" />
-    <Clients :clients="clients" />
+    <MeetTeam :photos="teamPhotos" />
+    <Clients />
 </template>

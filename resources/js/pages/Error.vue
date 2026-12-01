@@ -5,6 +5,7 @@ import { computed } from 'vue';
 
 import HomeController from '@/actions/App/Http/Controllers/HomeController';
 import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
+import { t } from '@/lib/translations';
 import type { ErrorPageInterface } from '@/types/app/interfaces/ErrorPageInterface';
 
 const { statusCode }: { statusCode: number } = defineProps<{
@@ -12,24 +13,23 @@ const { statusCode }: { statusCode: number } = defineProps<{
 }>();
 
 const serverError: ErrorPageInterface = {
-    title: 'Server Error',
-    description: 'Whoops, something went wrong on our servers.',
+    title: 'errors.500.title',
+    description: 'errors.500.description',
 };
 
 const errorsByStatusCode: Record<number, ErrorPageInterface> = {
     503: {
-        title: 'Service Unavailable',
-        description:
-            'Sorry, we are doing some maintenance. Please check back soon.',
+        title: 'errors.503.title',
+        description: 'errors.503.description',
     },
     500: serverError,
     404: {
-        title: 'Page Not Found',
-        description: 'Sorry, the page you are looking for could not be found.',
+        title: 'errors.404.title',
+        description: 'errors.404.description',
     },
     403: {
-        title: 'Forbidden',
-        description: 'Sorry, you are forbidden from accessing this page.',
+        title: 'errors.403.title',
+        description: 'errors.403.description',
     },
 };
 
@@ -49,7 +49,7 @@ const goBack = (): void => {
 
 <template>
     <section
-        class="flex min-h-screen items-center justify-center bg-black pb-32 text-white"
+        class="flex min-h-screen items-center justify-center bg-canvas pb-32 text-ink"
     >
         <div class="container mx-auto px-6 py-16 text-center">
             <div
@@ -58,17 +58,19 @@ const goBack = (): void => {
                 <RealEstateIcon />
             </div>
 
-            <p class="text-sm tracking-widest text-purple-400 uppercase">
-                Error {{ statusCode }}
+            <p
+                class="text-sm tracking-widest text-purple-600 uppercase dark:text-purple-400"
+            >
+                {{ t('errors.label', { status: statusCode }) }}
             </p>
 
             <h1 class="mt-2 text-4xl font-bold sm:text-5xl">
-                {{ error.title }}
+                {{ t(error.title) }}
             </h1>
             <p
-                class="mx-auto mt-5 max-w-3xl text-base text-gray-400 sm:text-lg"
+                class="mx-auto mt-5 max-w-3xl text-base text-shade-400 sm:text-lg"
             >
-                {{ error.description }}
+                {{ t(error.description) }}
             </p>
 
             <div
@@ -79,14 +81,14 @@ const goBack = (): void => {
                     :href="HomeController.url()"
                     class="inline-flex items-center justify-center rounded-md bg-purple-600 px-8 py-3 text-base font-medium text-white transition-colors hover:bg-purple-500"
                 >
-                    Go to homepage
+                    {{ t('errors.home') }}
                 </Link>
                 <button
                     type="button"
                     @click="goBack()"
-                    class="inline-flex items-center justify-center rounded-md border border-purple-600/50 px-8 py-3 text-base font-medium text-white/90 transition-colors hover:border-purple-500 hover:text-white"
+                    class="inline-flex items-center justify-center rounded-md border border-purple-600/50 px-8 py-3 text-base font-medium text-ink/90 transition-colors hover:border-purple-500 hover:text-ink"
                 >
-                    Go back
+                    {{ t('errors.back') }}
                 </button>
             </div>
         </div>

@@ -13,20 +13,6 @@ use Illuminate\Validation\Rule;
 final class PricingDetailStoreRequest extends FormRequest
 {
     /**
-     * The names the messages give to the fields of a list: each one says which item it is about.
-     *
-     * @return array<string, string>
-     */
-    public function attributes(): array
-    {
-        return [
-            'pricing_details.*.name' => 'name of the :ordinal-position pricing detail',
-            'pricing_details.*.description' => 'description of the :ordinal-position pricing detail',
-            'pricing_details.*.price' => 'price of the :ordinal-position pricing detail',
-        ];
-    }
-
-    /**
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

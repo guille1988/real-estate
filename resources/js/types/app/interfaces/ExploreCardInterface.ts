@@ -1,6 +1,8 @@
+import type { TranslationKeyType } from '@/types/app/types/TranslationKeyType';
+
 export interface ExploreCardInterface {
     id: number;
     image: string;
-    alt: string;
+    alt: TranslationKeyType;
     isSplit: boolean;
 }

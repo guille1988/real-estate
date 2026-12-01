@@ -32,8 +32,8 @@ it('lets a visitor send a message from the contact page', function (): void {
         })
         JS);
 
-    $page->press('Send Your Message')
-        ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
+    $page->press(__('contact.form.submit'))
+        ->assertSee(__('contact.form.sent'))
         ->assertNoJavaScriptErrors();
 
     $message = ContactMessage::query()->sole();
@@ -63,8 +63,8 @@ it('shows a visitor why the message was not sent, and keeps what they wrote', fu
         })
         JS);
 
-    $page->press('Send Your Message')
-        ->assertSee('The last name field is required.')
+    $page->press(__('contact.form.submit'))
+        ->assertSee(__('validation.required', ['attribute' => __('validation.attributes.last_name')]))
         ->assertValue('#firstName', 'Ada')
         ->assertNoJavaScriptErrors();
 

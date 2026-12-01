@@ -1,6 +1,6 @@
 <template>
     <svg
-        class="h-6 w-6 text-purple-500"
+        class="h-6 w-6 text-purple-600 dark:text-purple-500"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

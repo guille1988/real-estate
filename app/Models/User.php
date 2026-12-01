@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\AppearanceEnum;
 use App\Enums\AssetEnum;
+use App\Enums\LocaleEnum;
 use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -28,6 +30,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read string|null $two_factor_recovery_codes
  * @property-read CarbonImmutable|null $two_factor_confirmed_at
  * @property-read string|null $thumbnail
+ * @property-read LocaleEnum|null $locale
+ * @property-read AppearanceEnum|null $appearance
  * @property-read bool $is_admin
  * @property-read CarbonImmutable|null $created_at
  * @property-read CarbonImmutable|null $updated_at
@@ -57,6 +61,8 @@ final class User extends Authenticatable
             'two_factor_recovery_codes' => 'string',
             'two_factor_confirmed_at' => 'datetime',
             'thumbnail' => 'string',
+            'locale' => LocaleEnum::class,
+            'appearance' => AppearanceEnum::class,
             'is_admin' => 'boolean',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',

@@ -48,4 +48,28 @@ enum PageEnum: string
     case AdminContactMessagesShow = 'admin/contact-messages/Show';
 
     case AdminSubscribersIndex = 'admin/subscribers/Index';
+
+    /**
+     * The fixed images the page shows, under the name of each file.
+     *
+     * @return array<string, string>
+     */
+    public function getAssetUrls(): array
+    {
+        $assets = match ($this) {
+            self::Home => [AssetEnum::BlueBuilding],
+            self::About => [AssetEnum::House],
+            self::Contact => [
+                AssetEnum::Office,
+                AssetEnum::Team,
+                AssetEnum::WorkingTeam,
+                AssetEnum::TeamManPortrait,
+                AssetEnum::TeamWomanPortrait,
+                AssetEnum::Handshake,
+            ],
+            default => [],
+        };
+
+        return AssetEnum::getUrls(...$assets);
+    }
 }

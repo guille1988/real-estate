@@ -82,7 +82,7 @@ const onClick = (): void => {
 <template>
     <th
         scope="col"
-        class="px-4 py-3.5 text-left text-sm font-semibold text-white"
+        class="px-4 py-3.5 text-left text-sm font-semibold text-ink"
     >
         <button
             type="button"
@@ -92,9 +92,9 @@ const onClick = (): void => {
             <span>{{ label }}</span>
             <ChevronDownIcon
                 v-if="sort"
-                class="size-4 text-purple-500 transition-transform group-hover:text-white"
+                class="size-4 text-purple-600 transition-transform group-hover:text-ink dark:text-purple-500"
                 :class="{
-                    'text-white': isActive,
+                    'text-ink': isActive,
                     'rotate-180': isActive && sortDirLocal === 'asc',
                 }"
                 aria-hidden="true"

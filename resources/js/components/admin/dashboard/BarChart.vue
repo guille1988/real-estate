@@ -10,8 +10,13 @@ import {
     type ChartData,
     type ChartOptions,
 } from 'chart.js';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 import { Bar } from 'vue-chartjs';
 
+import { useAppearance } from '@/composables/useAppearance';
+import { chartColors } from '@/lib/chartColors';
+import { t } from '@/lib/translations';
 import type { LastTwelveMonthsMessagesInterface } from '@/types/app/interfaces/LastTwelveMonthsMessagesInterface';
 
 const {
@@ -30,50 +35,58 @@ ChartJS.register(
     LinearScale,
 );
 
-const chartData: ChartData<'bar'> = {
-    labels: lastTwelveMonthsMessages.labels,
-    datasets: [
-        {
-            label: 'Last Twelve Months Property Messages + Inquiries',
-            data: lastTwelveMonthsMessages.counts,
-            backgroundColor: '#4f46e5',
-            borderColor: '#6366f1',
-            borderWidth: 1,
-            borderRadius: 6,
-        },
-    ],
-};
+// A computed, so the legend follows the language and the months the backend sends in it.
+const chartData: ComputedRef<ChartData<'bar'>> = computed(
+    (): ChartData<'bar'> => ({
+        labels: lastTwelveMonthsMessages.labels,
+        datasets: [
+            {
+                label: t('admin.dashboard.twelve_months_label'),
+                data: lastTwelveMonthsMessages.counts,
+                backgroundColor: '#4f46e5',
+                borderColor: '#6366f1',
+                borderWidth: 1,
+                borderRadius: 6,
+            },
+        ],
+    }),
+);
 
-const chartOptions: ChartOptions<'bar'> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-        legend: {
-            labels: {
-                color: '#e5e7eb',
+const { isDark } = useAppearance();
+
+// A computed, so the chart repaints when the appearance changes.
+const chartOptions: ComputedRef<ChartOptions<'bar'>> = computed(
+    (): ChartOptions<'bar'> => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: chartColors(isDark.value).legend,
+                },
+            },
+            title: { display: false },
+            tooltip: { enabled: true },
+        },
+        scales: {
+            x: {
+                ticks: { color: chartColors(isDark.value).ticks },
+                grid: { color: chartColors(isDark.value).grid },
+            },
+            y: {
+                ticks: { color: chartColors(isDark.value).ticks },
+                grid: { color: chartColors(isDark.value).grid },
             },
         },
-        title: { display: false },
-        tooltip: { enabled: true },
-    },
-    scales: {
-        x: {
-            ticks: { color: '#9ca3af' },
-            grid: { color: 'rgba(255,255,255,0.05)' },
-        },
-        y: {
-            ticks: { color: '#9ca3af' },
-            grid: { color: 'rgba(255,255,255,0.05)' },
-        },
-    },
-};
+    }),
+);
 </script>
 
 <template>
     <div class="h-full">
         <Bar
             id="my-chart-id"
-            aria-label="Messages of the last twelve months"
+            :aria-label="t('admin.dashboard.twelve_months_aria')"
             :options="chartOptions"
             :data="chartData"
         />

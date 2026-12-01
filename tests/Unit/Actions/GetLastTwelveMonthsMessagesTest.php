@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\GetLastTwelveMonthsMessages;
+use App\Enums\LocaleEnum;
 use App\Models\PropertyMessage;
 
 use function Pest\Laravel\travelTo;
@@ -35,4 +36,19 @@ it('counts the messages of the oldest of the twelve months on the last day of a 
         ->counts;
 
     expect($counts->first())->toBe(1);
+});
+
+it('names the months in the language of the page', function (): void {
+    travelTo('2026-03-31 12:00:00');
+
+    $englishMonth = now()->translatedFormat("M 'y");
+
+    app()->setLocale(LocaleEnum::Spanish->value);
+
+    $labels = app(GetLastTwelveMonthsMessages::class)
+        ->execute()
+        ->labels;
+
+    expect($labels->last())->toBe(now()->translatedFormat("M 'y"))
+        ->and($labels->last())->not->toBe($englishMonth);
 });

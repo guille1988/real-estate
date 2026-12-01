@@ -1,8 +1,7 @@
-import type { OfficeLocationTypeEnum } from '@/types/app/enums/OfficeLocationTypeEnum';
+import type { OfficeKeyType } from '@/types/app/types/OfficeKeyType';
 
 export interface OfficeLocationInterface {
-    uuid: string;
-    type: OfficeLocationTypeEnum;
+    key: OfficeKeyType;
     title: string;
     address: string;
     description: string;

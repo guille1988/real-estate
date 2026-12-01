@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '@/lib/translations';
 import type { ExploreCardInterface } from '@/types/app/interfaces/ExploreCardInterface';
 
 const { card }: { card: ExploreCardInterface } = defineProps<{
@@ -15,7 +16,7 @@ const getClass = (): string =>
             :src="card.image"
             loading="lazy"
             decoding="async"
-            :alt="card.alt"
+            :alt="t(card.alt)"
             class="h-full w-full object-cover"
         />
     </div>

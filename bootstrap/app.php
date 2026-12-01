@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Actions\GetAppearance;
+use App\Actions\GetLocale;
+use App\Enums\CookieEnum;
 use App\Enums\PageEnum;
 use App\Http\Middleware\HandleInertiaRequestMiddleware;
+use App\Http\Middleware\HandlePreferencesMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Session\TokenMismatchException;
+use Laravel\Head\Facades\Head;
 use Symfony\Component\HttpFoundation\Response;
 
 $basePath = str(__DIR__)
@@ -26,8 +31,12 @@ return Application::configure(basePath: $basePath)
         $middleware->redirectGuestsTo(fn (): string => route('admin.login.create'));
         $middleware->authenticateSessions();
 
+        // The 404 of an address that matches no route runs no middleware, and still reads the language of the visitor.
+        $middleware->encryptCookies(except: CookieEnum::frontendValues());
+
         $middleware->web(append: [
             ThrottleRequests::using('app'),
+            HandlePreferencesMiddleware::class,
             HandleInertiaRequestMiddleware::class,
         ]);
     })
@@ -46,7 +55,18 @@ return Application::configure(basePath: $basePath)
             $statusCode = $response->getStatusCode();
 
             if (app()->isProduction() && in_array($statusCode, $statusCodes, true)) {
-                return inertia()->render(PageEnum::Error, ['status_code' => $statusCode])
+                $locale = app(GetLocale::class)->execute($request);
+                $appearance = app(GetAppearance::class)->execute($request);
+
+                app()->setLocale($locale->value);
+                view()->share('appearance', $appearance);
+                Head::title(__("errors.$statusCode.title"));
+
+                return inertia()->render(PageEnum::Error, [
+                    'status_code' => $statusCode,
+                    'locale' => $locale->toFrontend(),
+                    'appearance' => $appearance->toFrontend(),
+                ])
                     ->toResponse($request)
                     ->setStatusCode($statusCode);
             }
@@ -60,8 +80,7 @@ return Application::configure(basePath: $basePath)
              */
             if ($isTooManyAttempts) {
                 $seconds = max(1, (int) $response->headers->get('Retry-After'));
-                $unit = str('second')->plural($seconds);
-                $message = "Too many attempts. Please try again in $seconds $unit.";
+                $message = trans_choice('auth.too_many_attempts', $seconds, ['seconds' => $seconds]);
 
                 return $request->expectsJson()
                     ? response()->json(['message' => $message, 'errors' => ['email' => [$message]]], Response::HTTP_UNPROCESSABLE_ENTITY)
@@ -70,7 +89,7 @@ return Application::configure(basePath: $basePath)
 
             if ($exception->getPrevious() instanceof TokenMismatchException) {
                 return back()->withErrors([
-                    'email' => 'The page expired, please try again.',
+                    'email' => __('auth.page_expired'),
                 ]);
             }
 

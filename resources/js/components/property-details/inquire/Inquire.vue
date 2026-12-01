@@ -13,6 +13,7 @@ import TextInput from '@/components/shared/inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { InquireFormInterface } from '@/types/app/interfaces/InquireFormInterface';
 
 const { propertyUuid }: { propertyUuid: string } = defineProps<{
@@ -20,8 +21,6 @@ const { propertyUuid }: { propertyUuid: string } = defineProps<{
     title: string;
 }>();
 
-const successMessage: string =
-    'Thank you for contacting us. We will get back to you as soon as possible.';
 const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
 const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
 
@@ -55,7 +54,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success(successMessage);
+            toast.success(t('contact.form.sent'));
         },
         onError: (): void => {
             clearErrorsLater(form);
@@ -68,36 +67,35 @@ const submit = (): void => {
 </script>
 
 <template>
-    <section class="w-full bg-black py-8 text-white">
+    <section class="w-full bg-canvas py-8 text-ink">
         <div class="container mx-auto px-4 md:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div class="md:col-span-1">
                     <ThreeStars />
                     <h2 class="mb-4 text-3xl font-medium">
-                        Inquire About <br />
+                        {{ t('property.inquire.title') }} <br />
                         {{ title }}
                     </h2>
-                    <p class="text-gray-400">
-                        Interested in this property? Fill out the form below,
-                        and our real estate experts will get back to you with
-                        more details, including scheduling a viewing and
-                        answering any questions you may have.
+                    <p class="text-shade-400">
+                        {{ t('property.inquire.description') }}
                     </p>
                 </div>
 
                 <div class="md:col-span-2">
                     <form
                         @submit.prevent="submit()"
-                        class="rounded-lg border border-gray-800 bg-black p-6 shadow-lg"
+                        class="rounded-lg border border-shade-800 bg-canvas p-6 shadow-lg"
                     >
                         <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div class="flex flex-col">
                                 <TextInput
                                     id="firstName"
-                                    label="First Name"
+                                    :label="t('contact.form.first_name')"
                                     v-model="form.firstName"
                                     type="text"
-                                    placeholder="Enter First Name"
+                                    :placeholder="
+                                        t('contact.form.first_name_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.firstName"
@@ -109,10 +107,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="lastName"
-                                    label="Last Name"
+                                    :label="t('contact.form.last_name')"
                                     v-model="form.lastName"
                                     type="text"
-                                    placeholder="Enter Last Name"
+                                    :placeholder="
+                                        t('contact.form.last_name_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.lastName"
@@ -127,10 +127,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="email"
-                                    label="Email"
+                                    :label="t('contact.form.email')"
                                     v-model="form.email"
                                     type="email"
-                                    placeholder="Enter your Email"
+                                    :placeholder="
+                                        t('contact.form.email_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.email"
@@ -142,10 +144,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="phone"
-                                    label="Phone"
+                                    :label="t('contact.form.phone')"
                                     v-model="form.phone"
                                     type="tel"
-                                    placeholder="Enter Phone Number"
+                                    :placeholder="
+                                        t('contact.form.phone_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.phone"
@@ -159,10 +163,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextAreaInput
                                     id="message"
-                                    label="Message"
+                                    :label="t('contact.form.message')"
                                     v-model="form.message"
                                     :rows="4"
-                                    placeholder="Enter your Message here"
+                                    :placeholder="
+                                        t('contact.form.message_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.message"
@@ -174,27 +180,30 @@ const submit = (): void => {
                         </div>
 
                         <div class="mb-6">
-                            <div class="flex items-center">
+                            <div class="flex flex-wrap items-center gap-y-1">
                                 <CheckboxInput
                                     id="termsAgreed"
-                                    label="I agree with "
+                                    :label="t('contact.form.agree') + ' '"
                                     v-model="form.termsAgreed"
-                                    text-class="text-gray-400"
+                                    text-class="text-shade-400"
                                 />
                                 <button
                                     type="button"
-                                    class="ml-1 text-purple-500 hover:text-purple-400"
+                                    class="ml-1 whitespace-nowrap text-purple-600 hover:text-purple-600 dark:text-purple-500 dark:hover:text-purple-400"
                                     @click="openTermsOfUseModal()"
                                 >
-                                    Terms of Use
+                                    {{ t('contact.form.terms') }}
                                 </button>
-                                <span class="mx-1 text-gray-400">and</span>
+                                <span
+                                    class="mx-1 whitespace-nowrap text-shade-400"
+                                    >{{ t('contact.form.and') }}</span
+                                >
                                 <button
                                     type="button"
-                                    class="text-purple-500 hover:text-purple-400"
+                                    class="whitespace-nowrap text-purple-600 hover:text-purple-600 dark:text-purple-500 dark:hover:text-purple-400"
                                     @click="openPrivacyPolicyModal()"
                                 >
-                                    Privacy Policy
+                                    {{ t('contact.form.privacy') }}
                                 </button>
                             </div>
                         </div>
@@ -217,10 +226,12 @@ const submit = (): void => {
                                         !form.termsAgreed || form.processing,
                                 }"
                             >
-                                <span v-if="!form.processing"
-                                    >Send Your Message</span
-                                >
-                                <span v-else>Sending...</span>
+                                <span v-if="!form.processing">{{
+                                    t('contact.form.submit')
+                                }}</span>
+                                <span v-else>{{
+                                    t('contact.form.sending')
+                                }}</span>
                             </button>
                         </div>
                     </form>

@@ -9,6 +9,7 @@ import ChevronIcon from '@/components/icons/ChevronIcon.vue';
 import CarouselCounter from '@/components/shared/carousels/CarouselCounter.vue';
 import PropertyCard from '@/components/shared/properties/PropertyCard.vue';
 import { useCarousel } from '@/composables/useCarousel';
+import { t } from '@/lib/translations';
 import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
 import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
 import type { FilterInterface } from '@/types/app/interfaces/FilterInterface';
@@ -100,10 +101,12 @@ onMounted((): void => {
 </script>
 
 <template>
-    <section class="bg-black py-10 text-white md:py-10" id="properties">
+    <section class="bg-canvas py-10 text-ink md:py-10" id="properties">
         <div class="container mx-auto px-4">
             <div v-if="properties.total === 0" class="py-16 text-center">
-                <p class="text-purple-500">No results found.</p>
+                <p class="text-purple-600 dark:text-purple-500">
+                    {{ t('properties.list.empty') }}
+                </p>
             </div>
 
             <template v-else>
@@ -142,28 +145,28 @@ onMounted((): void => {
                     />
                     <div class="flex gap-2">
                         <button
-                            class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
+                            class="border border-shade-800 p-1.5 transition-colors duration-300 md:p-2"
                             :class="{
-                                'hover:bg-gray-800': canGoBack,
+                                'hover:bg-shade-800': canGoBack,
                                 'cursor-not-allowed opacity-50': !canGoBack,
                             }"
                             @click="previousSlide"
                             :disabled="!canGoBack"
-                            aria-label="Previous slide"
+                            :aria-label="t('contact.carousel.previous')"
                         >
                             <ChevronIcon
                                 :direction="ChevronDirectionEnum.Left"
                             />
                         </button>
                         <button
-                            class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
+                            class="border border-shade-800 p-1.5 transition-colors duration-300 md:p-2"
                             :class="{
-                                'hover:bg-gray-800': canGoForward,
+                                'hover:bg-shade-800': canGoForward,
                                 'cursor-not-allowed opacity-50': !canGoForward,
                             }"
                             @click="nextSlide"
                             :disabled="!canGoForward"
-                            aria-label="Next slide"
+                            :aria-label="t('contact.carousel.next')"
                         >
                             <ChevronIcon
                                 :direction="ChevronDirectionEnum.Right"

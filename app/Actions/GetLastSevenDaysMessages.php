@@ -47,7 +47,7 @@ final readonly class GetLastSevenDaysMessages
             /** @var CarbonImmutable $date */
             $date = Date::createFromFormat('Y-m-d', $yearMonthDay);
 
-            return $date->format('D d');
+            return $date->translatedFormat('D d');
         })->values();
 
         return ChartData::from([

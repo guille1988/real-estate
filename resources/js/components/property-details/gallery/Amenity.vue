@@ -8,11 +8,11 @@ const { card }: { card: PropertyAmenityInterface } = defineProps<{
 </script>
 
 <template>
-    <li class="relative bg-gray-900/40 py-3 pl-12">
+    <li class="relative bg-shade-900/40 py-3 pl-12">
         <div class="absolute top-0 bottom-0 left-0 w-1 bg-purple-600"></div>
         <div class="flex items-center gap-4">
-            <ThunderIcon class="h-6 w-6 text-white" fill="currentColor" />
-            <span class="text-lg text-gray-400">{{ card.description }}</span>
+            <ThunderIcon class="h-6 w-6 text-ink" fill="currentColor" />
+            <span class="text-lg text-shade-400">{{ card.description }}</span>
         </div>
     </li>
 </template>

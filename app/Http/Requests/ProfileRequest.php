@@ -14,16 +14,6 @@ use Illuminate\Validation\Rules\Password;
 final class ProfileRequest extends FormRequest
 {
     /**
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        return [
-            'thumbnail.dimensions' => 'The thumbnail must not be larger than 6000 × 6000 pixels.',
-        ];
-    }
-
-    /**
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

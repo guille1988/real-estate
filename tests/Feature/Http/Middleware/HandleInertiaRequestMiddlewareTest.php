@@ -9,11 +9,10 @@ use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 use function Pest\Laravel\withSession;
 
-it('shares the global assets, the public key of the captcha and no user with the pages of a guest', function (): void {
+it('shares the public key of the captcha and no user with the pages of a guest', function (): void {
     get(route('contact.index'))
         ->assertInertia(function (Assert $page): Assert {
             return $page
-                ->has('globalAssets')
                 ->where('captchaSiteKey', config()->string('services.turnstile.site_key'))
                 ->where('auth.user', null);
         });

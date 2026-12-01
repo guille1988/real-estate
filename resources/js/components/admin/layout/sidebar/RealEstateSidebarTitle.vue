@@ -12,7 +12,8 @@ const appName: string = import.meta.env.VITE_APP_NAME || 'Laravel';
         :href="DashboardController.url()"
         class="flex h-16 shrink-0 items-center"
     >
-        <RealEstateIcon /> &nbsp;&nbsp;&nbsp;&nbsp;
-        <b class="text-lg font-black text-white"> {{ appName }} </b>
+        <RealEstateIcon />
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <b class="text-lg font-black text-ink"> {{ appName }} </b>
     </Link>
 </template>

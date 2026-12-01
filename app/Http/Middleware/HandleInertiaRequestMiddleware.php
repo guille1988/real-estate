@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
-use App\Enums\AssetEnum;
 use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,12 +42,8 @@ final class HandleInertiaRequestMiddleware extends Middleware
         /** @var array<string, mixed> $sharedProperties */
         $sharedProperties = parent::share($request);
 
-        $globalAssets = cache()
-            ->rememberWithTtl('global-assets', fn (): array => AssetEnum::getUrls(AssetEnum::Logo));
-
         return [
             ...$sharedProperties,
-            'global_assets' => fn (): array => $globalAssets,
             'captcha_site_key' => fn (): string => config()->string('services.turnstile.site_key'),
             'auth' => [
                 'user' => fn (): ?JsonResource => $request->user()?->toResource(),

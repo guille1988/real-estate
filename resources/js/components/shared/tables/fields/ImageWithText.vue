@@ -2,11 +2,13 @@
 import { ref, type Ref } from 'vue';
 
 import Modal from '@/components/shared/modals/Modal.vue';
+import NoPhoto from '@/components/shared/properties/NoPhoto.vue';
+import { t } from '@/lib/translations';
 
 // The image is shown small in the row; the preview is the same photo, large, in the modal.
 defineProps<{
-    image: string;
-    preview: string;
+    image: string | null;
+    preview: string | null;
     text: string;
 }>();
 
@@ -20,14 +22,16 @@ const openPreview = (): void => {
     <td class="px-4 py-5 text-sm whitespace-nowrap">
         <div class="flex items-center">
             <div class="size-11 shrink-0">
+                <NoPhoto v-if="!image" compact class="size-11 rounded-full" />
                 <button
+                    v-else
                     type="button"
                     class="block"
                     @click="openPreview"
-                    aria-label="View larger image"
+                    :aria-label="t('shared.table.view_larger_image')"
                 >
                     <img
-                        class="size-11 cursor-zoom-in rounded-full outline outline-white/10"
+                        class="size-11 cursor-zoom-in rounded-full outline outline-ink/10"
                         :src="image"
                         :alt="text"
                     />
@@ -35,7 +39,7 @@ const openPreview = (): void => {
             </div>
             <div class="ml-4">
                 <div class="flex items-center gap-2">
-                    <div class="font-medium text-white">
+                    <div class="font-medium text-ink">
                         {{ text }}
                     </div>
                     <slot name="badge" />
@@ -43,7 +47,7 @@ const openPreview = (): void => {
             </div>
         </div>
 
-        <Modal v-model="isPreviewOpen">
+        <Modal v-if="preview" v-model="isPreviewOpen">
             <div class="flex items-center justify-center">
                 <img
                     :src="preview"

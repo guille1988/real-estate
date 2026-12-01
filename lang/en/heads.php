@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'description' => 'Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.',
+    'about' => 'About Us',
+    'contact' => 'Contact Us',
+    'home' => 'Home',
+    'properties' => 'Properties',
+    'services' => 'Services',
+    'admin_dashboard' => 'Dashboard',
+    'admin_login' => 'Log in',
+    'admin_two_factor_challenge' => 'Two-factor authentication',
+    'admin_confirm_password' => 'Confirm your password',
+    'admin_profile' => 'Profile',
+    'admin_properties_index' => 'Properties',
+    'admin_properties_create' => 'New property',
+    'admin_properties_edit' => 'Edit property',
+    'admin_images_index' => 'Images',
+    'admin_images_create' => 'Upload images',
+    'admin_pricing_details_index' => 'Pricing details',
+    'admin_pricing_details_create' => 'New pricing detail',
+    'admin_pricing_details_edit' => 'Edit pricing detail',
+    'admin_amenities_index' => 'Amenities',
+    'admin_amenities_create' => 'New amenity',
+    'admin_amenities_show' => 'Amenity',
+    'admin_amenities_edit' => 'Edit amenity',
+    'admin_property_messages_index' => 'Property messages',
+    'admin_property_messages_show' => 'Property message',
+    'admin_inquiries_index' => 'Inquiries',
+    'admin_inquiries_show' => 'Inquiry',
+    'admin_contact_messages_index' => 'Contact messages',
+    'admin_contact_messages_show' => 'Contact message',
+    'admin_subscribers_index' => 'Subscribers',
+];

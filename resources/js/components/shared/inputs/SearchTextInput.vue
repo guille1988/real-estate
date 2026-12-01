@@ -3,6 +3,7 @@ import type { ComputedRef, Ref } from 'vue';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 
 import CancelSearchIcon from '@/components/icons/CancelSearchIcon.vue';
+import { t } from '@/lib/translations';
 import type { DropdownInputInterface } from '@/types/app/interfaces/DropdownInputInterface';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 
@@ -187,7 +188,7 @@ onMounted((): void => {
                 v-model="searchText"
                 type="text"
                 :placeholder="placeholder"
-                class="w-full rounded border border-gray-700 bg-black/70 p-3 pr-10 text-sm focus:border-purple-500 focus:outline-hidden"
+                class="w-full rounded border border-shade-700 bg-canvas/70 p-3 pr-10 text-sm focus:border-purple-500 focus:outline-hidden"
                 @focus="open = true"
                 @blur="onBlur"
                 @keydown.down.prevent="highlightNext()"
@@ -198,17 +199,17 @@ onMounted((): void => {
             <button
                 v-if="hasText"
                 type="button"
-                class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-white focus:outline-hidden"
+                class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-shade-400 hover:text-ink focus:outline-hidden"
                 @mousedown.prevent
                 @click="clearSearch"
-                aria-label="Clear search"
-                :title="'Clear'"
+                :aria-label="t('shared.table.clear_search')"
+                :title="t('shared.table.clear')"
             >
                 <CancelSearchIcon />
             </button>
             <div
                 v-if="open"
-                class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-white/10 bg-black/95 py-1 shadow-lg"
+                class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-ink/10 bg-canvas/95 py-1 shadow-lg"
             >
                 <template v-if="filteredOptions.length > 0">
                     <button
@@ -219,15 +220,15 @@ onMounted((): void => {
                         :class="[
                             'flex w-full items-center px-3 py-2 text-left text-sm',
                             highlightedIndex === idx
-                                ? 'bg-white/10 text-white'
-                                : 'text-gray-200 hover:bg-white/10 hover:text-white',
+                                ? 'bg-ink/10 text-ink'
+                                : 'text-shade-200 hover:bg-ink/10 hover:text-ink',
                         ]"
                     >
                         {{ option.label }}
                     </button>
                 </template>
-                <div v-else class="px-3 py-2 text-sm text-gray-400">
-                    No results found
+                <div v-else class="px-3 py-2 text-sm text-shade-400">
+                    {{ t('shared.inputs.no_results') }}
                 </div>
             </div>
         </div>

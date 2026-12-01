@@ -47,7 +47,7 @@ final readonly class GetLastTwelveMonthsMessages
             /** @var CarbonImmutable $date */
             $date = Date::createFromFormat('!Y-m', $yearMonth);
 
-            return $date->format("M 'y");
+            return $date->translatedFormat("M 'y");
         })->values();
 
         return ChartData::from([

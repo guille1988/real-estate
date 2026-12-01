@@ -1,5 +1,7 @@
+import type { TranslationKeyType } from '@/types/app/types/TranslationKeyType';
+
 export interface TableSelectionOptionsInterface {
     bulkDestroyUrl: string;
-    confirmation: string;
-    success: string;
+    confirmation: TranslationKeyType;
+    success: TranslationKeyType;
 }

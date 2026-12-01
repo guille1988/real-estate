@@ -23,12 +23,12 @@ it('finds the properties whose title has the searched text, and shows them all a
         ->assertSee('Sunny house by the lake')
         ->assertSee('Downtown loft')
         ->type('input[placeholder="Search For A Property"]', 'lake')
-        ->press('Find Property')
-        ->assertSee('Search applied.')
+        ->press(__('properties.search.submit'))
+        ->assertSee(__('properties.search.applied'))
         ->assertSee('Sunny house by the lake')
         ->assertDontSee('Downtown loft')
-        ->click('button[aria-label="Clear filters"]')
-        ->assertSee('Filters cleared.')
+        ->click('button[aria-label="'.__('properties.search.clear').'"]')
+        ->assertSee(__('properties.search.cleared'))
         ->assertSee('Downtown loft')
         ->assertNoJavaScriptErrors();
 });
@@ -43,10 +43,10 @@ it('shows only the properties of the location the visitor picks', function (): v
         ->create(['title' => 'A house in Miami', 'location' => PropertyLocationEnum::Miami]);
 
     visit(route('properties.index'))
-        ->click('Location')
+        ->click(__('properties.filters.location'))
         ->click(PropertyLocationEnum::NewYork->title())
-        ->press('Find Property')
-        ->assertSee('Search applied.')
+        ->press(__('properties.search.submit'))
+        ->assertSee(__('properties.search.applied'))
         ->assertSee('A house in New York')
         ->assertDontSee('A house in Miami')
         ->assertNoJavaScriptErrors();
@@ -85,7 +85,7 @@ it('lets a visitor ask for the property they are looking for', function (): void
         JS);
 
     $page->press('#make-it-happen button[type="submit"]')
-        ->assertSee('Thank you for contacting us. We will get back to you as soon as possible.')
+        ->assertSee(__('contact.form.sent'))
         ->assertNoJavaScriptErrors();
 
     $message = PropertyMessage::query()->sole();

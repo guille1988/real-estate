@@ -4,8 +4,9 @@ import { router, usePage } from '@inertiajs/vue3';
 import type { ComputedRef, Ref } from 'vue';
 import { computed, onMounted, ref, watch } from 'vue';
 
+import { t } from '@/lib/translations';
+
 const page = usePage();
-const placeholderText: string = 'Search...';
 const searchValue: Ref<string> = ref<string>('');
 const debounceId: Ref<number | null> = ref<number | null>(null);
 
@@ -103,7 +104,7 @@ onMounted((): void => {
 <template>
     <div class="relative w-full">
         <span
-            class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400"
+            class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-shade-400"
         >
             <MagnifyingGlassIcon class="size-5" />
         </span>
@@ -111,17 +112,17 @@ onMounted((): void => {
             :value="searchValue"
             @input="onInput"
             @keydown.enter.prevent="onSubmit"
-            :placeholder="placeholderText"
+            :placeholder="t('shared.table.search_placeholder')"
             type="search"
-            class="w-full rounded-md border border-white/10 bg-gray-900/60 py-2 pr-9 pl-10 text-sm text-white placeholder-gray-500 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 focus:outline-hidden"
-            aria-label="Search"
+            class="w-full rounded-md border border-ink/10 bg-shade-900/60 py-2 pr-9 pl-10 text-sm text-ink placeholder-shade-500 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 focus:outline-hidden"
+            :aria-label="t('shared.table.search')"
         />
         <button
             v-if="isTyping"
             type="button"
-            class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-gray-400 hover:bg-white/10 hover:text-white"
-            aria-label="Clear search"
-            title="Clear"
+            class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-shade-400 hover:bg-ink/10 hover:text-ink"
+            :aria-label="t('shared.table.clear_search')"
+            :title="t('shared.table.clear')"
             @click="onClear"
         >
             <XMarkIcon class="size-4" />

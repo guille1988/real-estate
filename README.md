@@ -105,13 +105,9 @@ Cross-cutting conventions:
 - `ContactMessage` — messages from the general contact form.
 - `Subscriber` — newsletter subscription (email only).
 
-**Institutional content (no CRUD in the admin panel, managed via seeders):**
+**Institutional content (no model and no table):**
 
-- `Team` — team member profiles (used on the About page).
-- `Client` — client/case-study logos.
-- `Testimonial` — customer testimonials.
-- `Faq` / `FaqItem` — frequently asked questions, reused on the home page and property detail page.
-- `OfficeLocation` — offices/branches, shown on the contact page.
+The team, the clients, the testimonials, the frequently asked questions and the offices are fixed text of the site, so they live with the rest of its texts, translated, in `lang/<language>/team.php`, `clients.php`, `testimonials.php`, `faq.php` and `offices.php`. The frontend reads each one whole, and the photos of the team and the testimonials are fixed images of the `assets` disk named after the key of each person.
 
 **Users:**
 
@@ -132,7 +128,19 @@ Manageable from the admin panel (CRUD + bulk delete where applicable):
 - **Dashboard** — stats (last 7 days and 12 months of messages, month-over-month change, unread counts) rendered with Chart.js.
 - **Profile** — the logged-in admin's own data and avatar, and the optional two-factor authentication: an authenticator app code after the password, with recovery codes.
 
-Team, Clients, Testimonials, FAQ, and Office Locations currently have **no screen in the admin panel**: they're "brand"/institutional content meant to be seeded when adapting the template to a new project.
+Team, Clients, Testimonials, FAQ, and Office Locations have **no screen in the admin panel**: they're "brand"/institutional content, edited in `lang/` when adapting the template to a new project.
+
+## Languages
+
+The site and the panel are translated into English, Spanish, French and Italian, like seller-forge:
+
+- Every text lives in `lang/<language>/<group>.php`. `php artisan lang:export` copies them to `resources/js/lang/<language>.json` (out of git), and Vite runs it on every build and whenever a file of `lang/` changes; `make al` runs it too.
+- The frontend writes a text with `t('group.key')` (`resources/js/lib/translations.ts`), typed by `TranslationKeyType`, and reads a whole group of content with `content('offices')`.
+- The public site and the panel keep a language each, picked from a dropdown with flags: the site in a cookie, the panel in the administrator's account (`users.locale`). Until one is picked, the browser's language is used, and English when the browser asks for none of the four.
+
+## Appearance
+
+The site and the panel can be seen light, dark or following the system, picked from a menu beside the language one. Like the language, the site keeps the choice in a cookie and the panel in the administrator's account (`users.appearance`); a new visitor sees the appearance of their system. The components paint with the theme colors of `resources/css/app.css` (`canvas`, `ink`, `shade-*`), which are the original grays in the dark appearance and turn around in the light one.
 
 ## Infrastructure and Docker
 

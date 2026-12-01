@@ -32,7 +32,7 @@ final readonly class GetTotalUnreadMessagesStats
         $unread = $unreadContactMessages + $unreadPropertyMessages + $unreadInquiries;
 
         return StatsData::from([
-            'name' => 'Total Unread Messages (Contact + Property + Inquiry)',
+            'name' => __('admin.dashboard.stats.unread_messages'),
             'stat' => (string) $unread,
             'previous_stat' => (string) $total,
             'change' => null,

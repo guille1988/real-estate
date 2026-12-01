@@ -4,16 +4,17 @@ import { Link, router } from '@inertiajs/vue3';
 
 import LoginController from '@/actions/App/Http/Controllers/Admin/LoginController';
 import ProfileController from '@/actions/App/Http/Controllers/Admin/ProfileController';
+import { t } from '@/lib/translations';
 import { FormMethodEnum } from '@/types/admin/enums/FormMethodEnum';
 import type { UserDropdownInterface } from '@/types/admin/interfaces/UserDropdownInterface';
 
 const userDropdown: UserDropdownInterface[] = [
     {
-        name: 'Your profile',
+        name: 'admin.user_menu.profile',
         route: ProfileController.edit.url(),
     },
     {
-        name: 'Sign out',
+        name: 'admin.user_menu.sign_out',
         route: LoginController.destroy.url(),
         method: FormMethodEnum.Delete,
     },
@@ -38,7 +39,7 @@ const submit = (item: UserDropdownInterface): void => {
 
 <template>
     <MenuItems
-        class="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-gray-800 py-2 outline -outline-offset-1 outline-white/10"
+        class="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-canvas py-2 shadow-lg outline -outline-offset-1 outline-ink/10 dark:bg-shade-800 dark:shadow-none"
     >
         <MenuItem
             v-for="item in userDropdown"
@@ -49,22 +50,22 @@ const submit = (item: UserDropdownInterface): void => {
                 <Link
                     :href="item.route"
                     :class="[
-                        active ? 'bg-white/5 outline-hidden' : '',
-                        'block px-3 py-1 text-sm/6 text-white',
+                        active ? 'bg-ink/5 outline-hidden' : '',
+                        'block px-3 py-1 text-sm/6 text-ink',
                     ]"
-                    >{{ item.name }}
+                    >{{ t(item.name) }}
                 </Link>
             </template>
             <template v-else>
                 <button
                     type="button"
                     :class="[
-                        active ? 'bg-white/5 outline-hidden' : '',
-                        'block w-full px-3 py-1 text-left text-sm/6 text-white',
+                        active ? 'bg-ink/5 outline-hidden' : '',
+                        'block w-full px-3 py-1 text-left text-sm/6 text-ink',
                     ]"
                     @click="submit(item)"
                 >
-                    {{ item.name }}
+                    {{ t(item.name) }}
                 </button>
             </template>
         </MenuItem>

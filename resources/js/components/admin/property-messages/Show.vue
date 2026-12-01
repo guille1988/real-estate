@@ -2,11 +2,11 @@
 import PropertyMessageController from '@/actions/App/Http/Controllers/Admin/PropertyMessageController';
 import ColorBadge from '@/components/shared/badges/ColorBadge.vue';
 import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import { budgetLabel } from '@/lib/badgeLabels';
+import { propertyTypeLabels } from '@/lib/propertyTypes';
+import { t } from '@/lib/translations';
 import type { ShowPropertyMessageInterface } from '@/types/admin/interfaces/ShowPropertyMessageInterface';
-import {
-    PropertyMessageBudgetColors,
-    PropertyMessageBudgetLabels,
-} from '@/types/app/enums/PropertyMessageBudgetEnum';
+import { PropertyMessageBudgetColors } from '@/types/app/enums/PropertyMessageBudgetEnum';
 import { PropertyTypeColors } from '@/types/app/enums/PropertyTypeEnum';
 
 const { propertyMessage }: { propertyMessage: ShowPropertyMessageInterface } =
@@ -14,18 +14,19 @@ const { propertyMessage }: { propertyMessage: ShowPropertyMessageInterface } =
         propertyMessage: ShowPropertyMessageInterface;
     }>();
 
-const getBudgetLabel = (): string =>
-    PropertyMessageBudgetLabels[propertyMessage.budget];
+const getBudgetLabel = (): string => budgetLabel(propertyMessage.budget);
 </script>
 
 <template>
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">
-                    Property Message
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.property_messages.show.title') }}
                 </h1>
-                <p class="mt-2 text-sm text-gray-300">Detailed information</p>
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.details') }}
+                </p>
             </div>
             <BackToIndexButton :url="PropertyMessageController.index.url()" />
         </div>
@@ -36,36 +37,44 @@ const getBudgetLabel = (): string =>
             >
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                        <label class="mb-2 block text-sm">UUID</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.uuid')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ propertyMessage.uuid }}
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-2 block text-sm">First Name</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.first_name')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ propertyMessage.firstName }}
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-2 block text-sm">E-mail</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.email')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ propertyMessage.email }}
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-2 block text-sm">Last Name</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.last_name')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm whitespace-pre-line text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm whitespace-pre-line text-shade-300"
                         >
                             {{ propertyMessage.lastName }}
                         </div>
@@ -73,17 +82,21 @@ const getBudgetLabel = (): string =>
 
                     <div class="grid grid-cols-2 gap-6">
                         <div>
-                            <label class="mb-2 block text-sm">Phone</label>
+                            <label class="mb-2 block text-sm">{{
+                                t('admin.fields.phone')
+                            }}</label>
                             <div
-                                class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                             >
                                 {{ propertyMessage.phone }}
                             </div>
                         </div>
                         <div>
-                            <label class="mb-2 block text-sm">Read At</label>
+                            <label class="mb-2 block text-sm">{{
+                                t('admin.fields.read_at')
+                            }}</label>
                             <div
-                                class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                             >
                                 {{ propertyMessage.readAt }}
                             </div>
@@ -93,21 +106,21 @@ const getBudgetLabel = (): string =>
                     <div>
                         <div class="grid grid-cols-2 gap-6">
                             <div>
-                                <label class="mb-2 block text-sm"
-                                    >Bathrooms</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.bathrooms')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ propertyMessage.bathrooms }}
                                 </div>
                             </div>
                             <div>
-                                <label class="mb-2 block text-sm"
-                                    >Bedrooms</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.bedrooms')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ propertyMessage.bedrooms }}
                                 </div>
@@ -118,7 +131,9 @@ const getBudgetLabel = (): string =>
                     <div>
                         <div class="grid grid-cols-2 gap-6">
                             <div>
-                                <label class="mb-2 block text-sm">Budget</label>
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.budget')
+                                }}</label>
                                 <ColorBadge
                                     :color="
                                         PropertyMessageBudgetColors[
@@ -130,9 +145,9 @@ const getBudgetLabel = (): string =>
                                 </ColorBadge>
                             </div>
                             <div>
-                                <label class="mb-2 block text-sm"
-                                    >Property Type</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.property_type')
+                                }}</label>
                                 <ColorBadge
                                     :color="
                                         PropertyTypeColors[
@@ -140,16 +155,24 @@ const getBudgetLabel = (): string =>
                                         ]
                                     "
                                 >
-                                    {{ propertyMessage.propertyType }}
+                                    {{
+                                        t(
+                                            propertyTypeLabels[
+                                                propertyMessage.propertyType
+                                            ],
+                                        )
+                                    }}
                                 </ColorBadge>
                             </div>
                         </div>
                     </div>
 
                     <div>
-                        <label class="mb-2 block text-sm">Location</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.location')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ propertyMessage.location }}
                         </div>
@@ -163,21 +186,21 @@ const getBudgetLabel = (): string =>
                     >
                         <div class="grid grid-cols-2 gap-6">
                             <div v-if="propertyMessage.createdAt">
-                                <label class="mb-2 block text-sm"
-                                    >Created At</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.created_at')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ propertyMessage.createdAt }}
                                 </div>
                             </div>
                             <div v-if="propertyMessage.updatedAt">
-                                <label class="mb-2 block text-sm"
-                                    >Updated At</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.updated_at')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ propertyMessage.updatedAt }}
                                 </div>
@@ -186,9 +209,11 @@ const getBudgetLabel = (): string =>
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="mb-2 block text-sm">Message</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.message')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm whitespace-pre-line text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm whitespace-pre-line text-shade-300"
                         >
                             {{ propertyMessage.message }}
                         </div>

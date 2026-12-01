@@ -26,12 +26,12 @@ enum PropertyMessageBudgetEnum: string
     public function title(): string
     {
         return match ($this) {
-            self::Under100000 => 'Under $100,000',
+            self::Under100000 => __('enums.budgets.under', ['amount' => '$100,000']),
             self::Between100000And250000 => '$100,000 - $250,000',
             self::Between250000And500000 => '$250,000 - $500,000',
             self::Between500000And750000 => '$500,000 - $750,000',
             self::Between750000And1000000 => '$750,000 - $1,000,000',
-            self::MoreThan1000000 => 'More than $1,000,000',
+            self::MoreThan1000000 => __('enums.budgets.more_than', ['amount' => '$1,000,000']),
         };
     }
 

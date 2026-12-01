@@ -1,15 +1,31 @@
 <script setup lang="ts">
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
+
 import ClientTestimonialCard from '@/components/home/client-testimonials/ClientTestimonialCard.vue';
 import ChevronIcon from '@/components/icons/ChevronIcon.vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
 import { useCarousel } from '@/composables/useCarousel';
+import { camel } from '@/lib/camelCase';
+import { content, t } from '@/lib/translations';
 import { ChevronDirectionEnum } from '@/types/app/enums/ChevronDirectionEnum';
 import type { CarouselInterface } from '@/types/app/interfaces/CarouselInterface';
 import type { TestimonialInterface } from '@/types/app/interfaces/TestimonialInterface';
 
-const { testimonials }: { testimonials: TestimonialInterface[] } = defineProps<{
-    testimonials: TestimonialInterface[];
+const { photos }: { photos: Record<string, string> } = defineProps<{
+    photos: Record<string, string>;
 }>();
+
+const testimonials: ComputedRef<TestimonialInterface[]> = computed(
+    (): TestimonialInterface[] =>
+        Object.entries(content('testimonials')).map(
+            ([key, testimonial]): TestimonialInterface => ({
+                ...testimonial,
+                key,
+                thumbnail: photos[camel(key)] ?? '',
+            }),
+        ),
+);
 
 const {
     translateX,
@@ -18,14 +34,14 @@ const {
     nextSlide,
     previousSlide,
 }: CarouselInterface = useCarousel({
-    itemCount: (): number => testimonials.length,
+    itemCount: (): number => testimonials.value.length,
     desktopVisibleCards: 3,
 });
 </script>
 
 <template>
     <section
-        class="bg-black py-8 pb-4 text-white md:py-8 md:pb-4"
+        class="bg-canvas py-8 pb-4 text-ink md:py-8 md:pb-4"
         id="testimonials"
     >
         <div class="container mx-auto px-4">
@@ -36,16 +52,14 @@ const {
                     <ThreeStars />
                     <div class="mb-4 flex items-center gap-2">
                         <h2 class="text-2xl font-bold md:text-3xl">
-                            What Our Clients Say
+                            {{ t('home.testimonials.title') }}
                         </h2>
                     </div>
 
                     <p
-                        class="text-sm whitespace-normal text-gray-400 md:text-base lg:whitespace-nowrap"
+                        class="text-sm whitespace-normal text-shade-400 md:text-base lg:whitespace-nowrap"
                     >
-                        Read the success stories and heartfelt testimonials from
-                        our valued clients. Discover why they chose Real estate
-                        for their real estate needs.
+                        {{ t('home.testimonials.description') }}
                     </p>
                 </div>
             </div>
@@ -60,7 +74,7 @@ const {
                 >
                     <div
                         v-for="testimonial in testimonials"
-                        :key="testimonial.uuid"
+                        :key="testimonial.key"
                         class="w-full shrink-0 pr-4 md:w-1/2 md:pr-6 lg:w-1/3 3xl:w-1/4 4xl:w-1/5"
                         ref="slideItems"
                     >
@@ -72,26 +86,26 @@ const {
             <div class="flex justify-end">
                 <div class="flex gap-2">
                     <button
-                        class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
+                        class="border border-shade-800 p-1.5 transition-colors duration-300 md:p-2"
                         :class="{
-                            'hover:bg-gray-800': canGoBack,
+                            'hover:bg-shade-800': canGoBack,
                             'cursor-not-allowed opacity-50': !canGoBack,
                         }"
                         @click="previousSlide"
                         :disabled="!canGoBack"
-                        aria-label="Previous slide"
+                        :aria-label="t('layout.carousel.previous')"
                     >
                         <ChevronIcon :direction="ChevronDirectionEnum.Left" />
                     </button>
                     <button
-                        class="border border-gray-800 p-1.5 transition-colors duration-300 md:p-2"
+                        class="border border-shade-800 p-1.5 transition-colors duration-300 md:p-2"
                         :class="{
-                            'hover:bg-gray-800': canGoForward,
+                            'hover:bg-shade-800': canGoForward,
                             'cursor-not-allowed opacity-50': !canGoForward,
                         }"
                         @click="nextSlide"
                         :disabled="!canGoForward"
-                        aria-label="Next slide"
+                        :aria-label="t('layout.carousel.next')"
                     >
                         <ChevronIcon :direction="ChevronDirectionEnum.Right" />
                     </button>

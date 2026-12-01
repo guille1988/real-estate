@@ -1,8 +1,8 @@
-import type { FaqItemInterface } from './FaqItemInterface';
+import type { ContentModalItemInterface } from '@/types/app/interfaces/ContentModalItemInterface';
 
 export interface FaqInterface {
-    uuid: string;
+    key: string;
     title: string;
     description: string;
-    faqItems: FaqItemInterface[];
+    items: ContentModalItemInterface[];
 }

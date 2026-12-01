@@ -10,8 +10,8 @@ use function Pest\Laravel\get;
 it('paints the first visit from a page whose props are in camelCase', function (): void {
     get(route('contact.index'))
         ->assertOk()
-        ->assertSee('officeLocations', false)
-        ->assertDontSee('office_locations', false);
+        ->assertSee('inquiryTypes', false)
+        ->assertDontSee('inquiry_types', false);
 });
 
 it('gives the frontend the validation errors under camelCase names', function (): void {

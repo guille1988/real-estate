@@ -6,6 +6,6 @@ export interface IndexInquiryInterface {
     phone: string;
     readAt: null | string;
     propertyTitle: string;
-    propertyLowQualityImage: string;
-    propertyHighQualityImage: string;
+    propertyLowQualityImage: string | null;
+    propertyHighQualityImage: string | null;
 }

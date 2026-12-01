@@ -2,6 +2,8 @@
 import type { GlobalEvent } from '@inertiajs/core';
 import { router } from '@inertiajs/vue3';
 import { onUnmounted } from 'vue';
+import type { ComputedRef } from 'vue';
+import { computed } from 'vue';
 
 import ContactMessageBulkDestroyController from '@/actions/App/Http/Controllers/Admin/ContactMessageBulkDestroyController';
 import ContactMessageController from '@/actions/App/Http/Controllers/Admin/ContactMessageController';
@@ -14,6 +16,10 @@ import ResetFilters from '@/components/shared/tables/ResetFilters.vue';
 import SearchBar from '@/components/shared/tables/SearchBar.vue';
 import TableHeader from '@/components/shared/tables/TableHeader.vue';
 import { useTableSelection } from '@/composables/useTableSelection';
+import { inquiryTypeLabels, readLabel, sourceLabels } from '@/lib/badgeLabels';
+import { t } from '@/lib/translations';
+import { yesNoOptions } from '@/lib/yesNoOptions';
+import { ResourceEnum } from '@/types/admin/enums/ResourceEnum';
 import type { IndexContactMessageInterface } from '@/types/admin/interfaces/IndexContactMessageInterface';
 import type { PaginatedInterface } from '@/types/admin/interfaces/PaginatedInterface';
 import type { TableSelectionInterface } from '@/types/admin/interfaces/TableSelectionInterface';
@@ -37,16 +43,12 @@ const {
     sources: OptionInterface<ContactMessageSourceEnum>[];
 }>();
 
-const read: OptionInterface<number | string>[] = [
-    { label: 'Yes', value: '1' },
-    { label: 'No', value: '0' },
-];
-
-const filters: Record<string, OptionInterface<number | string>[]> = {
-    read: read,
-    inquiryType: inquiryTypes,
-    source: sources,
-};
+const filters: ComputedRef<Record<string, OptionInterface<number | string>[]>> =
+    computed((): Record<string, OptionInterface<number | string>[]> => ({
+        read: yesNoOptions(),
+        inquiryType: inquiryTypes,
+        source: sources,
+    }));
 
 const badgeColorMapping: Record<string, string> = {
     read: 'green',
@@ -69,9 +71,8 @@ const {
     (): { uuid: string }[] => contactMessages.data,
     {
         bulkDestroyUrl: ContactMessageBulkDestroyController.url(),
-        confirmation:
-            'Are you sure you want to delete the selected contact messages?. This action cannot be undone.',
-        success: 'Contact Messages has been deleted successfully',
+        confirmation: 'admin.contact_messages.index.confirm_bulk_delete',
+        success: 'admin.contact_messages.index.bulk_deleted',
     },
 );
 
@@ -95,11 +96,11 @@ onUnmounted(stopListening);
     <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">
-                    Contact Messages
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.contact_messages.index.title') }}
                 </h1>
-                <p class="mt-2 text-sm text-gray-300">
-                    A list of all contact messages.
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.contact_messages.index.description') }}
                 </p>
             </div>
             <div class="mt-4 sm:mt-0 sm:flex-1 sm:px-6">
@@ -119,9 +120,17 @@ onUnmounted(stopListening);
                         type="button"
                         @click="bulkDelete"
                         class="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-                        :title="`Delete Selected (${selected.size})`"
+                        :title="
+                            t('shared.table.delete_selected', {
+                                count: selected.size,
+                            })
+                        "
                     >
-                        Delete Selected ({{ selected.size }})
+                        {{
+                            t('shared.table.delete_selected', {
+                                count: selected.size,
+                            })
+                        }}
                     </button>
                 </div>
             </div>
@@ -130,7 +139,7 @@ onUnmounted(stopListening);
             <div class="min-h-0 flex-1 overflow-auto">
                 <div class="inline-block min-w-full py-2 align-middle">
                     <table
-                        class="relative min-w-full table-fixed divide-y divide-white/15"
+                        class="relative min-w-full table-fixed divide-y divide-ink/15"
                     >
                         <thead>
                             <tr>
@@ -139,43 +148,51 @@ onUnmounted(stopListening);
                                         type="checkbox"
                                         :checked="allOnPageSelected"
                                         @change="toggleSelectAll"
-                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                        aria-label="Select all on page"
+                                        class="h-4 w-4 rounded border-shade-600 bg-shade-800 text-purple-600 focus:ring-purple-500 dark:text-purple-500"
+                                        :aria-label="
+                                            t('shared.table.select_all')
+                                        "
                                     />
                                 </th>
                                 <TableHeader
-                                    label="First Name"
+                                    :label="t('admin.columns.first_name')"
                                     column="firstName"
                                 />
                                 <TableHeader
-                                    label="Last Name"
+                                    :label="t('admin.columns.last_name')"
                                     column="lastName"
                                 />
-                                <TableHeader label="E-mail" column="email" />
                                 <TableHeader
-                                    label="Phone"
+                                    :label="t('admin.columns.email')"
+                                    column="email"
+                                />
+                                <TableHeader
+                                    :label="t('admin.columns.phone')"
                                     column="phone"
                                     :sort="false"
                                 />
                                 <TableHeader
-                                    label="Read"
+                                    :label="t('admin.columns.read')"
                                     column="read"
                                     :sort="false"
                                 />
                                 <TableHeader
-                                    label="Inquiry Type"
+                                    :label="t('admin.columns.inquiry_type')"
                                     column="inquiryType"
                                 />
-                                <TableHeader label="Source" column="source" />
                                 <TableHeader
-                                    label="Actions"
+                                    :label="t('admin.columns.source')"
+                                    column="source"
+                                />
+                                <TableHeader
+                                    :label="t('admin.columns.actions')"
                                     column="actions"
                                     :sort="false"
                                 />
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-white/10 bg-gray-900">
+                        <tbody class="divide-y divide-ink/10 bg-shade-900">
                             <tr
                                 v-for="contactMessage in contactMessages.data"
                                 :key="contactMessage.uuid"
@@ -190,8 +207,12 @@ onUnmounted(stopListening);
                                         @change="
                                             toggleSelection(contactMessage.uuid)
                                         "
-                                        class="h-4 w-4 rounded border-gray-600 bg-gray-800 text-purple-500 focus:ring-purple-500"
-                                        :aria-label="`Select ${contactMessage.email}`"
+                                        class="h-4 w-4 rounded border-shade-600 bg-shade-800 text-purple-600 focus:ring-purple-500 dark:text-purple-500"
+                                        :aria-label="
+                                            t('shared.table.select_row', {
+                                                name: contactMessage.email,
+                                            })
+                                        "
                                     />
                                 </td>
                                 <Text :text="contactMessage.firstName" />
@@ -200,14 +221,25 @@ onUnmounted(stopListening);
                                 <Text :text="contactMessage.phone" />
                                 <Badge
                                     :badge="getReadBadge(contactMessage.readAt)"
+                                    :label="readLabel(contactMessage.readAt)"
                                     :mapping="badgeColorMapping"
                                 />
                                 <Badge
                                     :badge="contactMessage.inquiryType"
+                                    :label="
+                                        t(
+                                            inquiryTypeLabels[
+                                                contactMessage.inquiryType
+                                            ],
+                                        )
+                                    "
                                     :mapping="ContactMessageInquiryTypeColors"
                                 />
                                 <Badge
                                     :badge="contactMessage.source"
+                                    :label="
+                                        t(sourceLabels[contactMessage.source])
+                                    "
                                     :mapping="ContactMessageSourceColors"
                                 />
                                 <Actions
@@ -221,7 +253,7 @@ onUnmounted(stopListening);
                                             contactMessage.uuid,
                                         )
                                     "
-                                    resource="contactMessage"
+                                    :resource="ResourceEnum.ContactMessage"
                                 />
                             </tr>
                         </tbody>

@@ -11,6 +11,7 @@ import {
 } from 'vue';
 
 import { loadTurnstile } from '@/lib/captcha';
+import { t } from '@/lib/translations';
 
 const { error }: { error?: string | undefined } = defineProps<{
     error?: string | undefined;
@@ -32,9 +33,6 @@ const isUnavailable: Ref<boolean> = ref<boolean>(false);
 
 const isAskingThePerson: Ref<boolean> = ref<boolean>(false);
 
-const unavailableMessage: string =
-    'The verification service is not answering. Please try again in a few minutes.';
-
 // The answer of the backend wins; until there is one, a widget that could not load says so.
 const message: ComputedRef<string | undefined> = computed(
     (): string | undefined => {
@@ -42,7 +40,7 @@ const message: ComputedRef<string | undefined> = computed(
             return error;
         }
 
-        return isUnavailable.value ? unavailableMessage : undefined;
+        return isUnavailable.value ? t('captcha.unavailable') : undefined;
     },
 );
 

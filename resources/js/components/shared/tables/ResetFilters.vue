@@ -2,10 +2,10 @@
 import { ArrowPathIcon } from '@heroicons/vue/24/outline';
 import { router } from '@inertiajs/vue3';
 
+import { t } from '@/lib/translations';
+
 const resetFilters = (): void => {
-    const answer: boolean = confirm(
-        'Are you sure you want to reset all filters?',
-    );
+    const answer: boolean = confirm(t('shared.table.confirm_reset_filters'));
 
     if (!answer) {
         return;
@@ -18,8 +18,8 @@ const resetFilters = (): void => {
 <template>
     <button
         type="button"
-        title="Reset filters"
-        aria-label="Reset filters"
+        :title="t('shared.table.reset_filters')"
+        :aria-label="t('shared.table.reset_filters')"
         @click="resetFilters"
         class="block rounded-md bg-indigo-600 p-2 text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
     >

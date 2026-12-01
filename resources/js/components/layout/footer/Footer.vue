@@ -11,6 +11,7 @@ import FooterSocialLink from '@/components/layout/footer/FooterSocialLink.vue';
 import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
 import { sectionUrl } from '@/lib/section';
+import { t } from '@/lib/translations';
 import { SocialLinkIconEnum } from '@/types/app/enums/SocialLinkIconEnum';
 import type { FooterCategoryInterface } from '@/types/app/interfaces/FooterCategoryInterface';
 import type { SocialLinkInterface } from '@/types/app/interfaces/SocialLinkInterface';
@@ -18,110 +19,110 @@ import type { SocialLinkInterface } from '@/types/app/interfaces/SocialLinkInter
 const footerCategories: FooterCategoryInterface[] = [
     {
         id: 1,
-        title: 'Home',
+        title: 'layout.footer.home.title',
         links: [
             {
                 id: 1,
-                text: 'Featured Properties',
+                text: 'layout.footer.home.featured_properties',
                 url: sectionUrl('featured-properties'),
             },
             {
                 id: 2,
-                text: 'Testimonials',
+                text: 'layout.footer.home.testimonials',
                 url: sectionUrl('testimonials'),
             },
             {
                 id: 3,
-                text: "FAQ's",
+                text: 'layout.footer.home.faq',
                 url: sectionUrl('faq'),
             },
         ],
     },
     {
         id: 2,
-        title: 'About Us',
+        title: 'layout.footer.about.title',
         links: [
             {
                 id: 1,
-                text: 'Our Journey',
+                text: 'layout.footer.about.journey',
                 url: sectionUrl('journey'),
             },
             {
                 id: 2,
-                text: 'Our Values',
+                text: 'layout.footer.about.values',
                 url: sectionUrl('values'),
             },
             {
                 id: 3,
-                text: 'Our Achievements',
+                text: 'layout.footer.about.achievements',
                 url: sectionUrl('achievements'),
             },
             {
                 id: 4,
-                text: 'Our Experience',
+                text: 'layout.footer.about.experience',
                 url: sectionUrl('navigating-experience'),
             },
             {
                 id: 5,
-                text: 'Our Clients',
+                text: 'layout.footer.about.clients',
                 url: sectionUrl('clients'),
             },
         ],
     },
     {
         id: 3,
-        title: 'Properties',
+        title: 'layout.footer.properties.title',
         links: [
             {
                 id: 1,
-                text: 'Find Your Dream Property',
+                text: 'layout.footer.properties.search',
                 url: sectionUrl('search-property'),
             },
             {
                 id: 2,
-                text: 'Make It Happen',
+                text: 'layout.footer.properties.make_it_happen',
                 url: sectionUrl('make-it-happen'),
             },
         ],
     },
     {
         id: 4,
-        title: 'Services',
+        title: 'layout.footer.services.title',
         links: [
             {
                 id: 1,
-                text: 'Elevate Experience',
+                text: 'layout.footer.services.elevate_experience',
                 url: sectionUrl('elevate-experience'),
             },
             {
                 id: 2,
-                text: 'Property Value',
+                text: 'layout.footer.services.property_value',
                 url: sectionUrl('unlock-property-value'),
             },
             {
                 id: 3,
-                text: 'Property Management',
+                text: 'layout.footer.services.property_management',
                 url: sectionUrl('effortless-property-management'),
             },
             {
                 id: 4,
-                text: 'Smart Investments',
+                text: 'layout.footer.services.smart_investments',
                 url: sectionUrl('smart-investments'),
             },
         ],
     },
     {
         id: 5,
-        title: 'Contact Us',
+        title: 'layout.footer.contact.title',
         links: [
             {
                 id: 1,
-                text: 'Contact Form',
+                text: 'layout.footer.contact.form',
                 url: sectionUrl('lets-connect'),
             },
             {
                 id: 2,
-                text: 'Our Offices',
+                text: 'layout.footer.contact.offices',
                 url: sectionUrl('office-locations'),
             },
         ],
@@ -133,7 +134,6 @@ import { toast } from 'vue3-toastify';
 
 import SubscriberController from '@/actions/App/Http/Controllers/SubscriberController';
 
-const successMessage: string = 'Thanks for subscribing!';
 const disableButton: Ref<boolean> = ref<boolean>(false);
 
 const form: InertiaForm<{ email: string; captchaToken: string }> = useForm<{
@@ -154,7 +154,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success(successMessage);
+            toast.success(t('layout.footer.newsletter.subscribed'));
         },
         onError: (): void => {
             clearErrorsLater(form);
@@ -198,23 +198,17 @@ const socialLinks: SocialLinkInterface[] = [
 </script>
 
 <template>
-    <section class="bg-black py-8">
+    <section class="bg-canvas py-8">
         <div class="container mx-auto px-8 pt-8">
             <div
                 class="flex flex-col items-start justify-between space-y-6 lg:flex-row lg:items-center lg:space-y-0"
             >
                 <div class="max-w-2xl">
-                    <h2 class="mb-4 text-3xl font-bold text-white">
-                        Start Your Real Estate Journey Today
+                    <h2 class="mb-4 text-3xl font-bold text-ink">
+                        {{ t('layout.footer.cta.title') }}
                     </h2>
-                    <p class="text-gray-400">
-                        Your dream property is just a click away. Whether you're
-                        looking for a new home, a strategic investment, or
-                        expert real estate advice, Real estate is here to assist
-                        you every step of the way. Take the first step towards
-                        your real estate goals and explore our available
-                        properties or get in touch with our team for
-                        personalized assistance.
+                    <p class="text-shade-400">
+                        {{ t('layout.footer.cta.description') }}
                     </p>
                 </div>
                 <div class="mt-4 pr-8 lg:mt-0">
@@ -222,7 +216,7 @@ const socialLinks: SocialLinkInterface[] = [
                         <button
                             class="rounded-lg bg-purple-600 px-6 py-3 font-medium text-white hover:bg-purple-700"
                         >
-                            Explore Properties
+                            {{ t('layout.footer.cta.button') }}
                         </button>
                     </Link>
                 </div>
@@ -230,7 +224,7 @@ const socialLinks: SocialLinkInterface[] = [
         </div>
     </section>
 
-    <footer class="bg-black py-8">
+    <footer class="bg-canvas py-8">
         <div class="container mx-auto px-8">
             <div class="mb-12 grid grid-cols-1 gap-8 md:grid-cols-12">
                 <div class="flex flex-col space-y-8 md:col-span-3 md:pr-4">
@@ -239,12 +233,10 @@ const socialLinks: SocialLinkInterface[] = [
                         :href="HomeController.url()"
                         class="flex items-center"
                     >
-                        <div class="mr-2 h-8 w-8 rounded-md">
-                            <RealEstateIcon />
-                        </div>
+                        <RealEstateIcon :width="32" :height="32" class="mr-2" />
                         <span
-                            class="text-xl font-bold whitespace-nowrap text-white"
-                            >Real estate</span
+                            class="text-xl font-bold whitespace-nowrap text-ink"
+                            >Real Estate</span
                         >
                     </Link>
 
@@ -262,21 +254,27 @@ const socialLinks: SocialLinkInterface[] = [
                                     type="email"
                                     name="email"
                                     v-model="form.email"
-                                    placeholder="Enter Your Email To Receive Updates"
-                                    class="w-full rounded border border-gray-700 bg-transparent py-2 pr-12 pl-8 text-sm text-white placeholder:text-ellipsis placeholder:text-gray-400 sm:text-xs md:text-sm"
-                                    aria-label="Enter Your Email"
+                                    :placeholder="
+                                        t(
+                                            'layout.footer.newsletter.placeholder',
+                                        )
+                                    "
+                                    class="w-full rounded border border-shade-700 bg-transparent py-2 pr-12 pl-8 text-sm text-ink placeholder:text-ellipsis placeholder:text-shade-400 sm:text-xs md:text-sm"
+                                    :aria-label="
+                                        t('layout.footer.newsletter.email')
+                                    "
                                 />
                                 <span
-                                    class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-gray-400"
+                                    class="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-shade-400"
                                 >
-                                    <EmailIcon
-                                        class="mr-2 h-4 w-4 text-white"
-                                    />
+                                    <EmailIcon class="mr-2 h-4 w-4 text-ink" />
                                 </span>
                                 <button
                                     type="submit"
-                                    aria-label="Subscribe to the newsletter"
-                                    class="absolute top-1/2 right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-white"
+                                    :aria-label="
+                                        t('layout.footer.newsletter.subscribe')
+                                    "
+                                    class="absolute top-1/2 right-2 flex h-4 w-4 -translate-y-1/2 items-center justify-center leading-none text-ink"
                                     :disabled="disableButton"
                                     :class="{
                                         'cursor-not-allowed opacity-50':
@@ -318,13 +316,13 @@ const socialLinks: SocialLinkInterface[] = [
             </div>
 
             <div
-                class="flex flex-col items-center justify-between border-t border-gray-800 pt-6 md:flex-row"
+                class="flex flex-col items-center justify-between border-t border-shade-800 pt-6 md:flex-row"
             >
                 <div
                     class="flex flex-col items-center space-y-2 md:flex-row md:items-start md:space-y-0 md:space-x-4"
                 >
-                    <p class="text-sm text-gray-400">
-                        ©2025 Real estate. All Rights Reserved
+                    <p class="text-sm text-shade-400">
+                        {{ t('layout.footer.rights', { year: 2025 }) }}
                     </p>
                 </div>
 

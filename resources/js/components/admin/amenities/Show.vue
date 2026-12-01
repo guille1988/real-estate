@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AmenityController from '@/actions/App/Http/Controllers/Admin/AmenityController';
 import BackToIndexButton from '@/components/shared/buttons/BackToIndexButton.vue';
+import { t } from '@/lib/translations';
 import type { ShowAmenityInterface } from '@/types/admin/interfaces/ShowAmenityInterface';
 
 const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
@@ -12,8 +13,12 @@ const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
     <div class="flex min-h-0 flex-1 flex-col">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-base font-semibold text-white">Amenity</h1>
-                <p class="mt-2 text-sm text-gray-300">Detailed information</p>
+                <h1 class="text-base font-semibold text-ink">
+                    {{ t('admin.amenities.show.title') }}
+                </h1>
+                <p class="mt-2 text-sm text-shade-300">
+                    {{ t('admin.details') }}
+                </p>
             </div>
             <BackToIndexButton :url="AmenityController.index.url()" />
         </div>
@@ -24,9 +29,11 @@ const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
             >
                 <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                        <label class="mb-2 block text-sm">UUID</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.uuid')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                         >
                             {{ amenity.uuid }}
                         </div>
@@ -37,21 +44,21 @@ const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
                     >
                         <div class="grid grid-cols-2 gap-6">
                             <div v-if="amenity.createdAt">
-                                <label class="mb-2 block text-sm"
-                                    >Created At</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.created_at')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ amenity.createdAt }}
                                 </div>
                             </div>
                             <div v-if="amenity.updatedAt">
-                                <label class="mb-2 block text-sm"
-                                    >Updated At</label
-                                >
+                                <label class="mb-2 block text-sm">{{
+                                    t('admin.fields.updated_at')
+                                }}</label>
                                 <div
-                                    class="rounded border border-gray-700 bg-black/70 p-3 text-sm text-gray-300"
+                                    class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm text-shade-300"
                                 >
                                     {{ amenity.updatedAt }}
                                 </div>
@@ -60,9 +67,11 @@ const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="mb-2 block text-sm">Description</label>
+                        <label class="mb-2 block text-sm">{{
+                            t('admin.fields.description')
+                        }}</label>
                         <div
-                            class="rounded border border-gray-700 bg-black/70 p-3 text-sm whitespace-pre-line text-gray-300"
+                            class="rounded border border-shade-700 bg-canvas/70 p-3 text-sm whitespace-pre-line text-shade-300"
                         >
                             {{ amenity.description }}
                         </div>

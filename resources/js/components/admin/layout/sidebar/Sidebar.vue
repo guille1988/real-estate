@@ -25,60 +25,59 @@ import PropertyMessageController from '@/actions/App/Http/Controllers/Admin/Prop
 import SubscriberController from '@/actions/App/Http/Controllers/Admin/SubscriberController';
 import DesktopSidebar from '@/components/admin/layout/sidebar/DesktopSidebar.vue';
 import MobileSidebar from '@/components/admin/layout/sidebar/MobileSidebar.vue';
-import { PageEnum } from '@/types/admin/enums/PageEnum';
 import type { SidebarNavigationInterface } from '@/types/admin/interfaces/SidebarNavigationInterface';
 
 const navigationItems: SidebarNavigationInterface[] = [
     {
-        name: PageEnum.Dashboard,
+        name: 'admin.sidebar.dashboard',
         route: DashboardController.url(),
         icon: ChartPieIcon,
         current: true,
     },
     {
-        name: PageEnum.Properties,
+        name: 'admin.sidebar.properties',
         route: PropertyController.index.url(),
         icon: HomeIcon,
         current: false,
     },
     {
-        name: PageEnum.Images,
+        name: 'admin.sidebar.images',
         route: ImageController.index.url(),
         icon: PhotoIcon,
         current: false,
     },
     {
-        name: PageEnum.PricingDetails,
+        name: 'admin.sidebar.pricing_details',
         route: PricingDetailController.index.url(),
         icon: CurrencyDollarIcon,
         current: false,
     },
     {
-        name: PageEnum.Amenities,
+        name: 'admin.sidebar.amenities',
         route: AmenityController.index.url(),
         icon: GiftIcon,
         current: false,
     },
     {
-        name: PageEnum.PropertyMessages,
+        name: 'admin.sidebar.property_messages',
         route: PropertyMessageController.index.url(),
         icon: EnvelopeIcon,
         current: false,
     },
     {
-        name: PageEnum.Inquiries,
+        name: 'admin.sidebar.inquiries',
         route: InquiryController.index.url(),
         icon: InboxIcon,
         current: false,
     },
     {
-        name: PageEnum.ContactMessages,
+        name: 'admin.sidebar.contact_messages',
         route: ContactMessageController.index.url(),
         icon: InboxStackIcon,
         current: false,
     },
     {
-        name: PageEnum.Subscribers,
+        name: 'admin.sidebar.subscribers',
         route: SubscriberController.index.url(),
         icon: UserGroupIcon,
         current: false,
@@ -121,7 +120,7 @@ const items = computed<SidebarNavigationInterface[]>(
                     item: SidebarNavigationInterface,
                 ): SidebarNavigationInterface => ({
                     ...item,
-                    current: item.name === PageEnum.Dashboard,
+                    current: item.route === DashboardController.url(),
                 }),
             );
         }

@@ -40,8 +40,8 @@ return [
     |--------------------------------------------------------------------------
     |
     | Every photo of a property is kept in two versions. The low quality one
-    | is shown where many photos appear at once (listings, thumbnails, the
-    | avatars of the team, the testimonials and the users); the high quality
+    | is shown where many photos appear at once (listings, thumbnails and the
+    | avatars of the users); the high quality
     | one where a single photo fills the screen (the gallery, its preview and
     | the picture shared on social networks). A photo is never enlarged: the
     | width is the most it may have. The format only applies to the photos

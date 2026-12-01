@@ -13,7 +13,7 @@ const hasBorder = (index: number): boolean => {
 </script>
 
 <template>
-    <div class="border border-neutral-700 p-6">
+    <div class="border border-shade-neutral-700 p-6">
         <div class="mb-6 flex items-center justify-between">
             <h4 class="text-lg font-medium">{{ card.category }}</h4>
         </div>

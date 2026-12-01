@@ -10,17 +10,14 @@ use App\Extensions\Head\ConfigurePageHead;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Head\Enums\OgType;
 use Laravel\Head\Enums\TwitterCard;
-use Laravel\Head\ErrorPages;
 use Laravel\Head\Facades\Head;
 use Laravel\Head\HeadBuilder;
-use Symfony\Component\HttpFoundation\Response;
 
 final class HeadServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
         $this->configureDefaults();
-        $this->configureErrors();
         $this->configurePages();
     }
 
@@ -32,22 +29,10 @@ final class HeadServiceProvider extends ServiceProvider
 
         Head::defaults(function (HeadBuilder $head) use ($name, $logo): void {
             $head->title($name, suffix: " - $name")
-                ->description('Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.')
                 ->canonical()
                 ->og(type: OgType::Website, siteName: $name)
                 ->ogImage($logo, alt: $name)
                 ->twitter(card: TwitterCard::SummaryWithLargeImage);
-        });
-    }
-
-    private function configureErrors(): void
-    {
-        Head::errors(function (ErrorPages $errors): void {
-            collect(Response::$statusTexts)
-                ->filter(fn (string $text, int $status): bool => $status >= Response::HTTP_BAD_REQUEST)
-                ->each(function (string $text, int $status) use ($errors): void {
-                    $errors->status($status, title: $text);
-                });
         });
     }
 

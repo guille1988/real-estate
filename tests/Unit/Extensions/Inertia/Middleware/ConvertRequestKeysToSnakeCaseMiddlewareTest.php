@@ -43,11 +43,11 @@ it('finds the props a partial reload names in camelCase', function (): void {
         'X-Inertia' => 'true',
         'X-Inertia-Version' => $version,
         'X-Inertia-Partial-Component' => PageEnum::Contact->value,
-        'X-Inertia-Partial-Data' => 'officeLocations',
+        'X-Inertia-Partial-Data' => 'sources',
     ])
         ->get(route('contact.index'))
         ->assertOk()
-        ->assertJsonStructure(['props' => ['officeLocations']])
+        ->assertJsonStructure(['props' => ['sources']])
         ->assertJsonMissingPath('props.inquiryTypes');
 });
 
@@ -58,12 +58,12 @@ it('leaves out the props a partial reload excludes by their camelCase name', fun
         'X-Inertia' => 'true',
         'X-Inertia-Version' => $version,
         'X-Inertia-Partial-Component' => PageEnum::Contact->value,
-        'X-Inertia-Partial-Except' => 'officeLocations',
+        'X-Inertia-Partial-Except' => 'sources',
     ])
         ->get(route('contact.index'))
         ->assertOk()
         ->assertJsonStructure(['props' => ['inquiryTypes']])
-        ->assertJsonMissingPath('props.officeLocations');
+        ->assertJsonMissingPath('props.sources');
 });
 
 it('leaves the keys as sent when the route is not handled by a controller of the application', function (): void {

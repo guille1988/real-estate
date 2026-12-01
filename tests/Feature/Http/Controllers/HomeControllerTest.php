@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\AssetEnum;
 use App\Enums\PageEnum;
-use App\Models\Faq;
-use App\Models\FaqItem;
 use App\Models\Image;
 use App\Models\Property;
-use App\Models\Testimonial;
 use Inertia\Testing\AssertableInertia as Assert;
 
 use function Pest\Laravel\get;
@@ -49,38 +47,24 @@ it('shows twenty featured properties per page', function (): void {
         });
 });
 
-it('renders testimonials on home page', function (string $key): void {
-    $testimonials = Testimonial::factory(4)
-        ->create();
+it('sends the photo of every person of the testimonials, under the key the testimonials give each one', function (): void {
+    $people = collect((array) trans()->get('testimonials'))
+        ->keys();
 
     get(route('home'))
-        ->assertInertia(function (Assert $page) use ($key, $testimonials): void {
+        ->assertInertia(function (Assert $page) use ($people): void {
             $page->component(PageEnum::Home->value)
-                ->has($key, $testimonials->count());
-        });
-})->with(['testimonials']);
+                ->has('testimonialPhotos', $people->count());
 
-it('renders frequently asked questions with respective items on home page', function (string $key, string $field): void {
-    Faq::factory($count = 4)
-        ->create()
-        ->each(function (Faq $faq) use ($count): void {
-            FaqItem::factory($count)
-                ->create(['faq_id' => $faq->id]);
-        });
+            $people->each(function (int|string $person) use ($page): void {
+                $key = str((string) $person)
+                    ->camel()
+                    ->toString();
 
-    get(route('home'))
-        ->assertInertia(function (Assert $page) use ($key, $count, $field): void {
-            $field = str($field)
-                ->camel()
-                ->toString();
-
-            foreach (range(0, $count - 1) as $index) {
-                $page->component(PageEnum::Home->value)
-                    ->has($key, $count)
-                    ->has("$key.$index.$field", $count);
-            }
+                $page->where("testimonialPhotos.$key", AssetEnum::from((string) $person)->getUrl());
+            });
         });
-})->with(['faq'], ['faq_items']);
+});
 
 it('keeps nothing in the cache for a page of featured properties that does not exist', function (): void {
     get(route('home', ['page' => 999]))

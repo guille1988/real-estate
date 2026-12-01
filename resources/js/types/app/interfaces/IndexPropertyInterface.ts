@@ -5,7 +5,7 @@ export interface IndexPropertyInterface {
     bedrooms: number;
     bathrooms: number;
     type: PropertyTypeEnum;
-    lowQualityImage: string;
+    lowQualityImage: string | null;
     caption: string;
     title: string;
     description: string;

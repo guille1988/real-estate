@@ -1,5 +1,7 @@
+import type { TranslationKeyType } from '@/types/app/types/TranslationKeyType';
+
 export interface AchievementCardInterface {
     id: number;
-    title: string;
-    content: string;
+    title: TranslationKeyType;
+    content: TranslationKeyType;
 }

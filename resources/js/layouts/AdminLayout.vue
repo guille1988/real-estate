@@ -29,7 +29,7 @@ watch(
 </script>
 
 <template>
-    <div class="min-h-screen bg-gray-900 text-white">
+    <div class="min-h-screen bg-shade-900 text-ink">
         <Sidebar v-model:open="open" />
 
         <div class="lg:pl-72">

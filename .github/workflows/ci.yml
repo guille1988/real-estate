@@ -172,14 +172,6 @@ jobs:
             - name: Link the public storage
               run: php artisan storage:link
 
-            # The thumbnails the tests point at are the ones the seeders copy, and the tests never run the seeders.
-            # A test that shows a photo of a property copies the files of that photo itself.
-            - name: Copy the thumbnails of the seeders into the public disks
-              run: |
-                  mkdir -p storage/app/public/team storage/app/public/testimonials
-                  cp -r storage/app/private/seeders/team/. storage/app/public/team/
-                  cp -r storage/app/private/seeders/testimonials/. storage/app/public/testimonials/
-
             - name: Install the browser
               run: npx playwright install --with-deps chromium
 

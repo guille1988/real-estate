@@ -15,30 +15,6 @@ use Illuminate\Validation\Rules\File;
 final class ImageStoreRequest extends FormRequest
 {
     /**
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        return [
-            'images.*.file.max' => 'The :ordinal-position image must not be greater than 2MB.',
-            'images.*.file.dimensions' => 'The :ordinal-position image must not be larger than 6000 × 6000 pixels.',
-        ];
-    }
-
-    /**
-     * The names the messages give to the fields of a list: each one says which item it is about.
-     *
-     * @return array<string, string>
-     */
-    public function attributes(): array
-    {
-        return [
-            'images.*.file' => ':ordinal-position image',
-            'images.*.is_default' => 'default option of the :ordinal-position image',
-        ];
-    }
-
-    /**
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array

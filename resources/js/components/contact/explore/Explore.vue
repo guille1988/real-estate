@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ExploreCard from '@/components/contact/explore/ExploreCard.vue';
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
+import { t } from '@/lib/translations';
 import type { ContactAssetsInterface } from '@/types/app/interfaces/ContactAssetsInterface';
 import type { ExploreCardInterface } from '@/types/app/interfaces/ExploreCardInterface';
 
@@ -12,37 +13,37 @@ const cards: ExploreCardInterface[] = [
     {
         id: 1,
         image: assets.office,
-        alt: 'Real estate Office',
+        alt: 'contact.explore.office',
         isSplit: false,
     },
     {
         id: 2,
         image: assets.team,
-        alt: 'Professional Team',
+        alt: 'contact.explore.team',
         isSplit: false,
     },
     {
         id: 3,
         image: assets.workingTeam,
-        alt: 'Team Working',
+        alt: 'contact.explore.team_working',
         isSplit: false,
     },
     {
         id: 4,
         image: assets.teamManPortrait,
-        alt: 'Team Man Portrait',
+        alt: 'contact.explore.man_portrait',
         isSplit: true,
     },
     {
         id: 5,
         image: assets.teamWomanPortrait,
-        alt: 'Team Woman Portrait',
+        alt: 'contact.explore.woman_portrait',
         isSplit: true,
     },
     {
         id: 6,
         image: assets.handshake,
-        alt: 'Handshake',
+        alt: 'contact.explore.handshake',
         isSplit: false,
     },
 ];
@@ -54,7 +55,7 @@ const filterCardsById = (ids: number | Array<number>): ExploreCardInterface[] =>
 </script>
 
 <template>
-    <section class="w-full bg-black pt-16 pb-12" id="explore-real-state">
+    <section class="w-full bg-canvas pt-16 pb-12" id="explore-real-state">
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <ExploreCard
@@ -83,19 +84,14 @@ const filterCardsById = (ids: number | Array<number>): ExploreCardInterface[] =>
                 >
                     <ThreeStars />
 
-                    <h2
-                        class="mt-2 text-2xl font-medium text-white md:text-3xl"
-                    >
-                        Explore Real estate's World
+                    <h2 class="mt-2 text-2xl font-medium text-ink md:text-3xl">
+                        {{ t('contact.explore.title') }}
                     </h2>
 
                     <p
-                        class="mt-8 text-base leading-relaxed text-gray-400 md:text-lg md:leading-7"
+                        class="mt-8 text-base leading-relaxed text-shade-400 md:text-lg md:leading-7"
                     >
-                        Step inside the world of Real estate, where
-                        professionalism meets warmth, and expertise meets
-                        passion. Our gallery offers a glimpse into our team and
-                        workspaces, inviting you to get to know us better.
+                        {{ t('contact.explore.description') }}
                     </p>
                 </div>
             </div>

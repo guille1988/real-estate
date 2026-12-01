@@ -1,9 +1,7 @@
 import { toast } from 'vue3-toastify';
 
+import { t } from '@/lib/translations';
 import type { ErrorInterface } from '@/types/app/interfaces/ErrorInterface';
-
-const defaultFormError: string =
-    'There are some errors on the form. Please check and try again.';
 
 /*
  * An error the form has no field for (the page expired, too many attempts)
@@ -14,7 +12,7 @@ export function displayFormErrors(errors: ErrorInterface): void {
 
     const message: string =
         (Array.isArray(formError) ? formError.at(0) : formError) ??
-        defaultFormError;
+        t('shared.errors.form');
 
     toast.error(message);
 }

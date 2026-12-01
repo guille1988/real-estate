@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Enums\AppearanceEnum;
 use App\Enums\CacheTagEnum;
+use App\Enums\LocaleEnum;
 use Illuminate\Cache\TaggedCache;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithCachedConfig;
@@ -29,6 +31,11 @@ pest()->extend(TestCase::class)
  */
 pest()->in('Browser')
     ->beforeEach(function (): void {
+        // A test that opens its pages dark leaves the browser dark for the next one otherwise.
+        pest()
+            ->browser()
+            ->inLightMode();
+
         collect(config()->array('filesystems.disks'))
             ->filter(fn (mixed $disk): bool => data_get($disk, 'driver') === 'local')
             ->each(function (mixed $disk, string $name): void {
@@ -68,3 +75,14 @@ dataset('likeWildcards', [
     'a percent sign' => ['%'],
     'an underscore' => ['_'],
 ]);
+
+// The appearance the system of the browser asks for, which a visitor who picked none sees.
+dataset('systemAppearances', fn (): array => [
+    'light' => [AppearanceEnum::Light],
+    'dark' => [AppearanceEnum::Dark],
+]);
+
+// Every language of the site, for the browser tests that open each page in each of them.
+dataset('languages', fn (): array => collect(LocaleEnum::cases())
+    ->mapWithKeys(fn (LocaleEnum $locale): array => [$locale->name => [$locale]])
+    ->all());

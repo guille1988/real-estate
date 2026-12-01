@@ -11,7 +11,7 @@ export interface ShowPropertyInterface {
     bathrooms: string;
     bedrooms: string;
     area: string;
-    isFeatured: string;
+    isFeatured: boolean;
     createdAt: null | string;
     updatedAt: null | string;
     location: string;

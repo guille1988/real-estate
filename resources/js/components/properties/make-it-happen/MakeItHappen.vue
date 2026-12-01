@@ -13,6 +13,7 @@ import TextInput from '@/components/shared/inputs/TextInput.vue';
 import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
 import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
+import { t } from '@/lib/translations';
 import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
 import type { PropertyMessageBudgetEnum } from '@/types/app/enums/PropertyMessageBudgetEnum';
 import type { PropertyTypeEnum } from '@/types/app/enums/PropertyTypeEnum';
@@ -35,8 +36,6 @@ const {
     bedrooms: OptionInterface<number>[];
 }>();
 
-const successMessage: string =
-    'Thank you for contacting us. We will get back to you as soon as possible.';
 const showTermsOfUseModal: Ref<boolean> = ref<boolean>(false);
 const showPrivacyPolicyModal: Ref<boolean> = ref<boolean>(false);
 
@@ -76,7 +75,7 @@ const submit = (): void => {
         preserveScroll: true,
         onSuccess: (): void => {
             form.reset();
-            toast.success(successMessage);
+            toast.success(t('contact.form.sent'));
         },
         onError: (): void => {
             clearErrorsLater(form);
@@ -90,23 +89,20 @@ const submit = (): void => {
 
 <template>
     <section id="make-it-happen">
-        <div class="bg-black text-white">
+        <div class="bg-canvas text-ink">
             <div class="container mx-auto px-4">
                 <div class="mb-10">
                     <ThreeStars />
                     <h1 class="mb-4 text-2xl font-bold md:text-3xl">
-                        Let's Make it Happen
+                        {{ t('properties.make_it_happen.title') }}
                     </h1>
-                    <p class="max-w-2xl text-gray-400">
-                        Ready to take the first step toward your dream property?
-                        Fill out the form below, and our Real Estate wizards
-                        will work their magic to find your perfect match. Don't
-                        wait, let's embark on this exciting journey together.
+                    <p class="max-w-2xl text-shade-400">
+                        {{ t('properties.make_it_happen.description') }}
                     </p>
                 </div>
 
                 <div
-                    class="rounded-lg border border-gray-800 bg-black/50 p-6 md:p-10"
+                    class="rounded-lg border border-shade-800 bg-canvas/50 p-6 md:p-10"
                 >
                     <form @submit.prevent="submit()">
                         <div
@@ -115,10 +111,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="firstName"
-                                    label="First Name"
+                                    :label="t('contact.form.first_name')"
                                     v-model="form.firstName"
                                     type="text"
-                                    placeholder="Enter First Name"
+                                    :placeholder="
+                                        t('contact.form.first_name_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.firstName"
@@ -130,10 +128,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="lastName"
-                                    label="Last Name"
+                                    :label="t('contact.form.last_name')"
                                     v-model="form.lastName"
                                     type="text"
-                                    placeholder="Enter Last Name"
+                                    :placeholder="
+                                        t('contact.form.last_name_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.lastName"
@@ -145,10 +145,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="email"
-                                    label="Email"
+                                    :label="t('contact.form.email')"
                                     v-model="form.email"
                                     type="email"
-                                    placeholder="Enter your Email"
+                                    :placeholder="
+                                        t('contact.form.email_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.email"
@@ -160,10 +162,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextInput
                                     id="phone"
-                                    label="Phone"
+                                    :label="t('contact.form.phone')"
                                     v-model="form.phone"
                                     type="tel"
-                                    placeholder="Enter Phone Number"
+                                    :placeholder="
+                                        t('contact.form.phone_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.phone"
@@ -180,9 +184,15 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <DropdownInput
                                     id="location"
-                                    label="Preferred Location"
+                                    :label="
+                                        t('properties.make_it_happen.location')
+                                    "
                                     v-model="form.location"
-                                    placeholder="Select Location"
+                                    :placeholder="
+                                        t(
+                                            'properties.make_it_happen.location_placeholder',
+                                        )
+                                    "
                                     :options="locations"
                                 />
                                 <div
@@ -195,9 +205,13 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <DropdownInput
                                     id="propertyType"
-                                    label="Property Type"
+                                    :label="t('properties.make_it_happen.type')"
                                     v-model="form.propertyType"
-                                    placeholder="Select Property Type"
+                                    :placeholder="
+                                        t(
+                                            'properties.make_it_happen.type_placeholder',
+                                        )
+                                    "
                                     :options="types"
                                 />
                                 <div
@@ -210,9 +224,15 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <DropdownInput
                                     id="bathroomCount"
-                                    label="No. of Bathrooms"
+                                    :label="
+                                        t('properties.make_it_happen.bathrooms')
+                                    "
                                     v-model="form.bathrooms"
-                                    placeholder="Select no. of bathrooms"
+                                    :placeholder="
+                                        t(
+                                            'properties.make_it_happen.bathrooms_placeholder',
+                                        )
+                                    "
                                     :options="bathrooms"
                                 />
                                 <div
@@ -225,9 +245,15 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <DropdownInput
                                     id="bedroomCount"
-                                    label="No. of Bedrooms"
+                                    :label="
+                                        t('properties.make_it_happen.bedrooms')
+                                    "
                                     v-model="form.bedrooms"
-                                    placeholder="Select no. of bedrooms"
+                                    :placeholder="
+                                        t(
+                                            'properties.make_it_happen.bedrooms_placeholder',
+                                        )
+                                    "
                                     :options="bedrooms"
                                 />
                                 <div
@@ -243,9 +269,15 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <DropdownInput
                                     id="budget"
-                                    label="Budget"
+                                    :label="
+                                        t('properties.make_it_happen.budget')
+                                    "
                                     v-model="form.budget"
-                                    placeholder="Select Budget"
+                                    :placeholder="
+                                        t(
+                                            'properties.make_it_happen.budget_placeholder',
+                                        )
+                                    "
                                     :options="budgets"
                                 />
                                 <div
@@ -261,10 +293,12 @@ const submit = (): void => {
                             <div class="flex flex-col">
                                 <TextAreaInput
                                     id="message"
-                                    label="Message"
+                                    :label="t('contact.form.message')"
                                     v-model="form.message"
                                     :rows="5"
-                                    placeholder="Enter your Message here."
+                                    :placeholder="
+                                        t('contact.form.message_placeholder')
+                                    "
                                 />
                                 <div
                                     v-if="form.errors.message"
@@ -284,28 +318,28 @@ const submit = (): void => {
                                         type="checkbox"
                                         id="terms"
                                         v-model="form.termsAgreed"
-                                        class="mt-1 h-4 w-4 rounded border-neutral-800 bg-neutral-900/30 text-purple-500 focus:ring-purple-500"
+                                        class="mt-1 h-4 w-4 rounded border-shade-neutral-800 bg-shade-neutral-900/30 text-purple-600 focus:ring-purple-500 dark:text-purple-500"
                                         required
                                     />
                                     <label
                                         for="terms"
-                                        class="ml-2 text-sm text-gray-400"
+                                        class="ml-2 text-sm text-shade-400"
                                     >
-                                        I agree with
+                                        {{ t('contact.form.agree') }}
                                         <button
                                             type="button"
-                                            class="text-purple-500 hover:text-purple-400"
+                                            class="text-purple-600 hover:text-purple-600 dark:text-purple-500 dark:hover:text-purple-400"
                                             @click="openTermsOfUseModal()"
                                         >
-                                            Terms of Use
+                                            {{ t('contact.form.terms') }}
                                         </button>
-                                        and
+                                        {{ t('contact.form.and') }}
                                         <button
                                             type="button"
-                                            class="text-purple-500 hover:text-purple-400"
+                                            class="text-purple-600 hover:text-purple-600 dark:text-purple-500 dark:hover:text-purple-400"
                                             @click="openPrivacyPolicyModal()"
                                         >
-                                            Privacy Policy
+                                            {{ t('contact.form.privacy') }}
                                         </button>
                                     </label>
                                 </div>
@@ -331,10 +365,12 @@ const submit = (): void => {
                                             form.processing,
                                     }"
                                 >
-                                    <span v-if="!form.processing"
-                                        >Send Your Message</span
-                                    >
-                                    <span v-else>Sending...</span>
+                                    <span v-if="!form.processing">{{
+                                        t('contact.form.submit')
+                                    }}</span>
+                                    <span v-else>{{
+                                        t('contact.form.sending')
+                                    }}</span>
                                 </button>
                             </div>
                         </div>

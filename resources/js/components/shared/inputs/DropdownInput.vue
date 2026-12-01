@@ -38,7 +38,7 @@ const handleInput = (event: Event): void => {
                 :id="id"
                 :value="getDisplayValue()"
                 @input="handleInput($event)"
-                class="w-full appearance-none rounded border border-gray-700 bg-black/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden"
+                class="w-full appearance-none rounded border border-shade-700 bg-canvas/70 p-3 text-sm focus:border-purple-500 focus:outline-hidden"
             >
                 <option value="" disabled selected>{{ placeholder }}</option>
                 <option

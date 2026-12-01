@@ -10,11 +10,14 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 /*
- * The badges of the panel build these three classes from a color name
- * at runtime, so Tailwind cannot find them by reading the templates.
+ * The badges of the panel build their classes from a color name at runtime,
+ * one set per appearance, so Tailwind cannot find them by reading the templates.
  */
 @source inline(
-    '{bg-{green,indigo,yellow,purple,red,blue}-900/30,text-{green,indigo,yellow,purple,red,blue}-400,ring-{green,indigo,yellow,purple,red,blue}-500/50}'
+    '{bg-{green,indigo,yellow,purple,red,blue}-100,text-{green,indigo,yellow,purple,red,blue}-700,ring-{green,indigo,yellow,purple,red,blue}-600/30}'
+);
+@source inline(
+    'dark:{bg-{green,indigo,yellow,purple,red,blue}-900/30,text-{green,indigo,yellow,purple,red,blue}-400,ring-{green,indigo,yellow,purple,red,blue}-500/50}'
 );
 
 @plugin '@tailwindcss/forms';
@@ -276,6 +279,96 @@
     --color-rose-800: #9f1239;
     --color-rose-900: #881337;
     --color-rose-950: #4c0519;
+}
+
+/*
+ * The colors of the two appearances. The site was designed dark, so in the dark one
+ * every color is the gray, the black or the white it always was. In the light one the
+ * scale turns around: canvas (the black of the page) becomes white, ink (its white text)
+ * a near black, and each shade the gray on the other end of the scale, a step lighter for
+ * the surfaces and the lines. The purple of the brand is the same in both.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --color-canvas: var(--canvas);
+    --color-ink: var(--ink);
+    --color-shade-50: var(--shade-50);
+    --color-shade-100: var(--shade-100);
+    --color-shade-200: var(--shade-200);
+    --color-shade-300: var(--shade-300);
+    --color-shade-400: var(--shade-400);
+    --color-shade-500: var(--shade-500);
+    --color-shade-600: var(--shade-600);
+    --color-shade-700: var(--shade-700);
+    --color-shade-800: var(--shade-800);
+    --color-shade-900: var(--shade-900);
+    --color-shade-950: var(--shade-950);
+    --color-shade-neutral-50: var(--shade-neutral-50);
+    --color-shade-neutral-100: var(--shade-neutral-100);
+    --color-shade-neutral-200: var(--shade-neutral-200);
+    --color-shade-neutral-300: var(--shade-neutral-300);
+    --color-shade-neutral-400: var(--shade-neutral-400);
+    --color-shade-neutral-500: var(--shade-neutral-500);
+    --color-shade-neutral-600: var(--shade-neutral-600);
+    --color-shade-neutral-700: var(--shade-neutral-700);
+    --color-shade-neutral-800: var(--shade-neutral-800);
+    --color-shade-neutral-900: var(--shade-neutral-900);
+    --color-shade-neutral-950: var(--shade-neutral-950);
+}
+
+:root {
+    --canvas: var(--color-white);
+    --ink: var(--color-gray-900);
+    --shade-50: var(--color-gray-950);
+    --shade-100: var(--color-gray-900);
+    --shade-200: var(--color-gray-800);
+    --shade-300: var(--color-gray-700);
+    --shade-400: var(--color-gray-600);
+    --shade-500: var(--color-gray-500);
+    --shade-600: var(--color-gray-400);
+    --shade-700: var(--color-gray-300);
+    --shade-800: var(--color-gray-200);
+    --shade-900: var(--color-gray-50);
+    --shade-950: var(--color-gray-50);
+    --shade-neutral-50: var(--color-neutral-950);
+    --shade-neutral-100: var(--color-neutral-900);
+    --shade-neutral-200: var(--color-neutral-800);
+    --shade-neutral-300: var(--color-neutral-700);
+    --shade-neutral-400: var(--color-neutral-600);
+    --shade-neutral-500: var(--color-neutral-500);
+    --shade-neutral-600: var(--color-neutral-400);
+    --shade-neutral-700: var(--color-neutral-300);
+    --shade-neutral-800: var(--color-neutral-200);
+    --shade-neutral-900: var(--color-neutral-50);
+    --shade-neutral-950: var(--color-neutral-50);
+}
+
+.dark {
+    --canvas: var(--color-black);
+    --ink: var(--color-white);
+    --shade-50: var(--color-gray-50);
+    --shade-100: var(--color-gray-100);
+    --shade-200: var(--color-gray-200);
+    --shade-300: var(--color-gray-300);
+    --shade-400: var(--color-gray-400);
+    --shade-500: var(--color-gray-500);
+    --shade-600: var(--color-gray-600);
+    --shade-700: var(--color-gray-700);
+    --shade-800: var(--color-gray-800);
+    --shade-900: var(--color-gray-900);
+    --shade-950: var(--color-gray-950);
+    --shade-neutral-50: var(--color-neutral-50);
+    --shade-neutral-100: var(--color-neutral-100);
+    --shade-neutral-200: var(--color-neutral-200);
+    --shade-neutral-300: var(--color-neutral-300);
+    --shade-neutral-400: var(--color-neutral-400);
+    --shade-neutral-500: var(--color-neutral-500);
+    --shade-neutral-600: var(--color-neutral-600);
+    --shade-neutral-700: var(--color-neutral-700);
+    --shade-neutral-800: var(--color-neutral-800);
+    --shade-neutral-900: var(--color-neutral-900);
+    --shade-neutral-950: var(--color-neutral-950);
 }
 
 /*

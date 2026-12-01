@@ -16,17 +16,17 @@ it('sends a visit its props in camelCase', function (): void {
     $response = withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => data_get($firstVisit, 'version')])
         ->get(route('contact.index'))
         ->assertOk()
-        ->assertJsonStructure(['props' => ['officeLocations', 'inquiryTypes', 'globalAssets']]);
+        ->assertJsonStructure(['props' => ['inquiryTypes', 'captchaSiteKey']]);
 
     expect($response->getContent())->toContain('"errors":{}')
-        ->not->toContain('office_locations');
+        ->not->toContain('inquiry_types');
 });
 
 it('leaves alone a JSON answer that is not an Inertia visit', function (): void {
     $request = Request::create('/up');
-    $jsonAnswer = response()->json(['props' => ['office_locations' => []]]);
+    $jsonAnswer = response()->json(['props' => ['inquiry_types' => []]]);
 
     $response = app(ConvertPageToCamelCaseMiddleware::class)->handle($request, fn (): JsonResponse => $jsonAnswer);
 
-    expect($response->getContent())->toBe('{"props":{"office_locations":[]}}');
+    expect($response->getContent())->toBe('{"props":{"inquiry_types":[]}}');
 });

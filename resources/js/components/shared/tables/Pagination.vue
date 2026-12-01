@@ -4,6 +4,7 @@ import { Link } from '@inertiajs/vue3';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 
+import { t } from '@/lib/translations';
 import type { PaginationLinksInterface } from '@/types/admin/interfaces/PaginationLinksInterface';
 
 const {
@@ -30,10 +31,10 @@ const {
 }>();
 
 const numberClass: string =
-    'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-200 hover:bg-white/5 hover:text-purple-500 focus:z-20 focus:outline-offset-0';
+    'relative inline-flex items-center border border-ink/20 px-4 py-2 text-sm font-semibold text-shade-200 hover:bg-ink/5 hover:text-purple-600 dark:hover:text-purple-500 focus:z-20 focus:outline-offset-0';
 
 const separatorClass: string =
-    'relative inline-flex items-center border border-white/20 px-4 py-2 text-sm font-semibold text-gray-400 cursor-default select-none';
+    'relative inline-flex items-center border border-ink/20 px-4 py-2 text-sm font-semibold text-shade-400 cursor-default select-none';
 
 const allLinks: ComputedRef<PaginationLinksInterface[]> = computed(
     (): PaginationLinksInterface[] => {
@@ -53,53 +54,49 @@ const getClass = (active: boolean): string => {
 
 <template>
     <div
-        class="flex items-center justify-between border-t border-white/10 px-4 py-3 sm:px-6"
+        class="flex items-center justify-between border-t border-ink/10 px-4 py-3 sm:px-6"
     >
         <div class="flex flex-1 justify-between sm:hidden">
             <Link
                 v-if="Boolean(prevPageUrl)"
                 :href="prevPageUrl ?? '#'"
-                class="relative inline-flex items-center rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10"
-                >Previous</Link
+                class="relative inline-flex items-center rounded-md border border-ink/10 bg-ink/5 px-4 py-2 text-sm font-medium text-shade-200 hover:bg-ink/10"
+                >{{ t('shared.table.previous') }}</Link
             >
             <Link
                 v-if="Boolean(nextPageUrl)"
                 :href="nextPageUrl ?? '#'"
-                class="relative ml-3 inline-flex items-center rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10"
-                >Next</Link
+                class="relative ml-3 inline-flex items-center rounded-md border border-ink/10 bg-ink/5 px-4 py-2 text-sm font-medium text-shade-200 hover:bg-ink/10"
+                >{{ t('shared.table.next') }}</Link
             >
         </div>
         <div
             class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between"
         >
             <div>
-                <p class="text-sm text-gray-300">
-                    Showing
-                    {{ ' ' }}
-                    <span class="font-medium">{{ from }}</span>
-                    {{ ' ' }}
-                    to
-                    {{ ' ' }}
-                    <span class="font-medium">{{ to }}</span>
-                    {{ ' ' }}
-                    of
-                    {{ ' ' }}
-                    <span class="font-medium">{{ total }}</span>
-                    {{ ' ' }}
-                    results
+                <p class="text-sm text-shade-300">
+                    {{
+                        t('shared.table.showing', {
+                            from: from ?? 0,
+                            to: to ?? 0,
+                            total,
+                        })
+                    }}
                 </p>
             </div>
             <div>
                 <nav
-                    class="isolate inline-flex -space-x-px rounded-md ring-1 ring-white/20"
-                    aria-label="Pagination"
+                    class="isolate inline-flex -space-x-px rounded-md ring-1 ring-ink/20"
+                    :aria-label="t('shared.table.pagination')"
                 >
                     <Link
                         v-if="Boolean(prevPageUrl)"
                         :href="prevPageUrl ?? '#'"
-                        class="relative inline-flex items-center rounded-l-md border border-white/20 px-2 py-2 text-gray-400 hover:bg-white/5 hover:text-purple-500 focus:z-20 focus:outline-offset-0"
+                        class="relative inline-flex items-center rounded-l-md border border-ink/20 px-2 py-2 text-shade-400 hover:bg-ink/5 hover:text-purple-600 focus:z-20 focus:outline-offset-0 dark:hover:text-purple-500"
                     >
-                        <span class="sr-only">Previous</span>
+                        <span class="sr-only">{{
+                            t('shared.table.previous')
+                        }}</span>
                         <ChevronLeftIcon class="size-5" aria-hidden="true" />
                     </Link>
                     <div v-for="link in allLinks" :key="link.label">
@@ -122,9 +119,11 @@ const getClass = (active: boolean): string => {
                     <Link
                         v-if="Boolean(nextPageUrl)"
                         :href="nextPageUrl ?? '#'"
-                        class="relative inline-flex items-center rounded-r-md border border-white/20 px-2 py-2 text-gray-400 hover:bg-white/5 hover:text-purple-500 focus:z-20 focus:outline-offset-0"
+                        class="relative inline-flex items-center rounded-r-md border border-ink/20 px-2 py-2 text-shade-400 hover:bg-ink/5 hover:text-purple-600 focus:z-20 focus:outline-offset-0 dark:hover:text-purple-500"
                     >
-                        <span class="sr-only">Next</span>
+                        <span class="sr-only">{{
+                            t('shared.table.next')
+                        }}</span>
                         <ChevronRightIcon class="size-5" aria-hidden="true" />
                     </Link>
                 </nav>

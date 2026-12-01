@@ -3,4 +3,5 @@ export interface PricingDetailInterface {
     name: string;
     description: string;
     price: string;
+    hasPrice: boolean;
 }

@@ -23,8 +23,8 @@ it('subscribes a visitor to the newsletter from the footer', function (): void {
         })
         JS);
 
-    $page->click('button[aria-label="Subscribe to the newsletter"]')
-        ->assertSee('Thanks for subscribing!')
+    $page->click('button[aria-label="'.__('layout.footer.newsletter.subscribe').'"]')
+        ->assertSee(__('layout.footer.newsletter.subscribed'))
         ->assertNoJavaScriptErrors();
 
     expect(Subscriber::query()->sole()->email)->toBe('ada@example.com');
@@ -51,7 +51,7 @@ it('asks a visitor again for the captcha that Cloudflare refused, and subscribes
 
     $page->script($waitForToken);
 
-    $page->click('button[aria-label="Subscribe to the newsletter"]')
+    $page->click('button[aria-label="'.__('layout.footer.newsletter.subscribe').'"]')
         ->assertSee(__('captcha.failed'));
 
     expect(Subscriber::query()->count())->toBe(0);
@@ -59,8 +59,8 @@ it('asks a visitor again for the captcha that Cloudflare refused, and subscribes
     // A token serves one request, so the widget hands over a new one before the second try.
     $page->script($waitForToken);
 
-    $page->click('button[aria-label="Subscribe to the newsletter"]')
-        ->assertSee('Thanks for subscribing!')
+    $page->click('button[aria-label="'.__('layout.footer.newsletter.subscribe').'"]')
+        ->assertSee(__('layout.footer.newsletter.subscribed'))
         ->assertNoJavaScriptErrors();
 
     expect(Subscriber::query()->sole()->email)->toBe('ada@example.com');

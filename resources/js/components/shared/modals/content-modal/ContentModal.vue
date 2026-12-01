@@ -33,8 +33,10 @@ const isOpen: ComputedRef<boolean> = computed({
 
 <template>
     <Modal v-model="isOpen">
-        <div class="space-y-4 text-gray-300">
-            <h2 class="mb-8 text-3xl font-bold text-purple-500">
+        <div class="space-y-4 text-shade-300">
+            <h2
+                class="mb-8 text-3xl font-bold text-purple-600 dark:text-purple-500"
+            >
                 {{ title }}
             </h2>
 

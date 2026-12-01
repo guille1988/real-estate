@@ -1,5 +1,5 @@
 export interface TeamInterface {
-    uuid: string;
+    key: string;
     name: string;
     position: string;
     thumbnail: string;

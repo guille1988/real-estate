@@ -43,13 +43,14 @@ enum PropertyAreaRangeEnum: string
                 return $number;
             })->implode(' - ');
 
-        return str($label)
+        $range = str($label)
             ->whenContains(
                 'plus',
                 fn (Stringable $value): Stringable => $value->replace(' - plus', '+')
             )
-            ->append(' sq ft')
             ->toString();
+
+        return __('enums.area_range', ['range' => $range]);
     }
 
     /**

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import type { Ref } from 'vue';
+import type { ComputedRef, Ref } from 'vue';
 import { computed, ref } from 'vue';
 import { toast } from 'vue3-toastify';
 
@@ -9,6 +9,7 @@ import SearchIcon from '@/components/icons/SearchIcon.vue';
 import TrashIcon from '@/components/icons/TrashIcon.vue';
 import Properties from '@/components/properties/search/properties/Properties.vue';
 import SearchFilterCard from '@/components/properties/search/SearchFilterCard.vue';
+import { t } from '@/lib/translations';
 import type { PropertyAreaRangeEnum } from '@/types/app/enums/PropertyAreaRangeEnum';
 import type { PropertyLocationEnum } from '@/types/app/enums/PropertyLocationEnum';
 import type { PropertyPriceRangeEnum } from '@/types/app/enums/PropertyPriceRangeEnum';
@@ -39,41 +40,43 @@ const {
     filters: FilterInterface;
 }>();
 
-const filterCards: SearchFilterCardInterface[] = [
-    {
-        id: 1,
-        icon: 'LocalizationIcon',
-        label: 'Location',
-        options: locations,
-    },
-    {
-        id: 2,
-        icon: 'HouseIcon',
-        label: 'Property Type',
-        options: types,
-    },
-    {
-        id: 3,
-        icon: 'MoneyIcon',
-        label: 'Pricing Range',
-        options: prices,
-    },
-    {
-        id: 4,
-        icon: 'ChartIcon',
-        label: 'Property Size',
-        options: areas,
-    },
-    {
-        id: 5,
-        icon: 'ThunderIcon',
-        label: 'Featured',
-        options: [
-            { label: 'Yes', value: true },
-            { label: 'No', value: false },
-        ],
-    },
-];
+const filterCards: ComputedRef<SearchFilterCardInterface[]> = computed(
+    (): SearchFilterCardInterface[] => [
+        {
+            id: 1,
+            icon: 'LocalizationIcon',
+            label: 'properties.filters.location',
+            options: locations,
+        },
+        {
+            id: 2,
+            icon: 'HouseIcon',
+            label: 'properties.filters.type',
+            options: types,
+        },
+        {
+            id: 3,
+            icon: 'MoneyIcon',
+            label: 'properties.filters.price',
+            options: prices,
+        },
+        {
+            id: 4,
+            icon: 'ChartIcon',
+            label: 'properties.filters.area',
+            options: areas,
+        },
+        {
+            id: 5,
+            icon: 'ThunderIcon',
+            label: 'properties.filters.featured',
+            options: [
+                { label: t('properties.filters.yes'), value: true },
+                { label: t('properties.filters.no'), value: false },
+            ],
+        },
+    ],
+);
 
 const page: Ref<number | undefined> = ref<number | undefined>(
     filters.page ?? undefined,
@@ -138,8 +141,8 @@ const applyFilters = (fromClearingFilters: boolean = false): void => {
             },
             onSuccess: (): void => {
                 const message: string = fromClearingFilters
-                    ? 'Filters cleared.'
-                    : 'Search applied.';
+                    ? t('properties.search.cleared')
+                    : t('properties.search.applied');
 
                 toast.success(message);
             },
@@ -237,18 +240,14 @@ const clearFilters = (): void => {
 </script>
 
 <template>
-    <section class="bg-black px-4 py-8" id="search-property">
+    <section class="bg-canvas px-4 py-8" id="search-property">
         <div class="container mx-auto px-4">
             <div class="mb-12 pl-4 text-left md:pl-36">
-                <h1 class="mb-4 text-2xl font-bold text-white md:text-3xl">
-                    Find Your Dream Property
+                <h1 class="mb-4 text-2xl font-bold text-ink md:text-3xl">
+                    {{ t('properties.search.title') }}
                 </h1>
-                <p class="ml-0 max-w-6xl text-gray-400">
-                    Welcome to Real estate, where your dream property awaits in
-                    every corner of our beautiful world. Explore our curated
-                    selection of properties, each offering a unique story and a
-                    chance to redefine your life. With categories to suit every
-                    dreamer, your journey.
+                <p class="ml-0 max-w-6xl text-shade-400">
+                    {{ t('properties.search.description') }}
                 </p>
             </div>
 
@@ -257,8 +256,8 @@ const clearFilters = (): void => {
                     <input
                         type="text"
                         v-model="search"
-                        placeholder="Search For A Property"
-                        class="w-full truncate rounded-lg bg-[#111] py-4 pr-16 pl-16 text-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-600 focus:outline-hidden sm:pr-40"
+                        :placeholder="t('properties.search.placeholder')"
+                        class="w-full truncate rounded-lg bg-shade-900 py-4 pr-16 pl-16 text-lg text-ink placeholder-shade-500 focus:ring-2 focus:ring-purple-600 focus:outline-hidden sm:pr-40 dark:bg-[#111]"
                         @keyup.enter="applyFilters()"
                     />
                     <button
@@ -271,11 +270,11 @@ const clearFilters = (): void => {
                                 doesntHaveActiveFilters,
                             'cursor-pointer': hasActiveFilters,
                         }"
-                        aria-label="Clear filters"
+                        :aria-label="t('properties.search.clear')"
                         :aria-disabled="doesntHaveActiveFilters"
-                        title="Clear filters"
+                        :title="t('properties.search.clear')"
                     >
-                        <TrashIcon class="h-5 w-5 text-white" />
+                        <TrashIcon class="h-5 w-5 text-ink" />
                     </button>
                     <button
                         @click="applyFilters()"
@@ -288,9 +287,11 @@ const clearFilters = (): void => {
                         }"
                         :aria-busy="isSearching ? 'true' : 'false'"
                     >
-                        <SearchIcon class="text-white" />
+                        <SearchIcon class="text-ink" />
                         <span class="hidden sm:inline">{{
-                            isSearching ? 'Searching....' : 'Find Property'
+                            isSearching
+                                ? t('properties.search.searching')
+                                : t('properties.search.submit')
                         }}</span>
                     </button>
                 </div>

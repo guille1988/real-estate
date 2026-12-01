@@ -35,6 +35,7 @@ migrate-seed:
 wayfinder:
 	@echo Generating wayfinder routes and actions...
 	@./vendor/bin/sail artisan wayfinder:generate --with-form
+	@./vendor/bin/sail artisan lang:export
 
 clear:
 	@echo Clearing all types of cache...

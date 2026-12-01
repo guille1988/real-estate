@@ -17,9 +17,9 @@ it('asks the administrator with the second step on for the code of the app after
     $page = visit(route('admin.login.create'))
         ->type('#email', 'admin@example.com')
         ->type('#password', config()->string('admin.credentials.password'))
-        ->press('Sign in')
+        ->press(__('admin.auth.sign_in'))
         ->assertPathIs('/admin/two-factor-challenge')
-        ->assertSee('Enter the 6-digit code from your authenticator app.');
+        ->assertSee(__('admin.two_factor_challenge.code_description'));
 
     $secret = decrypt((string) $administrator->two_factor_secret);
 
@@ -28,7 +28,7 @@ it('asks the administrator with the second step on for the code of the app after
     $code = app(Google2FA::class)->getCurrentOtp($secret);
 
     $page->type('#code', $code)
-        ->press('Verify')
+        ->press(__('admin.two_factor_challenge.verify'))
         ->assertPathIs('/admin/dashboard')
         ->assertNoJavaScriptErrors();
 
@@ -48,10 +48,10 @@ it('lets the administrator in with a recovery code instead of the code of the ap
     visit(route('admin.login.create'))
         ->type('#email', 'admin@example.com')
         ->type('#password', config()->string('admin.credentials.password'))
-        ->press('Sign in')
-        ->click('Use a recovery code instead')
+        ->press(__('admin.auth.sign_in'))
+        ->click(__('admin.two_factor_challenge.use_recovery_code'))
         ->type('#recoveryCode', $recoveryCode)
-        ->press('Verify')
+        ->press(__('admin.two_factor_challenge.verify'))
         ->assertPathIs('/admin/dashboard')
         ->assertNoJavaScriptErrors();
 
@@ -68,7 +68,7 @@ it('turns the second step on from the profile: the password first, then the code
     $page = visit(route('admin.profile.edit'))
         ->click('@two-factor-switch')
         ->type('#confirmPassword', config()->string('admin.credentials.password'))
-        ->press('Confirm')
+        ->press(__('admin.auth.confirm'))
         ->assertVisible('[data-test="two-factor-qr-code"] svg');
 
     $secret = decrypt((string) $administrator->refresh()->two_factor_secret);
@@ -78,7 +78,7 @@ it('turns the second step on from the profile: the password first, then the code
     $page->assertSee($secret)
         ->type('#twoFactorCode', app(Google2FA::class)->getCurrentOtp($secret))
         ->press('@two-factor-confirm')
-        ->assertSee('Recovery codes');
+        ->assertSee(__('admin.two_factor.recovery_codes'));
 
     $recoveryCode = data_get($administrator->refresh()->recoveryCodes(), 0);
 

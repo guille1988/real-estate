@@ -15,7 +15,7 @@ defineProps<{
 
 <template>
     <div
-        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-black p-4 text-white md:p-6"
+        class="flex h-full min-h-0 w-full flex-col rounded-xl bg-canvas p-4 text-ink md:p-6"
     >
         <div class="mb-4 md:mb-6">
             <Stats :stats="stats" />
@@ -23,14 +23,14 @@ defineProps<{
         <div
             class="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
         >
-            <div class="flex min-h-0 flex-col rounded-lg bg-gray-800/75 p-4">
+            <div class="flex min-h-0 flex-col rounded-lg bg-shade-800/75 p-4">
                 <div class="min-h-0 flex-1">
                     <BarChart
                         :last-twelve-months-messages="lastTwelveMonthsMessages"
                     />
                 </div>
             </div>
-            <div class="flex min-h-0 flex-col rounded-lg bg-gray-800/75 p-4">
+            <div class="flex min-h-0 flex-col rounded-lg bg-shade-800/75 p-4">
                 <div class="min-h-0 flex-1">
                     <LineChart
                         :last-seven-days-messages="lastSevenDaysMessages"

@@ -7,8 +7,9 @@ import {
 import { Link, router } from '@inertiajs/vue3';
 import { toast } from 'vue3-toastify';
 
-import { title } from '@/lib/titleCase';
-import { ActionEnum } from '@/types/admin/enums/ActionEnum';
+import { resourceLabels } from '@/lib/resourceLabels';
+import { t } from '@/lib/translations';
+import type { ResourceEnum } from '@/types/admin/enums/ResourceEnum';
 
 const {
     deleteUrl,
@@ -16,26 +17,19 @@ const {
     deleteConfirmationMessage,
 }: {
     deleteUrl: string;
-    resource: string;
+    resource: ResourceEnum;
     deleteConfirmationMessage?: string | undefined;
 } = defineProps<{
     showUrl?: string;
     editUrl?: string;
     deleteUrl: string;
-    resource: string;
+    resource: ResourceEnum;
     deleteConfirmationMessage?: string;
 }>();
 
-const getTitle = (action: ActionEnum): string => {
-    const tooltip: string = `${action} ${resource}`;
-
-    return title(tooltip);
-};
-
 const deleteRecord = (): void => {
     const message: string =
-        deleteConfirmationMessage ??
-        'Are you sure you want to delete this record?.';
+        deleteConfirmationMessage ?? t('shared.table.confirm_delete');
 
     if (!confirm(message)) {
         return;
@@ -44,7 +38,7 @@ const deleteRecord = (): void => {
     router.delete(deleteUrl, {
         preserveScroll: true,
         onSuccess: (): void => {
-            toast.success(`${title(resource)} has been deleted successfully`);
+            toast.success(t(resourceLabels[resource].deleted));
         },
     });
 };
@@ -56,9 +50,9 @@ const deleteRecord = (): void => {
             <Link
                 v-if="showUrl"
                 prefetch
-                :title="getTitle(ActionEnum.Show)"
+                :title="t(resourceLabels[resource].show)"
                 :href="showUrl"
-                class="text-purple-400 hover:text-purple-300"
+                class="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
             >
                 <EyeIcon class="size-6" aria-hidden="true" />
             </Link>
@@ -66,17 +60,17 @@ const deleteRecord = (): void => {
                 v-if="editUrl"
                 prefetch
                 :href="editUrl"
-                :title="getTitle(ActionEnum.Edit)"
-                class="text-purple-400 hover:text-purple-300"
+                :title="t(resourceLabels[resource].edit)"
+                class="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
             >
                 <PencilSquareIcon class="size-6" aria-hidden="true" />
             </Link>
             <slot />
             <button
                 v-if="deleteUrl"
-                :title="getTitle(ActionEnum.Delete)"
+                :title="t(resourceLabels[resource].delete)"
                 type="button"
-                class="text-purple-400 hover:text-purple-300"
+                class="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
                 @click="deleteRecord()"
             >
                 <TrashIcon class="size-5" aria-hidden="true" />

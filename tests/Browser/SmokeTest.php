@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\AppearanceEnum;
+use App\Enums\LocaleEnum;
 use App\Models\Amenity;
 use App\Models\ContactMessage;
 use App\Models\Image;
@@ -14,7 +16,13 @@ use App\Models\User;
 
 use function Pest\Laravel\actingAs;
 
-it('opens the public pages without javascript errors or console messages', function (): void {
+it('opens the public pages without javascript errors or console messages', function (LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    if ($systemAppearance === AppearanceEnum::Dark) {
+        pest()
+            ->browser()
+            ->inDarkMode();
+    }
+
     $property = Property::factory()
         ->featured()
         ->has(Image::factory()->default())
@@ -30,10 +38,18 @@ it('opens the public pages without javascript errors or console messages', funct
         route('properties.index'),
         route('properties.show', $property->uuid),
         route('admin.login.create'),
-    ])->assertNoSmoke();
-});
+    ])
+        ->withLocale($locale->value)
+        ->assertNoSmoke();
+})->with('languages')->with('systemAppearances');
 
-it('opens the pages of the panel without javascript errors or console messages', function (): void {
+it('opens the pages of the panel without javascript errors or console messages', function (LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    if ($systemAppearance === AppearanceEnum::Dark) {
+        pest()
+            ->browser()
+            ->inDarkMode();
+    }
+
     $administrator = User::factory()
         ->admin()
         ->create();
@@ -86,5 +102,7 @@ it('opens the pages of the panel without javascript errors or console messages',
         route('admin.property-messages.index'),
         route('admin.property-messages.show', $propertyMessage->uuid),
         route('admin.subscribers.index'),
-    ])->assertNoSmoke();
-});
+    ])
+        ->withLocale($locale->value)
+        ->assertNoSmoke();
+})->with('languages')->with('systemAppearances');
