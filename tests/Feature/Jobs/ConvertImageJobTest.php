@@ -72,3 +72,31 @@ it('makes every version from the high quality one, in the width of its quality',
     expect(ImageFacade::fromPath($newLowQuality)->width())
         ->toBe(config()->integer('images.'.ImageQualityEnum::Low->value.'.width'));
 });
+
+it('empties the cache of the public site, so no listing keeps the url of a deleted file', function (): void {
+    Storage::fake('images');
+
+    $image = Image::factory()
+        ->create(['high_quality_format' => ImageFormatEnum::Png]);
+
+    $photo = UploadedFile::fake()->image('photo.png');
+
+    Storage::disk('images')->put($image->getFilePath(ImageQualityEnum::High), $photo->getContent());
+
+    propertiesCache()->put('properties', 'the listing the public site has cached');
+    cache()->put('faq', 'the questions the public site has cached');
+
+    ConvertImageJob::dispatch($image, null, ImageFormatEnum::Webp);
+
+    expect(propertiesCache()->has('properties'))->toBeFalse()
+        ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
+});
+
+it('lets go the job of a photo deleted before it runs, instead of failing', function (): void {
+    $image = Image::factory()
+        ->create();
+
+    $image->delete();
+
+    ConvertImageJob::dispatch($image, ImageFormatEnum::Webp, null);
+})->throwsNoExceptions();

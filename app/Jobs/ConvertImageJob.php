@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Enums\CacheTagEnum;
 use App\Enums\ImageFormatEnum;
 use App\Enums\ImageQualityEnum;
 use App\Models\Image;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Image as ImageFacade;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +20,9 @@ use Illuminate\Support\Facades\Storage;
  * Stores again the versions of a photo in the formats it is given; a version given null keeps the one
  * it has. Both versions are made from the high quality one. The new files are written before the record
  * points to them, and the old ones are deleted only after, so the photo is shown at every moment.
+ * The cache is emptied last, when no cached listing can still point to a deleted file.
  */
+#[DeleteWhenMissingModels]
 final class ConvertImageJob implements ShouldQueue
 {
     use Dispatchable, Queueable, SerializesModels;
@@ -56,6 +60,8 @@ final class ConvertImageJob implements ShouldQueue
         $newFiles = $qualities->map(fn (ImageQualityEnum $quality): string => $this->image->getFilePath($quality));
 
         $disk->delete($oldFiles->diff($newFiles)->all());
+
+        cache()->flushTag(CacheTagEnum::Properties);
     }
 
     private function getNewFormat(ImageQualityEnum $quality): ?ImageFormatEnum
