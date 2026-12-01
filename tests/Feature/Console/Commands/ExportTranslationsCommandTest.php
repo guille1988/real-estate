@@ -2,18 +2,31 @@
 
 declare(strict_types=1);
 
+use App\Console\Commands\ExportTranslationsCommand;
 use App\Enums\LocaleEnum;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 
-it('writes one json file per language to the frontend with every translation of that language', function (LocaleEnum $locale): void {
+it('writes one json file per language to the frontend with every group of that language the frontend reads', function (LocaleEnum $locale): void {
     expect(Artisan::call('lang:export'))->toBe(0);
 
     $groups = collect(File::files(lang_path($locale->value)))
+        ->reject(function (SplFileInfo $file): bool {
+            return in_array($file->getBasename('.php'), ExportTranslationsCommand::BACKEND_GROUPS, true);
+        })
         ->mapWithKeys(function (SplFileInfo $file): array {
             return [$file->getBasename('.php') => File::getRequire($file->getPathname())];
         })
         ->all();
 
     expect(File::json(resource_path("js/lang/$locale->value.json")))->toEqual($groups);
+})->with(LocaleEnum::cases());
+
+it('leaves out of the frontend the groups only the backend reads', function (LocaleEnum $locale): void {
+    expect(Artisan::call('lang:export'))->toBe(0);
+
+    $exported = array_keys(File::json(resource_path("js/lang/$locale->value.json")));
+
+    expect(ExportTranslationsCommand::BACKEND_GROUPS)->not->toBeEmpty()
+        ->and(array_intersect(ExportTranslationsCommand::BACKEND_GROUPS, $exported))->toBeEmpty();
 })->with(LocaleEnum::cases());

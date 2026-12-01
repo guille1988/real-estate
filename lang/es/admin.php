@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'auth' => [
-        'email' => 'Correo electrónico',
+        'email' => 'E-mail',
         'email_placeholder' => 'Ingresá tu correo',
         'password' => 'Contraseña',
         'password_placeholder' => 'Ingresá tu contraseña',
@@ -173,7 +173,7 @@ return [
         'description' => 'Descripción',
         'first_name' => 'Nombre',
         'last_name' => 'Apellido',
-        'email' => 'Correo',
+        'email' => 'E-mail',
         'read' => 'Leído',
         'property_type' => 'Tipo de propiedad',
         'budget' => 'Presupuesto',
@@ -346,7 +346,7 @@ return [
         'budget' => 'Presupuesto',
         'created_at' => 'Creado',
         'updated_at' => 'Actualizado',
-        'email' => 'Correo electrónico',
+        'email' => 'E-mail',
         'first_name' => 'Nombre',
         'last_name' => 'Apellido',
         'message' => 'Mensaje',

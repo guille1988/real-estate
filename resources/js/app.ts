@@ -1,7 +1,7 @@
 import '../css/app.css';
-import type { GlobalEvent } from '@inertiajs/core';
+import type { GlobalEvent, Page, SharedPageProps } from '@inertiajs/core';
 import { createInertiaApp, router } from '@inertiajs/vue3';
-import type { App, Component } from 'vue';
+import type { App, Component, DefineComponent } from 'vue';
 import Vue3Toastify from 'vue3-toastify';
 
 import 'vue3-toastify/dist/index.css';
@@ -12,13 +12,41 @@ import {
 } from '@/composables/useAppearance';
 import AdminLayout from '@/layouts/AdminLayout.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
+import { loadTranslations } from '@/lib/translations';
 
 /*
- * The Inertia plugin of Vite finds the pages and builds the SSR server from this
- * same file. The toasts only exist in the browser, so the server leaves them out.
+ * The Inertia plugin of Vite builds the SSR server from this same file. The toasts
+ * only exist in the browser, so the server leaves them out.
  */
 void createInertiaApp({
     serverHead: true,
+    /*
+     * Inertia waits for this before it shows any page, the first one, every visit and the
+     * render of the server, so the page downloads the file of its language beside its own
+     * and is never shown before its texts arrive.
+     */
+    resolve: async (
+        name: string,
+        page?: Page<SharedPageProps>,
+    ): Promise<DefineComponent> => {
+        const pages: Record<
+            string,
+            () => Promise<{ default: DefineComponent }>
+        > = import.meta.glob<{ default: DefineComponent }>('./pages/**/*.vue');
+
+        const loadPage = pages[`./pages/${name}.vue`];
+
+        if (loadPage === undefined || page === undefined) {
+            throw new Error(`Page not found: ${name}`);
+        }
+
+        const [module] = await Promise.all([
+            loadPage(),
+            loadTranslations(page.props.locale),
+        ]);
+
+        return module.default;
+    },
     layout: (name: string): Component | null => {
         switch (true) {
             case name === 'admin/Login':

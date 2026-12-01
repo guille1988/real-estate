@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Console\Commands\ExportTranslationsCommand;
 use App\Enums\LocaleEnum;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
@@ -170,3 +171,29 @@ it('translates every sentence the packages write, the same ones in every languag
 
     expect($sentences->all())->toBe($packageSentences->all());
 })->with([LocaleEnum::Spanish, LocaleEnum::French, LocaleEnum::Italian]);
+
+// The frontend downloads every group the export sends it, so a group only the backend reads stays out of it.
+it('sends the frontend only the groups of translations it reads', function (): void {
+    $sources = Finder::create()
+        ->files()
+        ->in(resource_path('js'))
+        ->exclude(['lang', 'actions', 'routes', 'wayfinder'])
+        ->name(['*.vue', '*.ts']);
+
+    $code = collect(iterator_to_array($sources))
+        ->map->getContents()
+        ->implode('');
+
+    $exportedGroups = collect(File::files(lang_path(LocaleEnum::English->value)))
+        ->map(fn (SplFileInfo $file): string => $file->getBasename('.php'))
+        ->reject(fn (string $group): bool => in_array($group, ExportTranslationsCommand::BACKEND_GROUPS, true));
+
+    $unread = $exportedGroups
+        ->reject(function (string $group) use ($code): bool {
+            return str($code)->contains(["'$group.", "\"$group.", "`$group.", "content('$group')"]);
+        })
+        ->values();
+
+    expect($exportedGroups)->not->toBeEmpty()
+        ->and($unread->all())->toBeEmpty($unread->toJson());
+});

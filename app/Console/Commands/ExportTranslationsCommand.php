@@ -15,6 +15,14 @@ use Symfony\Component\Finder\SplFileInfo;
 #[Description('Copy the translations of every language to the frontend as JSON')]
 final class ExportTranslationsCommand extends Command
 {
+    /**
+     * The groups only the backend reads: Laravel's own messages and the heads of the pages. Every visitor
+     * downloads what the export writes, so these stay out of it.
+     *
+     * @var list<string>
+     */
+    public const array BACKEND_GROUPS = ['auth', 'heads', 'pagination', 'passwords', 'validation'];
+
     public function handle(): int
     {
         $path = resource_path('js/lang');
@@ -32,6 +40,9 @@ final class ExportTranslationsCommand extends Command
                 $translationFiles = File::files($languageDirectory->getPathname());
 
                 $translations = collect($translationFiles)
+                    ->reject(function (SplFileInfo $file): bool {
+                        return in_array($file->getBasename('.php'), self::BACKEND_GROUPS, true);
+                    })
                     ->mapWithKeys(function (SplFileInfo $file): array {
                         return [$file->getBasename('.php') => File::getRequire($file->getPathname())];
                     })

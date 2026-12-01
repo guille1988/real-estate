@@ -191,7 +191,7 @@ return [
         'current_password' => 'contraseña actual',
         'description' => 'descripción',
         'direction' => 'dirección del orden',
-        'email' => 'correo electrónico',
+        'email' => 'e-mail',
         'first_name' => 'nombre',
         'images' => 'imágenes',
         'inquiry_type' => 'tipo de consulta',
