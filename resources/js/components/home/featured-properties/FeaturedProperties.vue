@@ -77,7 +77,7 @@ onMounted((): void => {
 </script>
 
 <template>
-    <section class="bg-canvas py-10 text-ink md:py-10" id="properties">
+    <section class="bg-canvas py-10 text-ink md:py-10" id="featured-properties">
         <div class="container mx-auto px-4">
             <div v-if="properties.total === 0" class="py-16 text-center">
                 <p class="text-purple-600 dark:text-purple-500">
