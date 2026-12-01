@@ -169,7 +169,7 @@ onMounted((): void => {
                             :ref="(el) => setThumbnailRef(el, image.uuid)"
                             class="h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg transition-all duration-200 sm:h-16 sm:w-24"
                             :class="{
-                                'ring-2 ring-white ring-offset-2 ring-offset-black':
+                                'ring-2 ring-purple-600 ring-offset-2 ring-offset-canvas':
                                     currentImage === image.uuid,
                             }"
                             @click="currentImage = image.uuid"
@@ -235,7 +235,7 @@ onMounted((): void => {
                         "
                         class="h-2 w-2 shrink-0 rounded-full"
                         :class="{
-                            'bg-white': currentImage === image.uuid,
+                            'bg-purple-600': currentImage === image.uuid,
                             'bg-shade-600': currentImage !== image.uuid,
                         }"
                         @click="currentImage = image.uuid"
