@@ -12,4 +12,5 @@ enum ChangeTypeEnum: string
 
     case Increase = 'increase';
     case Decrease = 'decrease';
+    case Unchanged = 'unchanged';
 }

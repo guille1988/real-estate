@@ -92,11 +92,13 @@ return [
     'dashboard' => [
         'last_30_days' => 'Last 30 days',
         'from' => 'from :stat',
+        'versus' => 'vs :stat the 30 days before',
         'increased_by' => 'Increased by',
         'decreased_by' => 'Decreased by',
+        'unchanged' => 'Unchanged',
         'stats' => [
-            'subscribers' => 'Total Subscribers From Last Month',
-            'contact_messages' => 'Total Contact Messages From Last Month',
+            'subscribers' => 'New Subscribers',
+            'contact_messages' => 'Contact Messages',
             'unread_messages' => 'Total Unread Messages (Contact + Property + Inquiry)',
         ],
         'twelve_months_label' => 'Last Twelve Months Property Messages + Inquiries',

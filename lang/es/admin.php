@@ -92,11 +92,13 @@ return [
     'dashboard' => [
         'last_30_days' => 'Últimos 30 días',
         'from' => 'de :stat',
+        'versus' => 'contra :stat de los 30 días anteriores',
         'increased_by' => 'Subió',
         'decreased_by' => 'Bajó',
+        'unchanged' => 'Sin cambios',
         'stats' => [
-            'subscribers' => 'Suscriptores del último mes',
-            'contact_messages' => 'Mensajes de contacto del último mes',
+            'subscribers' => 'Suscriptores nuevos',
+            'contact_messages' => 'Mensajes de contacto',
             'unread_messages' => 'Mensajes sin leer (contacto + propiedad + consulta)',
         ],
         'twelve_months_label' => 'Mensajes y consultas, 12 meses',

@@ -11,6 +11,39 @@ defineProps<{
 
 const hasIncreased = (stat: StatsInterface): boolean =>
     stat.changeType === ChangeTypeEnum.Increase;
+
+const hasDecreased = (stat: StatsInterface): boolean =>
+    stat.changeType === ChangeTypeEnum.Decrease;
+
+// A card with a change compares with the thirty days before; the one without says out of how many.
+const previousLabel = (stat: StatsInterface): string =>
+    stat.change === null
+        ? t('admin.dashboard.from', { stat: stat.previousStat })
+        : t('admin.dashboard.versus', { stat: stat.previousStat });
+
+const changeLabel = (stat: StatsInterface): string => {
+    if (hasIncreased(stat)) {
+        return t('admin.dashboard.increased_by');
+    }
+
+    if (hasDecreased(stat)) {
+        return t('admin.dashboard.decreased_by');
+    }
+
+    return t('admin.dashboard.unchanged');
+};
+
+const changeClasses = (stat: StatsInterface): string => {
+    if (hasIncreased(stat)) {
+        return 'bg-green-100 text-green-800 dark:bg-green-400/10 dark:text-green-400';
+    }
+
+    if (hasDecreased(stat)) {
+        return 'bg-red-100 text-red-800 dark:bg-red-400/10 dark:text-red-400';
+    }
+
+    return 'bg-ink/10 text-shade-200';
+};
 </script>
 
 <template>
@@ -37,18 +70,14 @@ const hasIncreased = (stat: StatsInterface): boolean =>
                     >
                         {{ stat.stat }}
                         <span class="ml-2 text-sm font-medium text-shade-400">{{
-                            t('admin.dashboard.from', {
-                                stat: stat.previousStat,
-                            })
+                            previousLabel(stat)
                         }}</span>
                     </div>
 
                     <div
                         v-if="stat.change !== null"
                         :class="[
-                            hasIncreased(stat)
-                                ? 'bg-green-100 text-green-800 dark:bg-green-400/10 dark:text-green-400'
-                                : 'bg-red-100 text-red-800 dark:bg-red-400/10 dark:text-red-400',
+                            changeClasses(stat),
                             'inline-flex items-baseline rounded-full px-2.5 py-0.5 text-sm font-medium md:mt-2 lg:mt-0',
                         ]"
                     >
@@ -58,17 +87,11 @@ const hasIncreased = (stat: StatsInterface): boolean =>
                             aria-hidden="true"
                         />
                         <ArrowDownIcon
-                            v-else
+                            v-else-if="hasDecreased(stat)"
                             class="mr-0.5 -ml-1 size-5 shrink-0 self-center text-red-800 dark:text-red-400"
                             aria-hidden="true"
                         />
-                        <span class="sr-only">
-                            {{
-                                hasIncreased(stat)
-                                    ? t('admin.dashboard.increased_by')
-                                    : t('admin.dashboard.decreased_by')
-                            }}
-                        </span>
+                        <span class="sr-only">{{ changeLabel(stat) }}</span>
                         {{ stat.change }}
                     </div>
                 </dd>

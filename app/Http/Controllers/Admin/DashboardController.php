@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\GetLastSevenDaysMessages;
+use App\Actions\GetLastThirtyDaysStats;
 use App\Actions\GetLastTwelveMonthsMessages;
-use App\Actions\GetMonthlyStats;
 use App\Actions\GetTotalUnreadMessagesStats;
 use App\Data\Admin\StatsData;
 use App\Enums\PageEnum;
@@ -21,14 +21,14 @@ final class DashboardController
     public function __invoke(
         GetLastTwelveMonthsMessages $getLastTwelveMonthsMessages,
         GetLastSevenDaysMessages $getLastSevenDaysMessages,
-        GetMonthlyStats $getMonthlyStats,
+        GetLastThirtyDaysStats $getLastThirtyDaysStats,
         GetTotalUnreadMessagesStats $getTotalUnreadMessagesStats,
     ): Response {
         $stats = fn (): array => array_map(
             fn (StatsData $statsData): array => $statsData->toStat(),
             [
-                $getMonthlyStats->execute(Subscriber::class),
-                $getMonthlyStats->execute(ContactMessage::class),
+                $getLastThirtyDaysStats->execute(Subscriber::class),
+                $getLastThirtyDaysStats->execute(ContactMessage::class),
                 $getTotalUnreadMessagesStats->execute(),
             ],
         );
