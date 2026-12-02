@@ -58,7 +58,12 @@ test: assets
 	@echo Running tests...
 	@./vendor/bin/sail composer test
 
+# The server of SSR keeps the bundle it started with, so it starts again from the one just built.
 test-browser: assets
+	@echo Starting the server of SSR...
+	@./vendor/bin/sail artisan inertia:stop-ssr > /dev/null 2>&1 || true
+	@./vendor/bin/sail exec -d -u sail app php artisan inertia:start-ssr
+	@until ./vendor/bin/sail artisan inertia:check-ssr > /dev/null 2>&1; do sleep 1; done
 	@echo Running browser tests...
 	@./vendor/bin/sail composer test:browser
 

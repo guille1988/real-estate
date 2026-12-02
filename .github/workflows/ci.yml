@@ -73,8 +73,7 @@ jobs:
             - name: Audit Node dependencies
               run: npm audit --audit-level=high
 
-            # The build also generates the Wayfinder route files the type check needs,
-            # and the server-side rendering bundle, which no test renders otherwise.
+            # The build also generates the Wayfinder route files the type check needs.
             - name: Build assets and the server-side rendering bundle
               run: npm run build
 
@@ -192,6 +191,12 @@ jobs:
             - name: Install the libraries of the browser
               if: steps.playwright-cache.outputs.cache-hit == 'true'
               run: npx playwright install-deps chromium
+
+            # The smoke test opens every page drawn first by the server of SSR, as production serves them.
+            - name: Start the server of SSR
+              run: |
+                  php artisan inertia:start-ssr &
+                  timeout 30 bash -c 'until php artisan inertia:check-ssr; do sleep 1; done'
 
             - name: Run browser tests
               run: vendor/bin/pest --ci tests/Browser

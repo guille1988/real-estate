@@ -45,15 +45,15 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 
 ### Frontend
 
-| Component                | Detail                                                                                                                                                      |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework                | Vue 3 (Composition API) + TypeScript                                                                                                                        |
-| SPA bridge               | Inertia.js v3. The SSR bundle is built by `npm run build`; its server is not part of the development services and is started on demand with `make init-ssr` |
-| Build                    | Vite+ 1.5, on Vite 8 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`)                                                                              |
-| Styling                  | Tailwind CSS + `@tailwindcss/forms`                                                                                                                         |
-| UI                       | Headless UI, Heroicons                                                                                                                                      |
-| Charts (admin dashboard) | Chart.js + vue-chartjs                                                                                                                                      |
-| Notifications            | vue3-toastify                                                                                                                                               |
+| Component                | Detail                                                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Framework                | Vue 3 (Composition API) + TypeScript                                                                                                                                                                                                                   |
+| SPA bridge               | Inertia.js v3. The SSR bundle is built by `npm run build`; its server is not part of the development services: `npm run dev` renders on the server by itself, `make init-ssr` starts it on demand and `make test-browser` starts it for the smoke test |
+| Build                    | Vite+ 1.5, on Vite 8 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`)                                                                                                                                                                         |
+| Styling                  | Tailwind CSS + `@tailwindcss/forms`                                                                                                                                                                                                                    |
+| UI                       | Headless UI, Heroicons                                                                                                                                                                                                                                 |
+| Charts (admin dashboard) | Chart.js + vue-chartjs                                                                                                                                                                                                                                 |
+| Notifications            | vue3-toastify                                                                                                                                                                                                                                          |
 
 ### Infrastructure
 
@@ -155,7 +155,7 @@ The development environment runs entirely on **Laravel Sail** (`compose.yaml`), 
 | `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`)           |
 | `mailpit`   | `axllent/mailpit:latest`                   | Catches the mail the app sends, at http://localhost:8025   |
 
-This setup is intended for **local development**. Continuous integration runs on GitHub Actions (`.github/workflows/ci.yml`): on every push to `main` and every pull request, four jobs run in parallel — PHP code style, refactoring rules and static analysis; frontend format, lint, types and build; the whole test suite with 100% coverage against MySQL 8.4; and the browser tests in Chromium. Today the repo does not include:
+This setup is intended for **local development**. Continuous integration runs on GitHub Actions (`.github/workflows/ci.yml`): on every push to `main` and every pull request, four jobs run in parallel — PHP code style, refactoring rules and static analysis; frontend format, lint, types and build; the whole test suite with 100% coverage against MySQL 8.4; and the browser tests in Chromium, where the smoke test opens every page rendered by the SSR server. Today the repo does not include:
 
 - A Dockerfile or build configuration for production.
 - Deployment configuration (no Forge, Vapor, Envoyer, or Deployer).
@@ -195,22 +195,22 @@ The site will be available at `http://localhost` (or whatever port `APP_PORT` is
 
 Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 
-| Command              | What it does                                                                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `make init`          | Brings up containers + full setup + `npm run dev`                                                                                          |
-| `make init-ssr`      | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
-| `make al`            | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches                                        |
-| `make all`           | `al` + the full test suite and the browser tests                                                                                           |
-| `make whole`         | `composer update` + `all`                                                                                                                  |
-| `make migrate-seed`  | `artisan migrate:fresh --seed`                                                                                                             |
-| `make wayfinder`     | Regenerates the typed route helpers in `resources/js/{actions,routes,wayfinder}`                                                           |
-| `make clear`         | `artisan clear:all`                                                                                                                        |
-| `make test`          | Builds the frontend and runs `composer test` (see details below)                                                                           |
-| `make test-browser`  | Builds the frontend and runs the browser tests (`composer test:browser`, a real Chromium through Playwright)                               |
-| `make logs`          | Tails the application logs in the terminal (`artisan pail`)                                                                                |
-| `make test-baseline` | Records from scratch the state TIA uses to run only the tests a change affects (`pest --tia --fresh`)                                      |
-| `make build`         | `sail build --no-cache`                                                                                                                    |
-| `make down`          | `sail down`                                                                                                                                |
+| Command              | What it does                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `make init`          | Brings up containers + full setup + `npm run dev`                                                                                                      |
+| `make init-ssr`      | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C)             |
+| `make al`            | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches                                                    |
+| `make all`           | `al` + the full test suite and the browser tests                                                                                                       |
+| `make whole`         | `composer update` + `all`                                                                                                                              |
+| `make migrate-seed`  | `artisan migrate:fresh --seed`                                                                                                                         |
+| `make wayfinder`     | Regenerates the typed route helpers in `resources/js/{actions,routes,wayfinder}`                                                                       |
+| `make clear`         | `artisan clear:all`                                                                                                                                    |
+| `make test`          | Builds the frontend and runs `composer test` (see details below)                                                                                       |
+| `make test-browser`  | Builds the frontend, starts the SSR server for the smoke test and runs the browser tests (`composer test:browser`, a real Chromium through Playwright) |
+| `make logs`          | Tails the application logs in the terminal (`artisan pail`)                                                                                            |
+| `make test-baseline` | Records from scratch the state TIA uses to run only the tests a change affects (`pest --tia --fresh`)                                                  |
+| `make build`         | `sail build --no-cache`                                                                                                                                |
+| `make down`          | `sail down`                                                                                                                                            |
 
 The most relevant `composer.json` / `package.json` scripts:
 

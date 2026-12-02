@@ -56,6 +56,18 @@ pest()->in('Browser')
             });
     });
 
+/*
+ * The smoke test opens every page drawn first by the server of SSR, which `make test-browser` starts, so a page
+ * the server cannot draw fails it instead of reaching production, where the browser would draw it in silence.
+ * Laravel asks that server for each page over HTTP, so its address is the one request let through.
+ */
+pest()->in('Browser/SmokeTest.php')
+    ->beforeEach(function (): void {
+        config()->set('inertia.ssr.enabled', true);
+        config()->set('inertia.ssr.throw_on_error', true);
+        Http::allowStrayRequests([config()->string('inertia.ssr.url').'/*']);
+    });
+
 pest()->tia()
     ->defaultBranch('main')
     ->directory('.pest/tia');
