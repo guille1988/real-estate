@@ -24,6 +24,8 @@
 
 ## Other architecture rules
 
+- An action of `app/Actions` is a `final readonly` class; `tests/Architecture/ActionsTest.php` fails when one is not.
+- A listing of a builder ends its order with the `id`, after the column asked for (`->orderBy($data->getSort(), $data->getDirection())->orderBy('id')`), because MySQL gives the rows that tie in any order and the next page could repeat or skip one of them. `tests/Architecture/BuildersTest.php` fails when one does not.
 - A public method of a builder returns the builder, and one of a collection class returns a collection; a closure that only reads a property or calls a method of each item is written with the higher order proxy (`->map->getName()`, `->groupBy->categoryTitle()`).
 - A value is compared with null through `isset()` or `is_null()`, never `=== null`.
 - A class with `__invoke()` is run through the container, `app()->call(AdminSeeder::class)` or `app()->call(ConfigurePageHead::class, ['page' => $page])`, which builds it and gives its `__invoke()` what it asks for. It is never called by hand: not `->__invoke()`, not `app(AdminSeeder::class)()`, not `$seeder()`. A closure is still called as a function (`$listing()`). `InvokableThroughContainerRule` (PHPStan) reports it.

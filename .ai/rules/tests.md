@@ -20,7 +20,7 @@ paths:
 
 ## Each test builds its own world
 
-- A test never depends on a function shared with other tests: it builds its own data, query and `Finder`, even when the next test writes the same lines. The only shared helper is `propertiesCache()` in `tests/Pest.php`, which every test that reads the part of the cache the panel empties uses in the same way.
+- A test never depends on a function shared with other tests: it builds its own data, query and `Finder`, even when the next test writes the same lines. What is shared is only what a whole family of tests uses in the same way: `propertiesCache()` and the datasets `likeWildcards`, `systemAppearances` and `languages` in `tests/Pest.php`, and the classes of `tests/Support` (the bases of the tests of the PHPStan extensions and `Translations::of()`).
 - A dataset carries what the test needs as it is (the fields a form sends), never a value a helper turns into it.
 - `beforeEach` and `afterEach` are not used outside `tests/Pest.php`, which keeps every test off the outside world (`Http::preventStrayRequests()`) and on the build (`Vite::useHotFile()`). A cleanup a test needs goes at its own start.
 - A Data object is built with `from()`, never with `new`.

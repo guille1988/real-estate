@@ -35,7 +35,7 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 | Component             | Detail                                                                                                                         |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Language / Framework  | PHP ^8.5, Laravel ^13.0                                                                                                        |
-| Frontend bridge       | Inertia.js v2 (`inertiajs/inertia-laravel`)                                                                                    |
+| Frontend bridge       | Inertia.js v3 (`inertiajs/inertia-laravel`)                                                                                    |
 | Queues / monitoring   | Laravel Horizon (Redis)                                                                                                        |
 | Auth                  | Custom session auth for the admin panel, optional two-factor authentication through Laravel Fortify, Laravel Sanctum installed |
 | Validation / DTOs     | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class    |
@@ -49,7 +49,7 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Framework                | Vue 3 (Composition API) + TypeScript                                                                                                                        |
 | SPA bridge               | Inertia.js v3. The SSR bundle is built by `npm run build`; its server is not part of the development services and is started on demand with `make init-ssr` |
-| Build                    | Vite+ 1.4, on Vite 8 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`)                                                                              |
+| Build                    | Vite+ 1.5, on Vite 8 (`laravel-vite-plugin`, `@laravel/vite-plugin-wayfinder`)                                                                              |
 | Styling                  | Tailwind CSS + `@tailwindcss/forms`                                                                                                                         |
 | UI                       | Headless UI, Heroicons                                                                                                                                      |
 | Charts (admin dashboard) | Chart.js + vue-chartjs                                                                                                                                      |
@@ -57,13 +57,13 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 
 ### Infrastructure
 
-| Component                | Detail                                               |
-| ------------------------ | ---------------------------------------------------- |
-| Local environment        | Laravel Sail (Docker Compose)                        |
-| Database                 | MySQL 8.4                                            |
-| Cache / session / queues | Redis (alpine)                                       |
-| Workers                  | Dedicated container running Horizon via Supervisor   |
-| Scheduler                | Dedicated container running `schedule:run` in a loop |
+| Component                | Detail                                                        |
+| ------------------------ | ------------------------------------------------------------- |
+| Local environment        | Laravel Sail (Docker Compose)                                 |
+| Database                 | MySQL 8.4                                                     |
+| Cache / session / queues | Redis (alpine)                                                |
+| Workers                  | Dedicated container running Horizon (`horizon:listen --poll`) |
+| Scheduler                | Dedicated container running `schedule:work`                   |
 
 ## Architecture
 
@@ -86,7 +86,7 @@ Cross-cutting conventions:
 
 - Every model uses `HasUuids` as its route key — no auto-incrementing IDs are ever exposed in URLs.
 - `declare(strict_types=1)` and `final` classes throughout the domain code.
-- Architectural conventions are enforced by a Pest test (`tests/Feature/ArchitectureTest.php`), not just by documentation.
+- Architectural conventions are enforced by their own test suite (`tests/Architecture`), not just by documentation.
 - There's no `routes/api.php`: all data exchange with the frontend goes through Inertia over `routes/web.php`.
 
 ## Domain model
@@ -125,7 +125,7 @@ Manageable from the admin panel (CRUD + bulk delete where applicable):
 - **Amenities** — amenities per property.
 - **Property Messages / Inquiries / Contact Messages** — lead inboxes, with a detail view, read tracking, and deletion (single and bulk).
 - **Subscribers** — list and delete newsletter subscribers.
-- **Dashboard** — stats (last 7 days and 12 months of messages, month-over-month change, unread counts) rendered with Chart.js.
+- **Dashboard** — stats (last 7 days and 12 months of messages, the last 30 days against the 30 before, unread counts) rendered with Chart.js.
 - **Profile** — the logged-in admin's own data and avatar, and the optional two-factor authentication: an authenticator app code after the password, with recovery codes.
 
 Team, Clients, Testimonials, FAQ, and Office Locations have **no screen in the admin panel**: they're "brand"/institutional content, edited in `lang/` when adapting the template to a new project.
@@ -214,23 +214,24 @@ Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 
 The most relevant `composer.json` / `package.json` scripts:
 
-| Script                        | What it runs                                                                       |
-| ----------------------------- | ---------------------------------------------------------------------------------- |
-| `composer dev`                | `artisan serve` + `queue:listen` + `artisan pail` + `npm run dev`, all in parallel |
-| `composer test:lint`          | Pint (`--test`) + `npm run check`                                                  |
-| `composer test:types`         | Larastan/PHPStan + `npm run types:check`                                           |
-| `composer test:quality`       | Rector in `--dry-run` mode                                                         |
-| `composer test:type-coverage` | Pest, requires 100% type coverage                                                  |
-| `composer test:feature-unit`  | Pest, requires 100% feature/unit coverage                                          |
-| `composer test`               | Runs all of the above in sequence                                                  |
-| `npm run build`               | Vite+ build (client and SSR)                                                       |
-| `npm run check`               | Vite+ `vp check`: Oxlint (type-aware) and Oxfmt over the project                   |
-| `npm run check:fix`           | The same, fixing what it can                                                       |
-| `npm run types:check`         | `vue-tsc` over `resources/js`                                                      |
+| Script                        | What it runs                                                     |
+| ----------------------------- | ---------------------------------------------------------------- |
+| `composer lint`               | Rector + Pint + `npm run check:fix`: fixes what it can           |
+| `composer test:audit`         | `composer audit` + `npm audit` (high severity)                   |
+| `composer test:lint`          | Pint (`--test`, also over the Blade views) + `npm run check`     |
+| `composer test:types`         | Larastan/PHPStan + `npm run types:check`                         |
+| `composer test:quality`       | Rector in `--dry-run` mode                                       |
+| `composer test:type-coverage` | Pest, requires 100% type coverage                                |
+| `composer test:feature-unit`  | Pest, requires 100% feature/unit coverage                        |
+| `composer test`               | Runs all of the above in sequence, except `lint`                 |
+| `npm run build`               | Vite+ build (client and SSR)                                     |
+| `npm run check`               | Vite+ `vp check`: Oxlint (type-aware) and Oxfmt over the project |
+| `npm run check:fix`           | The same, fixing what it can                                     |
+| `npm run types:check`         | `vue-tsc` over `resources/js`                                    |
 
 ## Testing and code quality
 
-- **Pest 4** as the test runner (on top of PHPUnit), with `Unit` and `Feature` suites, including an architecture test (`tests/Feature/ArchitectureTest.php`) that enforces the conventions described above.
+- **Pest 5** as the test runner (on top of PHPUnit), with the `Unit`, `Feature` and `Architecture` suites (the last one enforces the conventions described above), browser tests in `tests/Browser` and stress tests in `tests/Stress`.
 - **100% coverage is required**, both type coverage (`test:type-coverage`) and feature/unit coverage (`test:feature-unit`) — `composer test` fails if it drops below that threshold.
 - **Larastan/PHPStan** for static analysis, **Rector** for refactor/upgrade rule checks, **Pint** for PHP code style.
 - **Vite+** (`vp check`) for the frontend: Oxlint with type-aware TypeScript rules, and Oxfmt, which also sorts the imports and the Tailwind classes. `vue-tsc` checks the types at the strictest settings of `tsconfig.json`.
@@ -244,10 +245,9 @@ Summary of what's relevant in `.env.example` (see the full file for the rest):
 | `DB_CONNECTION` / `DB_HOST`                           | `mysql`   | Points at Sail's `mysql` service                                                                                                                                                                                                                                                                |
 | `CACHE_STORE` / `SESSION_DRIVER` / `QUEUE_CONNECTION` | `redis`   | Everything runs on the `redis` service                                                                                                                                                                                                                                                          |
 | `FILESYSTEM_DISK`                                     | `local`   | `AWS_*` variables are ready to enable S3, but empty by default                                                                                                                                                                                                                                  |
-| `MAIL_MAILER`                                         | `log`     | Supports Postmark/SES/Resend via `config/services.php`                                                                                                                                                                                                                                          |
+| `MAIL_MAILER`                                         | `smtp`    | Sends to Mailpit (`MAIL_HOST=mailpit`), seen at http://localhost:8025. Supports Postmark/SES/Resend via `config/services.php`                                                                                                                                                                   |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD`                      | —         | Credentials of the administrator the seeder creates. Both are required and have no default: seeding fails while either is missing. Never commit real values.                                                                                                                                    |
 | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`         | test keys | Keys of the Cloudflare Turnstile captcha of the public forms. `.env.example` carries Cloudflare's test keys, which always pass on any domain, `localhost` included. For production, create a free Cloudflare account, add a widget under **Turnstile** with your domain, and put its keys here. |
-| `BROADCAST_CONNECTION`                                | `reverb`  | ⚠️ Present but **not functional** (see Roadmap).                                                                                                                                                                                                                                                |
 
 ## Roadmap / known limitations
 
@@ -255,9 +255,7 @@ Things the template doesn't yet solve — worth keeping in mind before taking it
 
 - **No continuous deployment**: CI checks every push and pull request, but nothing deploys the application.
 - **No deployment configuration**: no Forge, Vapor, Envoyer, Deployer, or production Dockerfile.
-- **Incomplete broadcasting**: `.env.example` ships `REVERB_*` variables and `BROADCAST_CONNECTION=reverb`, but the Reverb package isn't installed and there's no `config/broadcasting.php` or Echo client on the frontend. It's leftover, unimplemented config — either finish the integration or remove it from `.env.example`.
-- **No i18n/localization**: there's no `lang/` directory or translation package; content is hardcoded/English-only.
-- **No SEO package**: no sitemap or meta-tag management beyond the root Blade template.
+- **No sitemap**: every page has its title, description and social preview (`laravel/head`, `app/Extensions/Head`), but there is no `sitemap.xml` for search engines.
 - **No public API**: there's no `routes/api.php`; all data traffic goes through Inertia. If a future project needs to expose data to an external client (mobile app, integration), it has to be built from scratch (Sanctum is already installed as a base for that).
 
 ## License
