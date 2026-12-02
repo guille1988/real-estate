@@ -36,7 +36,7 @@ pest()->in('Browser')
             ->browser()
             ->inLightMode();
 
-        collect(config()->array('filesystems.disks'))
+        config()->collection('filesystems.disks')
             ->filter(fn (mixed $disk): bool => data_get($disk, 'driver') === 'local')
             ->each(function (mixed $disk, string $name): void {
                 $url = data_get($disk, 'url');

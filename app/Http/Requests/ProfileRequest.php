@@ -41,7 +41,7 @@ final class ProfileRequest extends FormRequest
             'password' => $validated->filled('password')
                 ? $validated->string('password')->toString()
                 : null,
-            'thumbnail' => $this->file('thumbnail'),
+            'thumbnail' => $validated->file('thumbnail'),
         ]);
     }
 }

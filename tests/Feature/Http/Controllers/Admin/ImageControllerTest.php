@@ -297,6 +297,29 @@ it('stores every uploaded image of the property, with only one as the default', 
     });
 });
 
+it('refuses an upload with more than one image as the default, and stores none of them', function (): void {
+    Storage::fake('images');
+
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    actingAs($user)
+        ->post(route('admin.images.store'), [
+            'property' => $property->uuid,
+            'images' => [
+                ['file' => UploadedFile::fake()->image('first.jpg'), 'is_default' => '1'],
+                ['file' => UploadedFile::fake()->image('second.jpg'), 'is_default' => '0'],
+                ['file' => UploadedFile::fake()->image('third.jpg'), 'is_default' => '1'],
+            ],
+        ])->assertSessionHasErrors(['images' => __('validation.custom.images.single_default')]);
+
+    expect($property->images()->exists())->toBeFalse();
+});
+
 it('stores every uploaded photo in each quality, with the format and the width the configuration gives it', function (): void {
     Storage::fake('images');
 

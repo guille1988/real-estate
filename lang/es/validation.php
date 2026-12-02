@@ -161,6 +161,9 @@ return [
     'uuid' => 'El campo :attribute debe ser un UUID válido.',
 
     'custom' => [
+        'images' => [
+            'single_default' => 'Solo una imagen puede ser la principal.',
+        ],
         'thumbnail' => [
             'dimensions' => 'La miniatura no debe superar los 6000 × 6000 píxeles.',
         ],

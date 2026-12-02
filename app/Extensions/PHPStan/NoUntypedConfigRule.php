@@ -20,7 +20,7 @@ use PHPStan\ShouldNotHappenException;
 
 /**
  * A configuration value is read with its type, config()->string('app.name'), ->integer(), ->boolean(),
- * ->float() or ->array(), so what comes back is what the code expects, and it is set with config()->set().
+ * ->float(), ->array() or ->collection(), so what comes back is what the code expects, and it is set with config()->set().
  * config('app.name'), config()->get(), Config::get() and config([...]) give or take a value of no type.
  *
  * @implements Rule<CallLike>
@@ -55,7 +55,7 @@ final class NoUntypedConfigRule implements Rule
         }
 
         return [
-            RuleErrorBuilder::message('A configuration value is read typed, config()->string(), ->integer(), ->boolean(), ->float() or ->array(), and set with config()->set().')
+            RuleErrorBuilder::message('A configuration value is read typed, config()->string(), ->integer(), ->boolean(), ->float(), ->array() or ->collection(), and set with config()->set().')
                 ->identifier('realEstate.untypedConfig')
                 ->build(),
         ];

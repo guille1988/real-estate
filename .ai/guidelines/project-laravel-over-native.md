@@ -13,5 +13,6 @@
 ## Collections and arrays
 
 - Data that arrives as a collection stays a collection until the end; never switch back and forth between collection and array.
+- A list is taken from its source in the shape the code that follows needs: as a collection from the source itself when collection methods come next (`$validated->collect('images')`, where `$validated` is `$this->safe()` in `toData()` and `$validator->safe()` in an `after()` hook, which reads what the rules already validated and never the request, `config()->collection('queue.connections')`), as an array when an array is enough (`->array('uuids')` for `whereIn()`). It is never taken as an array to be wrapped in `collect()` (`collect($validated->array('images'))`).
 - Data that is already an array and needs one simple step uses the native function (`in_array()`, one `array_filter()`); work of several steps (filter, map, group) becomes a collection.
 - `toArray()` and `all()`: when both give the same result (a request, a collection of strings or numbers) use the shorter `all()`; when they differ use the one the place needs. `toArray()` turns the objects inside into arrays and is the one for a paginator, a model, and a collection of data objects or resources that must arrive as arrays; `all()` keeps the objects inside as they are.

@@ -10,6 +10,7 @@ use App\Models\Inquiry;
 use App\Models\Property;
 use App\Models\PropertyMessage;
 use App\Models\User;
+use Database\Seeders\PropertySeeder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -69,6 +70,26 @@ it('lets the administrator add an amenity to a property', function (): void {
 
     expect($amenity->description)->toBe('A private dock')
         ->and($amenity->property_id)->toBe($property->id);
+});
+
+it('lets the administrator mark only one of the photos to upload as the main one', function (): void {
+    $administrator = User::factory()
+        ->admin()
+        ->create();
+
+    actingAs($administrator);
+
+    $photo = storage_path(PropertySeeder::FILLER_PHOTO.'/high_quality.jpeg');
+
+    visit(route('admin.images.create'))
+        ->attach('input[type="file"][multiple]', $photo)
+        ->attach('input[type="file"][multiple]', $photo)
+        ->click('label:has(#image-default-0)')
+        ->assertChecked('#image-default-0')
+        ->click('label:has(#image-default-1)')
+        ->assertChecked('#image-default-1')
+        ->assertNotChecked('#image-default-0')
+        ->assertNoJavaScriptErrors();
 });
 
 it('lets the administrator delete several properties at once from the list', function (): void {

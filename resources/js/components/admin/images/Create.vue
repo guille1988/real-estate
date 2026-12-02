@@ -48,6 +48,13 @@ const onMultiFiles = (event: Event): void => {
     input.value = '';
 };
 
+// A property has one main photo: marking one unmarks the others.
+const markAsDefault = (index: number, isDefault: boolean): void => {
+    form.images.forEach((image, position: number): void => {
+        image.isDefault = isDefault && position === index;
+    });
+};
+
 const removeImage = (index: number): void => {
     if (form.processing) {
         return;
@@ -308,8 +315,14 @@ onBeforeUnmount((): void => {
                                         <CheckboxInput
                                             :id="`image-default-${index}`"
                                             :label="t('admin.fields.default')"
-                                            v-model="image.isDefault"
+                                            :model-value="image.isDefault"
                                             :icon="true"
+                                            @update:model-value="
+                                                markAsDefault(
+                                                    index,
+                                                    $event === true,
+                                                )
+                                            "
                                         />
                                         <button
                                             type="button"
