@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import type { InertiaForm } from '@inertiajs/vue3';
 import { Link, useForm } from '@inertiajs/vue3';
+import { ref, type Ref, type ShallowRef, useTemplateRef } from 'vue';
+import { toast } from 'vue3-toastify';
 
 import HomeController from '@/actions/App/Http/Controllers/HomeController';
+import SubscriberController from '@/actions/App/Http/Controllers/SubscriberController';
 import EmailIcon from '@/components/icons/EmailIcon.vue';
 import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
 import SendIcon from '@/components/icons/SendIcon.vue';
@@ -129,11 +132,6 @@ const footerCategories: FooterCategoryInterface[] = [
         ],
     },
 ];
-
-import { ref, type Ref, type ShallowRef, useTemplateRef } from 'vue';
-import { toast } from 'vue3-toastify';
-
-import SubscriberController from '@/actions/App/Http/Controllers/SubscriberController';
 
 const disableButton: Ref<boolean> = ref<boolean>(false);
 
