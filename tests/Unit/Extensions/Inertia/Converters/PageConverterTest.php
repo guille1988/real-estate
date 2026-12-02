@@ -8,13 +8,13 @@ use App\Extensions\Inertia\Converters\PageConverter;
 it('turns the props into camelCase and leaves the rest of the page as Inertia built it', function (): void {
     $page = app(PageConverter::class)->toCamelCase([
         'component' => PageEnum::AdminPropertiesIndex->value,
-        'props' => ['global_assets' => ['real_estate_logo' => '/logo.webp']],
+        'props' => ['captcha_site_key' => 'key', 'properties' => ['data' => [['is_featured' => true, 'low_quality_image' => null]]]],
         'url' => '/admin/properties?is_featured=1',
     ]);
 
     expect($page)->toBe([
         'component' => PageEnum::AdminPropertiesIndex->value,
-        'props' => ['globalAssets' => ['realEstateLogo' => '/logo.webp']],
+        'props' => ['captchaSiteKey' => 'key', 'properties' => ['data' => [['isFeatured' => true, 'lowQualityImage' => null]]]],
         'url' => '/admin/properties?is_featured=1',
     ]);
 });

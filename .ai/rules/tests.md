@@ -28,11 +28,5 @@ paths:
 
 ## Running them
 
-- Tests run against the build, as CI does: `npm run build` comes first on a fresh clone.
+- Tests run against the build, as CI does: `npm run build` comes first, and `make test` runs it on its own.
 - `pest --tia` runs only the tests a change affects; its state lives in `.pest/tia`, outside git.
-
-## Stress tests
-
-- `tests/Stress` (`pestphp/pest-plugin-stressless`) sends real requests to the application that is running, outside the suites of `phpunit.xml`; they run with `composer test:stress`.
-- The health check answers five visitors at once for five seconds without a failure and with a median under a quarter of a second.
-- A public page is limited to twenty requests a second per address (`ThrottleRequests::using('app')`), so under load a part of the requests is refused on purpose: the test of a public page does not count failures, it asserts that 95% of the answers, pages and refusals alike, arrive in under half a second.

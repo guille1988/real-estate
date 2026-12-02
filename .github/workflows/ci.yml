@@ -172,8 +172,26 @@ jobs:
             - name: Link the public storage
               run: php artisan storage:link
 
+            # The browser is kept between runs while the version of Playwright stays the same.
+            - name: Get the version of Playwright
+              id: playwright
+              run: echo "version=$(npx playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+
+            - name: Cache the browser
+              id: playwright-cache
+              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: ~/.cache/ms-playwright
+                  key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
             - name: Install the browser
+              if: steps.playwright-cache.outputs.cache-hit != 'true'
               run: npx playwright install --with-deps chromium
+
+            # The cache keeps the browser, not the libraries of the system it runs on, which every runner starts without.
+            - name: Install the libraries of the browser
+              if: steps.playwright-cache.outputs.cache-hit == 'true'
+              run: npx playwright install-deps chromium
 
             - name: Run browser tests
               run: vendor/bin/pest --ci tests/Browser

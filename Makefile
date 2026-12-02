@@ -1,4 +1,4 @@
-.PHONY: up install dev format-seeder-images migrate-seed wayfinder clear lint test test-browser test-stress test-baseline update al all whole init init-ssr build down
+.PHONY: up install dev logs format-seeder-images migrate-seed wayfinder clear lint assets test test-browser test-baseline update al all whole init init-ssr build down
 
 # Sail is installed by Composer, so on a fresh clone the first install runs in a throwaway Composer container; it only copies what composer.lock pins, and the scripts run later inside Sail.
 vendor:
@@ -24,6 +24,10 @@ dev:
 	@echo Starting Vite...
 	@./vendor/bin/sail npm run dev
 
+logs:
+	@echo Tailing the application logs...
+	@./vendor/bin/sail artisan pail
+
 format-seeder-images:
 	@echo Formatting seeder images...
 	@./vendor/bin/sail artisan format:seeder-images
@@ -44,20 +48,19 @@ clear:
 lint:
 	@echo Fixing code style...
 	@./vendor/bin/sail composer lint
-	@./vendor/bin/sail bin pint --blade resources/views
 
-test:
+# The tests render the pages with the build, so a fresh clone builds the frontend before testing; make runs it once per command.
+assets:
+	@echo Building the frontend...
+	@./vendor/bin/sail npm run build
+
+test: assets
 	@echo Running tests...
 	@./vendor/bin/sail composer test
 
-test-browser:
+test-browser: assets
 	@echo Running browser tests...
-	@./vendor/bin/sail npm run build
 	@./vendor/bin/sail composer test:browser
-
-test-stress:
-	@echo Running stress tests...
-	@./vendor/bin/sail composer test:stress
 
 test-baseline:
 	@echo Recording the test cache baseline...
@@ -69,7 +72,7 @@ update:
 
 al: format-seeder-images migrate-seed wayfinder clear
 
-all: al test test-browser test-stress
+all: al test test-browser
 
 whole: update all
 

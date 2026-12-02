@@ -32,16 +32,16 @@ It's single-tenant/single-brand (not multi-tenant) and has no visitor accounts: 
 
 ### Backend
 
-| Component             | Detail                                                                                                                         |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Language / Framework  | PHP ^8.5, Laravel ^13.0                                                                                                        |
-| Frontend bridge       | Inertia.js v3 (`inertiajs/inertia-laravel`)                                                                                    |
-| Queues / monitoring   | Laravel Horizon (Redis)                                                                                                        |
-| Auth                  | Custom session auth for the admin panel, optional two-factor authentication through Laravel Fortify, Laravel Sanctum installed |
-| Validation / DTOs     | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class    |
-| Authorization         | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method                                                |
-| Images                | `intervention/image` (configurable Imagick/GD driver)                                                                          |
-| Typed frontend routes | `laravel/wayfinder`                                                                                                            |
+| Component             | Detail                                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Language / Framework  | PHP ^8.5, Laravel ^13.0                                                                                                     |
+| Frontend bridge       | Inertia.js v3 (`inertiajs/inertia-laravel`)                                                                                 |
+| Queues / monitoring   | Laravel Horizon (Redis)                                                                                                     |
+| Auth                  | Custom session auth for the admin panel, optional two-factor authentication through Laravel Fortify                         |
+| Validation / DTOs     | One FormRequest per endpoint; pure `final readonly` Data objects (`app/Data`) only where the input travels to another class |
+| Authorization         | Policies (`app/Policies`) applied with `#[Authorize]` on each controller method                                             |
+| Images                | `intervention/image` (configurable Imagick/GD driver)                                                                       |
+| Typed frontend routes | `laravel/wayfinder`                                                                                                         |
 
 ### Frontend
 
@@ -200,38 +200,38 @@ Shortcuts defined in the `Makefile` (all run inside the Sail containers):
 | `make init`          | Brings up containers + full setup + `npm run dev`                                                                                          |
 | `make init-ssr`      | Same as `make init`, but instead of `npm run dev` it builds the frontend and starts the SSR server in the foreground (stop it with Ctrl+C) |
 | `make al`            | Formats seeder images, migrates and seeds from scratch, regenerates Wayfinder routes, clears caches                                        |
-| `make all`           | `al` + the full test suite, the browser tests and the stress tests                                                                         |
+| `make all`           | `al` + the full test suite and the browser tests                                                                                           |
 | `make whole`         | `composer update` + `all`                                                                                                                  |
 | `make migrate-seed`  | `artisan migrate:fresh --seed`                                                                                                             |
 | `make wayfinder`     | Regenerates the typed route helpers in `resources/js/{actions,routes,wayfinder}`                                                           |
 | `make clear`         | `artisan clear:all`                                                                                                                        |
-| `make test`          | `composer test` (see details below)                                                                                                        |
+| `make test`          | Builds the frontend and runs `composer test` (see details below)                                                                           |
 | `make test-browser`  | Builds the frontend and runs the browser tests (`composer test:browser`, a real Chromium through Playwright)                               |
-| `make test-stress`   | Runs the stress tests against the running application (`composer test:stress`)                                                             |
+| `make logs`          | Tails the application logs in the terminal (`artisan pail`)                                                                                |
 | `make test-baseline` | Records from scratch the state TIA uses to run only the tests a change affects (`pest --tia --fresh`)                                      |
 | `make build`         | `sail build --no-cache`                                                                                                                    |
 | `make down`          | `sail down`                                                                                                                                |
 
 The most relevant `composer.json` / `package.json` scripts:
 
-| Script                        | What it runs                                                     |
-| ----------------------------- | ---------------------------------------------------------------- |
-| `composer lint`               | Rector + Pint + `npm run check:fix`: fixes what it can           |
-| `composer test:audit`         | `composer audit` + `npm audit` (high severity)                   |
-| `composer test:lint`          | Pint (`--test`, also over the Blade views) + `npm run check`     |
-| `composer test:types`         | Larastan/PHPStan + `npm run types:check`                         |
-| `composer test:quality`       | Rector in `--dry-run` mode                                       |
-| `composer test:type-coverage` | Pest, requires 100% type coverage                                |
-| `composer test:feature-unit`  | Pest, requires 100% feature/unit coverage                        |
-| `composer test`               | Runs all of the above in sequence, except `lint`                 |
-| `npm run build`               | Vite+ build (client and SSR)                                     |
-| `npm run check`               | Vite+ `vp check`: Oxlint (type-aware) and Oxfmt over the project |
-| `npm run check:fix`           | The same, fixing what it can                                     |
-| `npm run types:check`         | `vue-tsc` over `resources/js`                                    |
+| Script                        | What it runs                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `composer lint`               | Rector + Pint (also over the Blade views) + `npm run check:fix`: fixes what it can |
+| `composer test:audit`         | `composer audit` + `npm audit` (high severity)                                     |
+| `composer test:lint`          | Pint (`--test`, also over the Blade views) + `npm run check`                       |
+| `composer test:types`         | Larastan/PHPStan + `npm run types:check`                                           |
+| `composer test:quality`       | Rector in `--dry-run` mode                                                         |
+| `composer test:type-coverage` | Pest, requires 100% type coverage                                                  |
+| `composer test:feature-unit`  | Pest, requires 100% feature/unit coverage                                          |
+| `composer test`               | Runs all of the above in sequence, except `lint`                                   |
+| `npm run build`               | Vite+ build (client and SSR)                                                       |
+| `npm run check`               | Vite+ `vp check`: Oxlint (type-aware) and Oxfmt over the project                   |
+| `npm run check:fix`           | The same, fixing what it can                                                       |
+| `npm run types:check`         | `vue-tsc` over `resources/js`                                                      |
 
 ## Testing and code quality
 
-- **Pest 5** as the test runner (on top of PHPUnit), with the `Unit`, `Feature` and `Architecture` suites (the last one enforces the conventions described above), browser tests in `tests/Browser` and stress tests in `tests/Stress`.
+- **Pest 5** as the test runner (on top of PHPUnit), with the `Unit`, `Feature` and `Architecture` suites (the last one enforces the conventions described above) and browser tests in `tests/Browser`.
 - **100% coverage is required**, both type coverage (`test:type-coverage`) and feature/unit coverage (`test:feature-unit`) — `composer test` fails if it drops below that threshold.
 - **Larastan/PHPStan** for static analysis, **Rector** for refactor/upgrade rule checks, **Pint** for PHP code style.
 - **Vite+** (`vp check`) for the frontend: Oxlint with type-aware TypeScript rules, and Oxfmt, which also sorts the imports and the Tailwind classes. `vue-tsc` checks the types at the strictest settings of `tsconfig.json`.
@@ -256,8 +256,8 @@ Things the template doesn't yet solve — worth keeping in mind before taking it
 - **No continuous deployment**: CI checks every push and pull request, but nothing deploys the application.
 - **No deployment configuration**: no Forge, Vapor, Envoyer, Deployer, or production Dockerfile.
 - **No sitemap**: every page has its title, description and social preview (`laravel/head`, `app/Extensions/Head`), but there is no `sitemap.xml` for search engines.
-- **No public API**: there's no `routes/api.php`; all data traffic goes through Inertia. If a future project needs to expose data to an external client (mobile app, integration), it has to be built from scratch (Sanctum is already installed as a base for that).
+- **No public API**: there's no `routes/api.php`; all data traffic goes through Inertia. If a future project needs to expose data to an external client (mobile app, integration), it has to be built from scratch (`php artisan install:api` installs Sanctum and `routes/api.php` as a base).
 
 ## License
 
-No license has been defined for this repo yet. If the template is going to be distributed or reused across projects, define the terms explicitly (e.g. by adding a `LICENSE` file) before sharing it outside the team.
+MIT, as declared in `composer.json`.

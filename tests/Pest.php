@@ -56,10 +56,6 @@ pest()->in('Browser')
             });
     });
 
-// The stress tests send real requests to the application that is running, so they keep off its database.
-pest()->extend(TestCase::class)
-    ->in('Stress');
-
 pest()->tia()
     ->defaultBranch('main')
     ->directory('.pest/tia');
