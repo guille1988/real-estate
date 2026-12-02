@@ -45,7 +45,8 @@ final class PropertyBuilder extends Builder
         return $this->select($columns)
             ->with('defaultImage:id,uuid,low_quality_format,high_quality_format,property_id')
             ->withCount(['amenities', 'images', 'pricingDetails'])
-            ->whereFeatured();
+            ->whereFeatured()
+            ->orderBy('id');
     }
 
     /**
@@ -103,7 +104,7 @@ final class PropertyBuilder extends Builder
                 },
             )->when(isset($data->isFeatured), function (self $query) use ($data): void {
                 $query->where('is_featured', $data->isFeatured);
-            });
+            })->orderBy('id');
     }
 
     /**
@@ -136,6 +137,7 @@ final class PropertyBuilder extends Builder
                 $query->where('location', $data->location);
             })->when(isset($data->isFeatured), function (self $query) use ($data): void {
                 $query->where('is_featured', $data->isFeatured);
-            })->orderBy($data->getSort(), $data->getDirection());
+            })->orderBy($data->getSort(), $data->getDirection())
+            ->orderBy('id');
     }
 }

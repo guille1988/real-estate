@@ -157,6 +157,7 @@ return [
     'messages' => [
         'read' => 'Leído',
         'unread' => 'Sin leer',
+        'empty' => 'No dejó ningún mensaje.',
     ],
     'columns' => [
         'title' => 'Título',

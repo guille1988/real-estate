@@ -33,7 +33,9 @@ final class InquiryBuilder extends Builder
                 fn (self $query): self => $query->whereNotNull('read_at'),
                 fn (self $query): self => $query->whereNull('read_at'),
             );
-        })->orderBy($data->getSort(), $data->getDirection());
+        })
+            ->orderBy($data->getSort(), $data->getDirection())
+            ->orderBy('id');
     }
 
     /**

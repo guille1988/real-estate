@@ -9,7 +9,7 @@ trait CanBeRead
 {
     public function getMessage(): string
     {
-        return $this->message ?? 'No message provided.';
+        return $this->message ?? __('admin.messages.empty');
     }
 
     public function unread(): bool

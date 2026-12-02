@@ -43,6 +43,7 @@ final class PricingDetailBuilder extends Builder
                 });
             })->when(isset($data->category), function (self $query) use ($data): void {
                 $query->where('category', $data->category);
-            })->orderBy($data->getSort(), $data->getDirection());
+            })->orderBy($data->getSort(), $data->getDirection())
+            ->orderBy('id');
     }
 }

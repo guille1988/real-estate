@@ -33,7 +33,7 @@ final class PropertyUpdateRequest extends FormRequest
             'bedrooms' => ['required', 'integer', 'between:1,10'],
             'bathrooms' => ['required', 'integer', 'between:1,10'],
             'area' => ['required', 'integer', 'between:10,1000000'],
-            'price' => ['required', 'integer', 'between:10,1000000000'],
+            'price' => ['required', 'integer', 'between:100000,1000000000'],
             'type' => ['required', 'string', Rule::in(PropertyTypeEnum::frontendValues())],
             'location' => ['required', 'string', Rule::in(PropertyLocationEnum::frontendValues())],
             'is_featured' => ['required', 'boolean'],

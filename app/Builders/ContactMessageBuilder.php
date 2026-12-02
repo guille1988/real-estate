@@ -45,6 +45,8 @@ final class ContactMessageBuilder extends Builder
                 $query->where('inquiry_type', $data->inquiryType);
             })->when(isset($data->source), function (self $query) use ($data): void {
                 $query->where('source', $data->source);
-            })->orderBy($data->getSort(), $data->getDirection());
+            })
+            ->orderBy($data->getSort(), $data->getDirection())
+            ->orderBy('id');
     }
 }

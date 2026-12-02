@@ -22,6 +22,8 @@ final class SubscriberBuilder extends Builder
     {
         return $this->when(isset($data->search), function (self $query) use ($data): void {
             $query->whereLike('email', str($data->search)->prepareForLikeClause());
-        })->orderBy($data->getSort(), $data->getDirection());
+        })
+            ->orderBy($data->getSort(), $data->getDirection())
+            ->orderBy('id');
     }
 }

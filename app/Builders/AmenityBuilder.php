@@ -31,6 +31,8 @@ final class AmenityBuilder extends Builder
                 $subQuery->whereLike('description', $search)
                     ->orWhereRelation('property', 'title', 'like', $search);
             });
-        })->orderBy($data->getSort(), $data->getDirection());
+        })
+            ->orderBy($data->getSort(), $data->getDirection())
+            ->orderBy('id');
     }
 }

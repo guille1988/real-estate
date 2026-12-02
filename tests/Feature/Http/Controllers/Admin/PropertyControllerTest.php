@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\ImageQualityEnum;
 use App\Enums\PageEnum;
 use App\Enums\PropertyLocationEnum;
+use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\PropertyRoomEnum;
 use App\Enums\PropertyTypeEnum;
 use App\Enums\SortDirectionEnum;
@@ -783,3 +784,33 @@ it('refuses a property without bedrooms or bathrooms, or with more than ten', fu
 })->with(['store', 'update'])
     ->with(PropertyRoomEnum::cases())
     ->with([0, 11]);
+
+it('refuses a property cheaper than the lowest range of price the site filters by', function (string $action): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    $attributes = Property::factory()
+        ->make()
+        ->toArray();
+
+    $lowestRange = collect(PropertyPriceRangeEnum::cases())->firstOrFail();
+
+    $lowestPrice = $lowestRange->collect()->firstOrFail();
+
+    $data = [
+        ...$attributes,
+        'type' => PropertyTypeEnum::House->toFrontend(),
+        'location' => PropertyLocationEnum::NewYork->toFrontend(),
+        'price' => $lowestPrice - 1,
+    ];
+
+    $request = $action === 'store'
+        ? actingAs($user)->post(route('admin.properties.store'), $data)
+        : actingAs($user)->patch(route('admin.properties.update', ['property' => $property]), $data);
+
+    $request->assertSessionHasErrors('price');
+})->with(['store', 'update']);
