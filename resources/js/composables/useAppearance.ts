@@ -36,7 +36,13 @@ const chosenAppearance: Ref<AppearanceEnum | null> = ref(null);
 // The appearance last painted, so a change of the system's theme repaints it.
 let paintedAppearance: AppearanceEnum = AppearanceEnum.System;
 
-export function followSystemAppearance(): void {
+/*
+ * Starts from the appearance of the first page, which the server painted, so a change of the
+ * system's theme while it is open repaints only a page that follows the system.
+ */
+export function followSystemAppearance(initial: AppearanceEnum): void {
+    paintedAppearance = initial;
+
     isDark.value = document.documentElement.classList.contains(
         AppearanceEnum.Dark,
     );

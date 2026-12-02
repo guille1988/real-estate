@@ -5,7 +5,6 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 const {
     id,
     label,
-    modelValue,
     defaultImage = null,
     alt,
     buttonText,
@@ -13,7 +12,6 @@ const {
 }: {
     id: string;
     label: string;
-    modelValue: File | null;
     defaultImage?: string | null | undefined;
     alt: string;
     buttonText: string;
@@ -21,19 +19,14 @@ const {
 } = defineProps<{
     id: string;
     label: string;
-    modelValue: File | null;
     defaultImage?: string | null;
     alt: string;
     buttonText: string;
     circle?: boolean;
 }>();
 
-interface Emits {
-    (e: 'update:modelValue', value: File | null): void;
-}
-
 const accept: string = 'image/*';
-const emit = defineEmits<Emits>();
+const file = defineModel<File | null>({ required: true });
 const fileInput: Ref<HTMLInputElement | null> = ref(null);
 const preview: Ref<string | null> = ref<string | null>(null);
 
@@ -47,20 +40,20 @@ const openFilePicker = (): void => {
 
 const onFileChange = (event: Event): void => {
     const input: HTMLInputElement = event.target as HTMLInputElement;
-    const file: File | null = input.files?.item(0) ?? null;
+    const chosenFile: File | null = input.files?.item(0) ?? null;
 
-    if (!file) {
-        emit('update:modelValue', null);
+    if (!chosenFile) {
+        file.value = null;
         return;
     }
 
-    emit('update:modelValue', file);
+    file.value = chosenFile;
 
     if (preview.value) {
         URL.revokeObjectURL(preview.value);
     }
 
-    preview.value = URL.createObjectURL(file);
+    preview.value = URL.createObjectURL(chosenFile);
 };
 
 onBeforeUnmount((): void => {
@@ -70,15 +63,15 @@ onBeforeUnmount((): void => {
 });
 
 watch(
-    (): File | null => modelValue,
-    (file: File | null): void => {
+    (): File | null => file.value,
+    (newFile: File | null): void => {
         if (preview.value) {
             URL.revokeObjectURL(preview.value);
             preview.value = null;
         }
 
-        if (file instanceof File) {
-            preview.value = URL.createObjectURL(file);
+        if (newFile instanceof File) {
+            preview.value = URL.createObjectURL(newFile);
         }
     },
     { immediate: true },

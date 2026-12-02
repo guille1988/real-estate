@@ -11,10 +11,9 @@ import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
 import DropdownInput from '@/components/shared/inputs/DropdownInput.vue';
 import TextAreaInput from '@/components/shared/inputs/TextAreaInput.vue';
 import TextInput from '@/components/shared/inputs/TextInput.vue';
-import PrivacyPolicyModal from '@/components/shared/modals/privacy-policy-modal/PrivacyPolicyModal.vue';
-import TermsOfUseModal from '@/components/shared/modals/terms-of-use-modal/TermsOfUseModal.vue';
+import ContentModal from '@/components/shared/modals/content-modal/ContentModal.vue';
 import { clearErrorsLater } from '@/lib/errorHandling';
-import { t } from '@/lib/translations';
+import { content, t } from '@/lib/translations';
 import type { ContactMessageInquiryTypeEnum } from '@/types/app/enums/ContactMessageInquiryTypeEnum';
 import type { ContactMessageSourceEnum } from '@/types/app/enums/ContactMessageSourceEnum';
 import type { LetsConnectFormInterface } from '@/types/app/interfaces/LetsConnectFormInterface';
@@ -270,6 +269,14 @@ const submit = (): void => {
         </div>
     </section>
 
-    <TermsOfUseModal v-model="showTermsOfUseModal" />
-    <PrivacyPolicyModal v-model="showPrivacyPolicyModal" />
+    <ContentModal
+        v-model="showTermsOfUseModal"
+        :title="content('legal').terms.title"
+        :items="content('legal').terms.items"
+    />
+    <ContentModal
+        v-model="showPrivacyPolicyModal"
+        :title="content('legal').privacy.title"
+        :items="content('legal').privacy.items"
+    />
 </template>

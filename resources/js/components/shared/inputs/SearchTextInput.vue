@@ -9,21 +9,15 @@ import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 
 const {
     label,
-    modelValue,
     placeholder,
     options,
 }: {
     label: string;
-    modelValue: null | number | string;
     placeholder: string;
     options: OptionInterface<number | string>[];
 } = defineProps<DropdownInputInterface>();
 
-interface Emits {
-    (e: 'update:modelValue', value: string | number | null): void;
-}
-
-const emit = defineEmits<Emits>();
+const selected = defineModel<number | string | null>({ required: true });
 
 const open = ref<boolean>(false);
 const searchText = ref<string>('');
@@ -36,7 +30,7 @@ const clearSearch = (): void => {
     suppressSearchWatch.value = true;
     searchText.value = '';
 
-    emit('update:modelValue', null);
+    selected.value = null;
 
     open.value = true;
     highlightedIndex.value = options.length > 0 ? 0 : -1;
@@ -75,7 +69,7 @@ const filteredOptions: ComputedRef<OptionInterface<string | number>[]> =
 const selectOption = (option: OptionInterface<number | string>): void => {
     suppressSearchWatch.value = true;
 
-    emit('update:modelValue', option.value);
+    selected.value = option.value;
 
     searchText.value = option.label;
     open.value = false;
@@ -142,7 +136,7 @@ const onBlur = (): void => {
 };
 
 watch(
-    (): null | number | string => modelValue,
+    (): null | number | string => selected.value,
     (newValue: null | number | string): void => {
         suppressSearchWatch.value = true;
         searchText.value = findLabelByValue(newValue);
@@ -163,14 +157,14 @@ watch(
         highlightedIndex.value = filteredOptions.value.length > 0 ? 0 : -1;
 
         if (searchText.value.trim() === '') {
-            emit('update:modelValue', null);
+            selected.value = null;
         }
     },
 );
 
 onMounted((): void => {
     suppressSearchWatch.value = true;
-    searchText.value = findLabelByValue(modelValue);
+    searchText.value = findLabelByValue(selected.value);
 
     nextTick((): void => {
         suppressSearchWatch.value = false;

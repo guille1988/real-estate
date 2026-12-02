@@ -3,17 +3,15 @@ import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 
 import type { NumericInputInterface } from '@/types/app/interfaces/NumericInputInterface';
-import type { EmitNumericInputType } from '@/types/app/types/EmitNumericInputType';
 
 const {
     id,
     label,
-    modelValue,
     placeholder,
     acceptNegativeNumbers = true,
 }: NumericInputInterface = defineProps<NumericInputInterface>();
 
-const emit: EmitNumericInputType = defineEmits<EmitNumericInputType>();
+const number = defineModel<number | null>({ required: true });
 
 const minValue: ComputedRef<number | undefined> = computed(
     (): number | undefined => {
@@ -30,7 +28,7 @@ const handleInput = (event: Event): void => {
     const rawValue: string = input.value;
 
     if (rawValue === '') {
-        emit('update:modelValue', null);
+        number.value = null;
 
         return;
     }
@@ -38,20 +36,20 @@ const handleInput = (event: Event): void => {
     const parsed: number = Number(rawValue);
 
     if (Number.isNaN(parsed)) {
-        emit('update:modelValue', null);
+        number.value = null;
         input.value = '';
 
         return;
     }
 
     if (acceptNegativeNumbers || parsed >= 0) {
-        emit('update:modelValue', parsed);
+        number.value = parsed;
 
         return;
     }
 
     input.value = '0';
-    emit('update:modelValue', 0);
+    number.value = 0;
 };
 </script>
 
@@ -61,7 +59,7 @@ const handleInput = (event: Event): void => {
         <div class="relative">
             <input
                 :id="id"
-                :value="modelValue"
+                :value="number"
                 @input="handleInput($event)"
                 type="number"
                 :min="minValue"

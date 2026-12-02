@@ -5,23 +5,20 @@ import { computed, ref } from 'vue';
 import PasswordIcon from '@/components/icons/PasswordIcon.vue';
 import { t } from '@/lib/translations';
 import type { TextInputInterface } from '@/types/app/interfaces/TextInputInterface';
-import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
 
 const {
     id,
     label,
-    modelValue,
     type,
     placeholder,
 }: {
     id: string;
     label: string;
-    modelValue: string;
     type: string;
     placeholder: string;
 } = defineProps<TextInputInterface>();
 
-const emit: EmitInputFunctionType = defineEmits<EmitInputFunctionType>();
+const value = defineModel<string>({ required: true });
 
 const showPassword = ref<boolean>(false);
 const getLabel: ComputedRef<string> = computed((): string =>
@@ -42,10 +39,6 @@ const togglePasswordVisibility = (): void => {
     }
     showPassword.value = !showPassword.value;
 };
-
-const handleInput = (event: Event): void => {
-    emit('update:modelValue', (event.target as HTMLInputElement).value);
-};
 </script>
 
 <template>
@@ -54,8 +47,7 @@ const handleInput = (event: Event): void => {
         <div class="relative">
             <input
                 :id="id"
-                :value="modelValue"
-                @input="handleInput($event)"
+                v-model="value"
                 :type="currentType"
                 :placeholder="placeholder"
                 :class="[

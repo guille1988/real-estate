@@ -5,7 +5,7 @@ import type { TurnstileInterface } from '@/types/app/interfaces/TurnstileInterfa
 
 declare global {
     interface ImportMetaEnv {
-        readonly VITE_APP_NAME?: string;
+        readonly VITE_APP_NAME: string;
     }
 
     interface Window {

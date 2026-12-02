@@ -35,7 +35,12 @@ ChartJS.register(
     LinearScale,
 );
 
-// A computed, so the legend follows the language and the months the backend sends in it.
+const { isDark } = useAppearance();
+
+/*
+ * A computed, so the legend follows the language and the months the backend sends in it,
+ * and the colors repaint when the appearance changes.
+ */
 const chartData: ComputedRef<ChartData<'bar'>> = computed(
     (): ChartData<'bar'> => ({
         labels: lastTwelveMonthsMessages.labels,
@@ -43,16 +48,14 @@ const chartData: ComputedRef<ChartData<'bar'>> = computed(
             {
                 label: t('admin.dashboard.twelve_months_label'),
                 data: lastTwelveMonthsMessages.counts,
-                backgroundColor: '#4f46e5',
-                borderColor: '#6366f1',
+                backgroundColor: chartColors(isDark.value).bar,
+                borderColor: chartColors(isDark.value).barBorder,
                 borderWidth: 1,
                 borderRadius: 6,
             },
         ],
     }),
 );
-
-const { isDark } = useAppearance();
 
 // A computed, so the chart repaints when the appearance changes.
 const chartOptions: ComputedRef<ChartOptions<'bar'>> = computed(

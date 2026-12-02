@@ -1,16 +1,13 @@
 <script setup lang="ts">
 import type { DropdownInputInterface } from '@/types/app/interfaces/DropdownInputInterface';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
-import type { EmitDropdownInputType } from '@/types/app/types/EmitDropdownInputType';
 
 const dropdown: DropdownInputInterface = defineProps<DropdownInputInterface>();
 
-const emit: EmitDropdownInputType = defineEmits<EmitDropdownInputType>();
+const selected = defineModel<number | string | null>({ required: true });
 
 const getDisplayValue = (): string => {
-    return dropdown.modelValue === null || dropdown.modelValue === undefined
-        ? ''
-        : dropdown.modelValue.toString();
+    return selected.value === null ? '' : selected.value.toString();
 };
 
 /*
@@ -26,7 +23,7 @@ const handleInput = (event: Event): void => {
                 String(option.value) === value,
         );
 
-    emit('update:modelValue', option ? option.value : null);
+    selected.value = option ? option.value : null;
 };
 </script>
 

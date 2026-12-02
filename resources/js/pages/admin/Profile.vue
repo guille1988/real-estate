@@ -24,7 +24,7 @@ const { twoFactorEnabled }: { twoFactorEnabled: boolean } = defineProps<{
 const user: UserInterface = useAuthUser().value;
 
 const name: Ref<string> = ref<string>(user.name || '');
-const thumbnail: Ref<string> = ref<string>(user.thumbnail || '');
+const thumbnail: Ref<string> = ref<string>(user.thumbnail);
 
 const form: InertiaForm<ProfileFormInterface> = useForm<ProfileFormInterface>({
     name: '',

@@ -38,7 +38,12 @@ ChartJS.register(
     Filler,
 );
 
-// A computed, so the legend follows the language and the days the backend sends in it.
+const { isDark } = useAppearance();
+
+/*
+ * A computed, so the legend follows the language and the days the backend sends in it,
+ * and the colors repaint when the appearance changes.
+ */
 const chartData: ComputedRef<ChartData<'line'>> = computed(
     (): ChartData<'line'> => ({
         labels: lastSevenDaysMessages.labels,
@@ -46,16 +51,14 @@ const chartData: ComputedRef<ChartData<'line'>> = computed(
             {
                 label: t('admin.dashboard.seven_days_label'),
                 data: lastSevenDaysMessages.counts,
-                borderColor: '#60a5fa',
-                backgroundColor: 'rgba(96, 165, 250, 0.2)',
+                borderColor: chartColors(isDark.value).line,
+                backgroundColor: chartColors(isDark.value).lineFill,
                 tension: 0.35,
                 fill: true,
             },
         ],
     }),
 );
-
-const { isDark } = useAppearance();
 
 // A computed, so the chart repaints when the appearance changes.
 const chartOptions: ComputedRef<ChartOptions<'line'>> = computed(

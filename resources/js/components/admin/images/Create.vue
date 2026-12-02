@@ -296,7 +296,7 @@ onBeforeUnmount((): void => {
                                         <div v-if="image.file" class="mt-2">
                                             <button
                                                 type="button"
-                                                class="rounded-md bg-indigo-600 px-2 py-1 text-xs font-semibold text-white hover:bg-indigo-400"
+                                                class="rounded-md bg-purple-600 px-2 py-1 text-xs font-semibold text-white hover:bg-purple-400"
                                                 @click="
                                                     openPreviewFromIndex(index)
                                                 "
@@ -318,10 +318,7 @@ onBeforeUnmount((): void => {
                                             :model-value="image.isDefault"
                                             :icon="true"
                                             @update:model-value="
-                                                markAsDefault(
-                                                    index,
-                                                    $event === true,
-                                                )
+                                                markAsDefault(index, $event)
                                             "
                                         />
                                         <button

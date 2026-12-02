@@ -146,8 +146,8 @@ const submit = (): void => {
                                     :class="[
                                         'rounded-md px-3 py-2 text-sm font-semibold text-white',
                                         form.processing
-                                            ? 'cursor-not-allowed bg-indigo-600 opacity-50'
-                                            : 'bg-indigo-600 hover:bg-indigo-500',
+                                            ? 'cursor-not-allowed bg-purple-600 opacity-50'
+                                            : 'bg-purple-600 hover:bg-purple-500',
                                     ]"
                                 >
                                     {{ t('shared.actions.add') }}

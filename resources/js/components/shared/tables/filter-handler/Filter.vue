@@ -1,22 +1,19 @@
 <script setup lang="ts">
-import type { EmitSelectFilterType } from '@/types/admin/types/EmitSelectFilterType';
 import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 
 const {
-    modelValue,
     label,
     options,
 }: {
-    modelValue: boolean | number | string;
     label: string;
     options: OptionInterface<number | string>[];
 } = defineProps<{
-    modelValue: boolean | number | string;
     label: string;
     options: OptionInterface<number | string>[];
 }>();
 
-const emit: EmitSelectFilterType = defineEmits<EmitSelectFilterType>();
+// A filter nobody picked yet has no value, and shows the empty option.
+const selected = defineModel<boolean | number | string | undefined>();
 
 const onChange = (event: Event): void => {
     const target = event.target as HTMLSelectElement;
@@ -27,7 +24,7 @@ const onChange = (event: Event): void => {
             String(option.value) === value,
     );
 
-    emit('update:modelValue', match ? match.value : value);
+    selected.value = match ? match.value : value;
 };
 </script>
 
@@ -36,7 +33,7 @@ const onChange = (event: Event): void => {
         <label class="block text-xs text-shade-400">{{ label }}</label>
         <select
             class="mt-1 w-full rounded-md border border-ink/10 bg-shade-900/60 px-2 py-1.5 text-sm text-ink placeholder-shade-500 focus:border-purple-500 focus:ring-purple-500 focus:outline-hidden"
-            :value="modelValue"
+            :value="selected ?? ''"
             @change="onChange"
         >
             <option value="">-</option>

@@ -20,14 +20,6 @@ const selected: Ref<Record<string, boolean | number | string>> = ref({});
 
 const filtersAreEmpty = (): boolean => Object.keys(filters).length === 0;
 
-const getSelected = (name: string): boolean | number | string | '' => {
-    return selected.value[name] ?? '';
-};
-
-const onUpdate = (name: string, value: boolean | number | string): void => {
-    selected.value[name] = value;
-};
-
 const isSet = (value: undefined | null | boolean | number | string): boolean =>
     value !== '' && value !== undefined && value !== null;
 
@@ -237,8 +229,7 @@ onBeforeUnmount((): void => {
 
                 <div v-else v-for="(options, name) in filters" :key="name">
                     <Filter
-                        :modelValue="getSelected(name)"
-                        @update:modelValue="onUpdate(name, $event)"
+                        v-model="selected[name]"
                         :label="formatLabel(name)"
                         :options="options"
                     />

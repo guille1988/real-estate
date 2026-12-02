@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useId } from 'vue';
 
+import { appName } from '@/lib/appName';
+
 withDefaults(
     defineProps<{
         width?: number;
@@ -16,7 +18,6 @@ withDefaults(
 const id: string = useId();
 const gradientId: string = `${id}-gradient`;
 const doorId: string = `${id}-door`;
-const appName: string = import.meta.env.VITE_APP_NAME || 'Laravel';
 </script>
 
 <template>

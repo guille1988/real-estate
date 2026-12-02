@@ -13,6 +13,7 @@ import RealEstateIcon from '@/components/icons/RealEstateIcon.vue';
 import TurtleIcon from '@/components/icons/TurtleIcon.vue';
 import AppearanceSwitcher from '@/components/shared/appearance/AppearanceSwitcher.vue';
 import LocaleSwitcher from '@/components/shared/locale/LocaleSwitcher.vue';
+import { appName } from '@/lib/appName';
 import { t } from '@/lib/translations';
 import { update } from '@/routes/locale';
 import { PageEnum } from '@/types/app/enums/PageEnum';
@@ -67,7 +68,7 @@ const isNotPage = (page: PageEnum): boolean => !isPage(page);
                     class="flex items-center"
                 >
                     <RealEstateIcon />
-                    <span class="ml-4 text-xl font-bold">Real Estate</span>
+                    <span class="ml-4 text-xl font-bold">{{ appName }}</span>
                 </Link>
             </div>
 

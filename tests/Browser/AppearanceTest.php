@@ -20,6 +20,52 @@ const PICK_AND_WAIT = <<<'JS'
     })
     JS;
 
+/*
+ * Loads the page about as the first page of a frame whose theme of the system the test controls:
+ * the frame gets a matchMedia() of its own before the app starts, and the test tells it when the
+ * system turns light and then dark again, saying each time whether the page is painted dark.
+ */
+const FIRST_PAGE_WITH_CONTROLLED_SYSTEM = <<<'JS'
+    (url) => fetch(url).then((response) => response.text()).then((html) => new Promise((resolve) => {
+        const controlledSystem = `<script>
+            const listeners = [];
+            window.systemIsDark = true;
+            window.matchMedia = (query) => ({
+                get matches() { return window.systemIsDark; },
+                media: query,
+                addEventListener: (type, listener) => listeners.push(listener),
+                removeEventListener: () => {},
+            });
+            window.changeSystem = (dark) => {
+                window.systemIsDark = dark;
+                listeners.forEach((listener) => listener());
+            };
+        <\/script>`;
+        const frame = document.createElement('iframe');
+
+        frame.srcdoc = html.replace('<head>', '<head>' + controlledSystem);
+        frame.addEventListener('load', () => {
+            const frameWindow = frame.contentWindow;
+            const isDark = () => frameWindow.document.documentElement.classList.contains('dark');
+
+            const waitForApp = () => {
+                if (!frameWindow.document.querySelector('header')) {
+                    return setTimeout(waitForApp, 50);
+                }
+
+                frameWindow.changeSystem(false);
+                const afterLight = isDark();
+
+                frameWindow.changeSystem(true);
+                resolve({ afterLight, afterDark: isDark() });
+            };
+
+            waitForApp();
+        });
+        document.body.appendChild(frame);
+    }))
+    JS;
+
 it('follows the appearance of the system while the visitor picks none', function (): void {
     $darkPage = visit(route('home'))->inDarkMode();
     $lightPage = visit(route('home'))->inLightMode();
@@ -43,6 +89,22 @@ it('paints the public site in the appearance a visitor picks at once, and keeps 
 
     expect($page->script(IS_DARK))->toBeFalse();
 });
+
+it('repaints the first page on a change of the system only when it follows the system', function (AppearanceEnum $saved, bool $darkAfterLight, bool $darkAfterDark): void {
+    $page = visit(route('home'))
+        ->inDarkMode()
+        ->assertSee(__('layout.nav.about'));
+
+    $page->script("document.cookie = 'preferredAppearance={$saved->toFrontend()}; path=/'");
+
+    // Pest changes the theme of the system only when it opens a page, so the page runs in a frame whose system the test controls.
+    $result = $page->script('('.FIRST_PAGE_WITH_CONTROLLED_SYSTEM.")('".route('about', absolute: false)."')");
+
+    expect($result)->toBe(['afterLight' => $darkAfterLight, 'afterDark' => $darkAfterDark]);
+})->with([
+    'picked light' => [AppearanceEnum::Light, false, false],
+    'follows the system' => [AppearanceEnum::System, false, true],
+]);
 
 it('paints the panel in the appearance its administrator picks, and leaves the public site in its own', function (): void {
     $administrator = User::factory()

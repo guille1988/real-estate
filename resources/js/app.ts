@@ -59,7 +59,10 @@ void createInertiaApp({
                 return PublicLayout;
         }
     },
-    withApp: (app: App, { ssr }: { ssr: boolean }): void => {
+    withApp: (
+        app: App,
+        { ssr, page }: { ssr: boolean; page: Page<SharedPageProps> },
+    ): void => {
         if (ssr) {
             return;
         }
@@ -75,7 +78,7 @@ void createInertiaApp({
             hideProgressBar: false,
         });
 
-        followSystemAppearance();
+        followSystemAppearance(page.props.appearance);
 
         /*
          * The server writes the language and paints the appearance of the first page; a visit

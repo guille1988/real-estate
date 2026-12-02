@@ -9,6 +9,7 @@ import SendIcon from '@/components/icons/SendIcon.vue';
 import FooterCategory from '@/components/layout/footer/FooterCategory.vue';
 import FooterSocialLink from '@/components/layout/footer/FooterSocialLink.vue';
 import CaptchaWidget from '@/components/shared/captcha/CaptchaWidget.vue';
+import { appName } from '@/lib/appName';
 import { clearErrorsLater } from '@/lib/errorHandling';
 import { sectionUrl } from '@/lib/section';
 import { t } from '@/lib/translations';
@@ -236,7 +237,7 @@ const socialLinks: SocialLinkInterface[] = [
                         <RealEstateIcon :width="32" :height="32" class="mr-2" />
                         <span
                             class="text-xl font-bold whitespace-nowrap text-ink"
-                            >Real Estate</span
+                            >{{ appName }}</span
                         >
                     </Link>
 

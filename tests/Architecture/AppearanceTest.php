@@ -33,3 +33,21 @@ it('paints the frontend with the colors of the appearance, never with a fixed gr
 
     expect($violations->all())->toBeEmpty($violations->toJson());
 });
+
+// A badge names its color by a word (`'indigo'`) so each type looks different; a class is never indigo.
+it('paints the accents of the frontend in the purple of the brand, never in indigo', function (): void {
+    $files = Finder::create()
+        ->files()
+        ->in(resource_path('js'))
+        ->name(['*.vue', '*.ts'])
+        ->notPath(['actions', 'routes/', 'wayfinder', 'lang/']);
+
+    $violations = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file): Collection {
+        return str($file->getContents())
+            ->matchAll('/[\w:-]*indigo-\d+(?:\/\d+)?/')
+            ->unique()
+            ->map(fn (string $class): string => $file->getRelativePathname().": $class");
+    });
+
+    expect($violations->all())->toBeEmpty($violations->toJson());
+});

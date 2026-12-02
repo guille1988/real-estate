@@ -153,6 +153,26 @@ it('writes the name of the brand always the same way, in every language and in t
     expect($violations->all())->toBeEmpty($violations->toJson());
 });
 
+it('takes the name of the brand in the frontend only from its own file', function (): void {
+    $brand = config()->string('app.name');
+
+    $files = Finder::create()
+        ->files()
+        ->in(resource_path('js'))
+        ->notPath(['actions', 'routes/', 'wayfinder', 'lang/'])
+        ->notName('appName.ts')
+        ->name(['*.vue', '*.ts']);
+
+    $violations = collect(iterator_to_array($files))
+        ->filter(function (SplFileInfo $file) use ($brand): bool {
+            return str($file->getContents())->contains([$brand, 'import.meta.env.VITE_APP_NAME']);
+        })
+        ->map->getRelativePathname()
+        ->values();
+
+    expect($violations->all())->toBeEmpty($violations->toJson());
+});
+
 it('translates every sentence the packages write, the same ones in every language', function (LocaleEnum $locale): void {
     $sentences = collect(File::json(lang_path("$locale->value.json")))
         ->keys()

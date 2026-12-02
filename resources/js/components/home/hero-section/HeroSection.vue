@@ -3,11 +3,11 @@ import { Link } from '@inertiajs/vue3';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
 
-import HeroSectionModal from '@/components/home/hero-section/hero-section-modal/HeroSectionModal.vue';
 import HeroSectionCard from '@/components/home/hero-section/HeroSectionCard.vue';
 import StatsCard from '@/components/home/hero-section/StatsCard.vue';
+import ContentModal from '@/components/shared/modals/content-modal/ContentModal.vue';
 import { sectionUrl } from '@/lib/section';
-import { t } from '@/lib/translations';
+import { content, t } from '@/lib/translations';
 import type { HeroSectionCardInterface } from '@/types/app/interfaces/HeroSectionCardInterface';
 import type { StatCardInterface } from '@/types/app/interfaces/StatCardInterface';
 
@@ -126,5 +126,9 @@ const openModal = (): void => {
         </div>
     </section>
 
-    <HeroSectionModal v-model="showModal" />
+    <ContentModal
+        v-model="showModal"
+        :title="content('modals').hero.title"
+        :items="content('modals').hero.items"
+    />
 </template>

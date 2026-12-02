@@ -1,23 +1,13 @@
 <script setup lang="ts">
 import { WhenMounted } from '@inertiajs/vue3';
-import type { EmitFn } from 'vue';
 
 import CloseModalIcon from '@/components/icons/CloseModalIcon.vue';
 import { t } from '@/lib/translations';
-import type { EmitInputFunctionType } from '@/types/app/types/EmitInputFunctionType';
 
-defineProps({
-    modelValue: {
-        type: Boolean,
-        required: true,
-    },
-});
-
-const emit: EmitFn<'update:modelValue'[]> =
-    defineEmits<EmitInputFunctionType>();
+const isOpen = defineModel<boolean>({ required: true });
 
 const closeModal = (): void => {
-    emit('update:modelValue', false);
+    isOpen.value = false;
 };
 </script>
 
@@ -30,7 +20,7 @@ const closeModal = (): void => {
         <Teleport to="#modal">
             <Transition>
                 <div
-                    v-if="modelValue"
+                    v-if="isOpen"
                     class="fixed inset-0 z-50 flex items-center justify-center p-4"
                 >
                     <div

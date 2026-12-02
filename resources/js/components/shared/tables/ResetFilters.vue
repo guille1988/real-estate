@@ -21,7 +21,7 @@ const resetFilters = (): void => {
         :title="t('shared.table.reset_filters')"
         :aria-label="t('shared.table.reset_filters')"
         @click="resetFilters"
-        class="block rounded-md bg-indigo-600 p-2 text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        class="block rounded-md bg-purple-600 p-2 text-white hover:bg-purple-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600"
     >
         <ArrowPathIcon class="size-5" aria-hidden="true" />
     </button>

@@ -3,9 +3,9 @@ import type { Ref } from 'vue';
 import { ref } from 'vue';
 
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import EffortlessPropertyManagementModal from '@/components/services/effortless-property-management/effortless-property-management-modal/EffortlessPropertyManagementModal.vue';
 import EffortlessPropertyManagementCard from '@/components/services/effortless-property-management/EffortlessPropertyManagementCard.vue';
-import { t } from '@/lib/translations';
+import ContentModal from '@/components/shared/modals/content-modal/ContentModal.vue';
+import { content, t } from '@/lib/translations';
 import type { EffortlessPropertyCardInterface } from '@/types/app/interfaces/EffortlessPropertyCardInterface';
 
 const firstThreeCards: EffortlessPropertyCardInterface[] = [
@@ -99,6 +99,10 @@ const openModal = (): void => {
             </div>
         </div>
 
-        <EffortlessPropertyManagementModal v-model="showModal" />
+        <ContentModal
+            v-model="showModal"
+            :title="content('modals').property_management.title"
+            :items="content('modals').property_management.items"
+        />
     </section>
 </template>

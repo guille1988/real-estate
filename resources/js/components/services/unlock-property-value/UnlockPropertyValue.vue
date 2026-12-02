@@ -3,9 +3,9 @@ import type { Ref } from 'vue';
 import { ref } from 'vue';
 
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import UnlockPropertyModal from '@/components/services/unlock-property-value/unlock-property-value-modal/UnlockPropertyModal.vue';
 import UnlockPropertyCard from '@/components/services/unlock-property-value/UnlockPropertyCard.vue';
-import { t } from '@/lib/translations';
+import ContentModal from '@/components/shared/modals/content-modal/ContentModal.vue';
+import { content, t } from '@/lib/translations';
 import type { UnlockPropertyCardInterface } from '@/types/app/interfaces/UnlockPropertyCardInterface';
 
 const firstThreeCards: UnlockPropertyCardInterface[] = [
@@ -95,6 +95,10 @@ const openModal = (): void => {
             </div>
         </div>
 
-        <UnlockPropertyModal v-model="showModal" />
+        <ContentModal
+            v-model="showModal"
+            :title="content('modals').property_value.title"
+            :items="content('modals').property_value.items"
+        />
     </section>
 </template>

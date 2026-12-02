@@ -16,7 +16,7 @@ const user: ComputedRef<UserInterface> = useAuthUser();
         <span class="sr-only">{{ t('admin.user_menu.open') }}</span>
         <img
             class="size-8 rounded-full bg-shade-800 outline -outline-offset-1 outline-ink/10"
-            :src="user.thumbnail ?? ''"
+            :src="user.thumbnail"
             alt=""
         />
         <span class="hidden lg:flex lg:items-center">

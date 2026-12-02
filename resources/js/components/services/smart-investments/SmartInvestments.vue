@@ -3,9 +3,9 @@ import type { Ref } from 'vue';
 import { ref } from 'vue';
 
 import ThreeStars from '@/components/icons/ThreeStarsIcon.vue';
-import SmartInvestmentsModal from '@/components/services/smart-investments/smart-investments-modal/SmartInvestmentsModal.vue';
 import SmartInvestmentsCard from '@/components/services/smart-investments/SmartInvestmentsCard.vue';
-import { t } from '@/lib/translations';
+import ContentModal from '@/components/shared/modals/content-modal/ContentModal.vue';
+import { content, t } from '@/lib/translations';
 import type { SmartInvestmentsCardInterface } from '@/types/app/interfaces/SmartInvestmentsCardInterface';
 
 const cards: SmartInvestmentsCardInterface[] = [
@@ -96,6 +96,10 @@ const openModal = (): void => {
             </div>
         </div>
 
-        <SmartInvestmentsModal v-model="showModal" />
+        <ContentModal
+            v-model="showModal"
+            :title="content('modals').smart_investments.title"
+            :items="content('modals').smart_investments.items"
+        />
     </section>
 </template>

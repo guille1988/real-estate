@@ -66,7 +66,7 @@ const changeClasses = (stat: StatsInterface): string => {
                     class="mt-1 flex items-baseline justify-between md:block lg:flex"
                 >
                     <div
-                        class="flex items-baseline text-2xl font-semibold text-indigo-600 dark:text-indigo-400"
+                        class="flex items-baseline text-2xl font-semibold text-purple-600 dark:text-purple-400"
                     >
                         {{ stat.stat }}
                         <span class="ml-2 text-sm font-medium text-shade-400">{{
