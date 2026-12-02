@@ -600,3 +600,31 @@ it('empties the cache of the site when several amenities are deleted at once', f
     expect(propertiesCache()->has('properties'))->toBeFalse()
         ->and(cache()->get('faq'))->toBe('the questions the public site has cached');
 });
+
+it('stores none of the amenities of a form when one of them fails, so sending it again repeats none', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    // The second amenity fails as a lost connection to the database would.
+    $created = 0;
+
+    Amenity::creating(function () use (&$created): void {
+        throw_if(++$created === 2, RuntimeException::class, 'The amenity could not be saved.');
+    });
+
+    actingAs($user)
+        ->post(route('admin.amenities.store'), [
+            'property' => $property->uuid,
+            'amenities' => [
+                ['description' => 'Private dock'],
+                ['description' => 'Swimming pool'],
+            ],
+        ])
+        ->assertServerError();
+
+    expect($property->amenities()->exists())->toBeFalse();
+});

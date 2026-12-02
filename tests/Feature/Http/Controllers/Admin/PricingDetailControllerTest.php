@@ -504,3 +504,32 @@ it('refuses to store a pricing detail whose price is outside the range the editi
     'above one hundred million' => [100_000_001],
     'more than the column holds' => [99_999_999_999],
 ]);
+
+it('stores none of the pricing details of a form when one of them fails, so sending it again repeats none', function (): void {
+    $user = User::factory()
+        ->admin()
+        ->create();
+
+    $property = Property::factory()
+        ->create();
+
+    // The second pricing detail fails as a lost connection to the database would.
+    $created = 0;
+
+    PricingDetail::creating(function () use (&$created): void {
+        throw_if(++$created === 2, RuntimeException::class, 'The pricing detail could not be saved.');
+    });
+
+    actingAs($user)
+        ->post(route('admin.pricing-details.store'), [
+            'property' => $property->uuid,
+            'category' => PricingDetailCategoryEnum::MonthlyCosts->toFrontend(),
+            'pricing_details' => [
+                ['name' => 'Property taxes', 'description' => 'Paid every month', 'price' => 100],
+                ['name' => 'Insurance', 'description' => 'Paid every year', 'price' => 200],
+            ],
+        ])
+        ->assertServerError();
+
+    expect($property->pricingDetails()->exists())->toBeFalse();
+});
