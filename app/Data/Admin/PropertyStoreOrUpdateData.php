@@ -23,5 +23,4 @@ final readonly class PropertyStoreOrUpdateData extends AbstractData
         public PropertyLocationEnum $location,
         public bool $isFeatured,
     ) {}
-
 }

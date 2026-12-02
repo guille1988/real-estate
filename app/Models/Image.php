@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Builders\ImageBuilder;
 use App\Enums\ImageFormatEnum;
 use App\Enums\ImageQualityEnum;
+use App\Exceptions\ImageNotDeletedException;
 use App\Policies\ImagePolicy;
 use Carbon\CarbonImmutable;
 use Database\Factories\ImageFactory;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 /**
  * @property-read int $id
@@ -101,15 +103,18 @@ final class Image extends Model
         return $this->is_default;
     }
 
+    /**
+     * @throws Throwable
+     */
     public function deleteCompletely(): void
     {
         $wasDeleted = Storage::disk('images')
             ->deleteDirectory($this->getFolderPath());
 
-        if ($wasDeleted) {
-            $this->delete();
-            $this->property->deleteFolderIfEmpty();
-        }
+        throw_unless($wasDeleted, ImageNotDeletedException::class);
+
+        $this->delete();
+        $this->property->deleteFolderIfEmpty();
     }
 
     /**

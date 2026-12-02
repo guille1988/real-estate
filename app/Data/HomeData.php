@@ -12,12 +12,12 @@ final readonly class HomeData extends AbstractData
 
     public function getCacheKey(): string
     {
-        $tag = 'featured_properties';
+        $key = 'featured_properties';
 
         if (is_int($this->page)) {
-            $tag .= "_page:$this->page";
+            $key .= "_page:$this->page";
         }
 
-        return $tag;
+        return $key;
     }
 }

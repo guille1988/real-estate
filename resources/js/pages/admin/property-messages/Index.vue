@@ -9,7 +9,7 @@ import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 defineProps<{
     propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;
     propertyTypes: OptionInterface<PropertyTypeEnum>[];
-    budget: OptionInterface<PropertyMessageBudgetEnum>[];
+    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
 }>();
 </script>
 
@@ -20,7 +20,7 @@ defineProps<{
         <Index
             :propertyMessages="propertyMessages"
             :propertyTypes="propertyTypes"
-            :budget="budget"
+            :budgets="budgets"
         />
     </div>
 </template>

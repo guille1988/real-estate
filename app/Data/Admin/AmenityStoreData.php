@@ -15,5 +15,4 @@ final readonly class AmenityStoreData extends AbstractData
          */
         public array $amenities,
     ) {}
-
 }

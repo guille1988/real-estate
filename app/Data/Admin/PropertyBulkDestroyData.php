@@ -14,5 +14,4 @@ final readonly class PropertyBulkDestroyData extends AbstractData
          */
         public array $uuids
     ) {}
-
 }

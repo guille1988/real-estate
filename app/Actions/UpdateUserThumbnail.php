@@ -10,7 +10,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 
-final class UpdateUserThumbnail
+final readonly class UpdateUserThumbnail
 {
     // A thumbnail is always shown small, so it is kept in the low quality only.
     public function execute(User $user, UploadedFile $thumbnail): void

@@ -33,7 +33,7 @@ final class PropertyMessageController
         return inertia()->render(PageEnum::AdminPropertyMessagesIndex, [
             'property_messages' => $propertyMessages,
             'property_types' => PropertyTypeEnum::toResponse(...),
-            'budget' => PropertyMessageBudgetEnum::toResponse(...),
+            'budgets' => PropertyMessageBudgetEnum::toResponse(...),
         ]);
     }
 

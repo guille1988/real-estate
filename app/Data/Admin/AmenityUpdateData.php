@@ -12,5 +12,4 @@ final readonly class AmenityUpdateData extends AbstractData
         public string $property,
         public string $description,
     ) {}
-
 }

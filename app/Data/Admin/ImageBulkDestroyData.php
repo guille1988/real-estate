@@ -14,5 +14,4 @@ final readonly class ImageBulkDestroyData extends AbstractData
          */
         public array $uuids
     ) {}
-
 }

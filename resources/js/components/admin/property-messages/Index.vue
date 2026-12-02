@@ -33,22 +33,22 @@ import type { OptionInterface } from '@/types/app/interfaces/OptionInterface';
 const {
     propertyMessages,
     propertyTypes,
-    budget,
+    budgets,
 }: {
     propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;
     propertyTypes: OptionInterface<PropertyTypeEnum>[];
-    budget: OptionInterface<PropertyMessageBudgetEnum>[];
+    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
 } = defineProps<{
     propertyMessages: PaginatedInterface<IndexPropertyMessageInterface>;
     propertyTypes: OptionInterface<PropertyTypeEnum>[];
-    budget: OptionInterface<PropertyMessageBudgetEnum>[];
+    budgets: OptionInterface<PropertyMessageBudgetEnum>[];
 }>();
 
 const filters: ComputedRef<Record<string, OptionInterface<number | string>[]>> =
     computed((): Record<string, OptionInterface<number | string>[]> => ({
         propertyType: propertyTypes,
         read: yesNoOptions(),
-        budget: budget,
+        budget: budgets,
     }));
 
 const badgeColorMapping: Record<string, string> = {

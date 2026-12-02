@@ -17,5 +17,4 @@ final readonly class PricingDetailStoreData extends AbstractData
          */
         public array $pricingDetails,
     ) {}
-
 }

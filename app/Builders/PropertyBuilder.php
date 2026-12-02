@@ -99,8 +99,7 @@ final class PropertyBuilder extends Builder
                     $query->where('area', '>=', $area->first())
                         ->when($area->count() > 1, function (self $subQuery) use ($area): void {
                             $subQuery->where('area', '<=', $area->last());
-                        }
-                        );
+                        });
                 },
             )->when(isset($data->isFeatured), function (self $query) use ($data): void {
                 $query->where('is_featured', $data->isFeatured);

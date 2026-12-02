@@ -14,7 +14,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertModelMissing;
 
-it('shows the property messages with the property types', function (): void {
+it('shows the property messages with the property types and the budgets', function (): void {
     $user = User::factory()
         ->admin()
         ->create();
@@ -24,7 +24,8 @@ it('shows the property messages with the property types', function (): void {
         ->assertInertia(function (Assert $page): void {
             $page->component(PageEnum::AdminPropertyMessagesIndex->value)
                 ->has('propertyMessages')
-                ->has('propertyTypes');
+                ->has('propertyTypes')
+                ->has('budgets', count(PropertyMessageBudgetEnum::cases()));
         });
 });
 

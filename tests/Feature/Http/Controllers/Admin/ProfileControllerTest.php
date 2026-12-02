@@ -250,7 +250,7 @@ it('signs out a session that was opened before the password changed', function (
 });
 
 it('rejects a thumbnail wider than six thousand pixels', function (): void {
-    Storage::fake('public');
+    Storage::fake('users');
 
     $user = User::factory()
         ->admin()

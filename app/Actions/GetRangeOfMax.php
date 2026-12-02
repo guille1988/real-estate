@@ -10,7 +10,7 @@ use App\Models\Property;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Number;
 
-final class GetRangeOfMax
+final readonly class GetRangeOfMax
 {
     /**
      * @return Collection<int, OptionData>
