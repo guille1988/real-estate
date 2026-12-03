@@ -42,39 +42,24 @@ final class AppServiceProvider extends ServiceProvider
     private function configureCache(): void
     {
         /*
-         * The cache unserializes no class but a paginator (config/cache.php), so a resource is kept
-         * as the array Inertia would send, with every nested resource resolved, and never with its
-         * models inside.
-         */
-        $toCacheable = function (mixed $value): mixed {
-            if (! $value instanceof JsonResource) {
-                return $value;
-            }
-
-            return collect()
-                ->fromJson($value->toJson())
-                ->all();
-        };
-
-        /*
          * Nothing is remembered forever: every item expires after the time to live of the
          * application, so what changes outside the panel corrects itself. An item that depends on
          * something the panel changes carries its tag.
          */
-        Repository::macro('rememberWithTtl', function (string $key, Closure $callback, ?CacheTagEnum $tag = null) use ($toCacheable): mixed {
+        Repository::macro('rememberWithTtl', function (string $key, Closure $callback, ?CacheTagEnum $tag = null): mixed {
             /** @var Repository $this */
             $store = isset($tag)
                 ? $this->tags($tag->value)
                 : $this;
 
-            return $store->remember($key, config()->integer('cache.ttl'), fn (): mixed => $toCacheable($callback()));
+            return $store->remember($key, config()->integer('cache.ttl'), fn (): mixed => $callback());
         });
 
         /*
          * A listing with no records is not kept: the pages nobody has, or the options of an empty
          * table, would stay in the cache as if they were real.
          */
-        Repository::macro('rememberUnlessEmpty', function (string $key, Closure $callback, ?CacheTagEnum $tag = null) use ($toCacheable): mixed {
+        Repository::macro('rememberUnlessEmpty', function (string $key, Closure $callback, ?CacheTagEnum $tag = null): mixed {
             /** @var Repository $this */
             $store = isset($tag)
                 ? $this->tags($tag->value)
@@ -86,7 +71,7 @@ final class AppServiceProvider extends ServiceProvider
                 return $cached;
             }
 
-            $value = $toCacheable($callback());
+            $value = $callback();
 
             return filled($value)
                 ? $this->rememberWithTtl($key, fn (): mixed => $value, $tag)

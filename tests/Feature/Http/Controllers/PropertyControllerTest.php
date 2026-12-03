@@ -11,6 +11,7 @@ use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyMessageBudgetEnum;
 use App\Enums\PropertyPriceRangeEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Http\Resources\IndexPropertyResource;
 use App\Models\Amenity;
 use App\Models\Image;
 use App\Models\PricingDetail;
@@ -467,7 +468,7 @@ it('keeps the options of the rooms in the cache only once a property exists', fu
     expect(propertiesCache()->has($key))->toBeTrue();
 });
 
-it('keeps the resolved records in the cache, not the models', function (): void {
+it('keeps the page of properties in the cache as its resources, each with its model', function (): void {
     Property::factory()
         ->create();
 
@@ -478,7 +479,7 @@ it('keeps the resolved records in the cache, not the models', function (): void 
 
     throw_unless($cachedProperties instanceof LengthAwarePaginator, 'The properties are not cached as a page.');
 
-    expect($cachedProperties->items())->each->toBeArray();
+    expect($cachedProperties->items())->each->toBeInstanceOf(IndexPropertyResource::class);
 });
 
 it('answers a page of properties from the cache until it expires, four hours later', function (): void {

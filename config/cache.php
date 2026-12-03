@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
-use Illuminate\Pagination\LengthAwarePaginator;
-
 return [
 
     /*
@@ -138,10 +135,6 @@ return [
     |
     */
 
-    // A cached listing is a paginator of arrays: these are the only objects it holds.
-    'serializable_classes' => [
-        LengthAwarePaginator::class,
-        EloquentCollection::class,
-    ],
+    'serializable_classes' => true,
 
 ];

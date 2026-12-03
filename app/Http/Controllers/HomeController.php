@@ -10,6 +10,7 @@ use App\Enums\PeopleGroupEnum;
 use App\Http\Requests\HomeRequest;
 use App\Http\Resources\IndexPropertyResource;
 use App\Models\Property;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Response;
 use Throwable;
@@ -26,9 +27,7 @@ final class HomeController
             fn (): LengthAwarePaginator => Property::query()
                 ->featured()
                 ->paginate(20, page: $data->page)
-                ->through(function (Property $property): array {
-                    return $property->toResource(IndexPropertyResource::class)->resolve();
-                }),
+                ->through(fn (Property $property): JsonResource => $property->toResource(IndexPropertyResource::class)),
             CacheTagEnum::Properties,
         );
 

@@ -20,6 +20,7 @@ use App\Models\Property;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
+use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
@@ -35,9 +36,7 @@ final class PropertyController
         $listing = fn (): LengthAwarePaginator => Property::query()
             ->search($data)
             ->paginate(20, page: $data->page)
-            ->through(function (Property $property): array {
-                return $property->toResource(IndexPropertyResource::class)->resolve();
-            });
+            ->through(fn (Property $property): JsonResource => $property->toResource(IndexPropertyResource::class));
 
         $properties = fn (): LengthAwarePaginator => $data->isCacheable()
             ? cache()->rememberUnlessEmpty($data->getCacheKey(), $listing, CacheTagEnum::Properties)
@@ -46,15 +45,15 @@ final class PropertyController
         // The options spell their numbers in the language of the page, so each language keeps its own.
         $locale = app()->getLocale();
 
-        $bathrooms = fn (): array => cache()->rememberUnlessEmpty(
+        $bathrooms = fn (): Collection => cache()->rememberUnlessEmpty(
             "bathrooms_range_$locale",
-            fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
+            fn (): Collection => $action->execute(PropertyRoomEnum::Bathrooms),
             CacheTagEnum::Properties,
         );
 
-        $bedrooms = fn (): array => cache()->rememberUnlessEmpty(
+        $bedrooms = fn (): Collection => cache()->rememberUnlessEmpty(
             "bedrooms_range_$locale",
-            fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
+            fn (): Collection => $action->execute(PropertyRoomEnum::Bedrooms),
             CacheTagEnum::Properties,
         );
 
@@ -93,7 +92,7 @@ final class PropertyController
         );
 
         return inertia()->render(PageEnum::PropertyDetails, [
-            'property' => fn (): array => $cachedProperty,
+            'property' => fn (): JsonResource => $cachedProperty,
         ]);
     }
 }

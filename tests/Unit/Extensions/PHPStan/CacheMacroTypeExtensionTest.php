@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Tests\Support\ProjectTypeInference;
 
-it('makes PHPStan infer what each cache macro gives back from its callback, an array for a resource, and mixed without one', function (): void {
+it('makes PHPStan infer what each cache macro gives back from its callback, a resource or any object included, and mixed without one', function (): void {
     $assertions = ProjectTypeInference::gatherAssertTypes(__DIR__.'/../../../Fixtures/PHPStan/cache-macro.php');
 
     $mismatches = array_filter(

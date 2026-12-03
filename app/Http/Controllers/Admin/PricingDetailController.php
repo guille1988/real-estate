@@ -58,7 +58,7 @@ final class PricingDetailController
         }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminPricingDetailsCreate, [
-            'properties' => fn (): array => $properties,
+            'properties' => fn (): ResourceCollection => $properties,
             'categories' => PricingDetailCategoryEnum::toResponse(...),
         ]);
     }
@@ -86,7 +86,7 @@ final class PricingDetailController
         return inertia()->render(PageEnum::AdminPricingDetailsEdit, [
             'pricing_detail' => fn (): JsonResource => $pricingDetail->toResource(EditPricingDetailResource::class),
             'categories' => PricingDetailCategoryEnum::toResponse(...),
-            'properties' => fn (): array => $properties,
+            'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
 

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\CacheTagEnum;
+use App\Http\Resources\IndexPropertyResource;
 use App\Models\Property;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\Json\ResourceCollection;
@@ -70,40 +71,51 @@ it('keeps a result that is not empty under its tag and answers from it the next 
         ->and(propertiesCache()->has('options'))->toBeTrue();
 });
 
-it('keeps a resource as the array it sends, with the resources inside it resolved too, the first time and from the cache', function (): void {
-    $resource = function (): JsonResource {
-        return JsonResource::make(['title' => 'A house', 'image' => JsonResource::make(['path' => 'a.webp'])]);
-    };
+it('keeps a resource as itself, with its model inside, the first time and from the cache', function (): void {
+    $property = Property::factory()
+        ->create();
 
-    $sent = ['title' => 'A house', 'image' => ['path' => 'a.webp']];
+    $resource = fn (): JsonResource => $property->toResource(IndexPropertyResource::class);
 
-    expect(cache()->rememberWithTtl('property', $resource))->toBe($sent)
-        ->and(cache()->rememberWithTtl('property', $resource))->toBe($sent)
-        ->and(cache()->rememberUnlessEmpty('listing', $resource))->toBe($sent)
-        ->and(cache()->rememberUnlessEmpty('listing', $resource))->toBe($sent);
+    $first = cache()->rememberWithTtl('property', $resource);
+    $cached = cache()->rememberWithTtl('property', $resource);
+
+    $cachedProperty = $cached->resource;
+
+    throw_unless($cachedProperty instanceof Property, 'The cache gave back no property.');
+
+    expect($first)->toBeInstanceOf(IndexPropertyResource::class)
+        ->and($cached)->toBeInstanceOf(IndexPropertyResource::class)
+        ->and($cachedProperty->uuid)->toBe($property->uuid);
 });
 
-it('gives back an empty collection of resources as an empty array, and keeps nothing', function (): void {
+it('gives back an empty collection of resources as it is, and keeps nothing', function (): void {
     $value = cache()->rememberUnlessEmpty('faq', fn (): ResourceCollection => JsonResource::collection([]));
 
-    expect($value)->toBe([])
+    expect($value)->toHaveCount(0)
         ->and(cache()->has('faq'))->toBeFalse();
 });
 
-it('keeps a listing as its paginator, which comes back from the cache with its rows', function (): void {
+it('keeps a listing as its paginator of resources, which comes back from the cache with its rows', function (): void {
     $property = Property::factory()
         ->create();
 
     $listing = fn (): LengthAwarePaginator => Property::query()
         ->paginate(20)
-        ->through(fn (Property $row): array => ['uuid' => $row->uuid]);
+        ->through(fn (Property $row): JsonResource => $row->toResource(IndexPropertyResource::class));
 
     cache()->rememberUnlessEmpty('listing', $listing);
 
     $cached = cache()->rememberUnlessEmpty('listing', $listing);
 
-    expect($cached->items())->toBe([['uuid' => $property->uuid]])
-        ->and($cached->total())->toBe(1);
+    $cachedRow = $cached->first();
+    $cachedProperty = $cachedRow?->resource;
+
+    throw_unless($cachedProperty instanceof Property, 'The cache gave back no property.');
+
+    expect($cached->total())->toBe(1)
+        ->and($cachedRow)->toBeInstanceOf(IndexPropertyResource::class)
+        ->and($cachedProperty->uuid)->toBe($property->uuid);
 });
 
 it('empties the items of a tag and leaves the others where they are', function (): void {

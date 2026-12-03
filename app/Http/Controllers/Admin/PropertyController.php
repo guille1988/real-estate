@@ -22,6 +22,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
+use Illuminate\Support\Collection;
 use Inertia\Response;
 use Throwable;
 
@@ -42,15 +43,15 @@ final class PropertyController
         // The options spell their numbers in the language of the page, so each language keeps its own.
         $locale = app()->getLocale();
 
-        $bathrooms = fn (): array => cache()->rememberUnlessEmpty(
+        $bathrooms = fn (): Collection => cache()->rememberUnlessEmpty(
             "bathrooms_range_$locale",
-            fn (): array => $action->execute(PropertyRoomEnum::Bathrooms)->toArray(),
+            fn (): Collection => $action->execute(PropertyRoomEnum::Bathrooms),
             CacheTagEnum::Properties,
         );
 
-        $bedrooms = fn (): array => cache()->rememberUnlessEmpty(
+        $bedrooms = fn (): Collection => cache()->rememberUnlessEmpty(
             "bedrooms_range_$locale",
-            fn (): array => $action->execute(PropertyRoomEnum::Bedrooms)->toArray(),
+            fn (): Collection => $action->execute(PropertyRoomEnum::Bedrooms),
             CacheTagEnum::Properties,
         );
 

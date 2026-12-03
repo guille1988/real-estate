@@ -50,7 +50,7 @@ final class ImageController
         }, CacheTagEnum::Properties);
 
         return inertia()->render(PageEnum::AdminImagesCreate, [
-            'properties' => fn (): array => $properties,
+            'properties' => fn (): ResourceCollection => $properties,
         ]);
     }
 
@@ -66,6 +66,9 @@ final class ImageController
         return back();
     }
 
+    /**
+     * @throws Throwable
+     */
     #[Authorize('destroy', 'image')]
     public function destroy(Image $image): RedirectResponse
     {

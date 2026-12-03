@@ -22,7 +22,7 @@
 
 ## Configuration
 
-- Nothing read back from storage rebuilds a PHP object an attacker could have shaped if the `APP_KEY` leaked: the session is stored as JSON (`'serialization' => 'json'` in `config/session.php`), and the cache unserializes only the classes of a cached listing (`'serializable_classes'` in `config/cache.php`: the paginator and its Eloquent collection of arrays). A resource is cached as the array it sends, which the cache macros do on their own; a model or any other object is never cached.
+- The session is stored as JSON (`'serialization' => 'json'` in `config/session.php`). The cache unserializes any class (`'serializable_classes' => true` in `config/cache.php`), so a resource, a paginator, a collection or a model is cached as it is and keeps its type; what keeps an attacker from shaping an object there is that only the application can write to Redis.
 - The `array` cache store of the tests serializes (`'serialize' => true`), so a test that reads from the cache fails as production would when something that cannot come back is cached.
 - The session cookie is sent only over HTTPS in production (`'secure'` defaults to `APP_ENV === 'production'`).
 - The `local` disk is private and is not served (`'serve' => false`): Laravel opens no `storage/{path}` route. The public files are served through the `public/storage` link.
