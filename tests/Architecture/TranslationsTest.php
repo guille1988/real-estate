@@ -62,11 +62,12 @@ it('leaves no text empty', function (LocaleEnum $locale): void {
     expect($emptyTexts->all())->toBeEmpty();
 })->with(LocaleEnum::cases());
 
-it('sends the user only messages that have a translation', function (): void {
+// A test that reads a text that does not exist would look for the key itself on the page and pass without checking anything.
+it('sends the user only messages that have a translation, and the tests read only those', function (): void {
     $files = Finder::create()
         ->files()
-        ->in([app_path(), base_path('routes'), base_path('bootstrap')])
-        ->exclude('cache')
+        ->in([app_path(), base_path('routes'), base_path('bootstrap'), base_path('tests')])
+        ->exclude(['cache', 'Fixtures'])
         ->name('*.php');
 
     $keys = Translations::of(LocaleEnum::English)->keys();
@@ -85,7 +86,7 @@ it('sends the user only messages that have a translation', function (): void {
             ->map(fn (string $key): string => $file->getRelativePathname().": $key");
     });
 
-    expect($violations->all())->toBeEmpty();
+    expect($violations->all())->toBeEmpty($violations->toJson());
 });
 
 it('keeps no text of the application that nothing uses', function (): void {

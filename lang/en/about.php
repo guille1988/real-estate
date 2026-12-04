@@ -3,15 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'About Us',
     'journey' => [
         'title' => 'Our Journey',
         'description' => "Our story is one of continuous growth and evolution. We started as a small team with big dreams, determined to create a real estate platform that transcended the ordinary. Over the years, we've expanded our reach, forged valuable partnerships, and gained the trust of countless clients.",
         'image' => 'Hand holding a model house',
-        'stats' => [
-            'customers' => 'Happy Customers',
-            'properties' => 'Properties For Clients',
-            'experience' => 'Years of Experience',
-        ],
     ],
     'values' => [
         'title' => 'Our Values',

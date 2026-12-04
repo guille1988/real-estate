@@ -72,4 +72,21 @@ return [
     'errors' => [
         'form' => 'Ci sono errori nel modulo. Controllalo e riprova.',
     ],
+    'carousel' => [
+        'previous' => 'Diapositiva precedente',
+        'next' => 'Diapositiva successiva',
+        'counter' => ':current di :total',
+        'go_to' => 'Vai alla diapositiva :number',
+    ],
+    'stats' => [
+        'customers' => 'Clienti soddisfatti',
+        'properties' => 'Immobili per i clienti',
+        'experience' => 'Anni di esperienza',
+    ],
+    'services' => [
+        'find_home' => 'Trova la tua casa',
+        'property_value' => 'Il valore del tuo immobile',
+        'property_management' => 'Gestione senza pensieri',
+        'smart_investments' => 'Investimenti intelligenti',
+    ],
 ];

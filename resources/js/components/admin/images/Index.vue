@@ -76,7 +76,7 @@ const markAsDefault = (uuid: string): void => {
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-base font-semibold text-ink">
-                    {{ t('admin.images.index.title') }}
+                    {{ t('admin.images.index.head') }}
                 </h1>
                 <p class="mt-2 text-sm text-shade-300">
                     {{ t('admin.images.index.description') }}
@@ -142,16 +142,16 @@ const markAsDefault = (uuid: string): void => {
                                     />
                                 </th>
                                 <TableHeader
-                                    :label="t('admin.columns.property')"
+                                    :label="t('admin.fields.property')"
                                     column="property"
                                     :sort="false"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.created_at')"
+                                    :label="t('admin.fields.created_at')"
                                     column="createdAt"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.updated_at')"
+                                    :label="t('admin.fields.updated_at')"
                                     column="updatedAt"
                                 />
                                 <TableHeader

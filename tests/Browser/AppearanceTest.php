@@ -40,7 +40,7 @@ it('paints the public site in the appearance a visitor picks at once, and keeps 
     expect($page->script($isDark))->toBeFalse();
 
     $page->navigate(route('about'))
-        ->assertSee(__('layout.nav.services'))
+        ->assertSee(__('services.head'))
         ->assertNoJavaScriptErrors();
 
     expect($page->script($isDark))->toBeFalse();
@@ -95,7 +95,7 @@ it('repaints the first page on a change of the system only when it follows the s
 
     $page = visit(route('home'))
         ->inDarkMode()
-        ->assertSee(__('layout.nav.about'));
+        ->assertSee(__('about.head'));
 
     $page->script("document.cookie = 'preferredAppearance={$saved->toFrontend()}; path=/'");
 
@@ -137,7 +137,7 @@ it('paints the panel in the appearance its administrator picks, and leaves the p
     expect($page->script($isDark))->toBeTrue();
 
     $page->navigate(route('home'))
-        ->assertSee(__('layout.nav.about'))
+        ->assertSee(__('about.head'))
         ->assertNoJavaScriptErrors();
 
     expect($page->script($isDark))->toBeFalse()
@@ -167,7 +167,7 @@ it('lets the person on the login of the panel pick an appearance, kept like the 
     expect($page->script($isDark))->toBeTrue();
 
     $page->navigate(route('home'))
-        ->assertSee(__('layout.nav.about'))
+        ->assertSee(__('about.head'))
         ->assertNoJavaScriptErrors();
 
     expect($page->script($isDark))->toBeTrue();

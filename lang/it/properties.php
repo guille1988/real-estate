@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Immobili',
     'search' => [
         'title' => "Trova l'immobile dei tuoi sogni",
         'description' => "Benvenuto in Real Estate, dove l'immobile dei tuoi sogni ti aspetta in ogni angolo del nostro splendido mondo. Esplora la nostra selezione di immobili, ognuno con una storia unica e l'occasione di ridefinire la tua vita. Con categorie per ogni sognatore, il tuo viaggio.",
@@ -19,8 +20,6 @@ return [
         'price' => 'Prezzo',
         'area' => 'Superficie',
         'featured' => 'In evidenza',
-        'yes' => 'Sì',
-        'no' => 'No',
     ],
     'list' => [
         'empty' => 'Nessun risultato.',

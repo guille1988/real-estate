@@ -14,7 +14,7 @@ const { amenity }: { amenity: ShowAmenityInterface } = defineProps<{
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-base font-semibold text-ink">
-                    {{ t('admin.amenities.show.title') }}
+                    {{ t('admin.amenities.show.head') }}
                 </h1>
                 <p class="mt-2 text-sm text-shade-300">
                     {{ t('admin.details') }}

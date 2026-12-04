@@ -128,7 +128,7 @@ onMounted((): void => {
                             }"
                             @click="previousSlide"
                             :disabled="!canGoBack"
-                            :aria-label="t('layout.carousel.previous')"
+                            :aria-label="t('shared.carousel.previous')"
                         >
                             <ChevronIcon
                                 :direction="ChevronDirectionEnum.Left"
@@ -142,7 +142,7 @@ onMounted((): void => {
                             }"
                             @click="nextSlide"
                             :disabled="!canGoForward"
-                            :aria-label="t('layout.carousel.next')"
+                            :aria-label="t('shared.carousel.next')"
                         >
                             <ChevronIcon
                                 :direction="ChevronDirectionEnum.Right"

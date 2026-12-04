@@ -3,16 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Services',
     'learn_more' => 'Learn More',
     'elevate' => [
         'title' => 'Elevate Your Real Estate Experience',
         'description' => 'Welcome to Real Estate, where your real estate aspirations meet expert guidance. Explore our comprehensive range of services, each designed to cater to your unique needs and dreams.',
-        'cards' => [
-            'find_home' => 'Find Your Dream Home',
-            'property_value' => 'Unlock Property Value',
-            'property_management' => 'Effortless Property Management',
-            'smart_investments' => 'Smart Investments, Informed Decisions',
-        ],
     ],
     'property_value' => [
         'title' => 'Unlock Property Value',

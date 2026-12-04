@@ -3,15 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'À propos',
     'journey' => [
         'title' => 'Notre parcours',
         'description' => "Notre histoire est celle d'une croissance et d'une évolution continues. Nous avons commencé comme une petite équipe aux grands rêves, déterminée à créer une plateforme immobilière hors du commun. Au fil des ans, nous avons élargi notre présence, noué des partenariats précieux et gagné la confiance de nombreux clients.",
         'image' => 'Main tenant une maquette de maison',
-        'stats' => [
-            'customers' => 'Clients satisfaits',
-            'properties' => 'Biens pour nos clients',
-            'experience' => "Années d'expérience",
-        ],
     ],
     'values' => [
         'title' => 'Nos valeurs',

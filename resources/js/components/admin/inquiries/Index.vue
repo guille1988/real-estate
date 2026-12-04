@@ -86,7 +86,7 @@ onUnmounted(stopListening);
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-base font-semibold text-ink">
-                    {{ t('admin.inquiries.index.title') }}
+                    {{ t('admin.inquiries.index.head') }}
                 </h1>
                 <p class="mt-2 text-sm text-shade-300">
                     {{ t('admin.inquiries.index.description') }}
@@ -144,24 +144,24 @@ onUnmounted(stopListening);
                                     />
                                 </th>
                                 <TableHeader
-                                    :label="t('admin.columns.property')"
+                                    :label="t('admin.fields.property')"
                                     column="property"
                                     :sort="false"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.first_name')"
+                                    :label="t('admin.fields.first_name')"
                                     column="firstName"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.last_name')"
+                                    :label="t('admin.fields.last_name')"
                                     column="lastName"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.email')"
+                                    :label="t('admin.fields.email')"
                                     column="email"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.phone')"
+                                    :label="t('admin.fields.phone')"
                                     column="phone"
                                     :sort="false"
                                 />

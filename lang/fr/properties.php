@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Propriétés',
     'search' => [
         'title' => 'Trouvez la propriété de vos rêves',
         'description' => "Bienvenue chez Real Estate, où la propriété de vos rêves vous attend aux quatre coins de notre beau monde. Parcourez notre sélection de propriétés, chacune avec son histoire et l'occasion de réinventer votre vie. Des catégories pour chaque rêveur, votre voyage.",
@@ -19,8 +20,6 @@ return [
         'price' => 'Prix',
         'area' => 'Surface',
         'featured' => 'En vedette',
-        'yes' => 'Oui',
-        'no' => 'Non',
     ],
     'list' => [
         'empty' => 'Aucun résultat.',

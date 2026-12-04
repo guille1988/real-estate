@@ -53,7 +53,7 @@ const {
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-base font-semibold text-ink">
-                    {{ t('admin.amenities.index.title') }}
+                    {{ t('admin.amenities.index.head') }}
                 </h1>
                 <p class="mt-2 text-sm text-shade-300">
                     {{ t('admin.amenities.index.description') }}
@@ -119,20 +119,20 @@ const {
                                     />
                                 </th>
                                 <TableHeader
-                                    :label="t('admin.columns.property')"
+                                    :label="t('admin.fields.property')"
                                     column="property"
                                     :sort="false"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.description')"
+                                    :label="t('admin.fields.description')"
                                     column="description"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.created_at')"
+                                    :label="t('admin.fields.created_at')"
                                     column="createdAt"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.updated_at')"
+                                    :label="t('admin.fields.updated_at')"
                                     column="updatedAt"
                                 />
                                 <TableHeader

@@ -21,22 +21,22 @@ import type { NavigationPagesInterface } from '@/types/app/interfaces/Navigation
 
 const navigationPages: NavigationPagesInterface[] = [
     {
-        name: 'layout.nav.home',
+        name: 'home.head',
         url: HomeController.url(),
         page: PageEnum.Home,
     },
     {
-        name: 'layout.nav.about',
+        name: 'about.head',
         url: AboutController.url(),
         page: PageEnum.About,
     },
     {
-        name: 'layout.nav.properties',
+        name: 'properties.head',
         url: PropertyController.index.url(),
         page: PageEnum.Properties,
     },
     {
-        name: 'layout.nav.services',
+        name: 'services.head',
         url: ServiceController.url(),
         page: PageEnum.Services,
     },

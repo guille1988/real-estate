@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 return [
     'auth' => [
+        'head' => 'Accedi',
         'email' => 'Indirizzo e-mail',
         'email_placeholder' => 'Inserisci la tua e-mail',
         'password' => 'Password',
@@ -14,11 +15,11 @@ return [
         'confirming' => 'Conferma...',
     ],
     'confirm_password' => [
-        'title' => 'Conferma la password',
+        'head' => 'Conferma la password',
         'description' => 'Questa parte del pannello ti chiede di nuovo la password prima di proseguire.',
     ],
     'two_factor_challenge' => [
-        'title' => 'Autenticazione a due fattori',
+        'head' => 'Autenticazione a due fattori',
         'recovery_description' => 'Inserisci uno dei codici di recupero salvati quando l’hai attivata.',
         'code_description' => 'Inserisci il codice a 6 cifre della tua app di autenticazione.',
         'recovery_code' => 'Codice di recupero',
@@ -31,7 +32,7 @@ return [
         'back' => 'Torna all’accesso',
     ],
     'profile' => [
-        'title' => 'Profilo',
+        'head' => 'Profilo',
         'description' => 'Queste informazioni vengono mostrate nel pannello di amministrazione.',
         'name' => 'Nome',
         'name_placeholder' => 'Inserisci il tuo nome',
@@ -70,15 +71,6 @@ return [
         'password_description' => 'Il secondo passaggio dell’accesso si cambia solo dopo la password.',
     ],
     'sidebar' => [
-        'dashboard' => 'Dashboard',
-        'properties' => 'Immobili',
-        'images' => 'Immagini',
-        'pricing_details' => 'Dettagli di prezzo',
-        'amenities' => 'Dotazioni',
-        'property_messages' => 'Messaggi sugli immobili',
-        'inquiries' => 'Richieste',
-        'contact_messages' => 'Messaggi di contatto',
-        'subscribers' => 'Iscritti',
         'system' => 'Sistema',
         'queue_monitor' => 'Monitor delle code',
         'close' => 'Chiudi il menu laterale',
@@ -90,6 +82,7 @@ return [
         'sign_out' => 'Esci',
     ],
     'dashboard' => [
+        'head' => 'Dashboard',
         'last_30_days' => 'Ultimi 30 giorni',
         'from' => 'su :stat',
         'versus' => 'contro :stat nei 30 giorni precedenti',
@@ -162,31 +155,15 @@ return [
         'empty' => 'Nessun messaggio lasciato.',
     ],
     'columns' => [
-        'title' => 'Titolo',
         'bathrooms' => 'Bagni',
         'bedrooms' => 'Camere',
-        'type' => 'Tipo',
-        'price' => 'Prezzo',
         'actions' => 'Azioni',
-        'property' => 'Immobile',
-        'created_at' => 'Creato il',
-        'updated_at' => 'Aggiornato il',
-        'name' => 'Nome',
-        'category' => 'Categoria',
-        'description' => 'Descrizione',
-        'first_name' => 'Nome',
-        'last_name' => 'Cognome',
-        'email' => 'E-mail',
         'read' => 'Letto',
-        'property_type' => 'Tipo di immobile',
-        'budget' => 'Budget',
-        'phone' => 'Telefono',
         'inquiry_type' => 'Tipo di richiesta',
-        'source' => 'Origine',
     ],
     'properties' => [
         'index' => [
-            'title' => 'Immobili',
+            'head' => 'Immobili',
             'description' => 'Tutti gli immobili',
             'add' => 'Aggiungi immobile',
             'featured' => 'In evidenza',
@@ -195,12 +172,12 @@ return [
             'bulk_deleted' => 'Gli immobili sono stati eliminati.',
         ],
         'create' => [
-            'title' => 'Crea immobile',
+            'head' => 'Crea immobile',
             'description' => 'Aggiungi un nuovo immobile',
             'created' => 'Immobile creato.',
         ],
         'edit' => [
-            'title' => 'Modifica immobile',
+            'head' => 'Modifica immobile',
             'description' => 'Modifica un immobile',
             'updated' => 'Immobile aggiornato.',
         ],
@@ -210,7 +187,7 @@ return [
     ],
     'images' => [
         'index' => [
-            'title' => 'Immagini',
+            'head' => 'Immagini',
             'description' => 'Tutte le immagini degli immobili',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare le immagini selezionate? L’operazione non si può annullare.',
             'bulk_deleted' => 'Le immagini sono state eliminate.',
@@ -221,7 +198,7 @@ return [
             'marked_as_default' => 'L’immagine ora è la principale.',
         ],
         'create' => [
-            'title' => 'Carica immagini',
+            'head' => 'Carica immagini',
             'description' => 'Aggiungi immagini a un immobile',
             'list' => 'Immagini',
             'add' => 'Aggiungi',
@@ -236,14 +213,14 @@ return [
     ],
     'pricing_details' => [
         'index' => [
-            'title' => 'Dettagli di prezzo',
+            'head' => 'Dettagli di prezzo',
             'description' => 'Tutti i dettagli di prezzo degli immobili.',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare i dettagli di prezzo selezionati? L’operazione non si può annullare.',
             'bulk_deleted' => 'I dettagli di prezzo sono stati eliminati.',
             'add' => 'Aggiungi dettagli',
         ],
         'create' => [
-            'title' => 'Crea dettagli di prezzo',
+            'head' => 'Crea dettagli di prezzo',
             'description' => 'Aggiungi dettagli di prezzo a un immobile',
             'list' => 'Dettagli di prezzo',
             'empty' => 'Nessun dettaglio di prezzo aggiunto.',
@@ -252,7 +229,7 @@ return [
             'created' => 'Dettagli di prezzo creati.',
         ],
         'edit' => [
-            'title' => 'Modifica dettaglio di prezzo',
+            'head' => 'Modifica dettaglio di prezzo',
             'description' => 'Modifica un dettaglio di prezzo',
             'updated' => 'Dettaglio di prezzo aggiornato.',
         ],
@@ -262,14 +239,14 @@ return [
     ],
     'amenities' => [
         'index' => [
-            'title' => 'Dotazioni',
+            'head' => 'Dotazioni',
             'description' => 'Tutte le dotazioni degli immobili.',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare le dotazioni selezionate? L’operazione non si può annullare.',
             'bulk_deleted' => 'Le dotazioni sono state eliminate.',
             'add' => 'Aggiungi dotazioni',
         ],
         'create' => [
-            'title' => 'Crea dotazioni',
+            'head' => 'Crea dotazioni',
             'description' => 'Aggiungi dotazioni a un immobile',
             'list' => 'Dotazioni',
             'empty' => 'Nessuna dotazione aggiunta.',
@@ -278,50 +255,50 @@ return [
             'created' => 'Dotazioni create.',
         ],
         'edit' => [
-            'title' => 'Modifica dotazione',
+            'head' => 'Modifica dotazione',
             'description' => 'Modifica una dotazione',
             'updated' => 'Dotazione aggiornata.',
         ],
         'show' => [
-            'title' => 'Dotazione',
+            'head' => 'Dotazione',
         ],
     ],
     'property_messages' => [
         'index' => [
-            'title' => 'Messaggi sugli immobili',
+            'head' => 'Messaggi sugli immobili',
             'description' => 'Tutti i messaggi sugli immobili.',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare i messaggi selezionati? L’operazione non si può annullare.',
             'bulk_deleted' => 'I messaggi sugli immobili sono stati eliminati.',
         ],
         'show' => [
-            'title' => 'Messaggio sull’immobile',
+            'head' => 'Messaggio sull’immobile',
         ],
     ],
     'inquiries' => [
         'index' => [
-            'title' => 'Richieste',
+            'head' => 'Richieste',
             'description' => 'Tutte le richieste sugli immobili.',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare le richieste selezionate? L’operazione non si può annullare.',
             'bulk_deleted' => 'Le richieste sono state eliminate.',
         ],
         'show' => [
-            'title' => 'Richiesta',
+            'head' => 'Richiesta',
         ],
     ],
     'contact_messages' => [
         'index' => [
-            'title' => 'Messaggi di contatto',
+            'head' => 'Messaggi di contatto',
             'description' => 'Tutti i messaggi di contatto.',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare i messaggi selezionati? L’operazione non si può annullare.',
             'bulk_deleted' => 'I messaggi di contatto sono stati eliminati.',
         ],
         'show' => [
-            'title' => 'Messaggio di contatto',
+            'head' => 'Messaggio di contatto',
         ],
     ],
     'subscribers' => [
         'index' => [
-            'title' => 'Iscritti',
+            'head' => 'Iscritti',
             'description' => 'Tutti gli iscritti',
             'confirm_bulk_delete' => 'Vuoi davvero eliminare gli iscritti selezionati? L’operazione non si può annullare.',
             'bulk_deleted' => 'Gli iscritti sono stati eliminati.',

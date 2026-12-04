@@ -13,7 +13,7 @@ use Symfony\Component\Finder\SplFileInfo;
 final class Translations
 {
     /**
-     * Every text of a language, under its full key (`heads.about`, `faq.searching.items.0.subtitle`).
+     * Every text of a language, under its full key (`about.head`, `faq.searching.items.0.subtitle`).
      *
      * @return Collection<string, string>
      */

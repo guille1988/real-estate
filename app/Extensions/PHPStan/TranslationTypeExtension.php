@@ -98,7 +98,7 @@ final class TranslationTypeExtension implements ExpressionTypeResolverExtension
     }
 
     /**
-     * Every English text, under its full key (`heads.about`).
+     * Every English text, under its full key (`about.head`).
      *
      * @return array<string, mixed>
      */

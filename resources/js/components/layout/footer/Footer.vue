@@ -23,7 +23,7 @@ import type { SocialLinkInterface } from '@/types/app/interfaces/SocialLinkInter
 const footerCategories: FooterCategoryInterface[] = [
     {
         id: 1,
-        title: 'layout.footer.home.title',
+        title: 'home.head',
         links: [
             {
                 id: 1,
@@ -44,7 +44,7 @@ const footerCategories: FooterCategoryInterface[] = [
     },
     {
         id: 2,
-        title: 'layout.footer.about.title',
+        title: 'about.head',
         links: [
             {
                 id: 1,
@@ -75,7 +75,7 @@ const footerCategories: FooterCategoryInterface[] = [
     },
     {
         id: 3,
-        title: 'layout.footer.properties.title',
+        title: 'properties.head',
         links: [
             {
                 id: 1,
@@ -91,7 +91,7 @@ const footerCategories: FooterCategoryInterface[] = [
     },
     {
         id: 4,
-        title: 'layout.footer.services.title',
+        title: 'services.head',
         links: [
             {
                 id: 1,
@@ -117,7 +117,7 @@ const footerCategories: FooterCategoryInterface[] = [
     },
     {
         id: 5,
-        title: 'layout.footer.contact.title',
+        title: 'contact.head',
         links: [
             {
                 id: 1,

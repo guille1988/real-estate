@@ -3,11 +3,8 @@
 declare(strict_types=1);
 
 return [
+    'description' => 'Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.',
     'nav' => [
-        'home' => 'Home',
-        'about' => 'About Us',
-        'properties' => 'Properties',
-        'services' => 'Services',
         'contact' => 'Contact Us',
         'toggle_menu' => 'Toggle menu',
     ],
@@ -24,13 +21,11 @@ return [
             'subscribed' => 'Thanks for subscribing!',
         ],
         'home' => [
-            'title' => 'Home',
             'featured_properties' => 'Featured Properties',
             'testimonials' => 'Testimonials',
             'faq' => "FAQ's",
         ],
         'about' => [
-            'title' => 'About Us',
             'journey' => 'Our Journey',
             'values' => 'Our Values',
             'achievements' => 'Our Achievements',
@@ -38,28 +33,20 @@ return [
             'clients' => 'Our Clients',
         ],
         'properties' => [
-            'title' => 'Properties',
             'search' => 'Find Your Dream Property',
             'make_it_happen' => 'Make It Happen',
         ],
         'services' => [
-            'title' => 'Services',
             'elevate_experience' => 'Elevate Experience',
             'property_value' => 'Property Value',
             'property_management' => 'Property Management',
             'smart_investments' => 'Smart Investments',
         ],
         'contact' => [
-            'title' => 'Contact Us',
             'form' => 'Contact Form',
             'offices' => 'Our Offices',
         ],
         'rights' => '©:year Real Estate. All Rights Reserved',
-    ],
-    'carousel' => [
-        'previous' => 'Previous slide',
-        'next' => 'Next slide',
-        'counter' => ':current of :total',
     ],
     'modal' => [
         'close' => 'Close modal',

@@ -3,23 +3,13 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Home',
     'hero' => [
         'title' => "Scopri l'immobile dei tuoi sogni con Real Estate",
         'description' => "La ricerca dell'immobile perfetto inizia qui. Esplora i nostri annunci per trovare la casa che corrisponde ai tuoi sogni.",
         'learn_more' => 'Scopri di più',
         'browse' => 'Vedi gli immobili',
         'image' => 'Edificio moderno blu',
-        'stats' => [
-            'customers' => 'Clienti soddisfatti',
-            'properties' => 'Immobili per i clienti',
-            'experience' => 'Anni di esperienza',
-        ],
-        'cards' => [
-            'find_home' => 'Trova la tua casa',
-            'property_value' => 'Il valore del tuo immobile',
-            'property_management' => 'Gestione senza pensieri',
-            'smart_investments' => 'Investimenti intelligenti',
-        ],
     ],
     'properties' => [
         'empty' => 'Nessun risultato trovato.',

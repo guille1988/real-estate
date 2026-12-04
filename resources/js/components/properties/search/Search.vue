@@ -71,8 +71,8 @@ const filterCards: ComputedRef<SearchFilterCardInterface[]> = computed(
             icon: 'ThunderIcon',
             label: 'properties.filters.featured',
             options: [
-                { label: t('properties.filters.yes'), value: true },
-                { label: t('properties.filters.no'), value: false },
+                { label: t('shared.filters.yes'), value: true },
+                { label: t('shared.filters.no'), value: false },
             ],
         },
     ],

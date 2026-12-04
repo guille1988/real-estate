@@ -19,17 +19,17 @@ const statCards: StatCardInterface[] = [
     {
         id: 1,
         stat: '100+',
-        description: 'home.hero.stats.customers',
+        description: 'shared.stats.customers',
     },
     {
         id: 2,
         stat: '10k+',
-        description: 'home.hero.stats.properties',
+        description: 'shared.stats.properties',
     },
     {
         id: 3,
         stat: '16+',
-        description: 'home.hero.stats.experience',
+        description: 'shared.stats.experience',
     },
 ];
 
@@ -38,25 +38,25 @@ const heroCards: HeroSectionCardInterface[] = [
         id: 1,
         url: sectionUrl('search-property'),
         icon: 'HouseIcon',
-        description: 'home.hero.cards.find_home',
+        description: 'shared.services.find_home',
     },
     {
         id: 2,
         url: sectionUrl('unlock-property-value'),
         icon: 'DollarSignIcon',
-        description: 'home.hero.cards.property_value',
+        description: 'shared.services.property_value',
     },
     {
         id: 3,
         url: sectionUrl('effortless-property-management'),
         icon: 'BuildingIcon',
-        description: 'home.hero.cards.property_management',
+        description: 'shared.services.property_management',
     },
     {
         id: 4,
         url: sectionUrl('smart-investments'),
         icon: 'LampIcon',
-        description: 'home.hero.cards.smart_investments',
+        description: 'shared.services.smart_investments',
     },
 ];
 

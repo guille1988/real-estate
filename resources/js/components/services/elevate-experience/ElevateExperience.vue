@@ -14,25 +14,25 @@ const cards: HeroSectionCardInterface[] = [
         id: 1,
         url: PropertyController.index.url(),
         icon: 'HouseIcon',
-        description: 'services.elevate.cards.find_home',
+        description: 'shared.services.find_home',
     },
     {
         id: 2,
         url: getServiceSection('#unlock-property-value'),
         icon: 'DollarSignIcon',
-        description: 'services.elevate.cards.property_value',
+        description: 'shared.services.property_value',
     },
     {
         id: 3,
         url: getServiceSection('#effortless-property-management'),
         icon: 'BuildingIcon',
-        description: 'services.elevate.cards.property_management',
+        description: 'shared.services.property_management',
     },
     {
         id: 4,
         url: getServiceSection('#smart-investments'),
         icon: 'LampIcon',
-        description: 'services.elevate.cards.smart_investments',
+        description: 'shared.services.smart_investments',
     },
 ];
 </script>

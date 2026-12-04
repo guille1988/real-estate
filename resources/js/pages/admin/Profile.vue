@@ -71,7 +71,7 @@ const submit = (): void => {
                     <div>
                         <div>
                             <h2 class="text-base/7 font-semibold text-ink">
-                                {{ t('admin.profile.title') }}
+                                {{ t('admin.profile.head') }}
                             </h2>
                             <p class="mt-1 max-w-2xl text-sm/6 text-shade-400">
                                 {{ t('admin.profile.description') }}

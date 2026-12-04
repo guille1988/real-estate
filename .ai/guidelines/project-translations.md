@@ -10,7 +10,13 @@
 - The backend writes a text with `__('group.key')`; `TranslationTypeExtension` (PHPStan) reads the key in `lang/en` and types it `non-empty-string`. An enum that the frontend receives as an option gives its label from `title()`, translated there. A form gets its messages from Laravel's `validation.php`: the name of every field is in its `attributes`, and the messages of a list (`:ordinal-position`) in `custom`.
 - `tests/Architecture/TranslationsTest.php` fails when a language lacks a key or has one more, a placeholder differs, a text is empty, the backend asks for a key that does not exist or a key is used by nothing.
 
-## The language of each visitor
+## The title of each page
+
+- The title of a page lives in the translation file of its section, as the `head` key of that page (`about.head`, `admin.properties.create.head`, `admin.profile.head`); there is no file of heads. `PageHeads::getHead()` gives it to the tab of the browser, and the page, the menu of the site or of the panel and the footer show that same key, so the tab and what the page says can never differ. A new page adds its key there and its line to the `match` of `PageHeads`.
+- When another key says the same as a title in the same role (the title of the page, an item of a menu), that key is deleted and the place reads `head`. A button that happens to say the same, or something close, keeps its own key, because it invites to do something and can change on its own (`layout.nav.contact`, "Contactanos", next to `contact.head`, "Contacto").
+- A page that takes its title from its record (a property, a pricing detail) has a class of `app/Extensions/Head/Heads` instead of a key.
+- A column of a table of the panel names a value of the record, so it reads the name of that field (`admin.fields.price`); it has a key of its own in `admin.columns` only when it says something else: a column that is not a field (`actions`, `read`) or a shorter name some language needs (`bathrooms` is `SdB` in French).
+- The description search engines show for a page with none of its own is `layout.description`. It says today what the hero of the home says, but it keeps its own key: one is for search engines and the other for the page.
 
 - The public site and the panel keep a language each, picked from `components/shared/locale/LocaleSwitcher.vue`: the site keeps it in the cookie `preferredLocale` (not encrypted, so the 404 of an address with no route reads it too), the panel in `users.locale`. Until one is picked, the language is the browser's, and English when the browser asks for none of the four. `App\Actions\GetLocale` decides it and `HandlePreferencesMiddleware` applies it to the request and shares it as the prop `locale`.
 - The numbers follow the language, so the validator writes the position of an item of a list in it. The prices are the exception: they are dollars, written the American way in every language (`locale: LocaleEnum::English->value`).

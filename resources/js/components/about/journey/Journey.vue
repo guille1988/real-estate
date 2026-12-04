@@ -13,17 +13,17 @@ const cards: JourneyCardInterface[] = [
     {
         id: 1,
         title: '200+',
-        subtitle: 'about.journey.stats.customers',
+        subtitle: 'shared.stats.customers',
     },
     {
         id: 2,
         title: '10K+',
-        subtitle: 'about.journey.stats.properties',
+        subtitle: 'shared.stats.properties',
     },
     {
         id: 3,
         title: '16+',
-        subtitle: 'about.journey.stats.experience',
+        subtitle: 'shared.stats.experience',
     },
 ];
 </script>

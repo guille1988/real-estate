@@ -3,11 +3,8 @@
 declare(strict_types=1);
 
 return [
+    'description' => 'Votre chemin vers la propriété idéale commence ici. Parcourez nos annonces pour trouver la maison qui correspond à vos rêves.',
     'nav' => [
-        'home' => 'Accueil',
-        'about' => 'À propos',
-        'properties' => 'Propriétés',
-        'services' => 'Services',
         'contact' => 'Contact',
         'toggle_menu' => 'Ouvrir ou fermer le menu',
     ],
@@ -24,13 +21,11 @@ return [
             'subscribed' => 'Merci pour votre abonnement !',
         ],
         'home' => [
-            'title' => 'Accueil',
             'featured_properties' => 'Propriétés en vedette',
             'testimonials' => 'Témoignages',
             'faq' => 'FAQ',
         ],
         'about' => [
-            'title' => 'À propos',
             'journey' => 'Notre parcours',
             'values' => 'Nos valeurs',
             'achievements' => 'Nos réussites',
@@ -38,28 +33,20 @@ return [
             'clients' => 'Nos clients',
         ],
         'properties' => [
-            'title' => 'Propriétés',
             'search' => 'Trouver un bien',
             'make_it_happen' => 'Concrétisez votre projet',
         ],
         'services' => [
-            'title' => 'Services',
             'elevate_experience' => 'Une meilleure expérience',
             'property_value' => 'Valeur du bien',
             'property_management' => 'Gestion locative',
             'smart_investments' => 'Investissements avisés',
         ],
         'contact' => [
-            'title' => 'Contact',
             'form' => 'Formulaire de contact',
             'offices' => 'Nos bureaux',
         ],
         'rights' => '©:year Real Estate. Tous droits réservés',
-    ],
-    'carousel' => [
-        'previous' => 'Diapositive précédente',
-        'next' => 'Diapositive suivante',
-        'counter' => ':current sur :total',
     ],
     'modal' => [
         'close' => 'Fermer la fenêtre',

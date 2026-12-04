@@ -22,7 +22,7 @@ final readonly class ConfigurePageHead
         $head = $this->pageHeads->getHead($page);
 
         // The default description is written here, where the language of the visitor is already known.
-        $this->head->description(__('heads.description'));
+        $this->head->description(__('layout.description'));
 
         match (true) {
             is_null($head) => null,

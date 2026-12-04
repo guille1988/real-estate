@@ -31,7 +31,7 @@ const submit = (): void => {
     >
         <div class="w-full max-w-sm">
             <h1 class="text-base/7 font-semibold">
-                {{ t('admin.confirm_password.title') }}
+                {{ t('admin.confirm_password.head') }}
             </h1>
             <p class="mt-1 text-sm/6 text-shade-400">
                 {{ t('admin.confirm_password.description') }}

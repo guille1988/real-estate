@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Properties',
     'search' => [
         'title' => 'Find Your Dream Property',
         'description' => 'Welcome to Real Estate, where your dream property awaits in every corner of our beautiful world. Explore our curated selection of properties, each offering a unique story and a chance to redefine your life. With categories to suit every dreamer, your journey.',
@@ -19,8 +20,6 @@ return [
         'price' => 'Pricing Range',
         'area' => 'Property Size',
         'featured' => 'Featured',
-        'yes' => 'Yes',
-        'no' => 'No',
     ],
     'list' => [
         'empty' => 'No results found.',

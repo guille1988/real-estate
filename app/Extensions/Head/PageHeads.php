@@ -15,48 +15,48 @@ final class PageHeads
     public function getHead(PageEnum $page): ?string
     {
         return match ($page) {
-            PageEnum::About => __('heads.about'),
-            PageEnum::Contact => __('heads.contact'),
+            PageEnum::About => __('about.head'),
+            PageEnum::Contact => __('contact.head'),
             PageEnum::Error => null,
-            PageEnum::Home => __('heads.home'),
-            PageEnum::Properties => __('heads.properties'),
+            PageEnum::Home => __('home.head'),
+            PageEnum::Properties => __('properties.head'),
             PageEnum::PropertyDetails => PropertyHead::class,
-            PageEnum::Services => __('heads.services'),
+            PageEnum::Services => __('services.head'),
 
-            PageEnum::AdminDashboard => __('heads.admin_dashboard'),
-            PageEnum::AdminLogin => __('heads.admin_login'),
-            PageEnum::AdminTwoFactorChallenge => __('heads.admin_two_factor_challenge'),
-            PageEnum::AdminConfirmPassword => __('heads.admin_confirm_password'),
-            PageEnum::AdminProfile => __('heads.admin_profile'),
+            PageEnum::AdminDashboard => __('admin.dashboard.head'),
+            PageEnum::AdminLogin => __('admin.auth.head'),
+            PageEnum::AdminTwoFactorChallenge => __('admin.two_factor_challenge.head'),
+            PageEnum::AdminConfirmPassword => __('admin.confirm_password.head'),
+            PageEnum::AdminProfile => __('admin.profile.head'),
 
-            PageEnum::AdminPropertiesIndex => __('heads.admin_properties_index'),
-            PageEnum::AdminPropertiesCreate => __('heads.admin_properties_create'),
-            PageEnum::AdminPropertiesEdit => __('heads.admin_properties_edit'),
+            PageEnum::AdminPropertiesIndex => __('admin.properties.index.head'),
+            PageEnum::AdminPropertiesCreate => __('admin.properties.create.head'),
+            PageEnum::AdminPropertiesEdit => __('admin.properties.edit.head'),
             PageEnum::AdminPropertiesShow => PropertyHead::class,
 
-            PageEnum::AdminImagesIndex => __('heads.admin_images_index'),
-            PageEnum::AdminImagesCreate => __('heads.admin_images_create'),
+            PageEnum::AdminImagesIndex => __('admin.images.index.head'),
+            PageEnum::AdminImagesCreate => __('admin.images.create.head'),
 
-            PageEnum::AdminPricingDetailsIndex => __('heads.admin_pricing_details_index'),
-            PageEnum::AdminPricingDetailsCreate => __('heads.admin_pricing_details_create'),
+            PageEnum::AdminPricingDetailsIndex => __('admin.pricing_details.index.head'),
+            PageEnum::AdminPricingDetailsCreate => __('admin.pricing_details.create.head'),
             PageEnum::AdminPricingDetailsShow => PricingDetailHead::class,
-            PageEnum::AdminPricingDetailsEdit => __('heads.admin_pricing_details_edit'),
+            PageEnum::AdminPricingDetailsEdit => __('admin.pricing_details.edit.head'),
 
-            PageEnum::AdminAmenitiesIndex => __('heads.admin_amenities_index'),
-            PageEnum::AdminAmenitiesCreate => __('heads.admin_amenities_create'),
-            PageEnum::AdminAmenitiesShow => __('heads.admin_amenities_show'),
-            PageEnum::AdminAmenitiesEdit => __('heads.admin_amenities_edit'),
+            PageEnum::AdminAmenitiesIndex => __('admin.amenities.index.head'),
+            PageEnum::AdminAmenitiesCreate => __('admin.amenities.create.head'),
+            PageEnum::AdminAmenitiesShow => __('admin.amenities.show.head'),
+            PageEnum::AdminAmenitiesEdit => __('admin.amenities.edit.head'),
 
-            PageEnum::AdminPropertyMessagesIndex => __('heads.admin_property_messages_index'),
-            PageEnum::AdminPropertyMessagesShow => __('heads.admin_property_messages_show'),
+            PageEnum::AdminPropertyMessagesIndex => __('admin.property_messages.index.head'),
+            PageEnum::AdminPropertyMessagesShow => __('admin.property_messages.show.head'),
 
-            PageEnum::AdminInquiriesIndex => __('heads.admin_inquiries_index'),
-            PageEnum::AdminInquiriesShow => __('heads.admin_inquiries_show'),
+            PageEnum::AdminInquiriesIndex => __('admin.inquiries.index.head'),
+            PageEnum::AdminInquiriesShow => __('admin.inquiries.show.head'),
 
-            PageEnum::AdminContactMessagesIndex => __('heads.admin_contact_messages_index'),
-            PageEnum::AdminContactMessagesShow => __('heads.admin_contact_messages_show'),
+            PageEnum::AdminContactMessagesIndex => __('admin.contact_messages.index.head'),
+            PageEnum::AdminContactMessagesShow => __('admin.contact_messages.show.head'),
 
-            PageEnum::AdminSubscribersIndex => __('heads.admin_subscribers_index'),
+            PageEnum::AdminSubscribersIndex => __('admin.subscribers.index.head'),
         };
     }
 }

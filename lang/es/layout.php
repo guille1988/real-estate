@@ -3,11 +3,8 @@
 declare(strict_types=1);
 
 return [
+    'description' => 'Tu camino hacia la propiedad perfecta empieza acá. Explorá nuestras propiedades y encontrá el hogar que coincide con tus sueños.',
     'nav' => [
-        'home' => 'Inicio',
-        'about' => 'Nosotros',
-        'properties' => 'Propiedades',
-        'services' => 'Servicios',
         'contact' => 'Contactanos',
         'toggle_menu' => 'Abrir o cerrar el menú',
     ],
@@ -24,13 +21,11 @@ return [
             'subscribed' => '¡Gracias por suscribirte!',
         ],
         'home' => [
-            'title' => 'Inicio',
             'featured_properties' => 'Propiedades destacadas',
             'testimonials' => 'Testimonios',
             'faq' => 'Preguntas frecuentes',
         ],
         'about' => [
-            'title' => 'Nosotros',
             'journey' => 'Nuestra historia',
             'values' => 'Nuestros valores',
             'achievements' => 'Nuestros logros',
@@ -38,28 +33,20 @@ return [
             'clients' => 'Nuestros clientes',
         ],
         'properties' => [
-            'title' => 'Propiedades',
             'search' => 'Encontrá tu propiedad',
             'make_it_happen' => 'Hacelo realidad',
         ],
         'services' => [
-            'title' => 'Servicios',
             'elevate_experience' => 'Una mejor experiencia',
             'property_value' => 'Valor de tu propiedad',
             'property_management' => 'Administración',
             'smart_investments' => 'Inversiones inteligentes',
         ],
         'contact' => [
-            'title' => 'Contacto',
             'form' => 'Formulario de contacto',
             'offices' => 'Nuestras oficinas',
         ],
         'rights' => '©:year Real Estate. Todos los derechos reservados',
-    ],
-    'carousel' => [
-        'previous' => 'Diapositiva anterior',
-        'next' => 'Diapositiva siguiente',
-        'counter' => ':current de :total',
     ],
     'modal' => [
         'close' => 'Cerrar ventana',

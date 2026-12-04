@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Contact Us',
     'offices' => [
         'all' => 'All',
         'regional' => 'Regional',
@@ -53,10 +54,5 @@ return [
         'submit' => 'Send Your Message',
         'sending' => 'Sending...',
         'sent' => 'Thank you for contacting us. We will get back to you as soon as possible.',
-    ],
-    'carousel' => [
-        'previous' => 'Previous slide',
-        'next' => 'Next slide',
-        'go_to' => 'Go to slide :number',
     ],
 ];

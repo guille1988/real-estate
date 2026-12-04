@@ -72,4 +72,21 @@ return [
     'errors' => [
         'form' => 'There are some errors on the form. Please check and try again.',
     ],
+    'carousel' => [
+        'previous' => 'Previous slide',
+        'next' => 'Next slide',
+        'counter' => ':current of :total',
+        'go_to' => 'Go to slide :number',
+    ],
+    'stats' => [
+        'customers' => 'Happy Customers',
+        'properties' => 'Properties For Clients',
+        'experience' => 'Years Of Experience',
+    ],
+    'services' => [
+        'find_home' => 'Find Your Dream Home',
+        'property_value' => 'Unlock Property Value',
+        'property_management' => 'Effortless Property Management',
+        'smart_investments' => 'Smart Investments, Informed Decisions',
+    ],
 ];

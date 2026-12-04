@@ -3,16 +3,11 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Services',
     'learn_more' => 'En savoir plus',
     'elevate' => [
         'title' => 'Élevez votre expérience immobilière',
         'description' => 'Bienvenue chez Real Estate, où vos ambitions immobilières rencontrent un accompagnement expert. Découvrez notre gamme complète de services, conçus pour vos besoins et vos rêves.',
-        'cards' => [
-            'find_home' => 'Trouvez votre maison',
-            'property_value' => 'La valeur de votre bien',
-            'property_management' => 'Gestion sans effort',
-            'smart_investments' => 'Investissements avisés',
-        ],
     ],
     'property_value' => [
         'title' => 'Révélez la valeur de votre bien',

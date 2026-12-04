@@ -31,7 +31,7 @@ const submit = (): void => {
     <Modal v-model="isOpen">
         <div class="mx-auto w-full max-w-sm">
             <h2 class="text-base/7 font-semibold">
-                {{ t('admin.confirm_password.title') }}
+                {{ t('admin.confirm_password.head') }}
             </h2>
             <p class="mt-1 text-sm/6 text-shade-400">
                 {{ t('admin.two_factor.password_description') }}

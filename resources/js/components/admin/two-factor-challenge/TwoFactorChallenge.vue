@@ -62,7 +62,7 @@ const submit = (): void => {
                 <RealEstateIcon :height="64" :width="64" />
             </div>
             <h1 class="mt-6 text-center text-lg font-semibold">
-                {{ t('admin.two_factor_challenge.title') }}
+                {{ t('admin.two_factor_challenge.head') }}
             </h1>
             <p class="mt-2 text-center text-sm text-shade-400">
                 <template v-if="usesRecoveryCode">

@@ -143,7 +143,7 @@ watch(filteredCards, (): void => {
                             }"
                             @click="previousSlide"
                             :disabled="!canGoBack"
-                            :aria-label="t('contact.carousel.previous')"
+                            :aria-label="t('shared.carousel.previous')"
                         >
                             <ChevronIcon
                                 :direction="ChevronDirectionEnum.Left"
@@ -157,7 +157,7 @@ watch(filteredCards, (): void => {
                             }"
                             @click="nextSlide"
                             :disabled="!canGoForward"
-                            :aria-label="t('contact.carousel.next')"
+                            :aria-label="t('shared.carousel.next')"
                         >
                             <ChevronIcon
                                 :direction="ChevronDirectionEnum.Right"
@@ -181,7 +181,7 @@ watch(filteredCards, (): void => {
                                 : 'bg-shade-neutral-700 hover:bg-shade-neutral-500',
                         ]"
                         :aria-label="
-                            t('contact.carousel.go_to', { number: index })
+                            t('shared.carousel.go_to', { number: index })
                         "
                     ></button>
                 </div>

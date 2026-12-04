@@ -80,7 +80,7 @@ const {
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-base font-semibold text-ink">
-                    {{ t('admin.properties.index.title') }}
+                    {{ t('admin.properties.index.head') }}
                 </h1>
                 <p class="mt-2 text-sm text-shade-300">
                     {{ t('admin.properties.index.description') }}
@@ -146,7 +146,7 @@ const {
                                     />
                                 </th>
                                 <TableHeader
-                                    :label="t('admin.columns.title')"
+                                    :label="t('admin.fields.title')"
                                     column="title"
                                 />
                                 <TableHeader
@@ -158,11 +158,11 @@ const {
                                     column="bedrooms"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.type')"
+                                    :label="t('admin.fields.type')"
                                     column="type"
                                 />
                                 <TableHeader
-                                    :label="t('admin.columns.price')"
+                                    :label="t('admin.fields.price')"
                                     column="price"
                                 />
                                 <TableHeader

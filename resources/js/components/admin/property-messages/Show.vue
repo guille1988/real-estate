@@ -22,7 +22,7 @@ const getBudgetLabel = (): string => budgetLabel(propertyMessage.budget);
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-base font-semibold text-ink">
-                    {{ t('admin.property_messages.show.title') }}
+                    {{ t('admin.property_messages.show.head') }}
                 </h1>
                 <p class="mt-2 text-sm text-shade-300">
                     {{ t('admin.details') }}

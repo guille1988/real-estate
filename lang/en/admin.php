@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 return [
     'auth' => [
+        'head' => 'Log In',
         'email' => 'E-mail address',
         'email_placeholder' => 'Enter your e-mail',
         'password' => 'Password',
@@ -14,11 +15,11 @@ return [
         'confirming' => 'Confirming...',
     ],
     'confirm_password' => [
-        'title' => 'Confirm your password',
+        'head' => 'Confirm your password',
         'description' => 'This part of the panel asks for your password again before it goes on.',
     ],
     'two_factor_challenge' => [
-        'title' => 'Two-factor authentication',
+        'head' => 'Two-factor authentication',
         'recovery_description' => 'Enter one of the recovery codes you saved when you turned it on.',
         'code_description' => 'Enter the 6-digit code from your authenticator app.',
         'recovery_code' => 'Recovery code',
@@ -31,7 +32,7 @@ return [
         'back' => 'Back to sign in',
     ],
     'profile' => [
-        'title' => 'Profile',
+        'head' => 'Profile',
         'description' => 'This information will be displayed on the admin panel.',
         'name' => 'Name',
         'name_placeholder' => 'Enter your name',
@@ -70,15 +71,6 @@ return [
         'password_description' => 'The second step of the login is changed only after your password.',
     ],
     'sidebar' => [
-        'dashboard' => 'Dashboard',
-        'properties' => 'Properties',
-        'images' => 'Images',
-        'pricing_details' => 'Pricing Details',
-        'amenities' => 'Amenities',
-        'property_messages' => 'Property Messages',
-        'inquiries' => 'Inquiries',
-        'contact_messages' => 'Contact Messages',
-        'subscribers' => 'Subscribers',
         'system' => 'System',
         'queue_monitor' => 'Queue Monitor',
         'close' => 'Close sidebar',
@@ -90,6 +82,7 @@ return [
         'sign_out' => 'Sign out',
     ],
     'dashboard' => [
+        'head' => 'Dashboard',
         'last_30_days' => 'Last 30 days',
         'from' => 'from :stat',
         'versus' => 'vs :stat the 30 days before',
@@ -162,31 +155,15 @@ return [
         'empty' => 'No message provided.',
     ],
     'columns' => [
-        'title' => 'Title',
         'bathrooms' => 'Bathrooms',
         'bedrooms' => 'Bedrooms',
-        'type' => 'Type',
-        'price' => 'Price',
         'actions' => 'Actions',
-        'property' => 'Property',
-        'created_at' => 'Created At',
-        'updated_at' => 'Updated At',
-        'name' => 'Name',
-        'category' => 'Category',
-        'description' => 'Description',
-        'first_name' => 'First Name',
-        'last_name' => 'Last Name',
-        'email' => 'E-mail',
         'read' => 'Read',
-        'property_type' => 'Property Type',
-        'budget' => 'Budget',
-        'phone' => 'Phone',
         'inquiry_type' => 'Inquiry Type',
-        'source' => 'Source',
     ],
     'properties' => [
         'index' => [
-            'title' => 'Properties',
+            'head' => 'Properties',
             'description' => 'A list of all the properties',
             'add' => 'Add Property',
             'featured' => 'Featured',
@@ -195,12 +172,12 @@ return [
             'bulk_deleted' => 'The properties were deleted.',
         ],
         'create' => [
-            'title' => 'Create Property',
+            'head' => 'Create Property',
             'description' => 'Add a new property',
             'created' => 'Property created successfully.',
         ],
         'edit' => [
-            'title' => 'Edit Property',
+            'head' => 'Edit Property',
             'description' => 'Edit a property',
             'updated' => 'Property updated successfully.',
         ],
@@ -210,7 +187,7 @@ return [
     ],
     'images' => [
         'index' => [
-            'title' => 'Images',
+            'head' => 'Images',
             'description' => 'A list of all the images of a property',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected images? This action cannot be undone.',
             'bulk_deleted' => 'The images were deleted.',
@@ -221,7 +198,7 @@ return [
             'marked_as_default' => 'The image is now the default one.',
         ],
         'create' => [
-            'title' => 'Create Images',
+            'head' => 'Create Images',
             'description' => 'Add images to a property',
             'list' => 'Images',
             'add' => 'Add Image',
@@ -236,14 +213,14 @@ return [
     ],
     'pricing_details' => [
         'index' => [
-            'title' => 'Pricing Details',
+            'head' => 'Pricing Details',
             'description' => 'A list of all pricing details for properties.',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected pricing details? This action cannot be undone.',
             'bulk_deleted' => 'The pricing details were deleted.',
             'add' => 'Add Pricing Details',
         ],
         'create' => [
-            'title' => 'Create Pricing Details',
+            'head' => 'Create Pricing Details',
             'description' => 'Add pricing details to a property',
             'list' => 'Pricing details',
             'empty' => 'No pricing details added yet.',
@@ -252,7 +229,7 @@ return [
             'created' => 'Pricing details were created successfully.',
         ],
         'edit' => [
-            'title' => 'Edit Pricing Detail',
+            'head' => 'Edit Pricing Detail',
             'description' => 'Edit a pricing detail',
             'updated' => 'Pricing detail updated successfully.',
         ],
@@ -262,14 +239,14 @@ return [
     ],
     'amenities' => [
         'index' => [
-            'title' => 'Amenities',
+            'head' => 'Amenities',
             'description' => 'A list of all amenities for properties.',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected amenities? This action cannot be undone.',
             'bulk_deleted' => 'The amenities were deleted.',
             'add' => 'Add Amenities',
         ],
         'create' => [
-            'title' => 'Create Amenities',
+            'head' => 'Create Amenities',
             'description' => 'Add amenities to a property',
             'list' => 'Amenities',
             'empty' => 'No amenities added yet.',
@@ -278,50 +255,50 @@ return [
             'created' => 'Amenities were created successfully.',
         ],
         'edit' => [
-            'title' => 'Edit Amenity',
+            'head' => 'Edit Amenity',
             'description' => 'Edit an amenity',
             'updated' => 'Amenity updated successfully.',
         ],
         'show' => [
-            'title' => 'Amenity',
+            'head' => 'Amenity',
         ],
     ],
     'property_messages' => [
         'index' => [
-            'title' => 'Property Messages',
+            'head' => 'Property Messages',
             'description' => 'A list of all property messages.',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected property messages? This action cannot be undone.',
             'bulk_deleted' => 'The property messages were deleted.',
         ],
         'show' => [
-            'title' => 'Property Message',
+            'head' => 'Property Message',
         ],
     ],
     'inquiries' => [
         'index' => [
-            'title' => 'Inquiries',
+            'head' => 'Inquiries',
             'description' => 'A list of all inquiries for properties.',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected inquiries? This action cannot be undone.',
             'bulk_deleted' => 'The inquiries were deleted.',
         ],
         'show' => [
-            'title' => 'Inquiry',
+            'head' => 'Inquiry',
         ],
     ],
     'contact_messages' => [
         'index' => [
-            'title' => 'Contact Messages',
+            'head' => 'Contact Messages',
             'description' => 'A list of all contact messages.',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected contact messages? This action cannot be undone.',
             'bulk_deleted' => 'The contact messages were deleted.',
         ],
         'show' => [
-            'title' => 'Contact Message',
+            'head' => 'Contact Message',
         ],
     ],
     'subscribers' => [
         'index' => [
-            'title' => 'Subscribers',
+            'head' => 'Subscribers',
             'description' => 'A list of all the subscribers',
             'confirm_bulk_delete' => 'Are you sure you want to delete the selected subscribers? This action cannot be undone.',
             'bulk_deleted' => 'The subscribers were deleted.',

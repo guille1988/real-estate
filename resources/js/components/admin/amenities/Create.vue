@@ -97,7 +97,7 @@ const submit = (): void => {
             <div class="sm:flex sm:items-center">
                 <div class="sm:flex-auto">
                     <h1 class="text-base font-semibold text-ink">
-                        {{ t('admin.amenities.create.title') }}
+                        {{ t('admin.amenities.create.head') }}
                     </h1>
                     <p class="mt-2 text-sm text-shade-300">
                         {{ t('admin.amenities.create.description') }}

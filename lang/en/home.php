@@ -3,23 +3,13 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Home',
     'hero' => [
         'title' => 'Discover Your Dream Property with Real Estate',
         'description' => 'Your journey to finding the perfect property begins here. Explore our listings to find the home that matches your dreams.',
         'learn_more' => 'Learn More',
         'browse' => 'Browse Properties',
         'image' => 'Modern blue building',
-        'stats' => [
-            'customers' => 'Happy Customers',
-            'properties' => 'Properties For Clients',
-            'experience' => 'Years Of Experience',
-        ],
-        'cards' => [
-            'find_home' => 'Find Your Dream Home',
-            'property_value' => 'Unlock Property Value',
-            'property_management' => 'Effortless Property Management',
-            'smart_investments' => 'Smart Investments, Informed Decisions',
-        ],
     ],
     'properties' => [
         'empty' => 'No results found.',

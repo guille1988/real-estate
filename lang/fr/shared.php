@@ -72,4 +72,21 @@ return [
     'errors' => [
         'form' => 'Le formulaire contient des erreurs. Vérifiez-le et réessayez.',
     ],
+    'carousel' => [
+        'previous' => 'Diapositive précédente',
+        'next' => 'Diapositive suivante',
+        'counter' => ':current sur :total',
+        'go_to' => 'Aller à la diapositive :number',
+    ],
+    'stats' => [
+        'customers' => 'Clients satisfaits',
+        'properties' => 'Biens pour nos clients',
+        'experience' => "Années d'expérience",
+    ],
+    'services' => [
+        'find_home' => 'Trouvez votre maison',
+        'property_value' => 'La valeur de votre bien',
+        'property_management' => 'Gestion sans effort',
+        'smart_investments' => 'Investissements avisés',
+    ],
 ];

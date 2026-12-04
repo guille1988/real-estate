@@ -3,23 +3,13 @@
 declare(strict_types=1);
 
 return [
+    'head' => 'Accueil',
     'hero' => [
         'title' => 'Découvrez la propriété de vos rêves avec Real Estate',
         'description' => 'Votre recherche de la propriété idéale commence ici. Parcourez nos annonces pour trouver la maison qui correspond à vos rêves.',
         'learn_more' => 'En savoir plus',
         'browse' => 'Voir les biens',
         'image' => 'Immeuble moderne bleu',
-        'stats' => [
-            'customers' => 'Clients satisfaits',
-            'properties' => 'Biens pour nos clients',
-            'experience' => "Années d'expérience",
-        ],
-        'cards' => [
-            'find_home' => 'Trouvez votre maison',
-            'property_value' => 'La valeur de votre bien',
-            'property_management' => 'Gestion sans effort',
-            'smart_investments' => 'Investissements avisés',
-        ],
     ],
     'properties' => [
         'empty' => 'Aucun résultat trouvé.',

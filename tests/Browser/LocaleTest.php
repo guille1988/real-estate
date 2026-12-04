@@ -12,15 +12,15 @@ it('shows the public site in the language a visitor picks, and keeps it on the n
 
     $page = visit(route('home'))
         ->withLocale(LocaleEnum::English->value)
-        ->assertSee(__('layout.nav.about'))
+        ->assertSee(__('about.head'))
         ->click('[data-test="locale-switcher"] button')
         ->click('[data-test="locale-es"]')
-        ->assertSee(__('layout.nav.about', locale: $spanish));
+        ->assertSee(__('about.head', locale: $spanish));
 
     expect($page->script('document.documentElement.lang'))->toBe($spanish);
 
     $page->navigate(route('about'))
-        ->assertSee(__('layout.nav.services', locale: $spanish))
+        ->assertSee(__('services.head', locale: $spanish))
         ->assertNoJavaScriptErrors();
 });
 
@@ -37,12 +37,12 @@ it('shows the panel in the language its administrator picks, and leaves the publ
         ->withLocale(LocaleEnum::English->value)
         ->click('[data-test="locale-switcher"] button')
         ->click('[data-test="locale-fr"]')
-        ->assertSee(__('admin.sidebar.properties', locale: $french));
+        ->assertSee(__('admin.properties.index.head', locale: $french));
 
     expect($page->script('document.documentElement.lang'))->toBe($french);
 
     $page->navigate(route('home'))
-        ->assertSee(__('layout.nav.about'))
+        ->assertSee(__('about.head'))
         ->assertNoJavaScriptErrors();
 
     expect($administrator->refresh()->locale)->toBe(LocaleEnum::French);

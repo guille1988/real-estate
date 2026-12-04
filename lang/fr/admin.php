@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 return [
     'auth' => [
+        'head' => 'Connexion',
         'email' => 'Adresse e-mail',
         'email_placeholder' => 'Saisissez votre e-mail',
         'password' => 'Mot de passe',
@@ -14,11 +15,11 @@ return [
         'confirming' => 'Confirmation...',
     ],
     'confirm_password' => [
-        'title' => 'Confirmez votre mot de passe',
+        'head' => 'Confirmez votre mot de passe',
         'description' => 'Cette partie du panneau vous redemande votre mot de passe avant de continuer.',
     ],
     'two_factor_challenge' => [
-        'title' => 'Authentification à deux facteurs',
+        'head' => 'Authentification à deux facteurs',
         'recovery_description' => 'Saisissez l’un des codes de récupération enregistrés lors de l’activation.',
         'code_description' => 'Saisissez le code à 6 chiffres de votre application d’authentification.',
         'recovery_code' => 'Code de récupération',
@@ -31,7 +32,7 @@ return [
         'back' => 'Retour à la connexion',
     ],
     'profile' => [
-        'title' => 'Profil',
+        'head' => 'Profil',
         'description' => 'Ces informations sont affichées dans le panneau d’administration.',
         'name' => 'Nom',
         'name_placeholder' => 'Saisissez votre nom',
@@ -70,15 +71,6 @@ return [
         'password_description' => 'La deuxième étape de la connexion ne se modifie qu’après votre mot de passe.',
     ],
     'sidebar' => [
-        'dashboard' => 'Tableau de bord',
-        'properties' => 'Propriétés',
-        'images' => 'Images',
-        'pricing_details' => 'Détails de prix',
-        'amenities' => 'Équipements',
-        'property_messages' => 'Messages des propriétés',
-        'inquiries' => 'Demandes',
-        'contact_messages' => 'Messages de contact',
-        'subscribers' => 'Abonnés',
         'system' => 'Système',
         'queue_monitor' => 'Suivi des files',
         'close' => 'Fermer le menu latéral',
@@ -90,6 +82,7 @@ return [
         'sign_out' => 'Se déconnecter',
     ],
     'dashboard' => [
+        'head' => 'Tableau de bord',
         'last_30_days' => '30 derniers jours',
         'from' => 'sur :stat',
         'versus' => 'contre :stat les 30 jours précédents',
@@ -162,31 +155,15 @@ return [
         'empty' => 'Aucun message laissé.',
     ],
     'columns' => [
-        'title' => 'Titre',
         'bathrooms' => 'SdB',
         'bedrooms' => 'Chambres',
-        'type' => 'Type',
-        'price' => 'Prix',
         'actions' => 'Actions',
-        'property' => 'Propriété',
-        'created_at' => 'Créé le',
-        'updated_at' => 'Modifié le',
-        'name' => 'Nom',
-        'category' => 'Catégorie',
-        'description' => 'Description',
-        'first_name' => 'Prénom',
-        'last_name' => 'Nom',
-        'email' => 'E-mail',
         'read' => 'Lu',
-        'property_type' => 'Type de bien',
-        'budget' => 'Budget',
-        'phone' => 'Téléphone',
         'inquiry_type' => 'Type de demande',
-        'source' => 'Source',
     ],
     'properties' => [
         'index' => [
-            'title' => 'Propriétés',
+            'head' => 'Propriétés',
             'description' => 'Toutes les propriétés',
             'add' => 'Ajouter',
             'featured' => 'En vedette',
@@ -195,12 +172,12 @@ return [
             'bulk_deleted' => 'Les propriétés ont été supprimées.',
         ],
         'create' => [
-            'title' => 'Créer une propriété',
+            'head' => 'Créer une propriété',
             'description' => 'Ajoutez une nouvelle propriété',
             'created' => 'Propriété créée.',
         ],
         'edit' => [
-            'title' => 'Modifier la propriété',
+            'head' => 'Modifier la propriété',
             'description' => 'Modifiez une propriété',
             'updated' => 'Propriété mise à jour.',
         ],
@@ -210,7 +187,7 @@ return [
     ],
     'images' => [
         'index' => [
-            'title' => 'Images',
+            'head' => 'Images',
             'description' => 'Toutes les images des propriétés',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les images sélectionnées ? Cette action est irréversible.',
             'bulk_deleted' => 'Les images ont été supprimées.',
@@ -221,7 +198,7 @@ return [
             'marked_as_default' => 'L’image est désormais la principale.',
         ],
         'create' => [
-            'title' => 'Importer des images',
+            'head' => 'Importer des images',
             'description' => 'Ajoutez des images à une propriété',
             'list' => 'Images',
             'add' => 'Ajouter',
@@ -236,14 +213,14 @@ return [
     ],
     'pricing_details' => [
         'index' => [
-            'title' => 'Détails de prix',
+            'head' => 'Détails de prix',
             'description' => 'Tous les détails de prix des propriétés.',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les détails de prix sélectionnés ? Cette action est irréversible.',
             'bulk_deleted' => 'Les détails de prix ont été supprimés.',
             'add' => 'Ajouter',
         ],
         'create' => [
-            'title' => 'Créer des détails de prix',
+            'head' => 'Créer des détails de prix',
             'description' => 'Ajoutez des détails de prix à une propriété',
             'list' => 'Détails de prix',
             'empty' => 'Aucun détail de prix ajouté.',
@@ -252,7 +229,7 @@ return [
             'created' => 'Détails de prix créés.',
         ],
         'edit' => [
-            'title' => 'Modifier le détail de prix',
+            'head' => 'Modifier le détail de prix',
             'description' => 'Modifiez un détail de prix',
             'updated' => 'Détail de prix mis à jour.',
         ],
@@ -262,14 +239,14 @@ return [
     ],
     'amenities' => [
         'index' => [
-            'title' => 'Équipements',
+            'head' => 'Équipements',
             'description' => 'Tous les équipements des propriétés.',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les équipements sélectionnés ? Cette action est irréversible.',
             'bulk_deleted' => 'Les équipements ont été supprimés.',
             'add' => 'Ajouter',
         ],
         'create' => [
-            'title' => 'Créer des équipements',
+            'head' => 'Créer des équipements',
             'description' => 'Ajoutez des équipements à une propriété',
             'list' => 'Équipements',
             'empty' => 'Aucun équipement ajouté.',
@@ -278,50 +255,50 @@ return [
             'created' => 'Équipements créés.',
         ],
         'edit' => [
-            'title' => 'Modifier l’équipement',
+            'head' => 'Modifier l’équipement',
             'description' => 'Modifiez un équipement',
             'updated' => 'Équipement mis à jour.',
         ],
         'show' => [
-            'title' => 'Équipement',
+            'head' => 'Équipement',
         ],
     ],
     'property_messages' => [
         'index' => [
-            'title' => 'Messages des propriétés',
+            'head' => 'Messages des propriétés',
             'description' => 'Tous les messages sur les propriétés.',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les messages sélectionnés ? Cette action est irréversible.',
             'bulk_deleted' => 'Les messages des propriétés ont été supprimés.',
         ],
         'show' => [
-            'title' => 'Message de propriété',
+            'head' => 'Message de propriété',
         ],
     ],
     'inquiries' => [
         'index' => [
-            'title' => 'Demandes',
+            'head' => 'Demandes',
             'description' => 'Toutes les demandes sur les propriétés.',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les demandes sélectionnées ? Cette action est irréversible.',
             'bulk_deleted' => 'Les demandes ont été supprimées.',
         ],
         'show' => [
-            'title' => 'Demande',
+            'head' => 'Demande',
         ],
     ],
     'contact_messages' => [
         'index' => [
-            'title' => 'Messages de contact',
+            'head' => 'Messages de contact',
             'description' => 'Tous les messages de contact.',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les messages sélectionnés ? Cette action est irréversible.',
             'bulk_deleted' => 'Les messages de contact ont été supprimés.',
         ],
         'show' => [
-            'title' => 'Message de contact',
+            'head' => 'Message de contact',
         ],
     ],
     'subscribers' => [
         'index' => [
-            'title' => 'Abonnés',
+            'head' => 'Abonnés',
             'description' => 'Tous les abonnés',
             'confirm_bulk_delete' => 'Voulez-vous vraiment supprimer les abonnés sélectionnés ? Cette action est irréversible.',
             'bulk_deleted' => 'Les abonnés ont été supprimés.',

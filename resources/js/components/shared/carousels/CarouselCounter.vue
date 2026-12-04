@@ -36,7 +36,7 @@ const lastVisibleCard = (cards: number): string =>
             :class="screen.visibility"
         >
             {{
-                t('layout.carousel.counter', {
+                t('shared.carousel.counter', {
                     current: lastVisibleCard(screen.cards),
                     total: padded(total),
                 })
