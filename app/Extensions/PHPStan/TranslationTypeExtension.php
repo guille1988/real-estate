@@ -29,7 +29,8 @@ use SplFileInfo;
  */
 final class TranslationTypeExtension implements ExpressionTypeResolverExtension
 {
-    private const array FUNCTIONS = ['__', 'trans'];
+    /** @var list<string> */
+    private array $functions = ['__', 'trans'];
 
     /** @var array<string, mixed>|null */
     private ?array $texts = null;
@@ -38,7 +39,7 @@ final class TranslationTypeExtension implements ExpressionTypeResolverExtension
     {
         $isTranslation = $expression instanceof FuncCall
             && $expression->name instanceof Name
-            && in_array($expression->name->toLowerString(), self::FUNCTIONS, true);
+            && in_array($expression->name->toLowerString(), $this->functions, true);
 
         if (! $isTranslation) {
             return null;

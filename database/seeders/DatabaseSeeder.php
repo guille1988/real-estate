@@ -13,7 +13,7 @@ final class DatabaseSeeder extends Seeder
      *
      * @var array<class-string<Seeder>>
      */
-    private const array SEEDERS = [
+    private array $seeders = [
         AdminSeeder::class,
         PropertySeeder::class,
         AmenitySeeder::class,
@@ -26,7 +26,7 @@ final class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        foreach (self::SEEDERS as $seeder) {
+        foreach ($this->seeders as $seeder) {
             $this->call($seeder);
         }
     }

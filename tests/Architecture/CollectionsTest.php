@@ -36,7 +36,7 @@ it('reads a property or calls a method on every item through the higher order pr
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/database", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     $methods = 'map|filter|reject|each|every|some|sum|avg|average|contains|sortBy|sortByDesc|unique|groupBy|keyBy|partition|first|flatMap|max|min|skipUntil|skipWhile|takeUntil|takeWhile';
     $closureThatOnlyReadsItsItem = '/->(?:'.$methods.')\(\s*fn \((?:[\w\\\\|?]+ )?\$(\w+)\)(?:: [\w\\\\|?]+)? => \$\1->\w+(?:\(\))?\s*\)/';

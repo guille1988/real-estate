@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Console\Commands\FormatSeederImagesCommand;
 use App\Enums\ImageFormatEnum;
 use App\Enums\ImageQualityEnum;
+use App\Enums\SeederPhotoEnum;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 
@@ -20,7 +20,7 @@ it('turns a photo of a property dropped as it comes into a folder of its own nam
     File::deleteDirectory($storage);
     app()->useStoragePath($storage);
 
-    $propertyFolder = storage_path(collect(FormatSeederImagesCommand::PROPERTY_PHOTOS)->first().'/houses/lake');
+    $propertyFolder = SeederPhotoEnum::Properties->getPath().'/houses/lake';
     File::ensureDirectoryExists($propertyFolder);
     $photo = UploadedFile::fake()->image('photo.png', 2400, 1200);
     File::copy($photo->path(), "$propertyFolder/1.png");
@@ -46,7 +46,7 @@ it('stores again in the format of its quality a version left in an older one, ke
 
     $quality = ImageQualityEnum::High;
     $olderFormat = ImageFormatEnum::Png;
-    $photoFolder = storage_path(collect(FormatSeederImagesCommand::PROPERTY_PHOTOS)->first().'/houses/lake/1');
+    $photoFolder = SeederPhotoEnum::Properties->getPath().'/houses/lake/1';
     File::ensureDirectoryExists($photoFolder);
     $photo = UploadedFile::fake()->image('photo.png');
     File::copy($photo->path(), "$photoFolder/{$quality->getFileName($olderFormat)}");
@@ -63,7 +63,7 @@ it('leaves alone a file that is not a photo, and has nothing to format when ever
     File::deleteDirectory($storage);
     app()->useStoragePath($storage);
 
-    $propertyFolder = storage_path(collect(FormatSeederImagesCommand::PROPERTY_PHOTOS)->first().'/houses/lake');
+    $propertyFolder = SeederPhotoEnum::Properties->getPath().'/houses/lake';
     File::ensureDirectoryExists($propertyFolder);
     File::put("$propertyFolder/notes.txt", 'Not a photo.');
     $photo = UploadedFile::fake()->image('photo.png');

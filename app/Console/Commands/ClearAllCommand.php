@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Enums\LogEnum;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -23,8 +24,8 @@ final class ClearAllCommand extends Command
 
     private function clearLogs(): void
     {
-        foreach (ClearLogCommand::PERMITTED_LOGS as $log) {
-            $this->call('clear:log', ['log' => $log]);
+        foreach (LogEnum::cases() as $log) {
+            $this->call('clear:log', ['log' => $log->value]);
         }
     }
 }

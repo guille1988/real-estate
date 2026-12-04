@@ -13,7 +13,7 @@ final class PropertyMessageSeeder extends Seeder
     /**
      * @var array<int, int>
      */
-    private const array LAST_TWELVE_MONTHS_MAPPING = [
+    private array $lastTwelveMonthsMapping = [
         1 => 16,
         2 => 22,
         3 => 18,
@@ -31,7 +31,7 @@ final class PropertyMessageSeeder extends Seeder
     /**
      * @var array<int, int>
      */
-    private const array LAST_SEVEN_DAYS_MAPPING = [
+    private array $lastSevenDaysMapping = [
         1 => 16,
         2 => 22,
         3 => 18,
@@ -54,7 +54,7 @@ final class PropertyMessageSeeder extends Seeder
 
     private function seedLastTwelveMonthsPropertyMessages(): void
     {
-        foreach (self::LAST_TWELVE_MONTHS_MAPPING as $month => $count) {
+        foreach ($this->lastTwelveMonthsMapping as $month => $count) {
             /**
              * @var CarbonImmutable $date
              */
@@ -69,7 +69,7 @@ final class PropertyMessageSeeder extends Seeder
 
     private function seedLastSevenDaysPropertyMessages(): void
     {
-        foreach (self::LAST_SEVEN_DAYS_MAPPING as $day => $count) {
+        foreach ($this->lastSevenDaysMapping as $day => $count) {
             /**
              * @var CarbonImmutable $date
              */

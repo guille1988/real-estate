@@ -13,7 +13,7 @@ it('writes one line comments with //, longer ones as a block and docblocks only 
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/database", "$root/routes", "$root/tests", "$root/resources/js"])
         ->name(['*.php', '*.ts', '*.vue'])
-        ->notPath(['Fixtures', 'actions', 'routes/', 'wayfinder', 'cache']);
+        ->notPath(['Fixtures', 'actions', 'routes/', 'wayfinder', '#(^|/)cache/#']);
 
     $violations = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file): Collection {
         $code = $file->getContents();
@@ -44,7 +44,7 @@ it('never stacks a comment on top of another one', function (): void {
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/database", "$root/routes", "$root/tests", "$root/resources/js", "$root/resources/css"])
         ->name(['*.php', '*.ts', '*.vue', '*.css'])
-        ->notPath(['Fixtures', 'actions', 'routes/', 'wayfinder', 'cache']);
+        ->notPath(['Fixtures', 'actions', 'routes/', 'wayfinder', '#(^|/)cache/#']);
 
     $stackedComment = '/(\*\/|^[ \t]*\/\/[^\n]*)[ \t]*\n(?:[ \t]*\n)+[ \t]*(?:\/\/|\/\*)|\*\/[ \t]*\n[ \t]*(?:\/\/|\/\*)/m';
 

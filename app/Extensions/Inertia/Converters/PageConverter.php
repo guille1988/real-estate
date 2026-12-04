@@ -6,13 +6,21 @@ namespace App\Extensions\Inertia\Converters;
 
 use App\Extensions\Inertia\Converters\Support\KeyCaseSupport;
 
-final readonly class PageConverter
+final class PageConverter
 {
-    // Parts of the page whose keys are prop names; their values are data and keep their text.
-    private const array KEYED_BY_PROP = ['props', 'scrollProps', 'liveProps'];
+    /**
+     * Parts of the page whose keys are prop names; their values are data and keep their text.
+     *
+     * @var list<string>
+     */
+    private array $keyedByProp = ['props', 'scrollProps', 'liveProps'];
 
-    // Parts of the page that list prop names; the client finds each prop by that name.
-    private const array LISTS_PROPS = [
+    /**
+     * Parts of the page that list prop names; the client finds each prop by that name.
+     *
+     * @var list<string>
+     */
+    private array $listsProps = [
         'sharedProps',
         'mergeProps',
         'prependProps',
@@ -23,7 +31,7 @@ final readonly class PageConverter
         'onceProps',
     ];
 
-    public function __construct(private KeyCaseSupport $keyCaseSupport) {}
+    public function __construct(private readonly KeyCaseSupport $keyCaseSupport) {}
 
     /**
      * @param  array<array-key, mixed>  $page
@@ -37,11 +45,11 @@ final readonly class PageConverter
                     return $content;
                 }
 
-                if (in_array($part, self::KEYED_BY_PROP, true)) {
+                if (in_array($part, $this->keyedByProp, true)) {
                     return $this->keyCaseSupport->toCamelKeys($content);
                 }
 
-                return in_array($part, self::LISTS_PROPS, true)
+                return in_array($part, $this->listsProps, true)
                     ? $this->toCamelNames($content)
                     : $content;
             })

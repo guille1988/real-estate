@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Console\Commands\ExportTranslationsCommand;
+use App\Enums\BackendTranslationGroupEnum;
 use App\Enums\LocaleEnum;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
@@ -206,7 +206,7 @@ it('sends the frontend only the groups of translations it reads', function (): v
 
     $exportedGroups = collect(File::files(lang_path(LocaleEnum::English->value)))
         ->map(fn (SplFileInfo $file): string => $file->getBasename('.php'))
-        ->reject(fn (string $group): bool => in_array($group, ExportTranslationsCommand::BACKEND_GROUPS, true));
+        ->filter(fn (string $group): bool => is_null(BackendTranslationGroupEnum::tryFrom($group)));
 
     $unread = $exportedGroups
         ->reject(function (string $group) use ($code): bool {

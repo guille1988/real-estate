@@ -22,7 +22,8 @@ use PHPStan\ShouldNotHappenException;
  */
 final class NoNativeFunctionRule implements Rule
 {
-    private const array REPLACEMENTS = [
+    /** @var array<string, string> */
+    private array $replacements = [
         'base64_decode' => 'str()->fromBase64()',
         'base64_encode' => 'str()->toBase64()',
         'basename' => 'str()->basename()',
@@ -108,7 +109,8 @@ final class NoNativeFunctionRule implements Rule
         'wordwrap' => 'str()->wordWrap()',
     ];
 
-    private const array FORMATTING_FUNCTIONS = ['printf', 'sprintf', 'vsprintf'];
+    /** @var list<string> */
+    private array $formattingFunctions = ['printf', 'sprintf', 'vsprintf'];
 
     public function getNodeType(): string
     {
@@ -128,7 +130,7 @@ final class NoNativeFunctionRule implements Rule
 
         $function = $node->name->toLowerString();
 
-        if (in_array($function, self::FORMATTING_FUNCTIONS, true)) {
+        if (in_array($function, $this->formattingFunctions, true)) {
             return [
                 RuleErrorBuilder::message("A string is built by interpolation, never with $function().")
                     ->identifier('realEstate.stringFormatting')
@@ -136,7 +138,7 @@ final class NoNativeFunctionRule implements Rule
             ];
         }
 
-        $replacement = data_get(self::REPLACEMENTS, $function);
+        $replacement = data_get($this->replacements, $function);
 
         if (! is_string($replacement)) {
             return [];

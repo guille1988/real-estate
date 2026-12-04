@@ -141,6 +141,15 @@ final class Property extends Model
             ->toString();
     }
 
+    // Search engines cut a description longer than 160 characters.
+    public function getShortDescription(): string
+    {
+        return str($this->description)
+            ->squish()
+            ->limit(160)
+            ->toString();
+    }
+
     // The folder of the property holds one folder per photo, named after the uuid of the photo.
     public function getFolderPath(): string
     {

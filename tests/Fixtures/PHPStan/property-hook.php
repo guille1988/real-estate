@@ -9,8 +9,6 @@ $settings = new class('ana@example.com')
         set => $this->name = $value;
     }
 
-    public const array LOCALES = ['en', 'es'];
-
     private string $title = 'Home';
 
     public function __construct(

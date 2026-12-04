@@ -16,13 +16,13 @@ use App\Models\User;
 
 use function Pest\Laravel\actingAs;
 
-/*
- * A page the server of SSR cannot draw shows the page of the error instead, which has neither a JavaScript error
- * nor a console message, so each page also shows that the server drew it.
- */
-const DRAWN_BY_THE_SERVER = '#app[data-server-rendered]';
-
 it('opens the public pages without javascript errors or console messages', function (LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    /*
+     * A page the server of SSR cannot draw shows the page of the error instead, which has neither a JavaScript error
+     * nor a console message, so each page also shows that the server drew it.
+     */
+    $drawnByTheServer = '#app[data-server-rendered]';
+
     if ($systemAppearance === AppearanceEnum::Dark) {
         pest()
             ->browser()
@@ -46,11 +46,17 @@ it('opens the public pages without javascript errors or console messages', funct
         route('admin.login.create'),
     ])
         ->withLocale($locale->value)
-        ->assertPresent(DRAWN_BY_THE_SERVER)
+        ->assertPresent($drawnByTheServer)
         ->assertNoSmoke();
 })->with('languages')->with('systemAppearances');
 
 it('opens the pages of the panel without javascript errors or console messages', function (LocaleEnum $locale, AppearanceEnum $systemAppearance): void {
+    /*
+     * A page the server of SSR cannot draw shows the page of the error instead, which has neither a JavaScript error
+     * nor a console message, so each page also shows that the server drew it.
+     */
+    $drawnByTheServer = '#app[data-server-rendered]';
+
     if ($systemAppearance === AppearanceEnum::Dark) {
         pest()
             ->browser()
@@ -111,6 +117,6 @@ it('opens the pages of the panel without javascript errors or console messages',
         route('admin.subscribers.index'),
     ])
         ->withLocale($locale->value)
-        ->assertPresent(DRAWN_BY_THE_SERVER)
+        ->assertPresent($drawnByTheServer)
         ->assertNoSmoke();
 })->with('languages')->with('systemAppearances');

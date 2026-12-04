@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Enums\BackendTranslationGroupEnum;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -15,14 +16,6 @@ use Symfony\Component\Finder\SplFileInfo;
 #[Description('Copy the translations of every language to the frontend as JSON')]
 final class ExportTranslationsCommand extends Command
 {
-    /**
-     * The groups only the backend reads: Laravel's own messages and the heads of the pages. Every visitor
-     * downloads what the export writes, so these stay out of it.
-     *
-     * @var list<string>
-     */
-    public const array BACKEND_GROUPS = ['auth', 'heads', 'pagination', 'passwords', 'validation'];
-
     public function handle(): int
     {
         $path = resource_path('js/lang');
@@ -41,7 +34,7 @@ final class ExportTranslationsCommand extends Command
 
                 $translations = collect($translationFiles)
                     ->reject(function (SplFileInfo $file): bool {
-                        return in_array($file->getBasename('.php'), self::BACKEND_GROUPS, true);
+                        return ! is_null(BackendTranslationGroupEnum::tryFrom($file->getBasename('.php')));
                     })
                     ->mapWithKeys(function (SplFileInfo $file): array {
                         return [$file->getBasename('.php') => File::getRequire($file->getPathname())];

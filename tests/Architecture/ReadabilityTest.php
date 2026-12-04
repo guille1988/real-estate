@@ -13,7 +13,7 @@ it('writes a chain of three or more calls with one call per line', function (): 
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/database", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     // Every line of the project's PHP, keyed by its file and line number.
     $lines = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file) use ($root): Collection {
@@ -47,7 +47,7 @@ it('never builds a chain inside the header of a loop or a condition', function (
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/database", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     // Every line of the project's PHP, keyed by its file and line number.
     $lines = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file) use ($root): Collection {
@@ -77,7 +77,7 @@ it('never lets an arrow function push its line past 120 characters', function ()
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/database", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     // Every line of the project's PHP, keyed by its file and line number.
     $lines = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file) use ($root): Collection {
@@ -104,7 +104,7 @@ it('puts each parameter of a signature on its own line when the signature passes
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/database", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     // Every line of the project's PHP, keyed by its file and line number.
     $lines = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file) use ($root): Collection {

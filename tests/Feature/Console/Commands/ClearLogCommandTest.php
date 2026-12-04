@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use App\Console\Commands\ClearLogCommand;
+use App\Enums\LogEnum;
 use Illuminate\Support\Facades\File;
 
 use function Pest\Laravel\artisan;
 
-it("fails to clear a log whose file doesn't exist", function (string $log): void {
-    $logFileName = "$log.log";
+it("fails to clear a log whose file doesn't exist", function (LogEnum $log): void {
+    $logFileName = "$log->value.log";
 
     File::shouldReceive('exists')
         ->once()
@@ -18,13 +18,13 @@ it("fails to clear a log whose file doesn't exist", function (string $log): void
     File::shouldReceive('put')
         ->never();
 
-    artisan('clear:log', ['log' => $log])
+    artisan('clear:log', ['log' => $log->value])
         ->expectsOutputToContain("The '$logFileName' file doesn't exist.")
         ->assertFailed();
-})->with(ClearLogCommand::PERMITTED_LOGS);
+})->with(LogEnum::cases());
 
-it('fails to clear a log when its file cannot be written', function (string $log): void {
-    $logFileName = "$log.log";
+it('fails to clear a log when its file cannot be written', function (LogEnum $log): void {
+    $logFileName = "$log->value.log";
 
     File::shouldReceive('exists')
         ->once()
@@ -36,10 +36,10 @@ it('fails to clear a log when its file cannot be written', function (string $log
         ->with($logFilePath, '')
         ->andReturn(false);
 
-    artisan('clear:log', ['log' => $log])
+    artisan('clear:log', ['log' => $log->value])
         ->expectsOutputToContain("Something went wrong and the '$logFileName' file was not cleared.")
         ->assertFailed();
-})->with(ClearLogCommand::PERMITTED_LOGS);
+})->with(LogEnum::cases());
 
 it('refuses a log that is not permitted and touches no file', function (string $log): void {
     File::shouldReceive('exists')
@@ -53,8 +53,8 @@ it('refuses a log that is not permitted and touches no file', function (string $
         ->assertFailed();
 })->with(['invalid_log', '../../storage/logs/laravel']);
 
-it('empties the file of a permitted log', function (string $log): void {
-    $logFileName = "$log.log";
+it('empties the file of a permitted log', function (LogEnum $log): void {
+    $logFileName = "$log->value.log";
 
     File::shouldReceive('exists')
         ->once()
@@ -66,7 +66,7 @@ it('empties the file of a permitted log', function (string $log): void {
         ->with($logFilePath, '')
         ->andReturn(0);
 
-    artisan('clear:log', ['log' => $log])
+    artisan('clear:log', ['log' => $log->value])
         ->expectsOutputToContain($logFileName)
         ->assertSuccessful();
-})->with(ClearLogCommand::PERMITTED_LOGS);
+})->with(LogEnum::cases());

@@ -14,7 +14,7 @@ use PHPStan\ShouldNotHappenException;
 
 /**
  * The application is written without the get and set hooks of PHP 8.4: a value is a plain
- * property, a constant when it never changes, or a method.
+ * property or a method.
  *
  * @implements Rule<PropertyHook>
  */
@@ -33,7 +33,7 @@ final class NoPropertyHookRule implements Rule
     public function processNode(Node $node, Scope $scope): array
     {
         return [
-            RuleErrorBuilder::message('A property has no get or set hook: use a plain property, a constant or a method.')
+            RuleErrorBuilder::message('A property has no get or set hook: use a plain property or a method.')
                 ->identifier('realEstate.propertyHook')
                 ->build(),
         ];

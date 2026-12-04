@@ -92,7 +92,7 @@ it('keeps a resource as itself, with its model inside, the first time and from t
 it('gives back an empty collection of resources as it is, and keeps nothing', function (): void {
     $value = cache()->rememberUnlessEmpty('faq', fn (): ResourceCollection => JsonResource::collection([]));
 
-    expect($value)->toHaveCount(0)
+    expect($value)->toBeEmpty()
         ->and(cache()->has('faq'))->toBeFalse();
 });
 

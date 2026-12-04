@@ -479,7 +479,7 @@ it('keeps the page of properties in the cache as its resources, each with its mo
 
     throw_unless($cachedProperties instanceof LengthAwarePaginator, 'The properties are not cached as a page.');
 
-    expect($cachedProperties->items())->each->toBeInstanceOf(IndexPropertyResource::class);
+    expect($cachedProperties->items())->toContainOnlyInstancesOf(IndexPropertyResource::class);
 });
 
 it('answers a page of properties from the cache until it expires, four hours later', function (): void {

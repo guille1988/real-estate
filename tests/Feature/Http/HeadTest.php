@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enums\AssetEnum;
 use App\Enums\ImageQualityEnum;
 use App\Enums\PageEnum;
-use App\Extensions\Head\Heads\PropertyHead;
 use App\Extensions\Head\PageHeads;
 use App\Models\Amenity;
 use App\Models\Image;
@@ -51,12 +50,7 @@ it('names a property after its title, describes it shortly and shares it with it
     $name = config()->string('app.name');
     $titleElement = "<title data-inertia=\"title\">$property->title - $name</title>";
 
-    $description = str($property->description)
-        ->squish()
-        ->limit(PropertyHead::DESCRIPTION_LENGTH)
-        ->toString();
-
-    $descriptionElement = '<meta data-inertia="description" name="description" content="'.e($description).'">';
+    $descriptionElement = '<meta data-inertia="description" name="description" content="'.e($property->getShortDescription()).'">';
     $image = $property->getDefaultImageUrl(ImageQualityEnum::High);
 
     get(route('properties.show', $property->uuid))

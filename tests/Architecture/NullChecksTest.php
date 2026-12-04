@@ -13,7 +13,7 @@ it('asks whether a value is null with isset() and is_null(), never by comparing 
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/database", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     $violations = collect(iterator_to_array($files))->flatMap(function (SplFileInfo $file) use ($root): Collection {
         // Only PHP code counts: the tokens leave out what sits inside a string, such as a script sent to the browser.

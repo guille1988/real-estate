@@ -22,9 +22,19 @@
 - An arrow function that would push its line past 120 characters becomes a regular closure with a body, and a signature longer than 120 characters puts each parameter on its own line.
 - `tests/Architecture/ReadabilityTest.php` fails when one of these breaks, naming the file and the line.
 
+## Constants
+
+- The application declares no constant, neither `const` nor `define()`; only Laravel's own `public/index.php` does. Each value goes where it belongs:
+    - A set of values that two places share is an enum of its own, one per thing (`LogEnum` for the logs `clear:log` and `clear:all` empty, `SeederPhotoEnum` for the folders of the photos of the seeders), never one enum that gathers unrelated values.
+    - A value only its own class reads is a private property in camelCase (`DatabaseSeeder::$seeders`, `RequestConverter::$partialReloadHeaders`). A class that holds one is not `readonly`, because a readonly property cannot have a default value.
+    - What a model knows how to work out is a method of it (`Property::getShortDescription()` cuts the description to the 160 characters search engines show).
+    - A value of a test is a variable of that test, even when the next test writes the same lines: a file of Pest has no class to keep a property in.
+- A test checks a single fixed value by writing it (`160`), never by reading the one the code uses: a test that reads it would pass with the same mistake. A set of cases is read from its enum (`->with(LogEnum::cases())`), so a new case is tested without touching the test.
+- `tests/Architecture/ConstantsTest.php` fails when a file of `app`, `bootstrap`, `config`, `database`, `lang`, `routes` or `tests` declares a constant, the fixtures of PHPStan included.
+
 ## Other architecture rules
 
-- An action of `app/Actions` is a `final readonly` class; `tests/Architecture/ActionsTest.php` fails when one is not.
+- An action of `app/Actions` is a `final readonly` class, unless it keeps a fixed value of its own in a property (see Constants), which a readonly class cannot; `tests/Architecture/ActionsTest.php` fails when one is neither.
 - A listing of a builder ends its order with the `id`, after the column asked for (`->orderBy($data->getSort(), $data->getDirection())->orderBy('id')`), because MySQL gives the rows that tie in any order and the next page could repeat or skip one of them. `tests/Architecture/BuildersTest.php` fails when one does not.
 - A public method of a builder returns the builder, and one of a collection class returns a collection; a closure that only reads a property or calls a method of each item is written with the higher order proxy (`->map->getName()`, `->groupBy->categoryTitle()`).
 - A value is compared with null through `isset()` or `is_null()`, never `=== null`.

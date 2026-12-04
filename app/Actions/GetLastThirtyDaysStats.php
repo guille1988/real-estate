@@ -14,11 +14,11 @@ use Illuminate\Support\Number;
 use Throwable;
 
 // The records of the last thirty days against the thirty before, so the comparison is fair whatever the day of the month.
-final readonly class GetLastThirtyDaysStats
+final class GetLastThirtyDaysStats
 {
-    private const int DAYS = 30;
+    private int $days = 30;
 
-    public function __construct(private GetCountChangeBetweenPeriods $action) {}
+    public function __construct(private readonly GetCountChangeBetweenPeriods $action) {}
 
     /**
      * @param  class-string<Model>  $model
@@ -37,9 +37,9 @@ final readonly class GetLastThirtyDaysStats
 
         $now = now()->toImmutable();
 
-        $startOfThisPeriod = $now->subDays(self::DAYS);
+        $startOfThisPeriod = $now->subDays($this->days);
 
-        $startOfPreviousPeriod = $startOfThisPeriod->subDays(self::DAYS);
+        $startOfPreviousPeriod = $startOfThisPeriod->subDays($this->days);
 
         $countOfPreviousPeriod = $model::query()
             ->where('created_at', '>', $startOfPreviousPeriod)

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use App\Enums\ImageQualityEnum;
+use App\Enums\SeederPhotoEnum;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -24,8 +25,6 @@ use Symfony\Component\Finder\SplFileInfo;
 #[Description('Convert the photos of the seeders that are not yet in the formats of the configuration.')]
 final class FormatSeederImagesCommand extends Command
 {
-    public const array PROPERTY_PHOTOS = ['app/private/seeders/images', 'app/private/seeders/filler'];
-
     public function handle(): void
     {
         $this->newLine();
@@ -65,9 +64,9 @@ final class FormatSeederImagesCommand extends Command
      */
     private function getOutdatedPropertyPhotos(): LazyCollection
     {
-        return LazyCollection::make(self::PROPERTY_PHOTOS)
-            ->filter(fn (string $folder): bool => File::isDirectory(storage_path($folder)))
-            ->flatMap(fn (string $folder): array => File::allFiles(storage_path($folder)))
+        return LazyCollection::make(SeederPhotoEnum::cases())
+            ->filter(fn (SeederPhotoEnum $folder): bool => File::isDirectory($folder->getPath()))
+            ->flatMap(fn (SeederPhotoEnum $folder): array => File::allFiles($folder->getPath()))
             ->filter(function (SplFileInfo $file): bool {
                 $quality = ImageQualityEnum::tryFrom($file->getFilenameWithoutExtension());
 

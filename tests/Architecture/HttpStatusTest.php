@@ -12,7 +12,7 @@ it('names every HTTP status with a constant of the Symfony response, never with 
         ->files()
         ->in(["$root/app", "$root/bootstrap", "$root/config", "$root/routes", "$root/tests"])
         ->name('*.php')
-        ->notPath(['Fixtures', 'cache', 'ssr']);
+        ->notPath(['Fixtures', '#(^|/)cache/#', '#(^|/)ssr/#']);
 
     // A status given to a function that answers or asserts one, or compared with one.
     $numericStatus = '/\b(?:abort|abort_if|abort_unless|assertStatus|setStatusCode|status)\([^;]*?\b[1-5]\d{2}\b'

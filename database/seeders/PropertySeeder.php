@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\PropertyTypeEnum;
+use App\Enums\SeederPhotoEnum;
 use App\Exceptions\NotFoundPropertyTypeException;
 use App\Models\Image;
 use App\Models\Property;
@@ -21,10 +22,6 @@ use Throwable;
  */
 final class PropertySeeder extends Seeder
 {
-    public const string FILLER_PHOTO = 'app/private/seeders/filler/three_pigs_house';
-
-    private const string PROPERTY_PHOTOS = 'app/private/seeders/images';
-
     /**
      * @throws RandomException
      */
@@ -46,7 +43,7 @@ final class PropertySeeder extends Seeder
                         ->prepend($defaultImage);
 
                     $images->each(function (Image $image) use ($property): void {
-                        $this->copyPhoto(storage_path(self::FILLER_PHOTO), $property, $image);
+                        $this->copyPhoto(SeederPhotoEnum::Filler->getPath(), $property, $image);
                     });
 
                     /**
@@ -86,7 +83,7 @@ final class PropertySeeder extends Seeder
      */
     private function seedImages(): void
     {
-        LazyCollection::make(File::directories(storage_path(self::PROPERTY_PHOTOS)))
+        LazyCollection::make(File::directories(SeederPhotoEnum::Properties->getPath()))
             ->each(function (mixed $propertyTypeDirectory): void {
                 /**
                  * @var string $propertyTypeDirectory

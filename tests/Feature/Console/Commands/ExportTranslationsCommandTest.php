@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Console\Commands\ExportTranslationsCommand;
+use App\Enums\BackendTranslationGroupEnum;
 use App\Enums\LocaleEnum;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
@@ -12,7 +12,7 @@ it('writes one json file per language to the frontend with every group of that l
 
     $groups = collect(File::files(lang_path($locale->value)))
         ->reject(function (SplFileInfo $file): bool {
-            return in_array($file->getBasename('.php'), ExportTranslationsCommand::BACKEND_GROUPS, true);
+            return ! is_null(BackendTranslationGroupEnum::tryFrom($file->getBasename('.php')));
         })
         ->mapWithKeys(function (SplFileInfo $file): array {
             return [$file->getBasename('.php') => File::getRequire($file->getPathname())];
@@ -27,6 +27,8 @@ it('leaves out of the frontend the groups only the backend reads', function (Loc
 
     $exported = array_keys(File::json(resource_path("js/lang/$locale->value.json")));
 
-    expect(ExportTranslationsCommand::BACKEND_GROUPS)->not->toBeEmpty()
-        ->and(array_intersect(ExportTranslationsCommand::BACKEND_GROUPS, $exported))->toBeEmpty();
+    $backendGroups = collect(BackendTranslationGroupEnum::cases())->pluck('value');
+
+    expect($backendGroups)->not->toBeEmpty()
+        ->and($backendGroups->intersect($exported)->all())->toBeEmpty();
 })->with(LocaleEnum::cases());

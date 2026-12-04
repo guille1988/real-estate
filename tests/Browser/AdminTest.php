@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 use App\Enums\PropertyLocationEnum;
 use App\Enums\PropertyTypeEnum;
+use App\Enums\SeederPhotoEnum;
 use App\Models\Amenity;
 use App\Models\ContactMessage;
 use App\Models\Inquiry;
 use App\Models\Property;
 use App\Models\PropertyMessage;
 use App\Models\User;
-use Database\Seeders\PropertySeeder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -79,7 +79,7 @@ it('lets the administrator mark only one of the photos to upload as the main one
 
     actingAs($administrator);
 
-    $photo = storage_path(PropertySeeder::FILLER_PHOTO.'/high_quality.jpeg');
+    $photo = SeederPhotoEnum::Filler->getPath().'/high_quality.jpeg';
 
     visit(route('admin.images.create'))
         ->attach('input[type="file"][multiple]', $photo)

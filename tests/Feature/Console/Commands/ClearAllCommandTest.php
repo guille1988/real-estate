@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Console\Commands\ClearLogCommand;
+use App\Enums\LogEnum;
 use Illuminate\Support\Facades\File;
 use Pest\Expectation;
 
@@ -18,9 +18,9 @@ it('empties the logs and reports that everything was cleared', function (): void
 
     File::ensureDirectoryExists("$storagePath/logs");
 
-    collect(ClearLogCommand::PERMITTED_LOGS)
-        ->each(function (string $log) use ($storagePath): bool|int {
-            return File::put("$storagePath/logs/$log.log", "an error written to the $log log");
+    collect(LogEnum::cases())
+        ->each(function (LogEnum $log) use ($storagePath): bool|int {
+            return File::put("$storagePath/logs/$log->value.log", "an error written to the $log->value log");
         });
 
     app()->useStoragePath($storagePath);
@@ -30,8 +30,10 @@ it('empties the logs and reports that everything was cleared', function (): void
             ->expectsOutputToContain('Clear all command has been executed successfully.')
             ->assertSuccessful();
 
-        collect(ClearLogCommand::PERMITTED_LOGS)
-            ->each(fn (string $log): Expectation => expect(File::get("$storagePath/logs/$log.log"))->toBeEmpty());
+        collect(LogEnum::cases())
+            ->each(function (LogEnum $log) use ($storagePath): Expectation {
+                return expect(File::get("$storagePath/logs/$log->value.log"))->toBeEmpty();
+            });
     } finally {
         app()->useStoragePath($originalStoragePath);
         File::deleteDirectory($storagePath);
