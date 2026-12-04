@@ -73,6 +73,7 @@ return [
     'sidebar' => [
         'system' => 'Sistema',
         'queue_monitor' => 'Monitor delle code',
+        'outside_the_panel' => 'Si apre fuori dal pannello',
         'close' => 'Chiudi il menu laterale',
         'open' => 'Apri il menu laterale',
     ],

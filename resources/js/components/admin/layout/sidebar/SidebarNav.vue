@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowUpRightIcon } from '@heroicons/vue/16/solid';
 import { QueueListIcon } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
 
@@ -53,7 +54,16 @@ defineProps<{ items: SidebarNavigationInterface[] }>();
                                 class="size-6 shrink-0 text-shade-400 group-hover:text-purple-700 dark:group-hover:text-white"
                                 aria-hidden="true"
                             />
-                            {{ t('admin.sidebar.queue_monitor') }}
+                            <span class="flex items-center gap-x-1.5">
+                                {{ t('admin.sidebar.queue_monitor') }}
+                                <ArrowUpRightIcon
+                                    class="size-4 text-purple-600 dark:text-purple-400"
+                                    aria-hidden="true"
+                                />
+                                <span class="sr-only">{{
+                                    t('admin.sidebar.outside_the_panel')
+                                }}</span>
+                            </span>
                         </a>
                     </li>
                 </ul>

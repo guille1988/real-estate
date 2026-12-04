@@ -73,6 +73,7 @@ return [
     'sidebar' => [
         'system' => 'Sistema',
         'queue_monitor' => 'Monitor de colas',
+        'outside_the_panel' => 'Se abre fuera del panel',
         'close' => 'Cerrar menú lateral',
         'open' => 'Abrir menú lateral',
     ],

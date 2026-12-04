@@ -73,6 +73,7 @@ return [
     'sidebar' => [
         'system' => 'System',
         'queue_monitor' => 'Queue Monitor',
+        'outside_the_panel' => 'Opens outside the panel',
         'close' => 'Close sidebar',
         'open' => 'Open sidebar',
     ],

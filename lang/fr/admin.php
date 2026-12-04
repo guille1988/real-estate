@@ -73,6 +73,7 @@ return [
     'sidebar' => [
         'system' => 'Système',
         'queue_monitor' => 'Suivi des files',
+        'outside_the_panel' => 'S’ouvre en dehors du panneau',
         'close' => 'Fermer le menu latéral',
         'open' => 'Ouvrir le menu latéral',
     ],
