@@ -41,11 +41,15 @@ it('names a page after the title its head gives it', function (string $route, Pa
 ]);
 
 it('names a property after its title, describes it shortly and shares it with its main photo', function (): void {
+    $description = str('A long description. ')
+        ->repeat(30)
+        ->toString();
+
     $property = Property::factory()
         ->has(Image::factory()->default())
         ->has(Amenity::factory())
         ->has(PricingDetail::factory())
-        ->create(['description' => str()->repeat('A long description. ', 30)]);
+        ->create(['description' => $description]);
 
     $name = config()->string('app.name');
     $titleElement = "<title data-inertia=\"title\">$property->title - $name</title>";

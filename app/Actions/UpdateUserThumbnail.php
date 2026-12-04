@@ -19,7 +19,8 @@ final readonly class UpdateUserThumbnail
         $quality = ImageQualityEnum::Low;
         $format = $quality->getFormat();
 
-        $fileName = str()->random(40).$format->getExtension();
+        $randomName = str()->random(40);
+        $fileName = "$randomName{$format->getExtension()}";
 
         $quality->encode(Image::fromUpload($thumbnail), $format)
             ->storeAs($fileName, disk: 'users');
