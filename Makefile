@@ -72,8 +72,9 @@ test-baseline:
 	@./vendor/bin/sail bin pest --tia --fresh
 
 update:
-	@echo Running composer update...
+	@echo Running composer and npm update...
 	@./vendor/bin/sail composer update
+	@./vendor/bin/sail npm update
 
 al: format-seeder-images migrate-seed wayfinder clear
 
