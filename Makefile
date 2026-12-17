@@ -1,6 +1,7 @@
 .PHONY: up install dev logs format-seeder-images migrate-seed wayfinder clear lint assets test test-browser test-baseline update al all whole init init-ssr build down
 
 # Sail is installed by Composer, so on a fresh clone the first install runs in a throwaway Composer container; it only copies what composer.lock pins, and the scripts run later inside Sail.
+# Laravel publishes that container only up to PHP 8.4, older than the runtime of Sail, which --ignore-platform-reqs allows.
 vendor:
 	@echo Installing Composer dependencies without Sail...
 	@docker run --rm -u "$$(id -u):$$(id -g)" -v "$$(pwd):/var/www/html" -w /var/www/html laravelsail/php84-composer:latest composer install --ignore-platform-reqs --no-scripts
@@ -75,6 +76,7 @@ update:
 	@echo Running composer and npm update...
 	@./vendor/bin/sail composer update
 	@./vendor/bin/sail npm update
+	@./vendor/bin/sail npx playwright install chromium
 
 al: format-seeder-images migrate-seed wayfinder clear
 

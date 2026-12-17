@@ -148,11 +148,11 @@ The development environment runs entirely on **Laravel Sail** (`compose.yaml`), 
 
 | Service     | Image / build                              | Role                                                       |
 | ----------- | ------------------------------------------ | ---------------------------------------------------------- |
-| `app`       | Sail PHP 8.5 runtime                       | Application (HTTP + Vite dev server)                       |
+| `app`       | Sail PHP 8.6 runtime                       | Application (HTTP + Vite dev server)                       |
 | `mysql`     | `mysql:8.4`                                | Database                                                   |
 | `redis`     | `redis:alpine`                             | Cache, session, and queues                                 |
-| `horizon`   | Sail PHP 8.5 runtime (same image as `app`) | Runs Laravel Horizon (`php artisan horizon:listen --poll`) |
-| `scheduler` | Sail PHP 8.5 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`)           |
+| `horizon`   | Sail PHP 8.6 runtime (same image as `app`) | Runs Laravel Horizon (`php artisan horizon:listen --poll`) |
+| `scheduler` | Sail PHP 8.6 runtime (same image as `app`) | Runs the scheduler (`php artisan schedule:work`)           |
 | `mailpit`   | `axllent/mailpit:latest`                   | Catches the mail the app sends, at http://localhost:8025   |
 
 This setup is intended for **local development**. Continuous integration runs on GitHub Actions (`.github/workflows/ci.yml`): on every push to `main` and every pull request, four jobs run in parallel — PHP code style, refactoring rules and static analysis; frontend format, lint, types and build; the whole test suite with 100% coverage against MySQL 8.4; and the browser tests in Chromium, where the smoke test opens every page rendered by the SSR server. Today the repo does not include:
