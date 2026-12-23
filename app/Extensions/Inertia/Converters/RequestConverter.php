@@ -22,7 +22,12 @@ final class RequestConverter
 
     public function toSnakeCase(Request $request): void
     {
-        $request->replace($this->keyCaseSupport->toSnakeKeys($request->all()));
+        /*
+         * The files stay out of the input: Laravel refuses as not uploaded any file whose
+         * key is also in the input, because a text sent there could pass for the file.
+         */
+        $request->replace($this->keyCaseSupport->toSnakeKeys($request->array()));
+        $request->files->replace($this->keyCaseSupport->toSnakeKeys($request->files->all()));
 
         collect($this->partialReloadHeaders)
             ->filter(fn (string $header): bool => $request->headers->has($header))

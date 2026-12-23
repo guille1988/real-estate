@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Extensions\Inertia\Converters\RequestConverter;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Inertia\Support\Header;
 
 it('turns the keys the frontend sends into snake_case at every level', function (): void {
@@ -20,6 +21,23 @@ it('turns the keys the frontend sends into snake_case at every level', function 
         'password_confirmation' => 'secret_word',
         'profile' => ['first_name' => 'Ada'],
     ]);
+});
+
+it('turns the keys of the files into snake_case without copying the files into the input', function (): void {
+    $file = UploadedFile::fake()
+        ->image('photo.jpg');
+
+    $request = Request::create('/admin/images', 'POST', [
+        'newImages' => [['isDefault' => true]],
+    ], files: [
+        'newImages' => [['mainFile' => $file]],
+    ]);
+
+    app(RequestConverter::class)->toSnakeCase($request);
+
+    expect($request->input())->toBe(['new_images' => [['is_default' => true]]])
+        ->and($request->allFiles())->toBe(['new_images' => [['main_file' => $file]]])
+        ->and($request->inputFileCollisions())->toBeEmpty();
 });
 
 it('turns the props a partial reload names in its headers into snake_case', function (): void {
