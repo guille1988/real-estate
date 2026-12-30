@@ -41,7 +41,7 @@ it('mirrors in every frontend enum the cases of the backend enum of the same nam
             });
 
         $frontendValues = $frontendValuesByCase
-            ->only($backendValuesByCase->keys())
+            ->only($backendValuesByCase->keys()->all())
             ->sortKeys()
             ->all();
 
